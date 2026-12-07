@@ -1,0 +1,12 @@
+# Copy this file to script/sync.local.conf (ignored by git) and fill it in.
+
+SSH_USER="user"
+SSH_HOST="example.com"
+REMOTE_DIR="/home/user/dz-api"
+
+# Optional. Defaults to the parent folder of script/.
+#LOCAL_DIR="/c/Users/me/Desktop/dz-api"
+
+# Optional. File that contains the SSH password, read by sshpass.
+# Leave empty to connect with an SSH key.
+SSH_PASSWORD_FILE=""

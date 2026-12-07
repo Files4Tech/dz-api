@@ -1,0 +1,8 @@
+api_platform:
+    title: DZ API
+    description: APIs publiques pour les développeurs algériens (jours fériés, wilayas, communes...).
+    version: 1.0.0
+    defaults:
+        stateless: true
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Origin']
