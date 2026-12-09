@@ -1,0 +1,19 @@
+{% extends 'auth/layout.html.twig' %}
+
+{% block title %}{{ 'reset_password.request.title'|trans }} | DZ API{% endblock %}
+
+{% block auth_content %}
+    <h1>{{ 'reset_password.request.title'|trans }}</h1>
+    <p class="auth-lead">{{ 'reset_password.request.lead'|trans }}</p>
+
+    {% for flash_error in app.flashes('reset_password_error') %}
+        <div class="alert alert-error" role="alert">{{ flash_error }}</div>
+    {% endfor %}
+
+    {{ form_start(requestForm, {attr: {class: 'form'}}) }}
+        {{ form_row(requestForm.email) }}
+        <button type="submit" id="reset-request-submit" class="btn btn-primary btn-block">{{ 'reset_password.request.submit'|trans }}</button>
+    {{ form_end(requestForm) }}
+
+    <p class="auth-footer"><a href="{{ path('app_login') }}">{{ include('icons/arrow-left.svg') }} {{ 'reset_password.back_to_login'|trans }}</a></p>
+{% endblock %}

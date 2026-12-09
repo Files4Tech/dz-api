@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'newsletter.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_robots %}noindex{% endblock %}
+
+{% block body_class %}page-newsletter{% endblock %}
+
+{% block body %}
+    <section class="section">
+        <div class="container newsletter-page">
+            <div class="panel panel-body">
+                {% if subscriber %}
+                    <h1>{{ 'newsletter.confirmed.title'|trans }}</h1>
+                    <p>{{ 'newsletter.confirmed.text'|trans({'%email%': subscriber.email}) }}</p>
+                {% else %}
+                    <h1>{{ 'newsletter.invalid_link.title'|trans }}</h1>
+                    <p>{{ 'newsletter.invalid_link.text'|trans }}</p>
+                {% endif %}
+                <a class="btn btn-primary" href="{{ path('app_home') }}">{{ 'newsletter.back_home'|trans }}</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

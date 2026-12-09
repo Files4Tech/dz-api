@@ -1,0 +1,13 @@
+{% extends 'auth/layout.html.twig' %}
+
+{% block title %}{{ 'reset_password.reset.title'|trans }} | DZ API{% endblock %}
+
+{% block auth_content %}
+    <h1>{{ 'reset_password.reset.title'|trans }}</h1>
+    <p class="auth-lead">{{ 'reset_password.reset.lead'|trans }}</p>
+
+    {{ form_start(resetForm, {attr: {class: 'form'}}) }}
+        {{ form_row(resetForm.plainPassword) }}
+        <button type="submit" id="reset-submit" class="btn btn-primary btn-block">{{ 'reset_password.reset.submit'|trans }}</button>
+    {{ form_end(resetForm) }}
+{% endblock %}

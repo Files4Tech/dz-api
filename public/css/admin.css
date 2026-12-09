@@ -1,0 +1,486 @@
+/*
+ * Styles of the EasyAdmin back office.
+ * The dz- classes belong to templates/admin/dashboard.html.twig. The other rules
+ * change the EasyAdmin layout: check them after each EasyAdmin upgrade.
+ */
+:root {
+    --dz-green: #0b8a50;
+    --dz-green-dark: #006233;
+    --dz-green-soft: #ecfdf4;
+    --dz-red: #d21034;
+    --dz-ink: #070d18;
+    --dz-ink-2: #131c2e;
+    --dz-muted: #64748b;
+    --dz-border: #e2e8f0;
+}
+
+/* Sidebar ------------------------------------------------------------------ */
+.sidebar,
+.main-sidebar {
+    background:
+        radial-gradient(400px 260px at 0% 0%, rgb(18 160 95 / .22), transparent),
+        var(--dz-ink);
+}
+
+.sidebar .main-header,
+.sidebar .logo,
+.main-sidebar .logo {
+    color: #fff;
+}
+
+.admin-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: #fff;
+}
+
+.admin-brand span {
+    color: #34d399;
+}
+
+.sidebar .menu-header,
+.main-sidebar .menu-header {
+    margin-top: 18px;
+    padding-inline: 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #64748b;
+}
+
+.sidebar .menu-item a,
+.main-sidebar .menu-item a {
+    margin: 2px 8px;
+    border-radius: 10px;
+    color: #cbd5e1;
+    transition: background-color .15s, color .15s;
+}
+
+.sidebar .menu-item a:hover,
+.main-sidebar .menu-item a:hover {
+    background: rgb(255 255 255 / .06);
+    color: #fff;
+}
+
+.sidebar .menu-item.active > a,
+.main-sidebar .menu-item.active > a {
+    background: linear-gradient(90deg, rgb(18 160 95 / .35), rgb(18 160 95 / .12));
+    box-shadow: inset 3px 0 0 #34d399;
+    color: #fff;
+}
+
+.sidebar .menu-item .menu-icon,
+.main-sidebar .menu-item .menu-icon {
+    color: #34d399;
+}
+
+/* Dashboard ---------------------------------------------------------------- */
+.dz-dashboard {
+    display: grid;
+    gap: 24px;
+    padding-block: 8px 32px;
+}
+
+.dz-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 36px 40px;
+    border-radius: 22px;
+    background:
+        radial-gradient(520px 300px at 100% 0%, rgb(18 160 95 / .5), transparent),
+        radial-gradient(380px 240px at 0% 100%, rgb(210 16 52 / .2), transparent),
+        var(--dz-ink);
+    color: #cbd5e1;
+}
+
+.dz-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgb(255 255 255 / .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / .04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.dz-hero > * {
+    position: relative;
+}
+
+.dz-hero h1 {
+    margin: 0 0 6px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: #fff;
+}
+
+.dz-hero p {
+    margin: 0;
+}
+
+.dz-hero-kicker {
+    margin-bottom: 8px !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #34d399;
+}
+
+.dz-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dz-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .15s, background-color .15s;
+}
+
+.dz-btn:hover {
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.dz-btn-primary {
+    background: var(--dz-green);
+    color: #fff;
+}
+
+.dz-btn-primary:hover {
+    background: var(--dz-green-dark);
+    color: #fff;
+}
+
+.dz-btn-light {
+    border: 1px solid rgb(255 255 255 / .18);
+    background: rgb(255 255 255 / .06);
+    color: #fff;
+}
+
+.dz-btn-light:hover {
+    background: rgb(255 255 255 / .12);
+    color: #fff;
+}
+
+.dz-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.dz-stat,
+.dz-card {
+    border: 1px solid var(--dz-border);
+    border-radius: 18px;
+    background: var(--body-bg, #fff);
+    box-shadow: 0 1px 2px rgb(15 23 42 / .05);
+}
+
+.dz-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.dz-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -14px rgb(15 23 42 / .25);
+}
+
+.dz-stat strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+}
+
+.dz-stat span {
+    font-size: 14px;
+    color: var(--dz-muted);
+}
+
+.dz-stat-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    font-size: 20px;
+}
+
+.dz-green { background: var(--dz-green-soft); color: var(--dz-green); }
+.dz-blue { background: #eff6ff; color: #2563eb; }
+.dz-red { background: #fff1f2; color: var(--dz-red); }
+.dz-amber { background: #fffbeb; color: #d97706; }
+
+a.dz-stat {
+    color: inherit;
+    text-decoration: none;
+}
+
+.dz-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+    gap: 24px;
+}
+
+@media (max-width: 1100px) {
+    .dz-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dz-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--dz-border);
+}
+
+.dz-card-head-inner {
+    border-top: 1px solid var(--dz-border);
+}
+
+.dz-card-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.dz-card-head h2 i {
+    color: var(--dz-green);
+}
+
+.dz-card-head a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dz-green);
+}
+
+.dz-empty {
+    margin: 0;
+    padding: 32px 22px;
+    text-align: center;
+    color: var(--dz-muted);
+}
+
+.dz-users {
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+}
+
+.dz-users a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color .15s;
+}
+
+.dz-users a:hover {
+    background: rgb(100 116 139 / .08);
+}
+
+.dz-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #12a05f, var(--dz-green-dark));
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.dz-user-main {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+}
+
+.dz-user-main small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--dz-muted);
+}
+
+.dz-users time {
+    font-size: 13px;
+    color: var(--dz-muted);
+}
+
+.dz-badge {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dz-badge-green {
+    background: var(--dz-green-soft);
+    color: var(--dz-green);
+}
+
+.dz-shortcuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 18px 22px 22px;
+}
+
+.dz-shortcuts a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--dz-border);
+    border-radius: 14px;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+
+.dz-shortcuts a:hover {
+    border-color: #a7f3d0;
+    box-shadow: 0 10px 24px -14px rgb(11 138 80 / .45);
+    transform: translateY(-2px);
+}
+
+.dz-shortcuts i {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--dz-green-soft);
+    color: var(--dz-green);
+}
+
+.dz-roadmap {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 18px 22px 22px;
+    list-style: none;
+    color: var(--dz-muted);
+}
+
+.dz-roadmap li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dz-roadmap i {
+    width: 20px;
+    text-align: center;
+    color: #94a3b8;
+}
+
+/* EasyAdmin sets dir="rtl" on <html> when the back office is in Arabic. */
+[dir="rtl"] .dz-arrow {
+    transform: scaleX(-1);
+}
+
+.dz-traffic {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 22px;
+}
+
+.dz-traffic div {
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--dz-green-soft);
+}
+
+.dz-traffic strong {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.dz-traffic span {
+    font-size: 13px;
+    color: var(--dz-muted);
+}
+
+.dz-top-pages {
+    margin: 0;
+    padding: 8px 22px 16px;
+    list-style: none;
+    counter-reset: top-page;
+}
+
+.dz-top-pages li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--dz-border);
+    counter-increment: top-page;
+}
+
+.dz-top-pages li:last-child {
+    border-bottom: 0;
+}
+
+.dz-top-pages li::before {
+    content: counter(top-page);
+    width: 22px;
+    font-weight: 700;
+    color: var(--dz-muted);
+}
+
+.dz-top-pages code {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .dz-traffic {
+        grid-template-columns: 1fr;
+    }
+}

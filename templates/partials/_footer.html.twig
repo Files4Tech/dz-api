@@ -1,0 +1,40 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a class="brand" href="{{ path('app_home') }}">
+                    <img src="{{ asset('images/logo.svg') }}" alt="" width="34" height="34">
+                    DZ<span>API</span>
+                </a>
+                <p class="footer-about">{{ 'footer.about'|trans }}</p>
+            </div>
+            <div>
+                <h4>{{ 'footer.product'|trans }}</h4>
+                <ul>
+                    <li><a href="{{ path('app_docs') }}">{{ 'nav.api'|trans }}</a></li>
+                    <li><a href="{{ path('app_tools') }}">{{ 'nav.tools'|trans }}</a></li>
+                    <li><a href="{{ path('app_home') }}#donnees">{{ 'footer.data'|trans }}</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>{{ 'footer.resources'|trans }}</h4>
+                <ul>
+                    <li><a href="{{ path('app_docs_authentication') }}">{{ 'docs.authentication.title'|trans }}</a></li>
+                    <li><a href="{{ path('app_account') }}">{{ 'nav.account'|trans }}</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>{{ 'footer.project'|trans }}</h4>
+                <ul>
+                    <li><a href="{{ path('app_home') }}">{{ 'footer.home'|trans }}</a></li>
+                    <li><a href="{{ path('app_contact') }}">{{ 'nav.contact'|trans }}</a></li>
+                    <li><a href="{{ path('app_home', {_fragment: 'newsletter'}) }}">{{ 'footer.newsletter'|trans }}</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>{{ 'footer.rights'|trans({'%year%': 'now'|date('Y')}) }}</span>
+            <span>{{ 'footer.made_in'|trans }} <img class="flag" src="{{ asset('images/flags/dz.svg') }}" alt="" width="20" height="14"></span>
+        </div>
+    </div>
+</footer>

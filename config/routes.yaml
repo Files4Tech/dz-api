@@ -9,3 +9,26 @@
 
 controllers:
     resource: routing.controllers
+    prefix:
+        fr: /fr
+        en: /en
+        ar: /ar
+    trailing_slash_on_root: false
+
+# The URL without a locale shows the home page in French. This route is defined
+# here because the localized prefix above applies to every #[Route] attribute.
+app_root:
+    path: /
+    controller: App\Controller\HomeController::index
+    methods: [GET]
+    defaults:
+        _locale: fr
+
+# The login form posts here. The firewall handles the request. See check_path
+# in config/packages/security.yaml for why this route is not a #[Route].
+app_login_check:
+    path: /{_locale}/login-check
+    controller: App\Controller\Account\SecurityController::loginCheck
+    methods: [POST]
+    requirements:
+        _locale: fr|en|ar

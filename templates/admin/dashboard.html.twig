@@ -1,0 +1,136 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_title %}{{ 'admin.menu.dashboard'|trans }}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block main %}
+    <div class="dz-dashboard">
+        <section class="dz-hero">
+            <div>
+                <p class="dz-hero-kicker">{{ 'admin.dashboard.kicker'|trans }}</p>
+                <h1>{{ 'admin.dashboard.hello'|trans({'%name%': app.user.firstName}) }}</h1>
+                <p>{{ 'admin.dashboard.today'|trans({'%date%': 'now'|date('d/m/Y')}) }}</p>
+            </div>
+            <div class="dz-hero-actions">
+                <a class="dz-btn dz-btn-light" href="{{ path('app_home') }}" target="_blank" rel="noopener">
+                    <i class="fa fa-globe"></i> {{ 'admin.menu.view_site'|trans }}
+                </a>
+                <a class="dz-btn dz-btn-primary" href="{{ path('admin_user_index') }}">
+                    <i class="fa fa-users"></i> {{ 'admin.dashboard.manage_users'|trans }}
+                </a>
+            </div>
+        </section>
+
+        <section class="dz-stats" aria-label="{{ 'admin.dashboard.stats_label'|trans }}">
+            <article class="dz-stat">
+                <span class="dz-stat-icon dz-green"><i class="fa fa-users"></i></span>
+                <div>
+                    <strong>{{ user_count }}</strong>
+                    <span>{{ 'admin.dashboard.users'|trans }}</span>
+                </div>
+            </article>
+            <article class="dz-stat">
+                <span class="dz-stat-icon dz-blue"><i class="fa fa-user-plus"></i></span>
+                <div>
+                    <strong>{{ new_user_count }}</strong>
+                    <span>{{ 'admin.dashboard.new_users'|trans }}</span>
+                </div>
+            </article>
+            <article class="dz-stat">
+                <span class="dz-stat-icon dz-red"><i class="fa fa-user-shield"></i></span>
+                <div>
+                    <strong>{{ admin_count }}</strong>
+                    <span>{{ 'admin.dashboard.admins'|trans }}</span>
+                </div>
+            </article>
+            <a class="dz-stat" href="{{ path('admin_contact_message_index') }}">
+                <span class="dz-stat-icon dz-amber"><i class="fa fa-inbox"></i></span>
+                <div>
+                    <strong>{{ unread_message_count }}</strong>
+                    <span>{{ 'admin.dashboard.unread_messages'|trans }}</span>
+                </div>
+            </a>
+        </section>
+
+        <div class="dz-grid">
+            <section class="dz-card">
+                <header class="dz-card-head">
+                    <h2><i class="fa fa-chart-line"></i> {{ 'admin.dashboard.traffic'|trans }}</h2>
+                    <a href="{{ path('admin_page_visit_index') }}">{{ 'admin.dashboard.see_all'|trans }} <i class="fa fa-arrow-right dz-arrow"></i></a>
+                </header>
+                <div class="dz-traffic">
+                    <div><strong>{{ visits_today }}</strong><span>{{ 'admin.dashboard.visits_today'|trans }}</span></div>
+                    <div><strong>{{ visits_30_days }}</strong><span>{{ 'admin.dashboard.visits_30_days'|trans }}</span></div>
+                    <div><strong>{{ visitors_30_days }}</strong><span>{{ 'admin.dashboard.visitors_30_days'|trans }}</span></div>
+                    <div><strong>{{ api_calls_today }}</strong><span>{{ 'admin.dashboard.api_calls_today'|trans }}</span></div>
+                </div>
+            </section>
+
+            <section class="dz-card">
+                <header class="dz-card-head">
+                    <h2><i class="fa fa-ranking-star"></i> {{ 'admin.dashboard.most_visited_pages'|trans }}</h2>
+                </header>
+                {% if most_visited_pages is empty %}
+                    <p class="dz-empty">{{ 'admin.dashboard.no_visits'|trans }}</p>
+                {% else %}
+                    <ol class="dz-top-pages">
+                        {% for row in most_visited_pages %}
+                            <li><code dir="ltr">{{ row.page }}</code><strong>{{ row.visits }}</strong></li>
+                        {% endfor %}
+                    </ol>
+                {% endif %}
+            </section>
+        </div>
+
+        <div class="dz-grid">
+            <section class="dz-card">
+                <header class="dz-card-head">
+                    <h2><i class="fa fa-clock"></i> {{ 'admin.dashboard.latest_users'|trans }}</h2>
+                    <a href="{{ path('admin_user_index') }}">{{ 'admin.dashboard.see_all'|trans }} <i class="fa fa-arrow-right dz-arrow"></i></a>
+                </header>
+                {% if latest_users is empty %}
+                    <p class="dz-empty">{{ 'admin.dashboard.no_users'|trans }}</p>
+                {% else %}
+                    <ul class="dz-users">
+                        {% for user in latest_users %}
+                            <li>
+                                <a href="{{ path('admin_user_detail', {entityId: user.id}) }}">
+                                    <span class="dz-avatar">{{ user.firstName|first|upper }}{{ user.lastName|first|upper }}</span>
+                                    <span class="dz-user-main">
+                                        <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+                                        <small>{{ user.email }}</small>
+                                    </span>
+                                    {% if 'ROLE_ADMIN' in user.roles %}
+                                        <span class="dz-badge dz-badge-green">{{ 'admin.dashboard.admin_badge'|trans }}</span>
+                                    {% endif %}
+                                    <time datetime="{{ user.createdAt|date('c') }}">{{ user.createdAt|date('d/m/Y') }}</time>
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </section>
+
+            <section class="dz-card">
+                <header class="dz-card-head">
+                    <h2><i class="fa fa-bolt"></i> {{ 'admin.dashboard.shortcuts'|trans }}</h2>
+                </header>
+                <div class="dz-shortcuts">
+                    <a href="{{ path('admin_user_index') }}"><i class="fa fa-users"></i><span>{{ 'admin.menu.users'|trans }}</span></a>
+                    <a href="{{ path('admin_algerian_holiday_index') }}"><i class="fa fa-calendar-days"></i><span>{{ 'admin.menu.holidays'|trans }}</span></a>
+                    <a href="{{ path('app_docs') }}" target="_blank" rel="noopener"><i class="fa fa-book"></i><span>{{ 'admin.menu.docs'|trans }}</span></a>
+                    <a href="/api/docs.jsonopenapi" target="_blank" rel="noopener"><i class="fa fa-file-code"></i><span>{{ 'admin.menu.openapi'|trans }}</span></a>
+                    <a href="{{ path('app_contact') }}" target="_blank" rel="noopener"><i class="fa fa-envelope"></i><span>{{ 'admin.dashboard.contact_page'|trans }}</span></a>
+                    <a href="{{ path('app_home') }}" target="_blank" rel="noopener"><i class="fa fa-globe"></i><span>{{ 'admin.dashboard.public_site'|trans }}</span></a>
+                </div>
+
+                <header class="dz-card-head dz-card-head-inner">
+                    <h2><i class="fa fa-road"></i> {{ 'admin.dashboard.roadmap'|trans }}</h2>
+                </header>
+                <ul class="dz-roadmap">
+                    <li><i class="fa fa-key"></i> {{ 'admin.dashboard.roadmap_tokens'|trans }}</li>
+                </ul>
+            </section>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'docs/layout.html.twig' %}
+
+{% block title %}{{ 'docs.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'docs.lead'|trans }}{% endblock %}
+
+{% block docs_content %}
+    <header class="docs-head">
+        <p class="section-kicker">{{ 'docs.title'|trans }}</p>
+        <h1>{{ 'docs.intro.heading'|trans }}</h1>
+        <p class="docs-lead">{{ 'docs.lead'|trans }}</p>
+    </header>
+
+    <section id="introduction" class="docs-section">
+        <h2>{{ 'docs.intro.title'|trans }}</h2>
+        <p>{{ 'docs.intro.text'|trans }}</p>
+        <dl class="docs-facts">
+            <div>
+                <dt>{{ 'docs.intro.base_url'|trans }}</dt>
+                <dd><code dir="ltr">{{ app.request.schemeAndHttpHost }}/api</code></dd>
+            </div>
+            <div>
+                <dt>{{ 'docs.intro.method'|trans }}</dt>
+                <dd><code dir="ltr">GET</code></dd>
+            </div>
+            <div>
+                <dt>{{ 'docs.intro.format'|trans }}</dt>
+                <dd><code dir="ltr">JSON</code></dd>
+            </div>
+            <div>
+                <dt>{{ 'docs.intro.authentication'|trans }}</dt>
+                <dd><code dir="ltr">Authorization: Bearer &lt;token&gt;</code></dd>
+            </div>
+            <div>
+                <dt>{{ 'docs.intro.quota'|trans }}</dt>
+                <dd>{{ 'docs.intro.quota_value'|trans }}</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section id="getting-started" class="docs-section">
+        <h2>{{ 'docs.intro.start.title'|trans }}</h2>
+        <ol>
+            <li>{{ 'docs.intro.start.account'|trans({'%url%': path('app_account'), '%contact%': path('app_contact')})|raw }}</li>
+            <li>{{ 'docs.intro.start.token'|trans }}</li>
+            <li>{{ 'docs.intro.start.call'|trans({'%url%': path('app_docs_authentication')})|raw }}</li>
+        </ol>
+    </section>
+
+    <section id="services" class="docs-section">
+        <h2>{{ 'docs.services.title'|trans }}</h2>
+        <div class="docs-services">
+            {% for item in services %}
+                <a class="docs-service" href="{{ path('app_docs_service', {slug: item.slug}) }}">
+                    <span class="card-icon">{{ include('icons/' ~ item.icon ~ '.svg') }}</span>
+                    <span class="docs-service-body">
+                        <strong>{{ ('docs.services.' ~ item.slug ~ '.title')|trans }}</strong>
+                        <span>{{ ('docs.services.' ~ item.slug ~ '.summary')|trans }}</span>
+                    </span>
+                    {{ include('icons/arrow-right.svg') }}
+                </a>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

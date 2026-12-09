@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'newsletter.unsubscribe_request.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_robots %}noindex{% endblock %}
+
+{% block body_class %}page-newsletter{% endblock %}
+
+{% block body %}
+    <section class="section">
+        <div class="container newsletter-page">
+            <div class="panel panel-body">
+                <h1>{{ 'newsletter.unsubscribe_request.title'|trans }}</h1>
+                <p>{{ 'newsletter.unsubscribe_request.text'|trans }}</p>
+                {% for message in app.flashes('success') %}
+                    <div class="alert alert-success" role="status">{{ message|trans }}</div>
+                {% endfor %}
+                {{ form_start(form, {attr: {class: 'form', novalidate: 'novalidate'}}) }}
+                    {{ form_errors(form) }}
+                    {{ form_row(form.email) }}
+                    <button type="submit" id="unsubscribe-request-submit" class="btn btn-primary">{{ 'newsletter.unsubscribe_request.submit'|trans }}</button>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </section>
+{% endblock %}

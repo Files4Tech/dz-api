@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'contact.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'contact.lead'|trans }}{% endblock %}
+
+{% block body_class %}page-contact{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <h1>{{ 'contact.title'|trans }}</h1>
+            <p>{{ 'contact.lead'|trans }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container contact-grid">
+            <div class="panel panel-body">
+                {% for message in app.flashes('success') %}
+                    <div class="alert alert-success" role="status">{{ message }}</div>
+                {% endfor %}
+
+                {{ form_start(form, {attr: {class: 'form', novalidate: 'novalidate'}}) }}
+                    {{ form_errors(form) }}
+                    <div class="form-cols">
+                        {{ form_row(form.name) }}
+                        {{ form_row(form.email) }}
+                    </div>
+                    {{ form_row(form.subject) }}
+                    {{ form_row(form.message) }}
+                    {{ form_row(form.website) }}
+                    <button type="submit" id="contact-submit" class="btn btn-primary">
+                        {{ 'contact.form.submit'|trans }} {{ include('icons/arrow-right.svg') }}
+                    </button>
+                {{ form_end(form) }}
+            </div>
+
+            <aside class="panel panel-body contact-aside">
+                <h2>{{ 'contact.aside.title'|trans }}</h2>
+                <ul class="contact-topics">
+                    <li>{{ include('icons/map.svg') }} {{ 'contact.subjects.new_dataset'|trans }}</li>
+                    <li>{{ include('icons/zap.svg') }} {{ 'contact.subjects.feature'|trans }}</li>
+                    <li>{{ include('icons/shield.svg') }} {{ 'contact.subjects.bug'|trans }}</li>
+                    <li>{{ include('icons/code.svg') }} {{ 'contact.subjects.partnership'|trans }}</li>
+                </ul>
+                <p class="contact-note">{{ include('icons/mail.svg') }} {{ 'contact.aside.reply'|trans }}</p>
+            </aside>
+        </div>
+    </section>
+{% endblock %}

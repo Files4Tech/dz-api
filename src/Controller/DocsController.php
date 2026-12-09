@@ -1,0 +1,51 @@
+<?php
+
+namespace App\Controller;
+
+use App\Repository\Api\ApiServiceRepository;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+use Twig\Environment;
+
+#[Route('/docs')]
+final class DocsController extends AbstractController
+{
+    public function __construct(
+        private readonly ApiServiceRepository $serviceRepository,
+        private readonly Environment $twig,
+    ) {
+    }
+
+    #[Route('', name: 'app_docs', methods: ['GET'])]
+    public function index(): Response
+    {
+        return $this->render('docs/index.html.twig', [
+            'services' => $this->serviceRepository->findActive(),
+        ]);
+    }
+
+    // Before app_docs_service, which would take "authentication" for the slug of a service.
+    #[Route('/authentication', name: 'app_docs_authentication', methods: ['GET'], priority: 1)]
+    public function authentication(): Response
+    {
+        return $this->render('docs/authentication.html.twig', [
+            'services' => $this->serviceRepository->findActive(),
+        ]);
+    }
+
+    #[Route('/{slug}', name: 'app_docs_service', requirements: ['slug' => '[a-z0-9-]+'], methods: ['GET'])]
+    public function show(string $slug): Response
+    {
+        $service = $this->serviceRepository->findActiveBySlug($slug);
+        // A service created in the back office has no page until a developer writes its template.
+        if (null === $service || !$this->twig->getLoader()->exists($service->getTemplate())) {
+            throw $this->createNotFoundException(\sprintf('No documented API service "%s".', $slug));
+        }
+
+        return $this->render($service->getTemplate(), [
+            'services' => $this->serviceRepository->findActive(),
+            'service' => $service,
+        ]);
+    }
+}

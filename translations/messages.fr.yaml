@@ -1,0 +1,642 @@
+meta:
+    description: "Documentation technique et API publiques sur l'Algérie : wilayas, communes, jours fériés et plus encore."
+
+layout:
+    skip_link: Aller au contenu
+
+nav:
+    home_label: DZ API, accueil
+    open_menu: Ouvrir le menu
+    main_label: Navigation principale
+    api_reference: Documentation
+    explore_api: "Explorer l'API"
+    language: Langue
+    login: Connexion
+    account: Mon compte
+    admin: Administration
+    logout: Se déconnecter
+    contact: Contact
+    api: "API"
+    tools: "Outils"
+
+footer:
+    about: "Des services techniques pour les développeurs et les entreprises en Algérie : documentation et API de données publiques."
+    product: Produit
+    data: Données disponibles
+    resources: Ressources
+    project: Projet
+    home: Accueil
+    rights: "© %year% DZ API. Tous droits réservés."
+    made_in: Fait en Algérie
+    newsletter: "Newsletter"
+
+home:
+    title: "DZ API : documentation et API publiques sur l'Algérie"
+    hero:
+        badge: Nouveau
+        eyebrow: "Des API ouvertes pour l'Algérie"
+        title_before: "Les données de l'"
+        title_highlight: Algérie
+        title_after: ", prêtes pour votre code."
+        lead: "DZ API réunit de la documentation technique et des API REST sur l'Algérie : wilayas, communes, jours fériés et plus encore. Un token et une requête HTTP suffisent."
+        start: Commencer
+        note: Réponses en JSON, avec un guide détaillé pour chaque service.
+        example_label: Exemple de requête et de réponse
+    stats:
+        label: Chiffres clés
+        wilayas: wilayas
+        communes_value: 1 541
+        communes: communes
+        rest: réponses simples à lire
+        languages: "langues : français, anglais, arabe"
+    features:
+        kicker: Fonctionnalités
+        title: Tout ce qu'il faut pour intégrer des données algériennes
+        lead: "Des API simples à appeler et une documentation claire, pensées pour les développeurs en Algérie."
+        api:
+            title: API REST standard
+            text: Des points d'accès prévisibles, au format JSON. Ils fonctionnent avec tous les langages et tous les frameworks.
+        docs:
+            title: Documentation technique
+            text: "Un guide pas à pas pour chaque API, avec des exemples prêts à copier."
+        geo:
+            title: Données géographiques
+            text: "Le découpage administratif complet : wilayas et communes, avec les noms en arabe, en français et en anglais."
+        speed:
+            title: Réponses rapides
+            text: "Des réponses JSON légères, pour des applications qui restent fluides."
+        fair:
+            title: Usage équitable
+            text: Chaque token permet 1 000 requêtes par jour, pour que le service reste disponible pour tout le monde.
+        holidays:
+            title: Jours fériés
+            text: Les jours fériés nationaux et religieux, pour planifier des livraisons, des rendez-vous ou des paies.
+    data:
+        kicker: Données
+        title: Les jeux de données disponibles
+        lead: Le catalogue s'agrandit au fil des versions. Chaque jeu de données a sa page de documentation.
+        soon: Bientôt
+        available: Disponible
+        read_docs: Lire la documentation
+        wilayas:
+            title: Wilayas
+            text: Les 58 wilayas, avec leur code, leurs noms en arabe, en français et en anglais, et leur chef-lieu.
+        communes:
+            title: Communes
+            text: Les 1 541 communes, rattachées à leur wilaya.
+        holidays:
+            title: Jours fériés
+            text: Les dates des jours fériés, année par année.
+        map:
+            title: "Carte des wilayas"
+            text: "Les limites des 58 wilayas dans un fichier GeoJSON, à télécharger librement."
+        open_tool: "Voir l'outil"
+    start:
+        kicker: Démarrer
+        title: Votre première requête en trois étapes
+        step1:
+            title: "Connectez-vous"
+            text: "Connectez-vous à <a href=\"%url%\">votre compte</a>. Pas encore de compte ? Demandez-en un avec le formulaire de contact."
+        step2:
+            title: "Créez un token"
+            text: "Dans « Mon compte », créez un token pour l'API que vous voulez utiliser. Copiez-le : il ne s'affiche qu'une fois."
+        step3:
+            title: "Appelez l'API"
+            text: "Envoyez le token dans l'en-tête Authorization. Les détails sont sur la page <a href=\"%url%\">Authentification</a>."
+    cta:
+        title: Prêt à construire avec DZ API ?
+        text: "Lisez le guide de chaque API et intégrez les données dans votre application."
+
+auth:
+    aside:
+        title: Votre espace DZ API
+        text: "Connectez-vous pour gérer votre accès aux API."
+        tokens: Vos tokens d'accès à l'API
+        docs: La documentation technique
+        secure: Une connexion sécurisée
+
+login:
+    title: Connexion
+    lead: Connectez-vous avec votre adresse e-mail et votre mot de passe.
+    email: Adresse e-mail
+    password: Mot de passe
+    forgot: Mot de passe oublié ?
+    remember_me: Se souvenir de moi
+    submit: Se connecter
+
+reset_password:
+    back_to_login: Retour à la connexion
+    success: Votre mot de passe a été modifié. Vous pouvez vous connecter.
+    request:
+        title: Mot de passe oublié
+        lead: Saisissez votre adresse e-mail. Nous vous enverrons un lien pour choisir un nouveau mot de passe.
+        email: Adresse e-mail
+        submit: Envoyer le lien
+    check:
+        title: Vérifiez votre boîte mail
+        text: "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé. Il contient un lien pour choisir un nouveau mot de passe. Ce lien expire dans %expires%."
+        spam: Vous n'avez rien reçu ? Vérifiez vos courriers indésirables, ou
+        retry: faites une nouvelle demande.
+    reset:
+        title: Nouveau mot de passe
+        lead: Choisissez un nouveau mot de passe pour votre compte.
+        first: Nouveau mot de passe
+        help: Au moins 12 caractères. Mélangez lettres, chiffres et symboles.
+        second: Confirmez le mot de passe
+        submit: Enregistrer le mot de passe
+    email:
+        subject: Réinitialisation de votre mot de passe DZ API
+        greeting: Bonjour %name%,
+        text: Vous avez demandé à réinitialiser le mot de passe de votre compte DZ API. Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe.
+        button: Choisir un nouveau mot de passe
+        link: "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :"
+        expires: Ce lien expire dans %expires%.
+        ignore: "Si vous n'avez pas fait cette demande, ignorez cet e-mail : votre mot de passe ne change pas."
+        signature: L'équipe DZ API
+
+account:
+    title: Mon compte
+    lead: Bonjour %name%, voici vos tokens d'accès à l'API et les paramètres de votre compte.
+    tokens:
+        title: Tokens API
+        intro: "Un token par API. Envoyez-le dans l'en-tête Authorization de vos appels : <a href=\"%url%\">voir la documentation</a>."
+        no_service: "Aucune API n'est disponible pour le moment."
+        none: "Pas encore de token pour cette API."
+        generate: "Créer un token"
+        regenerate: "Régénérer"
+        regenerate_confirm: "Le token actuel cessera de fonctionner tout de suite. Continuer ?"
+        delete: "Supprimer"
+        delete_confirm: "Supprimer ce token ? Les applications qui l'utilisent ne pourront plus appeler l'API."
+        deleted: "Le token a été supprimé."
+        active: "Actif"
+        revoked: "Révoqué"
+        revoked_help: "Ce token a été révoqué par l'équipe DZ API. Contactez-nous pour en savoir plus."
+        generated_at: "généré le %date%"
+        last_used_at: "dernier appel le %date%"
+        never_used: "jamais utilisé"
+        new_title: "Votre nouveau token pour l'API « %service% »"
+        new_help: "Copiez-le maintenant : il ne sera plus affiché. Si vous le perdez, régénérez-le."
+        quota: "Chaque token permet 1 000 appels par jour."
+    settings:
+        title: Paramètres du compte
+        name: Nom
+        email: Adresse e-mail
+        member_since: Membre depuis
+
+contact:
+    title: Contactez-nous
+    lead: Une idée de jeu de données, une fonctionnalité qui vous manque, un problème ? Écrivez-nous, membre ou non.
+    sent: Merci, votre message a bien été envoyé. Nous vous répondrons par e-mail.
+    too_many_messages: Vous avez envoyé trop de messages. Réessayez dans une heure.
+    form:
+        name: Nom
+        email: Adresse e-mail
+        subject: Sujet
+        subject_placeholder: Choisissez un sujet
+        message: Message
+        website: Ne remplissez pas ce champ
+        submit: Envoyer le message
+    subjects:
+        new_dataset: Proposer un nouveau jeu de données
+        feature: Demander une fonctionnalité
+        bug: Signaler un problème
+        partnership: Partenariat ou intégration
+        other: Autre demande
+    aside:
+        title: De quoi voulez-vous nous parler ?
+        reply: Nous répondons à l'adresse e-mail que vous indiquez dans le formulaire.
+
+tools:
+    title: "Outils"
+    lead: "En plus des API : des cartes et des fichiers sur l'Algérie, prêts à l'emploi."
+    open: "Ouvrir l'outil"
+    wilaya_map:
+        title: "Carte des wilayas (GeoJSON)"
+        summary: "Les limites des 58 wilayas d'Algérie dans un fichier GeoJSON, pour vos cartes : Leaflet, OpenLayers, QGIS…"
+        lead: "Les limites des 58 wilayas (découpage de 2019) dans un fichier GeoJSON, avec leurs noms en français, en anglais et en arabe. Le téléchargement est libre, sans compte ni token."
+        preview: "Carte des wilayas d'Algérie"
+        hover: "Survolez une wilaya pour voir son code et son nom."
+        file: "Le fichier"
+        format: "Format"
+        count: "Wilayas"
+        size: "Taille"
+        source: "Source"
+        updated_at: "Mis à jour le"
+        download: "Télécharger le GeoJSON"
+        unavailable: "La carte n'est pas encore disponible. Revenez bientôt."
+        properties:
+            title: "Propriétés"
+            text: "Chaque wilaya est un objet Feature, avec un polygone ou un multipolygone. Ses propriétés reprennent le code et les noms de <a href=\"%url%\">l'API des wilayas</a> : vous pouvez relier la carte aux données de l'API."
+            code: "Code de la wilaya sur 2 chiffres, par exemple \"16\". C'est aussi l'id de l'objet Feature."
+            name: "Nom de la wilaya, avec une clé par langue : fr, en et ar."
+        usage:
+            title: "Utilisation"
+            text: "Chargez le fichier dans une bibliothèque de cartes, ou téléchargez-le."
+        notes:
+            title: "Bon à savoir"
+            division: "La carte suit le découpage de 2019, en 58 wilayas, comme l'API. Les 11 wilayas créées en 2026 n'y sont pas encore."
+            license: "Les limites viennent de %source%, sous licence %license%. Citez cette source si vous réutilisez le fichier."
+
+docs:
+    title: Documentation
+    lead: "Un guide par service, avec les points d'accès, les paramètres et des exemples prêts à copier."
+    sidebar:
+        label: Menu de la documentation
+        start: "Premiers pas"
+        services: "Services"
+    intro:
+        heading: "Utiliser les API de DZ API"
+        title: Introduction
+        text: "Les API de DZ API s'appellent en HTTP. Elles répondent en JSON. Chaque service a sa page, avec des exemples en cURL, JavaScript, PHP et Python."
+        base_url: URL de base
+        method: Méthode
+        format: Format des réponses
+        authentication: "Authentification"
+        quota: "Quota"
+        quota_value: "1 000 appels par jour et par token"
+        start:
+            title: "Pour commencer"
+            account: "Connectez-vous à <a href=\"%url%\">votre compte</a>. Pas encore de compte ? Écrivez-nous avec le <a href=\"%contact%\">formulaire de contact</a>."
+            token: "Créez un token pour l'API que vous voulez utiliser. Il s'affiche une seule fois : copiez-le."
+            call: "Envoyez le token dans l'en-tête Authorization de chaque appel. Les détails sont sur la page <a href=\"%url%\">Authentification</a>."
+    services:
+        title: "Services"
+        soon: Bientôt
+        holidays:
+            title: Jours fériés
+            summary: Les jours fériés nationaux et religieux en Algérie, année par année.
+        wilayas:
+            title: "Wilayas et communes"
+            summary: "Les 58 wilayas d'Algérie, avec leurs noms, leur chef-lieu, leur superficie, leur population et la liste de leurs communes."
+    authentication:
+        title: "Authentification"
+        lead: "Chaque appel à l'API doit envoyer un token. Un token donne accès à une seule API et permet 1 000 appels par jour."
+        example_note: "Les exemples lisent votre token dans la variable d'environnement DZAPI_TOKEN. Voir <a href=\"%url%\">Authentification</a>."
+        errors_note: "Toutes les erreurs ont le même format JSON, avec un message en anglais. Les erreurs liées au token (401, 403, 429) sont décrites sur la page <a href=\"%url%\">Authentification</a>."
+        get:
+            title: "Obtenir un token"
+            account: "Les tokens se créent dans <a href=\"%url%\">votre compte</a>, avec le bouton « Créer un token » de l'API voulue."
+            one_per_api: "Vous avez un token par API. Un token de l'API des jours fériés ne donne pas accès à l'API des wilayas."
+            once: "Le token s'affiche une seule fois, à sa création. Si vous le perdez, régénérez-le : l'ancien token cesse aussitôt de fonctionner."
+        send:
+            title: "Envoyer le token"
+            text: "Envoyez le token dans l'en-tête HTTP Authorization de chaque appel, après le mot Bearer :"
+            example: "Ces exemples lisent le token dans la variable d'environnement DZAPI_TOKEN, pour ne pas l'écrire dans le code."
+        quota:
+            title: "Quota"
+            text: "Chaque token permet 1 000 appels par jour. La période de 24 heures commence au premier appel. Un token régénéré garde le compteur de l'ancien."
+            headers: "Chaque réponse indique l'état du quota dans ces en-têtes :"
+            limit: "Nombre d'appels permis par période : 1000."
+            remaining: "Nombre d'appels qui restent dans la période en cours."
+            retry_after: "Seulement avec le code 429 : nombre de secondes avant la prochaine période."
+        errors:
+            title: "Erreurs"
+            text: "Toutes les erreurs de l'API ont le même format : un objet JSON avec les champs title, status et detail, et l'en-tête Content-Type: application/problem+json. Le message du champ detail est en anglais."
+            status: "Code HTTP"
+            status_401: "Le token manque, est inconnu ou a été révoqué."
+            status_403: "Le token est valide, mais pour une autre API, ou l'API est désactivée."
+            status_404: "L'URL ne correspond à aucun point d'accès, ou la ressource demandée n'existe pas, par exemple une wilaya inconnue."
+            status_405: "La méthode HTTP n'est pas permise. L'API accepte seulement les requêtes GET."
+            status_429: "Le quota de 1 000 appels du jour est atteint. L'en-tête Retry-After indique quand réessayer."
+            status_500: "Une erreur interne s'est produite. Réessayez plus tard. Si l'erreur continue, contactez-nous."
+            example: "Exemple de réponse 404 :"
+        security:
+            title: "Bonnes pratiques"
+            secret: "Gardez le token secret, comme un mot de passe. Ne l'enregistrez pas dans un dépôt Git."
+            server: "Appelez l'API depuis votre serveur, pas depuis un navigateur ou une application mobile : tout le monde pourrait y lire le token."
+            leak: "Si le token a fuité, régénérez-le depuis votre compte : l'ancien token cesse aussitôt de fonctionner."
+    component:
+        parameter: Paramètre
+        field: Champ
+        type: Type
+        required: Obligatoire
+        description: Description
+        "yes": Oui
+        "no": Non
+        copy: Copier
+        copied: Copié
+    on_this_page: Sur cette page
+    holidays:
+        kicker: Calendrier
+        lead: La liste des jours fériés en Algérie pour une année, avec le nom de chaque fête en français, en anglais et en arabe.
+        endpoint:
+            title: Point d'accès
+            text: "Ce point d'accès renvoie les jours fériés de l'année indiquée dans l'URL, triés par date. Sans année, /api/algerian-holidays renvoie ceux de l'année en cours."
+        parameters:
+            title: Paramètres
+            year: "Dans l'URL. Année sur 4 chiffres, par exemple 2027. Sans année, l'API renvoie l'année en cours."
+            type: "Paramètre de requête, par exemple ?type=religious. Filtre sur le type de fête : national, religious ou exceptional. Par défaut : tous les types."
+        example:
+            title: Exemple de requête
+            text: Cette requête demande les jours fériés de 2027.
+        response:
+            title: Réponse
+            text: La réponse est une liste JSON. Chaque élément est un jour férié.
+        fields:
+            title: Champs
+            date: Date du jour férié, au format AAAA-MM-JJ.
+            code: Identifiant stable de la fête, par exemple independence_day. Il ne change pas d'une année à l'autre.
+            name: "Nom de la fête, avec une clé par langue : fr, en et ar."
+            type: "Type de fête : national (date fixe), religious (calendrier hégirien) ou exceptional (jour décidé par le gouvernement)."
+            day: Numéro du jour dans une fête de plusieurs jours, par exemple 1, 2 ou 3 pour l'Aïd el-Adha. Vaut 1 pour une fête d'un jour.
+        errors:
+            title: Erreurs
+            text: "L'API répond avec le code HTTP 404 quand l'année de l'URL n'a pas 4 chiffres, et avec le code 400 quand le type est inconnu. Le message d'erreur indique le paramètre en cause."
+        notes:
+            title: Bon à savoir
+            religious: Les dates des fêtes religieuses dépendent de l'observation de la lune. Elles sont ajoutées quand le gouvernement les annonce. Pour une année future, la liste peut donc ne contenir que les fêtes nationales.
+            several_days: Une fête de plusieurs jours apparaît une fois par jour, avec le champ day.
+            codes: Utilisez le champ code pour reconnaître une fête dans votre code, plutôt que son nom.
+    wilayas:
+        kicker: "Territoire"
+        lead: "Les informations d'une wilaya à partir de son code : noms en français, en anglais et en arabe, chef-lieu, superficie, population et liste des communes."
+        endpoints:
+            title: "Points d'accès"
+            item: "Une wilaya et ses communes, à partir de son code :"
+            list: "Les 58 wilayas, triées par code, sans la liste des communes :"
+        parameters:
+            title: "Paramètres"
+            code: "Dans l'URL. Code de la wilaya. Les zéros à gauche sont ignorés : 5, 05 et 005 donnent Batna, 16 et 016 donnent Alger."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande la wilaya 16 (Alger)."
+        response:
+            title: "Réponse"
+            text: "La réponse est un objet JSON. La liste des wilayas renvoie les mêmes champs, sans le champ communes."
+        fields:
+            title: "Champs"
+            code: "Code de la wilaya, toujours sur 2 chiffres, par exemple \"05\", même si l'URL contient 5 ou 005."
+            name: "Nom de la wilaya, avec une clé par langue : fr, en et ar."
+            chef_lieu: "Nom de la commune chef-lieu, avec une clé par langue. Vaut null si le chef-lieu n'est pas encore renseigné."
+            area: "Superficie en km². Vaut null tant que la donnée n'est pas renseignée."
+            population: "Nombre d'habitants. Vaut null tant que la donnée n'est pas renseignée."
+            population_year: "Année du recensement ou de l'estimation de la population."
+            commune_count: "Nombre de communes de la wilaya."
+            communes: "Liste des communes, triées par nom français. Chaque commune a un champ name avec une clé par langue."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 404 quand le code n'est pas un nombre, ou ne correspond à aucune wilaya, par exemple /api/algerian-wilayas/99 ou /api/algerian-wilayas/116."
+        notes:
+            title: "Bon à savoir"
+            division: "L'API suit le découpage de 2019, en 58 wilayas. La loi n° 26-06 du 4 avril 2026 crée 11 nouvelles wilayas (59 à 69). Elles ne sont pas encore dans l'API."
+            statistics: "La superficie et la population viennent de sources officielles. Elles sont ajoutées progressivement : un champ vaut null tant que la donnée manque."
+            list: "Pour afficher une liste de wilayas, appelez /api/algerian-wilayas : la réponse est plus légère, car elle ne contient pas les communes."
+admin:
+    common:
+        created_at: Créé le
+        updated_at: Modifié le
+    menu:
+        dashboard: Tableau de bord
+        users_section: Utilisateurs
+        users: Utilisateurs
+        calendar_section: Calendrier
+        holidays: Jours fériés
+        site_section: Site public
+        view_site: Voir le site
+        contact_form: Formulaire de contact
+        docs: Documentation
+        api_section: API
+        openapi: Spécification OpenAPI
+        api_services: "Services API"
+        api_tokens: "Tokens API"
+        my_account: Mon compte
+        language: Langue
+        territory_section: "Territoire"
+        wilayas: "Wilayas"
+        communes: "Communes"
+        analytics_section: "Statistiques"
+        page_visits: "Visites"
+        contact_section: "Contact"
+        contact_messages: "Messages"
+        api_calls: "Appels API"
+        user_logins: "Connexions"
+        newsletter_section: "Newsletter"
+        newsletters: "Newsletters"
+        newsletter_subscribers: "Abonnés"
+    dashboard:
+        kicker: Administration
+        hello: Bonjour %name%
+        today: "Voici l'état de DZ API aujourd'hui, le %date%."
+        manage_users: Gérer les utilisateurs
+        stats_label: Chiffres clés
+        users: Utilisateurs
+        new_users: Inscrits ces 30 derniers jours
+        admins: Administrateurs
+        latest_users: Derniers inscrits
+        see_all: Tout voir
+        no_users: Aucun utilisateur pour le moment.
+        admin_badge: Admin
+        shortcuts: Accès rapides
+        contact_page: Page de contact
+        public_site: Site public
+        roadmap: Bientôt dans ce menu
+        roadmap_tokens: Tokens API
+        traffic: "Fréquentation du site"
+        visits_today: "Visites aujourd'hui"
+        visits_30_days: "Visites sur 30 jours"
+        visitors_30_days: "Visiteurs uniques sur 30 jours"
+        most_visited_pages: "Pages les plus vues (30 jours)"
+        no_visits: "Aucune visite enregistrée pour le moment."
+        unread_messages: "Messages non lus"
+        api_calls_today: "Appels API aujourd'hui"
+    user:
+        singular: Utilisateur
+        plural: Utilisateurs
+        first_name: Prénom
+        last_name: Nom
+        email: E-mail
+        roles: Rôles
+        role_user: Utilisateur
+        role_admin: Administrateur
+        gender: Genre
+        male: Homme
+        female: Femme
+        created_at: Inscrit le
+    holiday:
+        singular: Jour férié
+        plural: Jours fériés
+        index_help: "Les fêtes nationales sont créées par la commande app:calendar:sync-holidays. Ajoutez ici les fêtes religieuses et exceptionnelles quand le gouvernement annonce leur date."
+        new_help: "Une fête de plusieurs jours, comme l'Aïd el-Adha, a une ligne par jour, avec le même code : jour 1, jour 2, jour 3."
+        date: Date
+        name_fr: Nom (français)
+        name_en: Nom (anglais)
+        name_ar: Nom (arabe)
+        type: Type
+        national: Nationale
+        religious: Religieuse
+        exceptional: Exceptionnelle
+        day_number: Jour n°
+        day_number_help: "1 pour une fête d'un jour. 1, 2 puis 3 pour les trois jours d'un Aïd."
+        api_fieldset: API
+        code: Code API
+        code_help: "Identifiant stable de la fête, le même chaque année, en minuscules. Codes existants : new_year, yennayer, labour_day, independence_day, revolution_day, islamic_new_year, ashura, mawlid, eid_al_fitr, eid_al_adha."
+        year: Année
+    contact:
+        singular: "Message"
+        plural: "Messages de contact"
+        is_read: "Lu"
+        created_at: "Reçu le"
+        name: "Nom"
+        email: "E-mail"
+        subject: "Sujet"
+        message: "Message"
+        locale: "Langue du site"
+        member: "Compte du membre"
+        read_at: "Lu le"
+        mark_as_read: "Marquer comme lu"
+        mark_as_unread: "Marquer comme non lu"
+        reply: "Répondre par e-mail"
+    api_service:
+        singular: "Service API"
+        plural: "Services API"
+        edit_help: "Un service désactivé refuse tous les tokens, et sa documentation est masquée. L'icône est le nom d'un fichier de templates/icons/, sans .svg."
+        slug: "Identifiant"
+        icon: "Icône"
+        active: "Actif"
+        position: "Position"
+    api_token:
+        singular: "Token API"
+        plural: "Tokens API"
+        user: "Membre"
+        service: "Service"
+        hint: "Début du token"
+        last_used_at: "Dernier appel"
+        revoked_at: "Révoqué le"
+        revoke: "Révoquer"
+        restore: "Rétablir"
+    page_visit:
+        singular: "Visite"
+        plural: "Visites"
+        visited_at: "Date"
+        page: "Page"
+        locale: "Langue"
+        browser: "Navigateur"
+        operating_system: "Système d'exploitation"
+        referrer: "Provenance"
+        ip_address: "Adresse IP"
+        route: "Route"
+        country: "Pays"
+        city: "Ville"
+        fai: "Fournisseur d'accès"
+        user_agent: "User-Agent"
+        download: "Téléchargement"
+        member: "Membre"
+    wilaya:
+        singular: "Wilaya"
+        plural: "Wilayas"
+        edit_help: "Saisissez la superficie et la population à partir d'une source officielle (ONS, Journal officiel), avec l'année de la donnée."
+        code: "Code"
+        name_fr: "Nom (français)"
+        name_en: "Nom (anglais)"
+        name_ar: "Nom (arabe)"
+        chef_lieu: "Chef-lieu"
+        commune_count: "Communes"
+        statistics: "Statistiques"
+        area: "Superficie (km²)"
+        area_help: "Par exemple 1190 pour Alger."
+        population: "Population"
+        population_year: "Année de la population"
+        population_year_help: "Année du recensement ou de l'estimation, par exemple 2008."
+    commune:
+        singular: "Commune"
+        plural: "Communes"
+        wilaya: "Wilaya"
+        name_fr: "Nom (français)"
+        name_en: "Nom (anglais)"
+        name_ar: "Nom (arabe)"
+    api_call:
+        singular: "Appel API"
+        plural: "Appels API"
+        called_at: "Date"
+        method: "Méthode"
+        path: "URL"
+        status_code: "Code HTTP"
+        service: "Service"
+        member: "Membre"
+        token: "Token"
+        duration: "Durée (ms)"
+        country: "Pays"
+        city: "Ville"
+        fai: "Fournisseur d'accès"
+        ip_address: "Adresse IP"
+        user_agent: "User-Agent"
+    user_login:
+        singular: "Connexion"
+        plural: "Connexions"
+        logged_in_at: "Date"
+        successful: "Réussie"
+        identifier: "E-mail saisi"
+        user: "Membre"
+        country: "Pays"
+        city: "Ville"
+        fai: "Fournisseur d'accès"
+        ip_address: "Adresse IP"
+        user_agent: "User-Agent"
+    newsletter:
+        singular: "Newsletter"
+        plural: "Newsletters"
+        subject: "Objet"
+        content: "Contenu"
+        content_help: "Texte simple : une ligne vide commence un paragraphe, les adresses https:// deviennent des liens. Le lien de désabonnement est ajouté automatiquement."
+        locale: "Langue des destinataires"
+        all_locales: "Toutes les langues"
+        locale_help: "Seuls les abonnés de cette langue reçoivent la newsletter. Vide : tous les abonnés."
+        sent_at: "Envoyée le"
+        recipient_count: "Destinataires"
+        send_test: "M'envoyer un test"
+        test_sent: "Un e-mail de test a été envoyé à %email%."
+        send: "Envoyer aux abonnés"
+        send_confirmation: "Envoyer cette newsletter à tous les abonnés concernés ? Une newsletter envoyée ne peut plus être modifiée."
+        sent: "La newsletter a été envoyée à %count% abonné(s)."
+    newsletter_subscriber:
+        singular: "Abonné"
+        plural: "Abonnés"
+        email: "E-mail"
+        locale: "Langue"
+        subscribed_at: "Inscrit le"
+        confirmed_at: "Confirmé le"
+        unsubscribed_at: "Désabonné le"
+        ip_address: "Adresse IP"
+newsletter:
+    title: "Restez informé des nouveautés"
+    text: "Nouvelles API, nouveaux jeux de données et nouveaux outils : recevez un court e-mail à chaque nouveauté."
+    note: "Un e-mail de confirmation vous sera envoyé. Désinscription en un clic."
+    form:
+        email: "Adresse e-mail"
+        placeholder: "vous@exemple.com"
+        submit: "S'abonner"
+    subscribed: "Merci ! Si cette adresse n'est pas encore abonnée, vous allez recevoir un e-mail : cliquez sur le lien pour confirmer."
+    invalid: "Saisissez une adresse e-mail valide."
+    too_many_requests: "Trop de demandes depuis votre connexion. Réessayez dans une heure."
+    back_home: "Retour à l'accueil"
+    confirmed:
+        title: "Abonnement confirmé"
+        text: "L'adresse %email% recevra désormais les nouveautés de DZ API."
+    invalid_link:
+        title: "Lien invalide"
+        text: "Ce lien n'est pas ou plus valide. Vérifiez qu'il est complet, ou demandez un nouveau lien."
+    unsubscribe:
+        title: "Se désabonner de la newsletter"
+        text: "L'adresse %email% ne recevra plus les e-mails de DZ API sur les nouveautés."
+        submit: "Me désabonner"
+        done_title: "Vous êtes désabonné"
+        done_text: "L'adresse %email% ne recevra plus la newsletter."
+        subscribe_again: "Se réabonner"
+    unsubscribe_request:
+        title: "Se désabonner"
+        text: "Saisissez votre adresse e-mail : si elle est abonnée, vous recevrez un lien pour vous désabonner."
+        submit: "Recevoir le lien"
+        sent: "Si cette adresse est abonnée, un e-mail avec le lien de désabonnement vient de lui être envoyé."
+    email:
+        confirm:
+            subject: "Confirmez votre abonnement à DZ API"
+            title: "Confirmez votre abonnement"
+            text: "Vous avez demandé à recevoir les nouveautés de DZ API. Cliquez sur le bouton pour confirmer votre adresse."
+            button: "Confirmer mon abonnement"
+            ignore: "Vous n'êtes pas à l'origine de cette demande ? Ignorez cet e-mail."
+        unsubscribe_link:
+            subject: "Votre lien de désabonnement DZ API"
+            title: "Se désabonner"
+            text: "Cliquez sur le bouton pour ne plus recevoir la newsletter de DZ API."
+        footer: "Vous recevez cet e-mail car vous êtes abonné aux nouveautés de DZ API."
+        unsubscribe: "Se désabonner"

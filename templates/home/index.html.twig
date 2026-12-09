@@ -1,0 +1,215 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'home.title'|trans }}{% endblock %}
+
+{% block body_class %}page-home{% endblock %}
+
+{% block body %}
+    <section class="hero">
+        <div class="container">
+            <div>
+                <p class="eyebrow">
+                    <span class="eyebrow-badge">{{ 'home.hero.badge'|trans }}</span>
+                    {{ 'home.hero.eyebrow'|trans }}
+                </p>
+                <h1>{{ 'home.hero.title_before'|trans }}<span class="text-gradient">{{ 'home.hero.title_highlight'|trans }}</span>{{ 'home.hero.title_after'|trans }}</h1>
+                <p class="hero-lead">{{ 'home.hero.lead'|trans }}</p>
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="{{ path('app_account') }}">
+                        {{ 'home.hero.start'|trans }} {{ include('icons/arrow-right.svg') }}
+                    </a>
+                    <a class="btn btn-ghost" href="{{ path('app_docs') }}">
+                        {{ include('icons/book.svg') }} {{ 'nav.api_reference'|trans }}
+                    </a>
+                </div>
+                <p class="hero-note">{{ 'home.hero.note'|trans }}</p>
+            </div>
+
+            <div class="code-window" dir="ltr" aria-label="{{ 'home.hero.example_label'|trans }}">
+                <div class="code-window-bar">
+                    <i></i><i></i><i></i>
+                    <span>GET /api/algerian-holidays/2027</span>
+                </div>
+<pre><code><span class="tok-prompt">$ </span><span class="tok-cmd">curl</span> -H <span class="tok-str">"Authorization: Bearer $DZAPI_TOKEN"</span> <span class="tok-url">{{ app.request.schemeAndHttpHost }}/api/algerian-holidays/2027</span></code></pre>
+<pre><code>[
+  {
+    <span class="tok-key">"date"</span>: <span class="tok-str">"2027-07-05"</span>,
+    <span class="tok-key">"code"</span>: <span class="tok-str">"independence_day"</span>,
+    <span class="tok-key">"name"</span>: {
+      <span class="tok-key">"fr"</span>: <span class="tok-str">"Fête de l'Indépendance"</span>,
+      <span class="tok-key">"en"</span>: <span class="tok-str">"Independence Day"</span>,
+      <span class="tok-key">"ar"</span>: <span class="tok-str">"عيد الاستقلال"</span>
+    },
+    <span class="tok-key">"type"</span>: <span class="tok-str">"national"</span>,
+    <span class="tok-key">"day"</span>: <span class="tok-num">1</span>
+  },
+  <span class="tok-muted">…</span>
+]</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats" aria-label="{{ 'home.stats.label'|trans }}">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat"><strong>58</strong><span>{{ 'home.stats.wilayas'|trans }}</span></div>
+                <div class="stat"><strong>{{ 'home.stats.communes_value'|trans }}</strong><span>{{ 'home.stats.communes'|trans }}</span></div>
+                <div class="stat"><strong>JSON</strong><span>{{ 'home.stats.rest'|trans }}</span></div>
+                <div class="stat"><strong>3</strong><span>{{ 'home.stats.languages'|trans }}</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="fonctionnalites">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-kicker">{{ 'home.features.kicker'|trans }}</span>
+                <h2>{{ 'home.features.title'|trans }}</h2>
+                <p>{{ 'home.features.lead'|trans }}</p>
+            </div>
+
+            <div class="cards">
+                <article class="card">
+                    <div class="card-icon">{{ include('icons/code.svg') }}</div>
+                    <h3>{{ 'home.features.api.title'|trans }}</h3>
+                    <p>{{ 'home.features.api.text'|trans }}</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">{{ include('icons/book.svg') }}</div>
+                    <h3>{{ 'home.features.docs.title'|trans }}</h3>
+                    <p>{{ 'home.features.docs.text'|trans }}</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">{{ include('icons/map.svg') }}</div>
+                    <h3>{{ 'home.features.geo.title'|trans }}</h3>
+                    <p>{{ 'home.features.geo.text'|trans }}</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">{{ include('icons/zap.svg') }}</div>
+                    <h3>{{ 'home.features.speed.title'|trans }}</h3>
+                    <p>{{ 'home.features.speed.text'|trans }}</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">{{ include('icons/shield.svg') }}</div>
+                    <h3>{{ 'home.features.fair.title'|trans }}</h3>
+                    <p>{{ 'home.features.fair.text'|trans }}</p>
+                </article>
+                <article class="card">
+                    <div class="card-icon">{{ include('icons/calendar.svg') }}</div>
+                    <h3>{{ 'home.features.holidays.title'|trans }}</h3>
+                    <p>{{ 'home.features.holidays.text'|trans }}</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="donnees">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-kicker">{{ 'home.data.kicker'|trans }}</span>
+                <h2>{{ 'home.data.title'|trans }}</h2>
+                <p>{{ 'home.data.lead'|trans }}</p>
+            </div>
+
+            <div class="cards">
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/calendar.svg') }}</div>
+                    <h3>{{ 'home.data.holidays.title'|trans }}</h3>
+                    <p>{{ 'home.data.holidays.text'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_docs_service', {slug: 'holidays'}) }}">{{ 'home.data.read_docs'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/map.svg') }}</div>
+                    <h3>{{ 'home.data.wilayas.title'|trans }}</h3>
+                    <p>{{ 'home.data.wilayas.text'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_docs_service', {slug: 'wilayas'}) }}">{{ 'home.data.read_docs'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/map.svg') }}</div>
+                    <h3>{{ 'home.data.communes.title'|trans }}</h3>
+                    <p>{{ 'home.data.communes.text'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_docs_service', {slug: 'wilayas'}) }}">{{ 'home.data.read_docs'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag">{{ 'nav.tools'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/map.svg') }}</div>
+                    <h3>{{ 'home.data.map.title'|trans }}</h3>
+                    <p>{{ 'home.data.map.text'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_wilaya_map') }}">{{ 'home.data.open_tool'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="demarrer">
+        <div class="container">
+            <div class="section-head">
+                <span class="section-kicker">{{ 'home.start.kicker'|trans }}</span>
+                <h2>{{ 'home.start.title'|trans }}</h2>
+            </div>
+
+            <ol class="steps">
+                <li>
+                    <h3>{{ 'home.start.step1.title'|trans }}</h3>
+                    <p>{{ 'home.start.step1.text'|trans({'%url%': path('app_account')})|raw }}</p>
+                </li>
+                <li>
+                    <h3>{{ 'home.start.step2.title'|trans }}</h3>
+                    <p>{{ 'home.start.step2.text'|trans }}</p>
+                </li>
+                <li>
+                    <h3>{{ 'home.start.step3.title'|trans }}</h3>
+                    <p>{{ 'home.start.step3.text'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
+                    <code class="steps-code" dir="ltr">curl -H "Authorization: Bearer $DZAPI_TOKEN" {{ app.request.schemeAndHttpHost }}/api/algerian-wilayas/16</code>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <section class="section section-flush">
+        <div class="container">
+            <div class="cta">
+                <div>
+                    <h2>{{ 'home.cta.title'|trans }}</h2>
+                    <p>{{ 'home.cta.text'|trans }}</p>
+                </div>
+                <div class="cta-actions">
+                    <a class="btn btn-primary" href="{{ path('app_docs') }}">
+                        {{ 'nav.explore_api'|trans }} {{ include('icons/arrow-right.svg') }}
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="newsletter">
+        <div class="container">
+            <div class="newsletter">
+                <div class="newsletter-text">
+                    <div class="card-icon">{{ include('icons/mail.svg') }}</div>
+                    <div>
+                        <h2>{{ 'newsletter.title'|trans }}</h2>
+                        <p>{{ 'newsletter.text'|trans }}</p>
+                    </div>
+                </div>
+                <div class="newsletter-form">
+                    {% for message in app.flashes('newsletter_success') %}
+                        <div class="alert alert-success" role="status">{{ message|trans }}</div>
+                    {% endfor %}
+                    {% for message in app.flashes('newsletter_error') %}
+                        <div class="alert alert-error" role="alert">{{ message|trans }}</div>
+                    {% endfor %}
+                    {{ form_start(newsletter_form, {attr: {class: 'newsletter-fields', novalidate: 'novalidate'}}) }}
+                        {{ form_row(newsletter_form.email, {label_attr: {class: 'visually-hidden'}}) }}
+                        {{ form_row(newsletter_form.website) }}
+                        <button type="submit" id="newsletter-submit" class="btn btn-primary">{{ 'newsletter.form.submit'|trans }}</button>
+                    {{ form_end(newsletter_form) }}
+                    <p class="newsletter-note">{{ 'newsletter.note'|trans }}</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

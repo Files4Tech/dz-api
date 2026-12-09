@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Security;
+
+use App\Api\ApiProblem;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Security\Core\Exception\AuthenticationException;
+use Symfony\Component\Security\Http\Authentication\AuthenticationFailureHandlerInterface;
+use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface;
+
+/**
+ * The 401 responses of the API, in JSON: a token is missing, unknown or revoked.
+ *
+ * The WWW-Authenticate header follows RFC 6750, section 3.
+ */
+final class ApiAuthenticationErrorResponder implements AuthenticationEntryPointInterface, AuthenticationFailureHandlerInterface
+{
+    private const REALM = 'DZ API';
+
+    public function __construct(
+        private readonly UrlGeneratorInterface $urlGenerator,
+    ) {
+    }
+
+    public function start(Request $request, ?AuthenticationException $authException = null): Response
+    {
+        return $this->unauthorized(
+            \sprintf('An API token is required. Send it in the header "Authorization: Bearer <token>". Create a token in your account: %s', $this->accountUrl()),
+            \sprintf('Bearer realm="%s"', self::REALM),
+        );
+    }
+
+    public function onAuthenticationFailure(Request $request, AuthenticationException $exception): Response
+    {
+        return $this->unauthorized(
+            \sprintf('The API token is invalid or revoked. Check it, or create a new token in your account: %s', $this->accountUrl()),
+            \sprintf('Bearer realm="%s", error="invalid_token"', self::REALM),
+        );
+    }
+
+    private function accountUrl(): string
+    {
+        return $this->urlGenerator->generate('app_account', ['_locale' => 'en'], UrlGeneratorInterface::ABSOLUTE_URL);
+    }
+
+    private function unauthorized(string $detail, string $challenge): Response
+    {
+        return ApiProblem::response(Response::HTTP_UNAUTHORIZED, $detail, ['WWW-Authenticate' => $challenge]);
+    }
+}

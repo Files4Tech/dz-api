@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block body_class %}page-docs{% endblock %}
+
+{% block body %}
+    <div class="container docs">
+        <aside class="docs-sidebar" aria-label="{{ 'docs.sidebar.label'|trans }}">
+            <nav>
+                <p class="docs-sidebar-title">{{ 'docs.sidebar.start'|trans }}</p>
+                <ul>
+                    <li>
+                        <a href="{{ path('app_docs') }}"{% if app.current_route == 'app_docs' %} aria-current="page"{% endif %}>
+                            {{ include('icons/book.svg') }} {{ 'docs.intro.title'|trans }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_docs_authentication') }}"{% if app.current_route == 'app_docs_authentication' %} aria-current="page"{% endif %}>
+                            {{ include('icons/shield.svg') }} {{ 'docs.authentication.title'|trans }}
+                        </a>
+                    </li>
+                </ul>
+
+                <p class="docs-sidebar-title">{{ 'docs.sidebar.services'|trans }}</p>
+                <ul>
+                    {% for item in services %}
+                        <li>
+                            <a href="{{ path('app_docs_service', {slug: item.slug}) }}"{% if service is defined and service.slug == item.slug %} aria-current="page"{% endif %}>
+                                {{ include('icons/' ~ item.icon ~ '.svg') }} {{ ('docs.services.' ~ item.slug ~ '.title')|trans }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                </ul>
+            </nav>
+        </aside>
+
+        <article class="docs-content">
+            {% block docs_content %}{% endblock %}
+        </article>
+
+        {% block docs_toc %}{% endblock %}
+    </div>
+{% endblock %}

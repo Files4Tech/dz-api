@@ -1,0 +1,117 @@
+{% extends 'docs/layout.html.twig' %}
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block title %}{{ 'docs.services.wilayas.title'|trans }} | {{ 'docs.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'docs.services.wilayas.summary'|trans }}{% endblock %}
+
+{% set url = app.request.schemeAndHttpHost ~ '/api/algerian-wilayas/16' %}
+{# The examples print the names in the language of the page: fr, en or ar. #}
+{% set lang = app.request.locale %}
+
+{% block docs_content %}
+    <header class="docs-head">
+        <p class="section-kicker">{{ 'docs.wilayas.kicker'|trans }}</p>
+        <h1>{{ 'docs.services.wilayas.title'|trans }}</h1>
+        <p class="docs-lead">{{ 'docs.wilayas.lead'|trans }}</p>
+    </header>
+
+    <section id="endpoints" class="docs-section">
+        <h2>{{ 'docs.wilayas.endpoints.title'|trans }}</h2>
+        <p>{{ 'docs.wilayas.endpoints.item'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/algerian-wilayas/{code}') }}
+        <p>{{ 'docs.wilayas.endpoints.list'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/algerian-wilayas') }}
+    </section>
+
+    <section id="parameters" class="docs-section">
+        <h2>{{ 'docs.wilayas.parameters.title'|trans }}</h2>
+        {{ docs.parameters([
+            {name: 'code', type: 'string', required: true, description: 'docs.wilayas.parameters.code'|trans},
+        ]) }}
+    </section>
+
+    <section id="example" class="docs-section">
+        <h2>{{ 'docs.wilayas.example.title'|trans }}</h2>
+        <p>{{ 'docs.wilayas.example.text'|trans }}</p>
+        <p>{{ 'docs.authentication.example_note'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
+        {{ docs.code_tabs('request', {
+            curl: 'curl -H "Authorization: Bearer $DZAPI_TOKEN" "' ~ url ~ '"',
+            javascript: "const response = await fetch('" ~ url ~ "', {\n    headers: { Authorization: `Bearer ${process.env.DZAPI_TOKEN}` },\n});\nconst wilaya = await response.json();\n\nconsole.log(wilaya.name." ~ lang ~ ", wilaya.communeCount);\nfor (const commune of wilaya.communes) {\n    console.log(commune.name." ~ lang ~ ");\n}",
+            php: "$context = stream_context_create(['http' => [\n    'header' => 'Authorization: Bearer '.getenv('DZAPI_TOKEN'),\n]]);\n$json = file_get_contents('" ~ url ~ "', false, $context);\n$wilaya = json_decode($json, true, flags: JSON_THROW_ON_ERROR);\n\necho $wilaya['name']['" ~ lang ~ "'], ' ', $wilaya['communeCount'], PHP_EOL;\nforeach ($wilaya['communes'] as $commune) {\n    echo $commune['name']['" ~ lang ~ "'], PHP_EOL;\n}",
+            python: "import os\nimport requests\n\nwilaya = requests.get(\n    \"" ~ url ~ "\",\n    headers={\"Authorization\": f\"Bearer {os.environ['DZAPI_TOKEN']}\"},\n    timeout=10,\n).json()\n\nprint(wilaya[\"name\"][\"" ~ lang ~ "\"], wilaya[\"communeCount\"])\nfor commune in wilaya[\"communes\"]:\n    print(commune[\"name\"][\"" ~ lang ~ "\"])",
+        }) }}
+    </section>
+
+    <section id="response" class="docs-section">
+        <h2>{{ 'docs.wilayas.response.title'|trans }}</h2>
+        <p>{{ 'docs.wilayas.response.text'|trans }}</p>
+        {{ docs.response('response', '{
+  "code": "16",
+  "name": {
+    "fr": "Alger",
+    "en": "Algiers",
+    "ar": "الجزائر"
+  },
+  "chefLieu": {
+    "fr": "Alger Centre",
+    "en": "Alger Centre",
+    "ar": "الجزائر الوسطى"
+  },
+  "area": null,
+  "population": null,
+  "populationYear": null,
+  "communeCount": 57,
+  "communes": [
+    {
+      "name": {
+        "fr": "Alger Centre",
+        "en": "Alger Centre",
+        "ar": "الجزائر الوسطى"
+      }
+    }
+  ]
+}') }}
+
+        <h3>{{ 'docs.wilayas.fields.title'|trans }}</h3>
+        {{ docs.fields([
+            {name: 'code', type: 'string', description: 'docs.wilayas.fields.code'|trans},
+            {name: 'name', type: 'object', description: 'docs.wilayas.fields.name'|trans},
+            {name: 'chefLieu', type: 'object|null', description: 'docs.wilayas.fields.chef_lieu'|trans},
+            {name: 'area', type: 'number|null', description: 'docs.wilayas.fields.area'|trans},
+            {name: 'population', type: 'integer|null', description: 'docs.wilayas.fields.population'|trans},
+            {name: 'populationYear', type: 'integer|null', description: 'docs.wilayas.fields.population_year'|trans},
+            {name: 'communeCount', type: 'integer', description: 'docs.wilayas.fields.commune_count'|trans},
+            {name: 'communes', type: 'array', description: 'docs.wilayas.fields.communes'|trans},
+        ]) }}
+    </section>
+
+    <section id="errors" class="docs-section">
+        <h2>{{ 'docs.wilayas.errors.title'|trans }}</h2>
+        <p>{{ 'docs.wilayas.errors.text'|trans }}</p>
+        <p>{{ 'docs.authentication.errors_note'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
+    </section>
+
+    <section id="notes" class="docs-section">
+        <h2>{{ 'docs.wilayas.notes.title'|trans }}</h2>
+        <ul>
+            <li>{{ 'docs.wilayas.notes.division'|trans }}</li>
+            <li>{{ 'docs.wilayas.notes.statistics'|trans }}</li>
+            <li>{{ 'docs.wilayas.notes.list'|trans }}</li>
+        </ul>
+    </section>
+{% endblock %}
+
+{% block docs_toc %}
+    <nav class="docs-toc" aria-label="{{ 'docs.on_this_page'|trans }}">
+        <p class="docs-toc-title">{{ 'docs.on_this_page'|trans }}</p>
+        <ul>
+            <li><a href="#endpoints">{{ 'docs.wilayas.endpoints.title'|trans }}</a></li>
+            <li><a href="#parameters">{{ 'docs.wilayas.parameters.title'|trans }}</a></li>
+            <li><a href="#example">{{ 'docs.wilayas.example.title'|trans }}</a></li>
+            <li><a href="#response">{{ 'docs.wilayas.response.title'|trans }}</a></li>
+            <li><a href="#errors">{{ 'docs.wilayas.errors.title'|trans }}</a></li>
+            <li><a href="#notes">{{ 'docs.wilayas.notes.title'|trans }}</a></li>
+        </ul>
+    </nav>
+{% endblock %}

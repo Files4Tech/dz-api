@@ -1,0 +1,27 @@
+reset_password:
+    email:
+        not_blank: Enter your email address.
+    password:
+        not_blank: Enter a password.
+        too_short: The password must contain at least {{ limit }} characters.
+        mismatch: The two passwords are not the same.
+contact:
+    name:
+        not_blank: Enter your name.
+    email:
+        not_blank: Enter your email address.
+        invalid: This email address is not valid.
+    subject:
+        not_blank: Choose a subject.
+    message:
+        not_blank: Enter your message.
+        too_short: Your message must contain at least {{ limit }} characters.
+        too_long: Your message must not be longer than {{ limit }} characters.
+algerian_holiday:
+    already_exists: This holiday already exists on this date.
+api_token:
+    already_exists: "You already have a token for this API."
+newsletter:
+    email:
+        not_blank: "Type your email address."
+        invalid: "This email address is not valid."

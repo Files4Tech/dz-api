@@ -17,3 +17,9 @@
     # Namespaced pools use the above "app" backend by default
     #pools:
         #my.dedicated.cache: null
+
+when@test:
+    cache:
+        pools:
+            cache.rate_limiter_test:
+                adapter: cache.adapter.array

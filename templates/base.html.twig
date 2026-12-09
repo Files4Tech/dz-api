@@ -1,14 +1,44 @@
+{% set locales = {
+    fr: {label: 'Français', flag: 'fr'},
+    en: {label: 'English', flag: 'en'},
+    ar: {label: 'العربية', flag: 'dz'},
+} %}
+{% set current_route = app.request.attributes.get('_canonical_route') ?? app.request.attributes.get('_route') %}
+{# "/" has no locale: the language links and the canonical URL use the localized home page. #}
+{% if current_route == 'app_root' %}
+    {% set current_route = 'app_home' %}
+{% endif %}
+{% set current_route_params = app.request.attributes.get('_route_params') ?? {} %}
 <!DOCTYPE html>
-<html>
+<html lang="{{ app.request.locale }}" dir="{{ app.request.locale == 'ar' ? 'rtl' : 'ltr' }}">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <title>{% block title %}DZ API{% endblock %}</title>
+        <meta name="description" content="{% block meta_description %}{{ 'meta.description'|trans }}{% endblock %}">
+        {% if block('meta_robots') is defined %}<meta name="robots" content="{{ block('meta_robots') }}">{% endif %}
+        <meta name="theme-color" content="#070d18">
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
+
+        {% if current_route %}
+            <link rel="canonical" href="{{ url(current_route, current_route_params) }}">
+            {% for code in locales|keys %}
+                <link rel="alternate" hreflang="{{ code }}" href="{{ url(current_route, current_route_params|merge({_locale: code})) }}">
+            {% endfor %}
+        {% endif %}
+
+        <meta property="og:site_name" content="DZ API">
+        <meta property="og:title" content="{{ block('title') }}">
+        <meta property="og:description" content="{{ block('meta_description') }}">
+        <meta property="og:type" content="website">
+        <meta property="og:locale" content="{{ app.request.locale }}">
+
         {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('css/app.css') }}">
         {% endblock %}
 
         {% block javascripts %}
+            <script src="{{ asset('js/app.js') }}" defer></script>
         {% endblock %}
 
         {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
@@ -18,7 +48,19 @@
         <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
         {% endif %}
     </head>
-    <body>
-        {% block body %}{% endblock %}
+    <body class="{% block body_class %}{% endblock %}">
+        <a class="skip-link" href="#contenu">{{ 'layout.skip_link'|trans }}</a>
+
+        {% block header %}
+            {{ include('partials/_header.html.twig') }}
+        {% endblock %}
+
+        <main id="contenu">
+            {% block body %}{% endblock %}
+        </main>
+
+        {% block footer %}
+            {{ include('partials/_footer.html.twig') }}
+        {% endblock %}
     </body>
 </html>

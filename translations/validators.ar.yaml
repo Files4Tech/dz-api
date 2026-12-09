@@ -1,0 +1,27 @@
+reset_password:
+    email:
+        not_blank: أدخل عنوان بريدك الإلكتروني.
+    password:
+        not_blank: أدخل كلمة مرور.
+        too_short: يجب أن تحتوي كلمة المرور على {{ limit }} حرفًا على الأقل.
+        mismatch: كلمتا المرور غير متطابقتين.
+contact:
+    name:
+        not_blank: أدخل اسمك.
+    email:
+        not_blank: أدخل عنوان بريدك الإلكتروني.
+        invalid: عنوان البريد الإلكتروني غير صالح.
+    subject:
+        not_blank: اختر موضوعًا.
+    message:
+        not_blank: أدخل رسالتك.
+        too_short: يجب أن تحتوي رسالتك على {{ limit }} حرفًا على الأقل.
+        too_long: يجب ألا تتجاوز رسالتك {{ limit }} حرف.
+algerian_holiday:
+    already_exists: هذا العيد موجود بالفعل في هذا التاريخ.
+api_token:
+    already_exists: "لديك بالفعل رمز لهذه الواجهة البرمجية."
+newsletter:
+    email:
+        not_blank: "أدخل بريدك الإلكتروني."
+        invalid: "هذا البريد الإلكتروني غير صالح."

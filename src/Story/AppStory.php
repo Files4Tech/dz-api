@@ -2,14 +2,71 @@
 
 namespace App\Story;
 
+use App\Api\ApiServices;
+use App\Factory\Account\UserFactory;
+use App\Factory\Api\ApiServiceFactory;
+use App\Factory\Api\ApiTokenFactory;
 use Zenstruck\Foundry\Attribute\AsFixture;
 use Zenstruck\Foundry\Story;
 
+/**
+ * Development data. The password of every account is UserFactory::DEFAULT_PASSWORD.
+ *
+ * The API tokens of DEV_TOKENS are known, to call the API with cURL. Never load
+ * these fixtures in production.
+ */
 #[AsFixture(name: 'main')]
 final class AppStory extends Story
 {
+    /**
+     * @var array<string, array<string, string>> email => [service slug => token]
+     */
+    public const DEV_TOKENS = [
+        'admin@example.com' => [
+            ApiServices::HOLIDAYS => 'dzapi_dev_admin_holidays',
+            ApiServices::WILAYAS => 'dzapi_dev_admin_wilayas',
+        ],
+        'user@example.com' => [
+            ApiServices::HOLIDAYS => 'dzapi_dev_user_holidays',
+        ],
+    ];
+
     public function build(): void
     {
-        // SomeFactory::createOne();
+        $services = ApiServiceFactory::createDefaults();
+
+        $users = [
+            'admin@example.com' => UserFactory::new()->admin()->create([
+                'email' => 'admin@example.com',
+                'firstName' => 'Admin',
+                'lastName' => 'DZ API',
+            ]),
+            'user@example.com' => UserFactory::createOne([
+                'email' => 'user@example.com',
+                'firstName' => 'Amine',
+                'lastName' => 'Benali',
+            ]),
+        ];
+
+        foreach (self::DEV_TOKENS as $email => $tokens) {
+            foreach ($tokens as $slug => $plainToken) {
+                ApiTokenFactory::createOne(['user' => $users[$email], 'service' => $services[$slug], 'plainToken' => $plainToken]);
+            }
+        }
+
+        // A revoked token, to see how the account page and the back office show it.
+        ApiTokenFactory::new()->revoked()->create(['user' => $users['user@example.com'], 'service' => $services[ApiServices::WILAYAS]]);
+
+        // Other members: some have a token, for one service or for each service.
+        foreach (UserFactory::createMany(10) as $index => $user) {
+            $slugs = match ($index % 3) {
+                0 => [],
+                1 => [ApiServices::HOLIDAYS],
+                default => array_keys($services),
+            };
+            foreach ($slugs as $slug) {
+                ApiTokenFactory::createOne(['user' => $user, 'service' => $services[$slug]]);
+            }
+        }
     }
 }

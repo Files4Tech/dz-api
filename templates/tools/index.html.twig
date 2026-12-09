@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'tools.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'tools.lead'|trans }}{% endblock %}
+
+{% block body_class %}page-tools{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <h1>{{ 'tools.title'|trans }}</h1>
+            <p>{{ 'tools.lead'|trans }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container">
+            <div class="cards">
+                <article class="card">
+                    {% if wilaya_map %}
+                        <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    {% else %}
+                        <span class="card-tag">{{ 'home.data.soon'|trans }}</span>
+                    {% endif %}
+                    <div class="card-icon">{{ include('icons/map.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.wilaya_map.title'|trans }}</h2>
+                    <p>{{ 'tools.wilaya_map.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_wilaya_map') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+            </div>
+        </div>
+    </section>
+{% endblock %}

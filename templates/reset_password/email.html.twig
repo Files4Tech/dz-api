@@ -1,0 +1,39 @@
+{% set reset_url = url('app_reset_password', {token: resetToken.token}) %}
+{% set expires = resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') %}
+<!DOCTYPE html>
+<html lang="{{ app.locale }}" dir="{{ app.locale == 'ar' ? 'rtl' : 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ 'reset_password.email.subject'|trans }}</title>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#0b1220;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f9;padding:32px 16px;">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;">
+                    <tr>
+                        <td style="background:#070d18;padding:24px 32px;color:#ffffff;font-size:20px;font-weight:800;">
+                            DZ <span style="color:#12a05f;">API</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:32px;font-size:16px;line-height:1.6;">
+                            <p style="margin:0 0 16px;">{{ 'reset_password.email.greeting'|trans({'%name%': user.firstName}) }}</p>
+                            <p style="margin:0 0 24px;">{{ 'reset_password.email.text'|trans }}</p>
+                            <p style="margin:0 0 24px;">
+                                <a href="{{ reset_url }}" style="display:inline-block;background:#0b8a50;color:#ffffff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:10px;">{{ 'reset_password.email.button'|trans }}</a>
+                            </p>
+                            <p style="margin:0 0 8px;color:#475569;font-size:14px;">{{ 'reset_password.email.link'|trans }}</p>
+                            <p style="margin:0 0 24px;font-size:13px;word-break:break-all;" dir="ltr"><a href="{{ reset_url }}" style="color:#0b8a50;">{{ reset_url }}</a></p>
+                            <p style="margin:0 0 16px;color:#475569;font-size:14px;">{{ 'reset_password.email.expires'|trans({'%expires%': expires}) }}</p>
+                            <p style="margin:0 0 24px;color:#475569;font-size:14px;">{{ 'reset_password.email.ignore'|trans }}</p>
+                            <p style="margin:0;">{{ 'reset_password.email.signature'|trans }}</p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

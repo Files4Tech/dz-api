@@ -1,0 +1,98 @@
+{% extends 'docs/layout.html.twig' %}
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block title %}{{ 'docs.authentication.title'|trans }} | {{ 'docs.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'docs.authentication.lead'|trans }}{% endblock %}
+
+{% set url = app.request.schemeAndHttpHost ~ '/api/algerian-holidays/2027' %}
+
+{% block docs_content %}
+    <header class="docs-head">
+        <p class="section-kicker">{{ 'docs.sidebar.start'|trans }}</p>
+        <h1>{{ 'docs.authentication.title'|trans }}</h1>
+        <p class="docs-lead">{{ 'docs.authentication.lead'|trans }}</p>
+    </header>
+
+    <section id="get-token" class="docs-section">
+        <h2>{{ 'docs.authentication.get.title'|trans }}</h2>
+        <p>{{ 'docs.authentication.get.account'|trans({'%url%': path('app_account')})|raw }}</p>
+        <p>{{ 'docs.authentication.get.one_per_api'|trans }}</p>
+        <p>{{ 'docs.authentication.get.once'|trans }}</p>
+    </section>
+
+    <section id="send-token" class="docs-section">
+        <h2>{{ 'docs.authentication.send.title'|trans }}</h2>
+        <p>{{ 'docs.authentication.send.text'|trans }}</p>
+        {{ docs.code_tabs('header', {HTTP: 'Authorization: Bearer dzapi_0123456789abcdef0123456789abcdef01234567'}) }}
+        <p>{{ 'docs.authentication.send.example'|trans }}</p>
+        {{ docs.code_tabs('request', {
+            curl: 'curl -H "Authorization: Bearer $DZAPI_TOKEN" "' ~ url ~ '"',
+            javascript: "const response = await fetch('" ~ url ~ "', {\n    headers: { Authorization: `Bearer ${process.env.DZAPI_TOKEN}` },\n});\nconst holidays = await response.json();",
+            php: "$context = stream_context_create(['http' => [\n    'header' => 'Authorization: Bearer '.getenv('DZAPI_TOKEN'),\n]]);\n$json = file_get_contents('" ~ url ~ "', false, $context);\n$holidays = json_decode($json, true, flags: JSON_THROW_ON_ERROR);",
+            python: "import os\nimport requests\n\nresponse = requests.get(\n    \"" ~ url ~ "\",\n    headers={\"Authorization\": f\"Bearer {os.environ['DZAPI_TOKEN']}\"},\n    timeout=10,\n)\nholidays = response.json()",
+        }) }}
+    </section>
+
+    <section id="quota" class="docs-section">
+        <h2>{{ 'docs.authentication.quota.title'|trans }}</h2>
+        <p>{{ 'docs.authentication.quota.text'|trans }}</p>
+        <p>{{ 'docs.authentication.quota.headers'|trans }}</p>
+        {{ docs.fields([
+            {name: 'X-RateLimit-Limit', type: 'integer', description: 'docs.authentication.quota.limit'|trans},
+            {name: 'X-RateLimit-Remaining', type: 'integer', description: 'docs.authentication.quota.remaining'|trans},
+            {name: 'Retry-After', type: 'integer', description: 'docs.authentication.quota.retry_after'|trans},
+        ]) }}
+    </section>
+
+    <section id="errors" class="docs-section">
+        <h2>{{ 'docs.authentication.errors.title'|trans }}</h2>
+        <p>{{ 'docs.authentication.errors.text'|trans }}</p>
+        <div class="docs-table-wrap">
+            <table class="docs-table">
+                <thead>
+                    <tr>
+                        <th>{{ 'docs.authentication.errors.status'|trans }}</th>
+                        <th>{{ 'docs.component.description'|trans }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for status in [401, 403, 404, 405, 429, 500] %}
+                        <tr>
+                            <td><code dir="ltr">{{ status }}</code></td>
+                            <td>{{ ('docs.authentication.errors.status_' ~ status)|trans }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p>{{ 'docs.authentication.errors.example'|trans }}</p>
+        {{ docs.response('error', '{
+  "title": "Not Found",
+  "status": 404,
+  "detail": "This resource does not exist. Check the URL and its parameters in the documentation: ' ~ url('app_docs', {_locale: 'en'}) ~ '"
+}') }}
+    </section>
+
+    <section id="security" class="docs-section">
+        <h2>{{ 'docs.authentication.security.title'|trans }}</h2>
+        <ul>
+            <li>{{ 'docs.authentication.security.secret'|trans }}</li>
+            <li>{{ 'docs.authentication.security.server'|trans }}</li>
+            <li>{{ 'docs.authentication.security.leak'|trans }}</li>
+        </ul>
+    </section>
+{% endblock %}
+
+{% block docs_toc %}
+    <nav class="docs-toc" aria-label="{{ 'docs.on_this_page'|trans }}">
+        <p class="docs-toc-title">{{ 'docs.on_this_page'|trans }}</p>
+        <ul>
+            <li><a href="#get-token">{{ 'docs.authentication.get.title'|trans }}</a></li>
+            <li><a href="#send-token">{{ 'docs.authentication.send.title'|trans }}</a></li>
+            <li><a href="#quota">{{ 'docs.authentication.quota.title'|trans }}</a></li>
+            <li><a href="#errors">{{ 'docs.authentication.errors.title'|trans }}</a></li>
+            <li><a href="#security">{{ 'docs.authentication.security.title'|trans }}</a></li>
+        </ul>
+    </nav>
+{% endblock %}

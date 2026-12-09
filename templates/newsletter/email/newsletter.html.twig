@@ -1,0 +1,16 @@
+{% extends 'newsletter/email/_layout.html.twig' %}
+
+{# The content is plain text: an empty line starts a paragraph, and the URLs become links. #}
+{% block content %}
+    <h1 style="margin:0 0 20px;font-size:22px;">{{ newsletter.subject }}</h1>
+    {{ newsletter.content|text_to_html }}
+{% endblock %}
+
+{% block footer %}
+    <tr>
+        <td style="padding:18px 32px;border-top:1px solid #e2e8f0;color:#64748b;font-size:12px;text-align:center;">
+            {{ 'newsletter.email.footer'|trans }}
+            <a href="{{ unsubscribe_url }}" style="color:#0b8a50;">{{ 'newsletter.email.unsubscribe'|trans }}</a>
+        </td>
+    </tr>
+{% endblock %}

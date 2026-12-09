@@ -17,12 +17,13 @@
         "nelmio/cors-bundle": "^2.6",
         "presta/sitemap-bundle": "^4.3",
         "symfony/apache-pack": "*",
-        "symfony/asset-mapper": "8.2.*",
         "symfony/console": "8.2.*",
         "symfony/dotenv": "8.2.*",
+        "symfony/expression-language": "8.2.*",
         "symfony/flex": "^2",
         "symfony/form": "8.2.*",
         "symfony/framework-bundle": "8.2.*",
+        "symfony/http-client": "8.2.*",
         "symfony/intl": "8.2.*",
         "symfony/lock": "8.2.*",
         "symfony/mailer": "8.2.*",
@@ -30,10 +31,7 @@
         "symfony/rate-limiter": "8.2.*",
         "symfony/runtime": "8.2.*",
         "symfony/security-bundle": "8.2.*",
-        "symfony/stimulus-bundle": "^3.8",
         "symfony/twig-bundle": "8.2.*",
-        "symfony/ux-icons": "^3.8",
-        "symfony/ux-turbo": "^3.8",
         "symfony/validator": "8.2.*",
         "symfony/yaml": "8.2.*",
         "symfonycasts/reset-password-bundle": "^1.26",
@@ -73,8 +71,7 @@
     "scripts": {
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
-            "assets:install %PUBLIC_DIR%": "symfony-cmd",
-            "importmap:install": "symfony-cmd"
+            "assets:install %PUBLIC_DIR%": "symfony-cmd"
         },
         "post-install-cmd": [
             "@auto-scripts"

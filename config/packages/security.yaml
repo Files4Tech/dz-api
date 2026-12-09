@@ -8,7 +8,7 @@ security:
     providers:
         app_user_provider:
             entity:
-                class: App\Entity\User
+                class: App\Entity\Account\User
                 property: email
 
     firewalls:
@@ -16,10 +16,32 @@ security:
             # Ensure dev tools and static assets are always allowed
             pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
+        # The API calls. /api/docs stays in the main firewall, for the administrators.
+        api:
+            pattern: ^/api/(?!docs)
+            stateless: true
+            provider: app_user_provider
+            access_token:
+                token_handler: App\Security\ApiTokenHandler
+                failure_handler: App\Security\ApiAuthenticationErrorResponder
+            entry_point: App\Security\ApiAuthenticationErrorResponder
         main:
             lazy: true
             provider: app_user_provider
             user_checker_on_refresh: true
+            form_login:
+                login_path: app_login
+                # Not a localized route: HttpUtils compares the exact route name,
+                # and a localized #[Route] is named app_login.fr, app_login.en...
+                check_path: app_login_check
+                enable_csrf: true
+                success_handler: App\Security\LoginSuccessHandler
+            login_throttling: null
+            remember_me:
+                secret: '%kernel.secret%'
+            logout:
+                path: /logout
+                target: app_root
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -29,5 +51,7 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/api/docs, roles: ROLE_ADMIN }
+        - { path: ^/api/, roles: IS_AUTHENTICATED }
         # - { path: ^/profile, roles: ROLE_USER }

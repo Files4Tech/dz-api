@@ -1,0 +1,50 @@
+<?php
+
+namespace App\Factory\Account;
+
+use App\Entity\Account\User;
+use App\Enum\Account\Gender;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
+
+/**
+ * @extends PersistentObjectFactory<User>
+ */
+final class UserFactory extends PersistentObjectFactory
+{
+    public const DEFAULT_PASSWORD = 'password';
+
+    public function __construct(
+        private readonly UserPasswordHasherInterface $passwordHasher,
+    ) {
+    }
+
+    public static function class(): string
+    {
+        return User::class;
+    }
+
+    public function admin(): self
+    {
+        return $this->with(['roles' => ['ROLE_ADMIN']]);
+    }
+
+    protected function defaults(): array
+    {
+        return [
+            'email' => self::faker()->unique()->safeEmail(),
+            'firstName' => self::faker()->firstName(),
+            'lastName' => self::faker()->lastName(),
+            'gender' => self::faker()->randomElement(Gender::cases()),
+            'password' => self::DEFAULT_PASSWORD,
+        ];
+    }
+
+    protected function initialize(): static
+    {
+        // The "password" attribute holds the plain password: it is hashed here.
+        return $this->afterInstantiate(function (User $user): void {
+            $user->setPassword($this->passwordHasher->hashPassword($user, (string) $user->getPassword()));
+        });
+    }
+}

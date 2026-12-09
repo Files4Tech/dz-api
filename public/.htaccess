@@ -1,7 +1,7 @@
 # Only these IP addresses can open the site. Other addresses get a 403 error.
 # This block is not inside <IfModule>: without mod_authz_core, Apache returns
 # a 500 error instead of opening the site to everyone.
-Require ip 185.198.227.122 127.0.0.1
+Require ip 185.198.227.122 127.0.0.1 105.107.140.93
 
 # Use the front controller as index file. It serves as a fallback solution when
 # every other rewrite/redirect fails (e.g. in an aliased environment without

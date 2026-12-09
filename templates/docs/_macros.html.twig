@@ -1,0 +1,96 @@
+{#
+    Building blocks of the documentation pages of the API services.
+    Import them in a page with: {% import 'docs/_macros.html.twig' as docs %}
+#}
+
+{# An endpoint line, for example: docs.endpoint('GET', '/api/algerian-holidays/{year}') #}
+{% macro endpoint(method, path) %}
+    <div class="endpoint" dir="ltr">
+        <span class="http-method http-{{ method|lower }}">{{ method }}</span>
+        <code>{{ path }}</code>
+    </div>
+{% endmacro %}
+
+{#
+    The query or path parameters of an endpoint.
+    rows: list of {name, type, required (bool), description (already translated)}
+#}
+{% macro parameters(rows) %}
+    <div class="docs-table-wrap">
+        <table class="docs-table">
+            <thead>
+                <tr>
+                    <th>{{ 'docs.component.parameter'|trans }}</th>
+                    <th>{{ 'docs.component.type'|trans }}</th>
+                    <th>{{ 'docs.component.required'|trans }}</th>
+                    <th>{{ 'docs.component.description'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td><code dir="ltr">{{ row.name }}</code></td>
+                        <td><code dir="ltr">{{ row.type }}</code></td>
+                        <td>{{ row.required ? 'docs.component.yes'|trans : 'docs.component.no'|trans }}</td>
+                        <td>{{ row.description }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endmacro %}
+
+{#
+    The fields of a response.
+    rows: list of {name, type, description (already translated)}
+#}
+{% macro fields(rows) %}
+    <div class="docs-table-wrap">
+        <table class="docs-table">
+            <thead>
+                <tr>
+                    <th>{{ 'docs.component.field'|trans }}</th>
+                    <th>{{ 'docs.component.type'|trans }}</th>
+                    <th>{{ 'docs.component.description'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                    <tr>
+                        <td><code dir="ltr">{{ row.name }}</code></td>
+                        <td><code dir="ltr">{{ row.type }}</code></td>
+                        <td>{{ row.description }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endmacro %}
+
+{#
+    Code examples in several languages, shown as tabs.
+    id: unique id in the page. examples: {curl: '...', javascript: '...', php: '...', python: '...'}
+#}
+{% macro code_tabs(id, examples) %}
+    {% set labels = {curl: 'cURL', javascript: 'JavaScript', php: 'PHP', python: 'Python', json: 'JSON'} %}
+    <div class="code-tabs" dir="ltr" data-code-tabs>
+        <div class="code-tabs-bar">
+            <div role="tablist">
+                {% for language, code in examples %}
+                    <button type="button" role="tab" id="{{ id }}-{{ language }}-tab" aria-controls="{{ id }}-{{ language }}"
+                            aria-selected="{{ loop.first ? 'true' : 'false' }}" tabindex="{{ loop.first ? '0' : '-1' }}">{{ labels[language] ?? language }}</button>
+                {% endfor %}
+            </div>
+            <button type="button" class="code-copy" data-copy data-copied-label="{{ 'docs.component.copied'|trans }}">{{ 'docs.component.copy'|trans }}</button>
+        </div>
+        {% for language, code in examples %}
+            <pre id="{{ id }}-{{ language }}" role="tabpanel" aria-labelledby="{{ id }}-{{ language }}-tab"{% if not loop.first %} hidden{% endif %}><code>{{ code|trim }}</code></pre>
+        {% endfor %}
+    </div>
+{% endmacro %}
+
+{# An example of response body. #}
+{% macro response(id, json) %}
+    {% import _self as docs %}
+    {{ docs.code_tabs(id, {json: json}) }}
+{% endmacro %}

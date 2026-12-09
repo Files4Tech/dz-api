@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block body_class %}page-auth{% endblock %}
+
+{% block body %}
+    <section class="auth">
+        <div class="container">
+            <div class="auth-card">
+                <aside class="auth-aside" aria-hidden="true">
+                    <img src="{{ asset('images/logo.svg') }}" alt="" width="48" height="48">
+                    <h2>{{ 'auth.aside.title'|trans }}</h2>
+                    <p>{{ 'auth.aside.text'|trans }}</p>
+                    <ul>
+                        <li>{{ include('icons/code.svg') }} {{ 'auth.aside.tokens'|trans }}</li>
+                        <li>{{ include('icons/book.svg') }} {{ 'auth.aside.docs'|trans }}</li>
+                        <li>{{ include('icons/shield.svg') }} {{ 'auth.aside.secure'|trans }}</li>
+                    </ul>
+                </aside>
+
+                <div class="auth-main">
+                    {% for message in app.flashes('success') %}
+                        <div class="alert alert-success" role="status">{{ message }}</div>
+                    {% endfor %}
+
+                    {% block auth_content %}{% endblock %}
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

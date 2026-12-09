@@ -1,0 +1,36 @@
+{% extends 'auth/layout.html.twig' %}
+
+{% block title %}{{ 'login.title'|trans }} | DZ API{% endblock %}
+
+{% block auth_content %}
+    <h1>{{ 'login.title'|trans }}</h1>
+    <p class="auth-lead">{{ 'login.lead'|trans }}</p>
+
+    {% if error %}
+        <div class="alert alert-error" role="alert">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ path('app_login_check', {_locale: app.request.locale}) }}" class="form">
+        <div class="field">
+            <label for="username">{{ 'login.email'|trans }}</label>
+            <input type="email" id="username" name="_username" value="{{ last_username }}" autocomplete="email" required autofocus>
+        </div>
+
+        <div class="field">
+            <div class="field-label-row">
+                <label for="password">{{ 'login.password'|trans }}</label>
+                <a href="{{ path('app_forgot_password_request') }}">{{ 'login.forgot'|trans }}</a>
+            </div>
+            <input type="password" id="password" name="_password" autocomplete="current-password" required>
+        </div>
+
+        <label class="checkbox">
+            <input type="checkbox" name="_remember_me">
+            {{ 'login.remember_me'|trans }}
+        </label>
+
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+        <button type="submit" id="login-submit" class="btn btn-primary btn-block">{{ 'login.submit'|trans }}</button>
+    </form>
+{% endblock %}

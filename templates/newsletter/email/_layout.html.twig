@@ -1,0 +1,30 @@
+{# The layout of the emails sent to the subscribers. The tables and the inline styles are for the email clients. #}
+<!DOCTYPE html>
+<html lang="{{ locale }}" dir="{{ locale == 'ar' ? 'rtl' : 'ltr' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ subject|trans }}</title>
+</head>
+<body style="margin:0;padding:0;background:#f1f5f9;font-family:'Segoe UI',Tahoma,Arial,sans-serif;color:#0b1220;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f1f5f9;padding:32px 16px;">
+        <tr>
+            <td align="center">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #e2e8f0;">
+                    <tr>
+                        <td dir="ltr" style="background:#070d18;padding:20px 32px;color:#ffffff;font-size:18px;font-weight:800;">
+                            DZ <span style="color:#12a05f;">API</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding:28px 32px;font-size:15px;line-height:1.7;text-align:{{ locale == 'ar' ? 'right' : 'left' }};">
+                            {% block content %}{% endblock %}
+                        </td>
+                    </tr>
+                    {% block footer %}{% endblock %}
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

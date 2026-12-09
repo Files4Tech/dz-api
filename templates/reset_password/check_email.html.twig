@@ -1,0 +1,16 @@
+{% extends 'auth/layout.html.twig' %}
+
+{% block title %}{{ 'reset_password.check.title'|trans }} | DZ API{% endblock %}
+
+{% block auth_content %}
+    <h1>{{ 'reset_password.check.title'|trans }}</h1>
+    <p class="auth-lead">
+        {{ 'reset_password.check.text'|trans({'%expires%': resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle')}) }}
+    </p>
+    <p>
+        {{ 'reset_password.check.spam'|trans }}
+        <a href="{{ path('app_forgot_password_request') }}">{{ 'reset_password.check.retry'|trans }}</a>
+    </p>
+
+    <p class="auth-footer"><a href="{{ path('app_login') }}">{{ include('icons/arrow-left.svg') }} {{ 'reset_password.back_to_login'|trans }}</a></p>
+{% endblock %}

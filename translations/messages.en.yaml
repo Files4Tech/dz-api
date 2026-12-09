@@ -1,0 +1,642 @@
+meta:
+    description: "Technical documentation and public APIs about Algeria: wilayas, communes, public holidays and more."
+
+layout:
+    skip_link: Skip to content
+
+nav:
+    home_label: DZ API, home
+    open_menu: Open the menu
+    main_label: Main navigation
+    api_reference: Documentation
+    explore_api: "Explore the API"
+    language: Language
+    login: Log in
+    account: My account
+    admin: Admin
+    logout: Log out
+    contact: Contact
+    api: "API"
+    tools: "Tools"
+
+footer:
+    about: "Technical services for developers and companies in Algeria: documentation and public data APIs."
+    product: Product
+    data: Available data
+    resources: Resources
+    project: Project
+    home: Home
+    rights: "© %year% DZ API. All rights reserved."
+    made_in: Made in Algeria
+    newsletter: "Newsletter"
+
+home:
+    title: "DZ API: documentation and public APIs about Algeria"
+    hero:
+        badge: New
+        eyebrow: "Open APIs for Algeria"
+        title_before: ""
+        title_highlight: Algeria
+        title_after: "'s data, ready for your code."
+        lead: "DZ API brings together technical documentation and REST APIs about Algeria: wilayas, communes, public holidays and more. One token and one HTTP request are all it takes."
+        start: Get started
+        note: JSON responses, with a detailed guide for each service.
+        example_label: Example request and response
+    stats:
+        label: Key figures
+        wilayas: wilayas
+        communes_value: 1,541
+        communes: communes
+        rest: responses that are easy to read
+        languages: "languages: French, English, Arabic"
+    features:
+        kicker: Features
+        title: Everything you need to integrate Algerian data
+        lead: "APIs that are easy to call and clear documentation, designed for developers in Algeria."
+        api:
+            title: Standard REST API
+            text: Predictable endpoints in JSON format. They work with every language and every framework.
+        docs:
+            title: Technical documentation
+            text: "A step-by-step guide for each API, with examples ready to copy."
+        geo:
+            title: Geographic data
+            text: "The full administrative division: wilayas and communes, with names in Arabic, French and English."
+        speed:
+            title: Fast responses
+            text: "Light JSON responses, so that your applications stay fast."
+        fair:
+            title: Fair use
+            text: Each token allows 1,000 requests per day, so that the service stays available for everyone.
+        holidays:
+            title: Public holidays
+            text: National and religious public holidays, to plan deliveries, appointments or payrolls.
+    data:
+        kicker: Data
+        title: Available datasets
+        lead: The catalogue grows with each release. Each dataset has its own documentation page.
+        soon: Coming soon
+        available: Available
+        read_docs: Read the documentation
+        wilayas:
+            title: Wilayas
+            text: The 58 wilayas, with their code, their names in Arabic, French and English, and their capital.
+        communes:
+            title: Communes
+            text: The 1,541 communes, linked to their wilaya.
+        holidays:
+            title: Public holidays
+            text: The dates of public holidays, year by year.
+        map:
+            title: "Map of the wilayas"
+            text: "The boundaries of the 58 wilayas in a GeoJSON file, free to download."
+        open_tool: "See the tool"
+    start:
+        kicker: Get started
+        title: Your first request in three steps
+        step1:
+            title: "Log in"
+            text: "Log in to <a href=\"%url%\">your account</a>. No account yet? Ask for one with the contact form."
+        step2:
+            title: "Create a token"
+            text: "In \"My account\", create a token for the API that you want to use. Copy it: it is shown once."
+        step3:
+            title: "Call the API"
+            text: "Send the token in the Authorization header. The details are on the <a href=\"%url%\">Authentication</a> page."
+    cta:
+        title: Ready to build with DZ API?
+        text: "Read the guide of each API and integrate the data in your application."
+
+auth:
+    aside:
+        title: Your DZ API space
+        text: "Log in to manage your access to the APIs."
+        tokens: Your API access tokens
+        docs: The technical documentation
+        secure: A secure login
+
+login:
+    title: Log in
+    lead: Log in with your email address and your password.
+    email: Email address
+    password: Password
+    forgot: Forgot your password?
+    remember_me: Remember me
+    submit: Log in
+
+reset_password:
+    back_to_login: Back to login
+    success: Your password has been changed. You can now log in.
+    request:
+        title: Forgot your password
+        lead: Enter your email address. We will send you a link to choose a new password.
+        email: Email address
+        submit: Send the link
+    check:
+        title: Check your inbox
+        text: "If an account exists for this address, we have just sent an email. It contains a link to choose a new password. The link expires in %expires%."
+        spam: Didn't get anything? Check your spam folder, or
+        retry: make a new request.
+    reset:
+        title: New password
+        lead: Choose a new password for your account.
+        first: New password
+        help: At least 12 characters. Mix letters, numbers and symbols.
+        second: Confirm the password
+        submit: Save the password
+    email:
+        subject: Reset your DZ API password
+        greeting: Hello %name%,
+        text: You asked to reset the password of your DZ API account. Click the button below to choose a new password.
+        button: Choose a new password
+        link: "If the button does not work, copy this link into your browser:"
+        expires: The link expires in %expires%.
+        ignore: "If you did not make this request, ignore this email: your password does not change."
+        signature: The DZ API team
+
+account:
+    title: My account
+    lead: Hello %name%, here are your API access tokens and your account settings.
+    tokens:
+        title: API tokens
+        intro: "One token per API. Send it in the Authorization header of your calls: <a href=\"%url%\">read the documentation</a>."
+        no_service: "No API is available yet."
+        none: "No token for this API yet."
+        generate: "Create a token"
+        regenerate: "Regenerate"
+        regenerate_confirm: "The current token will stop working at once. Continue?"
+        delete: "Delete"
+        delete_confirm: "Delete this token? The applications that use it will no longer be able to call the API."
+        deleted: "The token was deleted."
+        active: "Active"
+        revoked: "Revoked"
+        revoked_help: "The DZ API team revoked this token. Contact us to know more."
+        generated_at: "generated on %date%"
+        last_used_at: "last call on %date%"
+        never_used: "never used"
+        new_title: "Your new token for the \"%service%\" API"
+        new_help: "Copy it now: it will not be shown again. If you lose it, regenerate it."
+        quota: "Each token allows 1,000 calls per day."
+    settings:
+        title: Account settings
+        name: Name
+        email: Email address
+        member_since: Member since
+
+contact:
+    title: Contact us
+    lead: An idea for a dataset, a missing feature, a problem? Write to us, whether you have an account or not.
+    sent: Thank you, your message has been sent. We will reply by email.
+    too_many_messages: You have sent too many messages. Try again in one hour.
+    form:
+        name: Name
+        email: Email address
+        subject: Subject
+        subject_placeholder: Choose a subject
+        message: Message
+        website: Do not fill in this field
+        submit: Send the message
+    subjects:
+        new_dataset: Suggest a new dataset
+        feature: Request a feature
+        bug: Report a problem
+        partnership: Partnership or integration
+        other: Other request
+    aside:
+        title: What do you want to talk about?
+        reply: We reply to the email address that you enter in the form.
+
+tools:
+    title: "Tools"
+    lead: "Besides the APIs: maps and files about Algeria, ready to use."
+    open: "Open the tool"
+    wilaya_map:
+        title: "Map of the wilayas (GeoJSON)"
+        summary: "The boundaries of the 58 wilayas of Algeria in a GeoJSON file, for your maps: Leaflet, OpenLayers, QGIS…"
+        lead: "The boundaries of the 58 wilayas (division of 2019) in a GeoJSON file, with their names in French, English and Arabic. The download is free, without an account or a token."
+        preview: "Map of the wilayas of Algeria"
+        hover: "Move the pointer over a wilaya to see its code and its name."
+        file: "The file"
+        format: "Format"
+        count: "Wilayas"
+        size: "Size"
+        source: "Source"
+        updated_at: "Updated on"
+        download: "Download the GeoJSON"
+        unavailable: "The map is not available yet. Come back soon."
+        properties:
+            title: "Properties"
+            text: "Each wilaya is a Feature object, with a polygon or a multipolygon. Its properties are the code and the names of the <a href=\"%url%\">wilayas API</a>: you can link the map to the data of the API."
+            code: "Code of the wilaya with 2 digits, for example \"16\". It is also the id of the Feature object."
+            name: "Name of the wilaya, with one key per language: fr, en and ar."
+        usage:
+            title: "Usage"
+            text: "Load the file in a map library, or download it."
+        notes:
+            title: "Good to know"
+            division: "The map follows the division of 2019, in 58 wilayas, like the API. The 11 wilayas created in 2026 are not in it yet."
+            license: "The boundaries come from %source%, under the %license% license. Credit this source if you reuse the file."
+
+docs:
+    title: Documentation
+    lead: "One guide per service, with the endpoints, the parameters and examples ready to copy."
+    sidebar:
+        label: Documentation menu
+        start: "First steps"
+        services: "Services"
+    intro:
+        heading: "Using the DZ API APIs"
+        title: Introduction
+        text: "The DZ API APIs are called over HTTP. They answer in JSON. Each service has its page, with examples in cURL, JavaScript, PHP and Python."
+        base_url: Base URL
+        method: Method
+        format: Response format
+        authentication: "Authentication"
+        quota: "Quota"
+        quota_value: "1,000 calls per day per token"
+        start:
+            title: "Getting started"
+            account: "Log in to <a href=\"%url%\">your account</a>. No account yet? Write to us with the <a href=\"%contact%\">contact form</a>."
+            token: "Create a token for the API that you want to use. It is shown once: copy it."
+            call: "Send the token in the Authorization header of every call. The details are on the <a href=\"%url%\">Authentication</a> page."
+    services:
+        title: "Services"
+        soon: Coming soon
+        holidays:
+            title: Public holidays
+            summary: National and religious public holidays in Algeria, year by year.
+        wilayas:
+            title: "Wilayas and communes"
+            summary: "The 58 wilayas of Algeria, with their names, their capital, their area, their population and the list of their communes."
+    authentication:
+        title: "Authentication"
+        lead: "Every API call must send a token. A token gives access to one API only and allows 1,000 calls per day."
+        example_note: "The examples read your token from the DZAPI_TOKEN environment variable. See <a href=\"%url%\">Authentication</a>."
+        errors_note: "Every error has the same JSON format, with a message in English. The errors about the token (401, 403, 429) are described on the <a href=\"%url%\">Authentication</a> page."
+        get:
+            title: "Get a token"
+            account: "You create tokens in <a href=\"%url%\">your account</a>, with the \"Create a token\" button of the API."
+            one_per_api: "You have one token per API. A token of the public holidays API does not give access to the wilayas API."
+            once: "The token is shown once, when it is created. If you lose it, regenerate it: the old token stops working at once."
+        send:
+            title: "Send the token"
+            text: "Send the token in the Authorization HTTP header of every call, after the word Bearer:"
+            example: "These examples read the token from the DZAPI_TOKEN environment variable, so that the token is not written in the code."
+        quota:
+            title: "Quota"
+            text: "Each token allows 1,000 calls per day. The period of 24 hours starts with the first call. A regenerated token keeps the counter of the old one."
+            headers: "Every response gives the state of the quota in these headers:"
+            limit: "Number of calls allowed per period: 1000."
+            remaining: "Number of calls left in the current period."
+            retry_after: "Only with the status 429: number of seconds before the next period."
+        errors:
+            title: "Errors"
+            text: "Every error of the API has the same format: a JSON object with the fields title, status and detail, and the header Content-Type: application/problem+json. The message of the detail field is in English."
+            status: "HTTP status"
+            status_401: "The token is missing, unknown or revoked."
+            status_403: "The token is valid, but for another API, or the API is disabled."
+            status_404: "The URL matches no endpoint, or the requested resource does not exist, for example an unknown wilaya."
+            status_405: "The HTTP method is not allowed. The API accepts GET requests only."
+            status_429: "The quota of 1,000 calls of the day is used up. The Retry-After header tells when to try again."
+            status_500: "An internal error occurred. Try again later. If the error persists, contact us."
+            example: "Example of a 404 response:"
+        security:
+            title: "Good practices"
+            secret: "Keep the token secret, like a password. Do not save it in a Git repository."
+            server: "Call the API from your server, not from a browser or a mobile app: everybody could read the token there."
+            leak: "If the token leaked, regenerate it in your account: the old token stops working at once."
+    component:
+        parameter: Parameter
+        field: Field
+        type: Type
+        required: Required
+        description: Description
+        "yes": "Yes"
+        "no": "No"
+        copy: Copy
+        copied: Copied
+    on_this_page: On this page
+    holidays:
+        kicker: Calendar
+        lead: The list of public holidays in Algeria for one year, with the name of each holiday in French, English and Arabic.
+        endpoint:
+            title: Endpoint
+            text: "This endpoint returns the public holidays of the year in the URL, sorted by date. Without a year, /api/algerian-holidays returns the holidays of the current year."
+        parameters:
+            title: Parameters
+            year: "In the URL. Year with 4 digits, for example 2027. Without a year, the API returns the current year."
+            type: "Query parameter, for example ?type=religious. Filter on the type of holiday: national, religious or exceptional. Default: all types."
+        example:
+            title: Example request
+            text: This request asks for the public holidays of 2027.
+        response:
+            title: Response
+            text: The response is a JSON list. Each item is a public holiday.
+        fields:
+            title: Fields
+            date: Date of the public holiday, in the YYYY-MM-DD format.
+            code: Stable identifier of the holiday, for example independence_day. It does not change from one year to the next.
+            name: "Name of the holiday, with one key per language: fr, en and ar."
+            type: "Type of holiday: national (fixed date), religious (Hijri calendar) or exceptional (day decided by the government)."
+            day: Number of the day in a holiday of several days, for example 1, 2 or 3 for Eid al-Adha. It is 1 for a holiday of one day.
+        errors:
+            title: Errors
+            text: "The API responds with the HTTP code 404 when the year of the URL does not have 4 digits, and with the code 400 when the type is unknown. The error message names the parameter."
+        notes:
+            title: Good to know
+            religious: The dates of the religious holidays depend on the sighting of the moon. They are added when the government announces them. For a future year, the list can contain only the national holidays.
+            several_days: A holiday of several days appears once per day, with the day field.
+            codes: Use the code field to recognise a holiday in your code, rather than its name.
+    wilayas:
+        kicker: "Territory"
+        lead: "The information of a wilaya from its code: names in French, English and Arabic, capital, area, population and list of communes."
+        endpoints:
+            title: "Endpoints"
+            item: "One wilaya and its communes, from its code:"
+            list: "The 58 wilayas, sorted by code, without the list of communes:"
+        parameters:
+            title: "Parameters"
+            code: "In the URL. Code of the wilaya. The zeros on the left are ignored: 5, 05 and 005 give Batna, 16 and 016 give Algiers."
+        example:
+            title: "Example request"
+            text: "This request asks for the wilaya 16 (Algiers)."
+        response:
+            title: "Response"
+            text: "The response is a JSON object. The list of wilayas returns the same fields, without the communes field."
+        fields:
+            title: "Fields"
+            code: "Code of the wilaya, always with 2 digits, for example \"05\", even if the URL contains 5 or 005."
+            name: "Name of the wilaya, with one key per language: fr, en and ar."
+            chef_lieu: "Name of the capital commune, with one key per language. It is null when the capital is not entered yet."
+            area: "Area in km². It is null while the data is missing."
+            population: "Number of inhabitants. It is null while the data is missing."
+            population_year: "Year of the census or of the estimate of the population."
+            commune_count: "Number of communes of the wilaya."
+            communes: "List of the communes, sorted by French name. Each commune has a name field with one key per language."
+        errors:
+            title: "Errors"
+            text: "The API responds with the HTTP code 404 when the code is not a number, or matches no wilaya, for example /api/algerian-wilayas/99 or /api/algerian-wilayas/116."
+        notes:
+            title: "Good to know"
+            division: "The API follows the division of 2019, in 58 wilayas. Law no. 26-06 of 4 April 2026 creates 11 new wilayas (59 to 69). They are not in the API yet."
+            statistics: "The area and the population come from official sources. They are added step by step: a field is null while the data is missing."
+            list: "To show a list of wilayas, call /api/algerian-wilayas: the response is lighter, because it does not contain the communes."
+admin:
+    common:
+        created_at: Created on
+        updated_at: Updated on
+    menu:
+        dashboard: Dashboard
+        users_section: Users
+        users: Users
+        calendar_section: Calendar
+        holidays: Public holidays
+        site_section: Public site
+        view_site: View the site
+        contact_form: Contact form
+        docs: Documentation
+        api_section: API
+        openapi: OpenAPI specification
+        api_services: "API services"
+        api_tokens: "API tokens"
+        my_account: My account
+        language: Language
+        territory_section: "Territory"
+        wilayas: "Wilayas"
+        communes: "Communes"
+        analytics_section: "Statistics"
+        page_visits: "Visits"
+        contact_section: "Contact"
+        contact_messages: "Messages"
+        api_calls: "API calls"
+        user_logins: "Logins"
+        newsletter_section: "Newsletter"
+        newsletters: "Newsletters"
+        newsletter_subscribers: "Subscribers"
+    dashboard:
+        kicker: Administration
+        hello: Hello %name%
+        today: "This is the state of DZ API today, %date%."
+        manage_users: Manage users
+        stats_label: Key figures
+        users: Users
+        new_users: Registered in the last 30 days
+        admins: Administrators
+        latest_users: Latest registrations
+        see_all: See all
+        no_users: No users yet.
+        admin_badge: Admin
+        shortcuts: Shortcuts
+        contact_page: Contact page
+        public_site: Public site
+        roadmap: Coming soon in this menu
+        roadmap_tokens: API tokens
+        traffic: "Site traffic"
+        visits_today: "Visits today"
+        visits_30_days: "Visits in 30 days"
+        visitors_30_days: "Unique visitors in 30 days"
+        most_visited_pages: "Most viewed pages (30 days)"
+        no_visits: "No visits recorded yet."
+        unread_messages: "Unread messages"
+        api_calls_today: "API calls today"
+    user:
+        singular: User
+        plural: Users
+        first_name: First name
+        last_name: Last name
+        email: Email
+        roles: Roles
+        role_user: User
+        role_admin: Administrator
+        gender: Gender
+        male: Male
+        female: Female
+        created_at: Registered on
+    holiday:
+        singular: Public holiday
+        plural: Public holidays
+        index_help: "The app:calendar:sync-holidays command creates the national holidays. Add the religious and exceptional holidays here when the government announces their date."
+        new_help: "A holiday of several days, such as Eid al-Adha, has one row per day, with the same code: day 1, day 2, day 3."
+        date: Date
+        name_fr: Name (French)
+        name_en: Name (English)
+        name_ar: Name (Arabic)
+        type: Type
+        national: National
+        religious: Religious
+        exceptional: Exceptional
+        day_number: Day no.
+        day_number_help: "1 for a holiday of one day. 1, 2 then 3 for the three days of an Eid."
+        api_fieldset: API
+        code: API code
+        code_help: "Stable identifier of the holiday, the same every year, in lowercase. Existing codes: new_year, yennayer, labour_day, independence_day, revolution_day, islamic_new_year, ashura, mawlid, eid_al_fitr, eid_al_adha."
+        year: Year
+    contact:
+        singular: "Message"
+        plural: "Contact messages"
+        is_read: "Read"
+        created_at: "Received on"
+        name: "Name"
+        email: "Email"
+        subject: "Subject"
+        message: "Message"
+        locale: "Site language"
+        member: "Member account"
+        read_at: "Read on"
+        mark_as_read: "Mark as read"
+        mark_as_unread: "Mark as unread"
+        reply: "Reply by email"
+    api_service:
+        singular: "API service"
+        plural: "API services"
+        edit_help: "An inactive service refuses every token, and its documentation is hidden. The icon is the name of a file of templates/icons/, without .svg."
+        slug: "Identifier"
+        icon: "Icon"
+        active: "Active"
+        position: "Position"
+    api_token:
+        singular: "API token"
+        plural: "API tokens"
+        user: "Member"
+        service: "Service"
+        hint: "Start of the token"
+        last_used_at: "Last call"
+        revoked_at: "Revoked on"
+        revoke: "Revoke"
+        restore: "Restore"
+    page_visit:
+        singular: "Visit"
+        plural: "Visits"
+        visited_at: "Date"
+        page: "Page"
+        locale: "Language"
+        browser: "Browser"
+        operating_system: "Operating system"
+        referrer: "Referrer"
+        ip_address: "IP address"
+        route: "Route"
+        country: "Country"
+        city: "City"
+        fai: "Internet provider"
+        user_agent: "User-Agent"
+        download: "Download"
+        member: "Member"
+    wilaya:
+        singular: "Wilaya"
+        plural: "Wilayas"
+        edit_help: "Enter the area and the population from an official source (ONS, Official Journal), with the year of the data."
+        code: "Code"
+        name_fr: "Name (French)"
+        name_en: "Name (English)"
+        name_ar: "Name (Arabic)"
+        chef_lieu: "Capital"
+        commune_count: "Communes"
+        statistics: "Statistics"
+        area: "Area (km²)"
+        area_help: "For example 1190 for Algiers."
+        population: "Population"
+        population_year: "Year of the population"
+        population_year_help: "Year of the census or of the estimate, for example 2008."
+    commune:
+        singular: "Commune"
+        plural: "Communes"
+        wilaya: "Wilaya"
+        name_fr: "Name (French)"
+        name_en: "Name (English)"
+        name_ar: "Name (Arabic)"
+    api_call:
+        singular: "API call"
+        plural: "API calls"
+        called_at: "Date"
+        method: "Method"
+        path: "URL"
+        status_code: "HTTP status"
+        service: "Service"
+        member: "Member"
+        token: "Token"
+        duration: "Duration (ms)"
+        country: "Country"
+        city: "City"
+        fai: "Internet provider"
+        ip_address: "IP address"
+        user_agent: "User agent"
+    user_login:
+        singular: "Login"
+        plural: "Logins"
+        logged_in_at: "Date"
+        successful: "Successful"
+        identifier: "Email typed"
+        user: "Member"
+        country: "Country"
+        city: "City"
+        fai: "Internet provider"
+        ip_address: "IP address"
+        user_agent: "User agent"
+    newsletter:
+        singular: "Newsletter"
+        plural: "Newsletters"
+        subject: "Subject"
+        content: "Content"
+        content_help: "Plain text: an empty line starts a paragraph, and the https:// addresses become links. The unsubscribe link is added automatically."
+        locale: "Language of the recipients"
+        all_locales: "All the languages"
+        locale_help: "Only the subscribers of this language receive the newsletter. Empty: all the subscribers."
+        sent_at: "Sent on"
+        recipient_count: "Recipients"
+        send_test: "Send me a test"
+        test_sent: "A test email was sent to %email%."
+        send: "Send to the subscribers"
+        send_confirmation: "Send this newsletter to all its subscribers? A sent newsletter cannot be changed."
+        sent: "The newsletter was sent to %count% subscriber(s)."
+    newsletter_subscriber:
+        singular: "Subscriber"
+        plural: "Subscribers"
+        email: "Email"
+        locale: "Language"
+        subscribed_at: "Subscribed on"
+        confirmed_at: "Confirmed on"
+        unsubscribed_at: "Unsubscribed on"
+        ip_address: "IP address"
+newsletter:
+    title: "Stay informed"
+    text: "New APIs, new datasets and new tools: get a short email for each new feature."
+    note: "You will receive a confirmation email. Unsubscribe in one click."
+    form:
+        email: "Email address"
+        placeholder: "you@example.com"
+        submit: "Subscribe"
+    subscribed: "Thank you! If this address is not subscribed yet, you will receive an email: click the link to confirm."
+    invalid: "Type a valid email address."
+    too_many_requests: "Too many requests from your connection. Try again in one hour."
+    back_home: "Back to the home page"
+    confirmed:
+        title: "Subscription confirmed"
+        text: "The address %email% will now receive the news of DZ API."
+    invalid_link:
+        title: "Invalid link"
+        text: "This link is not valid, or no longer valid. Check that it is complete, or ask for a new link."
+    unsubscribe:
+        title: "Unsubscribe from the newsletter"
+        text: "The address %email% will no longer receive the emails of DZ API about new features."
+        submit: "Unsubscribe"
+        done_title: "You are unsubscribed"
+        done_text: "The address %email% will no longer receive the newsletter."
+        subscribe_again: "Subscribe again"
+    unsubscribe_request:
+        title: "Unsubscribe"
+        text: "Type your email address: if it is subscribed, you will receive a link to unsubscribe."
+        submit: "Get the link"
+        sent: "If this address is subscribed, an email with the link to unsubscribe was just sent to it."
+    email:
+        confirm:
+            subject: "Confirm your subscription to DZ API"
+            title: "Confirm your subscription"
+            text: "You asked to receive the news of DZ API. Click the button to confirm your address."
+            button: "Confirm my subscription"
+            ignore: "You did not ask for this? Ignore this email."
+        unsubscribe_link:
+            subject: "Your DZ API unsubscribe link"
+            title: "Unsubscribe"
+            text: "Click the button to stop receiving the newsletter of DZ API."
+        footer: "You receive this email because you subscribed to the news of DZ API."
+        unsubscribe: "Unsubscribe"

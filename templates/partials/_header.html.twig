@@ -1,0 +1,31 @@
+<header class="site-header">
+    <div class="container">
+        <a class="brand" href="{{ path('app_home') }}" aria-label="{{ 'nav.home_label'|trans }}">
+            <img src="{{ asset('images/logo.svg') }}" alt="" width="34" height="34">
+            DZ<span>API</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="{{ 'nav.open_menu'|trans }}">
+            {{ include('icons/menu.svg') }}
+        </button>
+
+        <nav class="nav" id="main-nav" aria-label="{{ 'nav.main_label'|trans }}">
+            <ul class="nav-links">
+                {% set route = app.current_route %}
+                <li><a href="{{ path('app_docs') }}"{% if route starts with 'app_docs' %} aria-current="page"{% endif %}>{{ 'nav.api'|trans }}</a></li>
+                <li><a href="{{ path('app_tools') }}"{% if route starts with 'app_tools' %} aria-current="page"{% endif %}>{{ 'nav.tools'|trans }}</a></li>
+                <li><a href="{{ path('app_contact') }}"{% if route == 'app_contact' %} aria-current="page"{% endif %}>{{ 'nav.contact'|trans }}</a></li>
+            </ul>
+            <div class="nav-actions">
+                {{ include('partials/_language_switcher.html.twig') }}
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a class="btn btn-ghost btn-sm" href="{{ path('admin') }}">{{ include('icons/user.svg') }} {{ 'nav.admin'|trans }}</a>
+                {% elseif app.user %}
+                    <a class="btn btn-ghost btn-sm" href="{{ path('app_account') }}">{{ include('icons/user.svg') }} {{ 'nav.account'|trans }}</a>
+                {% else %}
+                    <a class="btn btn-ghost btn-sm" href="{{ path('app_login') }}">{{ include('icons/user.svg') }} {{ 'nav.login'|trans }}</a>
+                {% endif %}
+            </div>
+        </nav>
+    </div>
+</header>

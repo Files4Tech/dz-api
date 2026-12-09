@@ -1,0 +1,6 @@
+id,commune_name,commune_name_ascii,daira_name,daira_name_ascii,wilaya_code,wilaya_name,wilaya_name_ascii
+1,الجزائر الوسطى,Alger Centre,سيدي امحمد,Sidi M'hamed,16,الجزائر,Alger
+2,باب الوادي,Bab El Oued,باب الوادي,Bab El Oued,16,الجزائر,Alger
+3,وهران,Oran,وهران,Oran,31, وهران,Oran
+4,السانية,Es Senia,السانية,Es Senia,31, وهران,Oran
+5,,Missing Arabic Name,,,31, وهران,Oran
