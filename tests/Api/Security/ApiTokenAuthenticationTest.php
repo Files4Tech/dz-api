@@ -5,6 +5,7 @@ namespace App\Tests\Api\Security;
 use App\Api\ApiServices;
 use App\Entity\Api\ApiService;
 use App\Entity\Api\ApiToken;
+use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
 use Doctrine\ORM\EntityManagerInterface;
@@ -55,6 +56,19 @@ final class ApiTokenAuthenticationTest extends WebTestCase
         ApiTokenFactory::new()->revoked()->create(['service' => $this->services[ApiServices::WILAYAS], 'plainToken' => 'dzapi_revoked']);
 
         $this->callWith('dzapi_revoked');
+
+        $this->assertResponseStatusCodeSame(401);
+    }
+
+    public function testTokenOfAMemberWhoDidNotConfirmTheAddressIsUnauthorized(): void
+    {
+        ApiTokenFactory::createOne([
+            'user' => UserFactory::new()->unverified(),
+            'service' => $this->services[ApiServices::WILAYAS],
+            'plainToken' => 'dzapi_unverified',
+        ]);
+
+        $this->callWith('dzapi_unverified');
 
         $this->assertResponseStatusCodeSame(401);
     }

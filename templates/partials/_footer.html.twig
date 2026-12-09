@@ -34,6 +34,10 @@
         </div>
         <div class="footer-bottom">
             <span>{{ 'footer.rights'|trans({'%year%': 'now'|date('Y')}) }}</span>
+            <nav class="footer-legal" aria-label="{{ 'footer.legal_label'|trans }}">
+                <a href="{{ path('app_legal_notice') }}">{{ 'legal.notice.title'|trans }}</a>
+                <a href="{{ path('app_privacy') }}">{{ 'legal.privacy.title'|trans }}</a>
+            </nav>
             <span>{{ 'footer.made_in'|trans }} <img class="flag" src="{{ asset('images/flags/dz.svg') }}" alt="" width="20" height="14"></span>
         </div>
     </div>

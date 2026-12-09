@@ -11,6 +11,32 @@ parameters:
     # generated on the server by commands, so they are not in public/.
     app.tools_dir: '%kernel.project_dir%/var/tools'
 
+    # The facts shown on the legal pages (/legal-notice and /privacy). The pages show
+    # an empty value as "[to complete]". These facts are public: no secret here.
+    app.legal:
+        # The person or the company that publishes the site.
+        publisher_name: ''
+        # For a company: legal form, share capital, trade register number (RC), NIF.
+        publisher_status: ''
+        publisher_address: ''
+        publisher_phone: ''
+        # The person in charge of the content, often the manager of the company.
+        publication_director: ''
+        contact_email: '%env(CONTACT_EMAIL)%'
+        # The company that hosts the server.
+        host_name: ''
+        host_address: ''
+        host_phone: ''
+        # The number of the declaration of the processing of personal data to the
+        # ANPDP (Algerian law 18-07).
+        anpdp_number: ''
+        # The service of API_IP_URL, with its country, for example "IPinfo (United States)".
+        ip_location_provider: ''
+        # The company that sends the emails (SMTP of MAILER_DSN), with its country.
+        email_provider: ''
+        # The date of the last change of the legal pages, as YYYY-MM-DD.
+        updated_at: '2026-12-09'
+
 services:
     # default configuration for services in *this* file
     _defaults:

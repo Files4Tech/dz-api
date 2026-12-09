@@ -1,0 +1,80 @@
+{% import 'legal/_macros.html.twig' as l %}
+
+<h2>1. Publisher</h2>
+<p>The DZ API site is published by:</p>
+<ul>
+    <li><strong>Publisher:</strong> {{ l.field(legal.publisher_name) }}</li>
+    <li><strong>Legal status:</strong> {{ l.field(legal.publisher_status) }}</li>
+    <li><strong>Address:</strong> {{ l.field(legal.publisher_address) }}</li>
+    <li><strong>Phone:</strong> <span dir="ltr">{{ l.field(legal.publisher_phone) }}</span></li>
+    <li><strong>Email:</strong> {{ l.field(legal.contact_email) }}</li>
+    <li><strong>Publication director:</strong> {{ l.field(legal.publication_director) }}</li>
+</ul>
+
+<h2>2. Hosting</h2>
+<ul>
+    <li><strong>Host:</strong> {{ l.field(legal.host_name) }}</li>
+    <li><strong>Address:</strong> {{ l.field(legal.host_address) }}</li>
+    <li><strong>Phone:</strong> <span dir="ltr">{{ l.field(legal.host_phone) }}</span></li>
+</ul>
+
+<h2>3. Personal data</h2>
+<p>
+    The site processes personal data: accounts, visit statistics, API calls, newsletter and contact messages.
+    The <a href="{{ path('app_privacy') }}">privacy policy</a> explains which data is collected, why, how long it
+    is kept and how to use your rights.
+</p>
+<p>
+    This processing is declared to the Algerian national authority for the protection of personal data (ANPDP),
+    as Law No. 18-07 of 10 June 2018 requires. Declaration number: {{ l.field(legal.anpdp_number) }}.
+</p>
+
+<h2>4. Intellectual property</h2>
+<p>
+    The texts, the documentation, the logo and the design of the site belong to the publisher, unless stated
+    otherwise. Their reproduction requires the agreement of the publisher. The code examples of the documentation
+    can be copied freely into your projects.
+</p>
+
+<h2>5. Sources of the data</h2>
+<ul>
+    <li>
+        <strong>Wilayas and communes:</strong> built from the
+        <a href="https://github.com/othmanus/algeria-cities" rel="noopener">algeria-cities</a> dataset, then
+        checked and completed by the DZ API team.
+    </li>
+    <li>
+        <strong>Holidays:</strong> the holidays with a fixed date come from the official Algerian texts. The dates
+        of the religious holidays are added when the authorities announce them.
+    </li>
+    <li>
+        <strong>Map of the wilayas:</strong> the source and the license of the map are shown on
+        <a href="{{ path('app_tools_wilaya_map') }}">its page</a>.
+    </li>
+</ul>
+
+<h2>6. Liability</h2>
+<p>
+    The data is provided as it is, with no guarantee that it is accurate or complete. It describes the
+    administrative division stated in the documentation of each API, which can differ from the most recent
+    official situation. Check important data with the official sources.
+</p>
+<p>
+    The publisher does its best to keep the site and the API available, but cannot guarantee it. Each token is
+    limited to 1,000 calls per day. The publisher can suspend a token that is used abusively.
+</p>
+<p>
+    The site contains links to other sites. The publisher is not responsible for their content.
+</p>
+
+<h2>7. Applicable law</h2>
+<p>
+    This legal notice is subject to Algerian law. In case of a dispute, and without an amicable agreement, the
+    Algerian courts have jurisdiction.
+</p>
+
+<h2>8. Contact</h2>
+<p>
+    For any question, write to {{ l.field(legal.contact_email) }} or use the
+    <a href="{{ path('app_contact') }}">contact form</a>.
+</p>

@@ -184,7 +184,29 @@ Some files must be handled by hand:
 ## 9. Tasks to schedule in production
 
 ```cron
-# Deletes the page visits, logins and API calls older than 13 months,
-# and the newsletter subscriptions that were not confirmed within 7 days.
+# Deletes the page visits, logins and API calls older than 13 months, the newsletter
+# subscriptions and the accounts that were not confirmed within 7 days, and the contact messages
+# older than 3 years. The privacy policy promises these periods.
 30 3 * * * cd ~/dz-api && php bin/console app:analytics:purge-traces
 ```
+
+## 10. Before the first production release
+
+- In the `.env.local` file of the server: `APP_ENV=prod`, `APP_DEBUG=0`, a new
+  `APP_SECRET`, `DEFAULT_URI=https://<domain>`, a real `MAILER_DSN`, and
+  `API_IP_URL`.
+- Run `composer install --no-dev --optimize-autoloader`, then
+  `php bin/console cache:clear`.
+- Do not leave an old `.env.local.php` file. `composer dump-env` creates it,
+  and when it exists, Symfony ignores all the `.env*` files. If you use
+  `composer dump-env prod`, run it again after each change of `.env.local`.
+- Fill in the `app.legal` parameter of `config/services.yaml`: the publisher, the
+  host, the email provider, the IP location service and the number of the ANPDP
+  declaration. The legal pages show `[to complete]` for each empty value.
+- Never load the fixtures. Create the administrator with
+  `app:account:create-admin`.
+- Only then remove the `Require ip` line of `public/.htaccess`, which limits the
+  site to a few IP addresses.
+
+`public/.htaccess` sends HTTP to HTTPS and sets the security headers. The site
+must have a valid HTTPS certificate first.

@@ -15,4 +15,9 @@
 /phpcs.xml
 /.claude
 /*.lock
+# The lock files of Composer and Flex must be committed.
+!/composer.lock
+!/symfony.lock
 /public/error_log
+/error_log
+/todo

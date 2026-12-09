@@ -30,7 +30,8 @@ final readonly class ApiTokenHandler implements AccessTokenHandlerInterface
     public function getUserBadgeFrom(#[\SensitiveParameter] string $accessToken): UserBadge
     {
         $token = $this->tokens->findOneByPlainToken($accessToken);
-        if (!$token instanceof ApiToken || $token->isRevoked()) {
+        // Only a confirmed member can create a token: the second check covers a token created some other way.
+        if (!$token instanceof ApiToken || $token->isRevoked() || !$token->getUser()->isVerified()) {
             throw new BadCredentialsException('Invalid API token.');
         }
 

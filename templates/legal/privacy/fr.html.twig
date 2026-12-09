@@ -1,0 +1,139 @@
+{% import 'legal/_macros.html.twig' as l %}
+
+<p>
+    Cette page explique quelles données personnelles DZ API collecte, pourquoi, combien de temps elles sont
+    conservées et comment exercer vos droits, conformément à la loi algérienne n° 18-07 du 10 juin 2018
+    relative à la protection des personnes physiques dans le traitement des données à caractère personnel.
+</p>
+
+<h2>1. Responsable du traitement</h2>
+<p>
+    {{ l.field(legal.publisher_name) }}, {{ l.field(legal.publisher_address) }}.<br>
+    Contact pour vos données : {{ l.field(legal.contact_email) }}.
+</p>
+
+<h2>2. Données collectées</h2>
+<div class="docs-table-wrap">
+    <table class="docs-table">
+        <thead>
+            <tr>
+                <th>Quand</th>
+                <th>Données</th>
+                <th>Pourquoi</th>
+                <th>Durée de conservation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Vous ouvrez une page ou téléchargez un fichier</td>
+                <td>Adresse de la page, date, adresse IP, navigateur, système d'exploitation, site de provenance, langue, compte si vous êtes connecté. Pays, ville et fournisseur d'accès, déduits de l'adresse IP.</td>
+                <td>Mesurer la fréquentation et protéger le site contre les abus.</td>
+                <td>13 mois</td>
+            </tr>
+            <tr>
+                <td>Vous créez un compte</td>
+                <td>E-mail, prénom, nom, mot de passe (enregistré sous une forme chiffrée irréversible).</td>
+                <td>Vous donner accès à votre compte et à vos tokens. Un e-mail de confirmation vérifie que l'adresse est la vôtre.</td>
+                <td>Jusqu'à la suppression du compte. Un compte dont l'adresse n'est pas confirmée est supprimé après 7 jours, et un e-mail vous en informe.</td>
+            </tr>
+            <tr>
+                <td>Vous vous connectez</td>
+                <td>Date, adresse IP, navigateur, réussite ou échec, e-mail saisi. Pays, ville et fournisseur d'accès, déduits de l'adresse IP.</td>
+                <td>Protéger les comptes et détecter les tentatives d'intrusion.</td>
+                <td>13 mois</td>
+            </tr>
+            <tr>
+                <td>Vous créez un token d'API</td>
+                <td>Empreinte du token (le token lui-même n'est jamais enregistré), ses premiers caractères, date de dernière utilisation.</td>
+                <td>Authentifier vos appels de l'API.</td>
+                <td>Jusqu'à la suppression du token ou du compte</td>
+            </tr>
+            <tr>
+                <td>Vous appelez l'API</td>
+                <td>Adresse appelée, date, résultat, durée, service, token, compte, adresse IP, logiciel client. Pays, ville et fournisseur d'accès, déduits de l'adresse IP.</td>
+                <td>Appliquer la limite de 1 000 appels par jour, mesurer l'usage et détecter les abus.</td>
+                <td>13 mois</td>
+            </tr>
+            <tr>
+                <td>Vous écrivez avec le formulaire de contact</td>
+                <td>Nom, e-mail, sujet, message, langue, compte si vous êtes connecté.</td>
+                <td>Répondre à votre demande.</td>
+                <td>3 ans</td>
+            </tr>
+            <tr>
+                <td>Vous vous abonnez à la newsletter</td>
+                <td>E-mail, langue, dates d'inscription, de confirmation et de désabonnement, adresse IP au moment de l'inscription.</td>
+                <td>Vous informer des nouveautés et garder la preuve de votre accord.</td>
+                <td>Jusqu'au désabonnement. Une inscription non confirmée est supprimée après 7 jours. Après un désabonnement, l'adresse est gardée avec la date, pour ne plus vous écrire. Vous pouvez demander sa suppression.</td>
+            </tr>
+            <tr>
+                <td>Vous demandez un nouveau mot de passe</td>
+                <td>Demande liée à votre compte, avec un jeton chiffré.</td>
+                <td>Vérifier que la demande vient de vous.</td>
+                <td>1 heure</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p>
+    DZ API ne vend aucune donnée et ne l'utilise pas pour de la publicité. Le site n'utilise aucun outil de
+    mesure d'audience externe : les statistiques sont calculées sur nos serveurs.
+</p>
+
+<h2>3. Base du traitement</h2>
+<ul>
+    <li><strong>Votre consentement :</strong> pour la newsletter, donné par le clic sur le lien de confirmation, et pour les messages que vous nous envoyez.</li>
+    <li><strong>Le service que vous demandez :</strong> pour votre compte, vos tokens et vos appels de l'API.</li>
+    <li><strong>La sécurité du site :</strong> pour les statistiques de visite, l'historique des connexions et des appels de l'API.</li>
+</ul>
+
+<h2>4. Qui reçoit les données</h2>
+<ul>
+    <li>L'équipe de DZ API. Seuls les administrateurs accèdent à l'espace d'administration.</li>
+    <li>L'hébergeur du site : {{ l.field(legal.host_name) }}.</li>
+    <li>Le prestataire qui envoie les e-mails : {{ l.field(legal.email_provider) }}.</li>
+    <li>Le service qui déduit le pays, la ville et le fournisseur d'accès d'une adresse IP : {{ l.field(legal.ip_location_provider) }}. Ce service ne reçoit que l'adresse IP.</li>
+</ul>
+<p>
+    Quand un de ces prestataires se trouve hors d'Algérie, le transfert des données se fait dans les conditions
+    prévues par la loi n° 18-07.
+</p>
+
+<h2>5. Cookies</h2>
+<p>Le site n'utilise que des cookies nécessaires à son fonctionnement :</p>
+<ul>
+    <li><strong>Cookie de session :</strong> déposé quand vous vous connectez ou envoyez un formulaire. Il est supprimé à la fermeture du navigateur.</li>
+    <li><strong>Cookie « Se souvenir de moi » :</strong> déposé seulement si vous cochez cette case à la connexion. Il dure 1 an et est supprimé à la déconnexion.</li>
+</ul>
+<p>Le site ne dépose aucun cookie de publicité ni de mesure d'audience.</p>
+
+<h2>6. Sécurité</h2>
+<p>
+    Les échanges avec le site sont chiffrés (HTTPS). Les mots de passe et les tokens d'API sont enregistrés sous
+    une forme chiffrée irréversible : personne, même l'équipe de DZ API, ne peut les lire.
+</p>
+
+<h2>7. Vos droits</h2>
+<p>
+    Vous pouvez demander l'accès à vos données, leur correction ou leur suppression, et vous opposer à leur
+    traitement. Écrivez à {{ l.field(legal.contact_email) }} depuis l'adresse de votre compte, ou utilisez le
+    <a href="{{ path('app_contact') }}">formulaire de contact</a>.
+</p>
+<p>
+    Chaque newsletter contient un lien pour vous désabonner en un clic.
+</p>
+<p>
+    Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir l'Autorité nationale de protection
+    des données à caractère personnel (ANPDP).
+</p>
+
+<h2>8. Déclaration</h2>
+<p>
+    Ces traitements sont déclarés à l'ANPDP. Numéro de déclaration : {{ l.field(legal.anpdp_number) }}.
+</p>
+
+<h2>9. Modifications</h2>
+<p>
+    Cette page peut changer, par exemple quand le site propose un nouveau service. La date de la dernière
+    modification est indiquée en haut de la page.
+</p>

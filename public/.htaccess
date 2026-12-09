@@ -29,6 +29,14 @@ DirectoryIndex index.php
 
     RewriteEngine On
 
+    # Sends every HTTP request to HTTPS, except on the local computer. The second
+    # condition avoids a redirect loop when a proxy (such as Cloudflare) handles
+    # HTTPS and calls Apache with HTTP.
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
     # Determine the RewriteBase automatically and set it as environment variable.
     # If you are using Apache aliases to do mass virtual hosting or installed the
     # project in a subdirectory, the base path will be prepended to allow proper
@@ -71,4 +79,18 @@ DirectoryIndex index.php
         RedirectMatch 307 ^/$ /index.php/
         # RedirectTemporary cannot be used instead
     </IfModule>
+</IfModule>
+
+# Security headers, for the pages and for the static files.
+<IfModule mod_headers.c>
+    # The browser must not guess the type of a file (a text file run as a script).
+    Header always set X-Content-Type-Options "nosniff"
+    # Other sites cannot show the pages in a frame (clickjacking).
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Other sites receive the domain of the page, not its full URL, which can hold a token.
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+    # Browsers use HTTPS only for this site during one year. Sent on HTTPS only:
+    # browsers ignore it on HTTP.
+    Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
 </IfModule>

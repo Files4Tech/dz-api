@@ -88,6 +88,21 @@ final class AccountControllerTest extends WebTestCase
         $this->assertTrue($this->tokenRepository()->findOneByPlainToken('dzapi_revoked')?->isRevoked());
     }
 
+    public function testMemberWhoDidNotConfirmTheAddressCannotCreateAToken(): void
+    {
+        $user = UserFactory::new()->unverified()->create();
+        $this->client->loginUser($user);
+
+        $this->client->request('GET', '/fr/account');
+        $this->assertSelectorExists('.token-item.is-locked button[disabled]');
+
+        // The disabled button does not protect the action: the controller checks too.
+        $this->submitTokenForm('/fr/account/tokens/holidays');
+
+        $this->assertSelectorExists('.alert-error');
+        $this->assertSame(0, $this->tokenRepository()->count(['user' => $user]));
+    }
+
     public function testFormWithoutCsrfTokenIsRefused(): void
     {
         $this->client->request('POST', '/fr/account/tokens/holidays', ['_token' => 'invalid']);

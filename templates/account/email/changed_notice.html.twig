@@ -1,0 +1,11 @@
+{# Reuses the layout of the newsletter emails, which takes the "locale" and "subject" variables. #}
+{% extends 'newsletter/email/_layout.html.twig' %}
+
+{% block content %}
+    <p style="margin:0 0 16px;">{{ 'reset_password.email.greeting'|trans({'%name%': user.firstName}) }}</p>
+    <p style="margin:0 0 16px;">{{ 'account.email.changed_email.text'|trans({'%email%': user.email}) }}</p>
+    <p style="margin:0 0 24px;">{{ 'account.email.changed_email.not_you'|trans }}</p>
+    <p style="margin:0;">
+        <a href="{{ contact_url }}" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#12a05f;color:#ffffff;font-weight:700;text-decoration:none;">{{ 'account.email.changed_email.button'|trans }}</a>
+    </p>
+{% endblock %}

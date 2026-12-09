@@ -55,6 +55,10 @@
             {{ include('partials/_header.html.twig') }}
         {% endblock %}
 
+        {% if app.user and not app.user.verified %}
+            {{ include('partials/_verify_banner.html.twig') }}
+        {% endif %}
+
         <main id="contenu">
             {% block body %}{% endblock %}
         </main>

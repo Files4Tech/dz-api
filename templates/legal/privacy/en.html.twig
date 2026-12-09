@@ -1,0 +1,138 @@
+{% import 'legal/_macros.html.twig' as l %}
+
+<p>
+    This page explains which personal data DZ API collects, why, how long it is kept and how to use your rights,
+    as Algerian Law No. 18-07 of 10 June 2018 on the protection of natural persons in the processing of personal
+    data requires.
+</p>
+
+<h2>1. Data controller</h2>
+<p>
+    {{ l.field(legal.publisher_name) }}, {{ l.field(legal.publisher_address) }}.<br>
+    Contact for your data: {{ l.field(legal.contact_email) }}.
+</p>
+
+<h2>2. Data collected</h2>
+<div class="docs-table-wrap">
+    <table class="docs-table">
+        <thead>
+            <tr>
+                <th>When</th>
+                <th>Data</th>
+                <th>Why</th>
+                <th>Retention period</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>You open a page or download a file</td>
+                <td>Address of the page, date, IP address, browser, operating system, referring site, language, account if you are logged in. Country, city and Internet provider, found from the IP address.</td>
+                <td>Measure the traffic and protect the site against abuse.</td>
+                <td>13 months</td>
+            </tr>
+            <tr>
+                <td>You create an account</td>
+                <td>Email, first name, last name, password (saved in an irreversible encrypted form).</td>
+                <td>Give you access to your account and your tokens. A confirmation email checks that the address is yours.</td>
+                <td>Until the account is deleted. An account whose address is not confirmed is deleted after 7 days, and an email tells you.</td>
+            </tr>
+            <tr>
+                <td>You log in</td>
+                <td>Date, IP address, browser, success or failure, email typed. Country, city and Internet provider, found from the IP address.</td>
+                <td>Protect the accounts and detect intrusion attempts.</td>
+                <td>13 months</td>
+            </tr>
+            <tr>
+                <td>You create an API token</td>
+                <td>Fingerprint of the token (the token itself is never saved), its first characters, date of last use.</td>
+                <td>Authenticate your API calls.</td>
+                <td>Until the token or the account is deleted</td>
+            </tr>
+            <tr>
+                <td>You call the API</td>
+                <td>Address called, date, result, duration, service, token, account, IP address, client software. Country, city and Internet provider, found from the IP address.</td>
+                <td>Apply the limit of 1,000 calls per day, measure the use and detect abuse.</td>
+                <td>13 months</td>
+            </tr>
+            <tr>
+                <td>You write with the contact form</td>
+                <td>Name, email, subject, message, language, account if you are logged in.</td>
+                <td>Answer your request.</td>
+                <td>3 years</td>
+            </tr>
+            <tr>
+                <td>You subscribe to the newsletter</td>
+                <td>Email, language, dates of subscription, confirmation and unsubscription, IP address at the subscription.</td>
+                <td>Tell you about the new features and keep the proof of your agreement.</td>
+                <td>Until you unsubscribe. A subscription that is not confirmed is deleted after 7 days. After you unsubscribe, the address is kept with the date, so that we do not write to you again. You can ask for its deletion.</td>
+            </tr>
+            <tr>
+                <td>You ask for a new password</td>
+                <td>Request linked to your account, with an encrypted token.</td>
+                <td>Check that the request comes from you.</td>
+                <td>1 hour</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p>
+    DZ API sells no data and does not use it for advertising. The site uses no external audience measurement
+    tool: the statistics are calculated on our servers.
+</p>
+
+<h2>3. Basis of the processing</h2>
+<ul>
+    <li><strong>Your consent:</strong> for the newsletter, given by the click on the confirmation link, and for the messages you send us.</li>
+    <li><strong>The service you ask for:</strong> for your account, your tokens and your API calls.</li>
+    <li><strong>The security of the site:</strong> for the visit statistics, the history of the logins and of the API calls.</li>
+</ul>
+
+<h2>4. Who receives the data</h2>
+<ul>
+    <li>The DZ API team. Only the administrators can open the back office.</li>
+    <li>The host of the site: {{ l.field(legal.host_name) }}.</li>
+    <li>The provider that sends the emails: {{ l.field(legal.email_provider) }}.</li>
+    <li>The service that finds the country, the city and the Internet provider of an IP address: {{ l.field(legal.ip_location_provider) }}. This service receives the IP address only.</li>
+</ul>
+<p>
+    When one of these providers is outside Algeria, the data is transferred under the conditions of Law No. 18-07.
+</p>
+
+<h2>5. Cookies</h2>
+<p>The site uses only the cookies it needs to work:</p>
+<ul>
+    <li><strong>Session cookie:</strong> set when you log in or send a form. It is deleted when you close the browser.</li>
+    <li><strong>"Remember me" cookie:</strong> set only if you tick this box when you log in. It lasts 1 year and is deleted when you log out.</li>
+</ul>
+<p>The site sets no advertising or audience measurement cookie.</p>
+
+<h2>6. Security</h2>
+<p>
+    The exchanges with the site are encrypted (HTTPS). The passwords and the API tokens are saved in an
+    irreversible encrypted form: nobody, not even the DZ API team, can read them.
+</p>
+
+<h2>7. Your rights</h2>
+<p>
+    You can ask for access to your data, its correction or its deletion, and object to its processing. Write to
+    {{ l.field(legal.contact_email) }} from the address of your account, or use the
+    <a href="{{ path('app_contact') }}">contact form</a>.
+</p>
+<p>
+    Each newsletter contains a link to unsubscribe in one click.
+</p>
+<p>
+    If you think that your rights are not respected, you can refer the matter to the Algerian national authority
+    for the protection of personal data (ANPDP).
+</p>
+
+<h2>8. Declaration</h2>
+<p>
+    This processing is declared to the ANPDP. Declaration number: {{ l.field(legal.anpdp_number) }}.
+</p>
+
+<h2>9. Changes</h2>
+<p>
+    This page can change, for example when the site offers a new service. The date of the last change is shown
+    at the top of the page.
+</p>

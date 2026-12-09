@@ -55,6 +55,22 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     }
 
     /**
+     * The accounts whose email address was never confirmed, created before the date.
+     * An account that was confirmed once is never in this list.
+     *
+     * @return list<User>
+     */
+    public function findUnverifiedCreatedBefore(\DateTimeImmutable $before): array
+    {
+        return $this->createQueryBuilder('u')
+            ->where('u.verifiedAt IS NULL')
+            ->andWhere('u.createdAt < :before')
+            ->setParameter('before', $before)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
      * @return list<User>
      */
     public function findLatest(int $limit): array

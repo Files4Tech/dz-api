@@ -111,28 +111,22 @@
                 <p>{{ 'home.data.lead'|trans }}</p>
             </div>
 
+            {# A member who did not confirm the email address cannot use the APIs yet. #}
+            {% set api_locked = app.user and not app.user.verified %}
             <div class="cards">
-                <article class="card">
-                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
-                    <div class="card-icon">{{ include('icons/calendar.svg') }}</div>
-                    <h3>{{ 'home.data.holidays.title'|trans }}</h3>
-                    <p>{{ 'home.data.holidays.text'|trans }}</p>
-                    <a class="card-link" href="{{ path('app_docs_service', {slug: 'holidays'}) }}">{{ 'home.data.read_docs'|trans }} {{ include('icons/arrow-right.svg') }}</a>
-                </article>
-                <article class="card">
-                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
-                    <div class="card-icon">{{ include('icons/map.svg') }}</div>
-                    <h3>{{ 'home.data.wilayas.title'|trans }}</h3>
-                    <p>{{ 'home.data.wilayas.text'|trans }}</p>
-                    <a class="card-link" href="{{ path('app_docs_service', {slug: 'wilayas'}) }}">{{ 'home.data.read_docs'|trans }} {{ include('icons/arrow-right.svg') }}</a>
-                </article>
-                <article class="card">
-                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
-                    <div class="card-icon">{{ include('icons/map.svg') }}</div>
-                    <h3>{{ 'home.data.communes.title'|trans }}</h3>
-                    <p>{{ 'home.data.communes.text'|trans }}</p>
-                    <a class="card-link" href="{{ path('app_docs_service', {slug: 'wilayas'}) }}">{{ 'home.data.read_docs'|trans }} {{ include('icons/arrow-right.svg') }}</a>
-                </article>
+                {% for service in services %}
+                    <article class="card card-api{{ api_locked ? ' is-locked' }}">
+                        {% if api_locked %}
+                            <span class="card-tag card-tag-locked">{{ 'home.data.locked'|trans }}</span>
+                        {% else %}
+                            <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                        {% endif %}
+                        <div class="card-icon">{{ include('icons/' ~ service.icon ~ '.svg') }}</div>
+                        <h3>{{ ('docs.services.' ~ service.slug ~ '.title')|trans }}</h3>
+                        <p>{{ ('docs.services.' ~ service.slug ~ '.summary')|trans }}</p>
+                        <a class="card-link" href="{{ path('app_docs_service', {slug: service.slug}) }}">{{ 'home.data.read_docs'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                    </article>
+                {% endfor %}
                 <article class="card">
                     <span class="card-tag">{{ 'nav.tools'|trans }}</span>
                     <div class="card-icon">{{ include('icons/map.svg') }}</div>
@@ -154,7 +148,7 @@
             <ol class="steps">
                 <li>
                     <h3>{{ 'home.start.step1.title'|trans }}</h3>
-                    <p>{{ 'home.start.step1.text'|trans({'%url%': path('app_account')})|raw }}</p>
+                    <p>{{ 'home.start.step1.text'|trans({'%url%': path('app_account'), '%register%': path('app_register')})|raw }}</p>
                 </li>
                 <li>
                     <h3>{{ 'home.start.step2.title'|trans }}</h3>

@@ -29,6 +29,14 @@ final class UserFactory extends PersistentObjectFactory
         return $this->with(['roles' => ['ROLE_ADMIN']]);
     }
 
+    /**
+     * A member who did not click the link of the confirmation email yet.
+     */
+    public function unverified(): self
+    {
+        return $this->with(['verifiedAt' => null]);
+    }
+
     protected function defaults(): array
     {
         return [
@@ -37,6 +45,7 @@ final class UserFactory extends PersistentObjectFactory
             'lastName' => self::faker()->lastName(),
             'gender' => self::faker()->randomElement(Gender::cases()),
             'password' => self::DEFAULT_PASSWORD,
+            'verifiedAt' => \DateTimeImmutable::createFromMutable(self::faker()->dateTimeBetween('-1 year')),
         ];
     }
 

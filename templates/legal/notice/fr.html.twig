@@ -1,0 +1,81 @@
+{% import 'legal/_macros.html.twig' as l %}
+
+<h2>1. Éditeur du site</h2>
+<p>Le site DZ API est édité par :</p>
+<ul>
+    <li><strong>Éditeur :</strong> {{ l.field(legal.publisher_name) }}</li>
+    <li><strong>Statut :</strong> {{ l.field(legal.publisher_status) }}</li>
+    <li><strong>Adresse :</strong> {{ l.field(legal.publisher_address) }}</li>
+    <li><strong>Téléphone :</strong> <span dir="ltr">{{ l.field(legal.publisher_phone) }}</span></li>
+    <li><strong>E-mail :</strong> {{ l.field(legal.contact_email) }}</li>
+    <li><strong>Directeur de la publication :</strong> {{ l.field(legal.publication_director) }}</li>
+</ul>
+
+<h2>2. Hébergement</h2>
+<ul>
+    <li><strong>Hébergeur :</strong> {{ l.field(legal.host_name) }}</li>
+    <li><strong>Adresse :</strong> {{ l.field(legal.host_address) }}</li>
+    <li><strong>Téléphone :</strong> <span dir="ltr">{{ l.field(legal.host_phone) }}</span></li>
+</ul>
+
+<h2>3. Données personnelles</h2>
+<p>
+    Le site traite des données personnelles : comptes, statistiques de visite, appels de l'API,
+    newsletter et messages de contact. La <a href="{{ path('app_privacy') }}">politique de confidentialité</a>
+    explique quelles données sont collectées, pourquoi, combien de temps elles sont conservées et comment
+    exercer vos droits.
+</p>
+<p>
+    Ces traitements sont déclarés à l'Autorité nationale de protection des données à caractère personnel
+    (ANPDP), conformément à la loi n° 18-07 du 10 juin 2018. Numéro de déclaration : {{ l.field(legal.anpdp_number) }}.
+</p>
+
+<h2>4. Propriété intellectuelle</h2>
+<p>
+    Les textes, la documentation, le logo et la présentation du site appartiennent à l'éditeur, sauf mention
+    contraire. Leur reproduction demande l'accord de l'éditeur. Les exemples de code de la documentation
+    peuvent être copiés librement dans vos projets.
+</p>
+
+<h2>5. Sources des données</h2>
+<ul>
+    <li>
+        <strong>Wilayas et communes :</strong> établies à partir du jeu de données
+        <a href="https://github.com/othmanus/algeria-cities" rel="noopener">algeria-cities</a>,
+        puis vérifiées et complétées par l'équipe de DZ API.
+    </li>
+    <li>
+        <strong>Jours fériés :</strong> les fêtes à date fixe viennent des textes officiels algériens. Les dates
+        des fêtes religieuses sont ajoutées quand les autorités les annoncent.
+    </li>
+    <li>
+        <strong>Carte des wilayas :</strong> la source et la licence de la carte sont indiquées sur
+        <a href="{{ path('app_tools_wilaya_map') }}">sa page</a>.
+    </li>
+</ul>
+
+<h2>6. Responsabilité</h2>
+<p>
+    Les données sont fournies telles quelles, sans garantie d'exactitude ni d'exhaustivité. Elles décrivent le
+    découpage administratif indiqué dans la documentation de chaque API, qui peut différer de la situation
+    officielle la plus récente. Vérifiez les données importantes auprès des sources officielles.
+</p>
+<p>
+    L'éditeur fait son possible pour que le site et l'API restent disponibles, sans pouvoir le garantir. Chaque
+    token est limité à 1 000 appels par jour. L'éditeur peut suspendre un token utilisé de façon abusive.
+</p>
+<p>
+    Le site contient des liens vers d'autres sites. L'éditeur n'est pas responsable de leur contenu.
+</p>
+
+<h2>7. Droit applicable</h2>
+<p>
+    Ces mentions sont soumises au droit algérien. En cas de litige, et à défaut d'accord amiable, les
+    juridictions algériennes sont compétentes.
+</p>
+
+<h2>8. Contact</h2>
+<p>
+    Pour toute question, écrivez à {{ l.field(legal.contact_email) }} ou utilisez le
+    <a href="{{ path('app_contact') }}">formulaire de contact</a>.
+</p>

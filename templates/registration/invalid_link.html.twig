@@ -1,0 +1,13 @@
+{% extends 'auth/layout.html.twig' %}
+
+{% block title %}{{ 'registration.invalid_link.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_robots %}noindex{% endblock %}
+
+{% block auth_content %}
+    <h1>{{ 'registration.invalid_link.title'|trans }}</h1>
+    <p class="auth-lead">{{ (text ?? 'registration.invalid_link.text')|trans }}</p>
+    {% if not app.user %}
+        <a class="btn btn-primary btn-block" href="{{ path('app_login') }}">{{ 'login.submit'|trans }}</a>
+    {% endif %}
+{% endblock %}

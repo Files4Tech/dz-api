@@ -37,6 +37,9 @@
                 </div>
 
                 <p class="token-intro">{{ 'account.tokens.intro'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
+                {% if not user.verified %}
+                    <p class="alert alert-warning" role="note">{{ 'account.tokens.not_verified'|trans }}</p>
+                {% endif %}
 
                 {% if services is empty %}
                     <div class="empty-state">
@@ -46,7 +49,7 @@
                     <ul class="token-list">
                         {% for service in services %}
                             {% set token = tokens[service.slug] ?? null %}
-                            <li class="token-item">
+                            <li class="token-item{{ user.verified ? '' : ' is-locked' }}">
                                 <div class="token-info">
                                     <p class="token-service">
                                         {{ include('icons/' ~ service.icon ~ '.svg') }}
@@ -76,7 +79,7 @@
                                         <form method="post" action="{{ path('app_account_token_generate', {slug: service.slug}) }}"
                                               {% if token %}onsubmit="return confirm(this.dataset.confirm)" data-confirm="{{ 'account.tokens.regenerate_confirm'|trans }}"{% endif %}>
                                             <input type="hidden" name="_token" value="{{ csrf_token('api_token') }}">
-                                            <button type="submit" class="btn btn-sm {{ token ? 'btn-outline' : 'btn-primary' }}">
+                                            <button type="submit" class="btn btn-sm {{ token ? 'btn-outline' : 'btn-primary' }}"{{ user.verified ? '' : ' disabled' }}>
                                                 {{ (token ? 'account.tokens.regenerate' : 'account.tokens.generate')|trans }}
                                             </button>
                                         </form>
@@ -110,8 +113,23 @@
                     </div>
                     <div>
                         <dt>{{ 'account.settings.email'|trans }}</dt>
-                        <dd dir="ltr">{{ user.email }}</dd>
+                        <dd>
+                            <span dir="ltr">{{ user.email }}</span>
+                            <a class="details-action" href="{{ path('app_account_email') }}">{{ 'account.email.change'|trans }}</a>
+                        </dd>
                     </div>
+                    {% if user.pendingEmail %}
+                        <div class="details-pending">
+                            <dt>{{ 'account.email.pending'|trans }}</dt>
+                            <dd>
+                                <span dir="ltr">{{ user.pendingEmail }}</span>
+                                <form method="post" action="{{ path('app_account_email_cancel') }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('cancel_email_change') }}">
+                                    <button type="submit" class="details-action">{{ 'account.email.cancel'|trans }}</button>
+                                </form>
+                            </dd>
+                        </div>
+                    {% endif %}
                     <div>
                         <dt>{{ 'account.settings.member_since'|trans }}</dt>
                         <dd>{{ user.createdAt|date('d/m/Y') }}</dd>

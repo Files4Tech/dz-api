@@ -5,12 +5,17 @@ namespace App\Command\Analytics;
 use App\Entity\Account\UserLogin;
 use App\Entity\Analytics\ApiCall;
 use App\Entity\Analytics\PageVisit;
+use App\Entity\Contact\ContactMessage;
+use App\Repository\Account\UserRepository;
 use App\Repository\Newsletter\NewsletterSubscriberRepository;
+use App\Security\RegistrationMailer;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 /**
  * The traces hold IP addresses, which are personal data: they are not kept forever.
@@ -20,7 +25,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
  */
 #[AsCommand(
     name: 'app:analytics:purge-traces',
-    description: 'Deletes the page visits, the logins and the API calls that are older than a number of days, and the newsletter subscriptions that were never confirmed.',
+    description: 'Deletes the page visits, the logins and the API calls that are older than a number of days, the newsletter subscriptions and the accounts that were never confirmed, and the contact messages older than 3 years.',
 )]
 final class PurgeTracesCommand
 {
@@ -37,6 +42,9 @@ final class PurgeTracesCommand
         private readonly EntityManagerInterface $entityManager,
         private readonly ClockInterface $clock,
         private readonly NewsletterSubscriberRepository $subscriberRepository,
+        private readonly UserRepository $userRepository,
+        private readonly RegistrationMailer $registrationMailer,
+        private readonly LoggerInterface $logger,
     ) {
     }
 
@@ -65,9 +73,40 @@ final class PurgeTracesCommand
         // Without a click on the confirmation link within a week, the address gave no consent.
         $rows[] = ['NewsletterSubscriber (unconfirmed)', $this->subscriberRepository->deleteUnconfirmedBefore($this->clock->now()->modify('-7 days'))];
 
+        // The privacy policy (templates/legal/privacy/) promises these periods: change both together.
+        $rows[] = ['User (unconfirmed)', $this->deleteUnverifiedAccounts()];
+
+        $rows[] = ['ContactMessage (3 years)', $this->entityManager->createQueryBuilder()
+            ->delete(ContactMessage::class, 'message')
+            ->where('message.createdAt < :before')
+            ->setParameter('before', $this->clock->now()->modify('-3 years'))
+            ->getQuery()
+            ->execute()];
+
         $io->table(['Trace', 'Deleted'], $rows);
         $io->success(\sprintf('The traces before %s are deleted.', $before->format('Y-m-d H:i')));
 
         return 0;
+    }
+
+    /**
+     * Deletes the accounts whose address was not confirmed within 7 days, and tells each
+     * member by email. The logins of the account are deleted by the foreign keys (ON DELETE CASCADE).
+     */
+    private function deleteUnverifiedAccounts(): int
+    {
+        $users = $this->userRepository->findUnverifiedCreatedBefore($this->clock->now()->modify('-7 days'));
+        foreach ($users as $user) {
+            try {
+                $this->registrationMailer->sendDeletionNotice($user);
+            } catch (TransportExceptionInterface $exception) {
+                // An address that does not work must not keep the account.
+                $this->logger->warning('The deletion notice of an unconfirmed account could not be sent: {message}', ['message' => $exception->getMessage()]);
+            }
+            $this->entityManager->remove($user);
+        }
+        $this->entityManager->flush();
+
+        return \count($users);
     }
 }

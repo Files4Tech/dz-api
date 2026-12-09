@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'account.email.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_robots %}noindex{% endblock %}
+
+{% block body_class %}page-account{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <h1>{{ 'account.email.title'|trans }}</h1>
+            <p>{{ 'account.email.lead'|trans({'%email%': app.user.email}) }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container account-email">
+            <div class="panel panel-body">
+                {{ form_start(emailForm, {attr: {class: 'form', novalidate: 'novalidate'}}) }}
+                    {{ form_errors(emailForm) }}
+                    {{ form_row(emailForm.newEmail) }}
+                    {{ form_row(emailForm.currentPassword) }}
+                    <p class="field-help">{{ 'account.email.help'|trans }}</p>
+                    <div class="form-actions">
+                        <button type="submit" id="email-submit" class="btn btn-primary">{{ 'account.email.submit'|trans }}</button>
+                        <a class="btn btn-outline" href="{{ path('app_account') }}">{{ 'account.email.back'|trans }}</a>
+                    </div>
+                {{ form_end(emailForm) }}
+            </div>
+        </div>
+    </section>
+{% endblock %}

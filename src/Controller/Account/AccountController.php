@@ -44,6 +44,13 @@ final class AccountController extends AbstractController
     {
         $this->checkCsrfToken($request);
         $service = $this->serviceRepository->findActiveBySlug($slug) ?? throw $this->createNotFoundException();
+
+        if (!$user->isVerified()) {
+            $this->addFlash('error', 'account.tokens.not_verified');
+
+            return $this->redirectToRoute('app_account');
+        }
+
         $token = $this->tokenRepository->findOneBy(['user' => $user, 'service' => $service]);
 
         if ($token?->isRevoked()) {

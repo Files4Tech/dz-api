@@ -25,3 +25,13 @@ newsletter:
     email:
         not_blank: "أدخل بريدك الإلكتروني."
         invalid: "هذا البريد الإلكتروني غير صالح."
+
+registration:
+    email_taken: "يوجد حساب بهذا العنوان. سجّل الدخول، أو اطلب كلمة مرور جديدة."
+    form:
+        agree_privacy_required: "اقرأ سياسة الخصوصية وحدد الخانة."
+
+account:
+    email:
+        same: "هذا هو عنوان حسابك بالفعل."
+        wrong_password: "كلمة المرور غير صحيحة."

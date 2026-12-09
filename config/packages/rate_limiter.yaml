@@ -13,6 +13,12 @@ rate_limiter:
             limit: 5
             interval: '1 hour'
 
+        # Registration form and new confirmation emails, per IP address
+        registration_form:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
+
         # API calls, per token (see App\EventListener\ApiQuotaListener)
         api_token:
             policy: fixed_window
@@ -27,6 +33,8 @@ when@test:
             contact_form:
                 policy: no_limit
             newsletter_form:
+                policy: no_limit
+            registration_form:
                 policy: no_limit
             # The ids of the tokens start at 1 again in every test: the state
             # of the quota must not outlive the kernel of a test.

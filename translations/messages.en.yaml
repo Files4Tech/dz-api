@@ -18,6 +18,7 @@ nav:
     contact: Contact
     api: "API"
     tools: "Tools"
+    register: "Create an account"
 
 footer:
     about: "Technical services for developers and companies in Algeria: documentation and public data APIs."
@@ -29,6 +30,7 @@ footer:
     rights: "© %year% DZ API. All rights reserved."
     made_in: Made in Algeria
     newsletter: "Newsletter"
+    legal_label: "Legal information"
 
 home:
     title: "DZ API: documentation and public APIs about Algeria"
@@ -78,25 +80,17 @@ home:
         soon: Coming soon
         available: Available
         read_docs: Read the documentation
-        wilayas:
-            title: Wilayas
-            text: The 58 wilayas, with their code, their names in Arabic, French and English, and their capital.
-        communes:
-            title: Communes
-            text: The 1,541 communes, linked to their wilaya.
-        holidays:
-            title: Public holidays
-            text: The dates of public holidays, year by year.
         map:
             title: "Map of the wilayas"
             text: "The boundaries of the 58 wilayas in a GeoJSON file, free to download."
         open_tool: "See the tool"
+        locked: "Confirm your email"
     start:
         kicker: Get started
         title: Your first request in three steps
         step1:
-            title: "Log in"
-            text: "Log in to <a href=\"%url%\">your account</a>. No account yet? Ask for one with the contact form."
+            title: "Create an account"
+            text: "<a href=\"%register%\">Create a free account</a>, or log in to <a href=\"%url%\">your account</a>."
         step2:
             title: "Create a token"
             text: "In \"My account\", create a token for the API that you want to use. Copy it: it is shown once."
@@ -123,6 +117,7 @@ login:
     forgot: Forgot your password?
     remember_me: Remember me
     submit: Log in
+    no_account: "No account yet?"
 
 reset_password:
     back_to_login: Back to login
@@ -177,11 +172,38 @@ account:
         new_title: "Your new token for the \"%service%\" API"
         new_help: "Copy it now: it will not be shown again. If you lose it, regenerate it."
         quota: "Each token allows 1,000 calls per day."
+        not_verified: "Confirm your email address to create tokens. The link is in the email we sent you."
     settings:
         title: Account settings
         name: Name
         email: Email address
         member_since: Member since
+    email:
+        title: "Change the email address"
+        lead: "Current address: %email%. It stays valid until the new one is confirmed."
+        new: "New email address"
+        password: "Current password"
+        help: "We send a confirmation link to the new address. The change happens when you click this link."
+        submit: "Send the confirmation link"
+        back: "Back to my account"
+        change: "Change"
+        pending: "Waiting for confirmation"
+        cancel: "Cancel the change"
+        sent: "A confirmation link was sent to the new address. It is valid for 24 hours."
+        cancelled: "The change of address is cancelled."
+        changed: "Your email address was changed."
+        invalid_link: "This link does not work anymore. It is valid for 24 hours, and only the last link sent counts. Ask for a new change from your account."
+        taken_meanwhile: "Another account now uses this address. The change is cancelled."
+        confirm_email:
+            subject: "Confirm your new email address"
+            text: "You asked to use the address %email% for your DZ API account. Click the button to confirm the change."
+            button: "Confirm this address"
+            ignore: "If you did not ask for this, ignore this email: your account keeps its current address."
+        changed_email:
+            subject: "The address of your DZ API account changed"
+            text: "Your DZ API account now uses the address %email%. This address does not receive our emails anymore."
+            not_you: "If you did not make this change, write to us at once."
+            button: "Contact us"
 
 contact:
     title: Contact us
@@ -256,7 +278,7 @@ docs:
         quota_value: "1,000 calls per day per token"
         start:
             title: "Getting started"
-            account: "Log in to <a href=\"%url%\">your account</a>. No account yet? Write to us with the <a href=\"%contact%\">contact form</a>."
+            account: "<a href=\"%register%\">Create a free account</a>, or log in to <a href=\"%url%\">your account</a>."
             token: "Create a token for the API that you want to use. It is shown once: copy it."
             call: "Send the token in the Authorization header of every call. The details are on the <a href=\"%url%\">Authentication</a> page."
     services:
@@ -452,6 +474,8 @@ admin:
         male: Male
         female: Female
         created_at: Registered on
+        verified_at: "Email confirmed on"
+        pending_email: "New address waiting"
     holiday:
         singular: Public holiday
         plural: Public holidays
@@ -600,7 +624,7 @@ admin:
 newsletter:
     title: "Stay informed"
     text: "New APIs, new datasets and new tools: get a short email for each new feature."
-    note: "You will receive a confirmation email. Unsubscribe in one click."
+    note: "You will receive a confirmation email."
     form:
         email: "Email address"
         placeholder: "you@example.com"
@@ -640,3 +664,58 @@ newsletter:
             text: "Click the button to stop receiving the newsletter of DZ API."
         footer: "You receive this email because you subscribed to the news of DZ API."
         unsubscribe: "Unsubscribe"
+legal:
+    todo: "[to complete]"
+    updated_at: "Last update: %date%"
+    notice:
+        title: "Legal notice"
+        lead: "The publisher, the host and the terms of use of the DZ API site."
+    privacy:
+        title: "Privacy policy"
+        lead: "The personal data that DZ API collects, how long it is kept and your rights."
+error:
+    home: "Back to the home page"
+    not_found:
+        title: "Page not found"
+        text: "This page does not exist or was moved. Check the address, or start again from the home page."
+    forbidden:
+        title: "Access denied"
+        text: "You are not allowed to open this page. Log in with an account that has this right."
+    server:
+        title: "An error occurred"
+        text: "The site had a problem. The team is informed. Try again in a few minutes."
+
+registration:
+    title: "Create an account"
+    lead: "A free account gives you a token for each API, with 1,000 calls per day."
+    submit: "Create my account"
+    have_account: "Already have an account?"
+    too_many_requests: "Too many requests from your connection. Try again in one hour."
+    verified: "Your address is confirmed. You can use the APIs."
+    form:
+        first_name: "First name"
+        last_name: "Last name"
+        email: "Email address"
+        password: "Password"
+        password_repeat: "Confirm the password"
+        agree_privacy: "I have read the <a href=\"%url%\" target=\"_blank\">privacy policy</a>."
+    invalid_link:
+        title: "Invalid or expired link"
+        text: "This confirmation link does not work anymore. It is valid for 24 hours. Log in, then click \"Send the link again\" in the banner at the top of the page."
+    email:
+        subject: "Confirm your email address"
+        text: "Thank you for registering on DZ API. Click the button to confirm your email address and activate your account."
+        button: "Confirm my address"
+        expires: "The link is valid for 24 hours."
+        ignore: "If you did not create an account, ignore this email: the account will be deleted."
+    banner:
+        title: "Confirm your email address."
+        text: "We sent a link to %email%. The APIs stay unavailable until the address is confirmed. Without a confirmation within 7 days, the account is deleted."
+        resend: "Send the link again"
+        sent: "A new link was just sent."
+    deleted_email:
+        subject: "Your DZ API account was deleted"
+        text: "The account created with the address %email% was deleted, because the address was not confirmed within 7 days."
+        again: "You can create a new account at any time."
+        button: "Create an account"
+        ignore: "If you did not create this account, you have nothing to do."

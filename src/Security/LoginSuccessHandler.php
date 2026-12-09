@@ -12,6 +12,8 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationSuccessHandlerI
 
 /**
  * Sends administrators to the admin dashboard and the other users to their account page.
+ * A member who did not confirm the email address sees the banner of the confirmation
+ * there, and the token buttons are disabled.
  */
 final class LoginSuccessHandler implements AuthenticationSuccessHandlerInterface
 {

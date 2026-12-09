@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'legal.privacy.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'legal.privacy.lead'|trans }}{% endblock %}
+
+{% block body_class %}page-legal{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <h1>{{ 'legal.privacy.title'|trans }}</h1>
+            <p>{{ 'legal.updated_at'|trans({'%date%': legal.updated_at|date('d/m/Y')}) }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container">
+            <article class="panel panel-body legal">
+                {# The legal texts are long: each language has its own template. #}
+                {{ include('legal/privacy/' ~ app.request.locale ~ '.html.twig') }}
+            </article>
+        </div>
+    </section>
+{% endblock %}

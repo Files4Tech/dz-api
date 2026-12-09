@@ -13,7 +13,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
-#[UniqueEntity('email')]
+#[UniqueEntity('email', message: 'registration.email_taken')]
 class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
@@ -45,6 +45,27 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
 
     #[ORM\Column(enumType: Gender::class, nullable: true)]
     private ?Gender $gender = null;
+
+    /**
+     * When the member clicked the link of the confirmation email. A member without
+     * this date can log in, but cannot create API tokens.
+     */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $verifiedAt = null;
+
+    /**
+     * The language of the registration page: the emails sent without a request, such as
+     * the notice of the deletion of an unconfirmed account, use it.
+     */
+    #[ORM\Column(length: 2, options: ['default' => 'fr'])]
+    private string $locale = 'fr';
+
+    /**
+     * The new address that the member asked for, until the member clicks the link sent
+     * to it. The address of the account and its confirmation date do not change before.
+     */
+    #[ORM\Column(length: 180, nullable: true)]
+    private ?string $pendingEmail = null;
 
     public function getId(): ?int
     {
@@ -143,6 +164,69 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
     public function setGender(?Gender $gender): static
     {
         $this->gender = $gender;
+
+        return $this;
+    }
+
+    public function getVerifiedAt(): ?\DateTimeImmutable
+    {
+        return $this->verifiedAt;
+    }
+
+    public function isVerified(): bool
+    {
+        return null !== $this->verifiedAt;
+    }
+
+    public function markAsVerified(\DateTimeImmutable $now): static
+    {
+        $this->verifiedAt ??= $now;
+
+        return $this;
+    }
+
+    public function setVerifiedAt(?\DateTimeImmutable $verifiedAt): static
+    {
+        $this->verifiedAt = $verifiedAt;
+
+        return $this;
+    }
+
+    public function getPendingEmail(): ?string
+    {
+        return $this->pendingEmail;
+    }
+
+    public function setPendingEmail(?string $pendingEmail): static
+    {
+        $this->pendingEmail = $pendingEmail;
+
+        return $this;
+    }
+
+    /**
+     * Replaces the address of the account with the pending one. Clicking the link sent to
+     * the new address proves that the member owns it: the account counts as confirmed.
+     */
+    public function confirmPendingEmail(\DateTimeImmutable $now): static
+    {
+        if (null !== $this->pendingEmail) {
+            $this->email = $this->pendingEmail;
+            $this->pendingEmail = null;
+            $this->markAsVerified($now);
+        }
+
+        return $this;
+    }
+
+    public function getLocale(): string
+    {
+        return $this->locale;
+    }
+
+    public function setLocale(string $locale): static
+    {
+        $this->locale = $locale;
 
         return $this;
     }

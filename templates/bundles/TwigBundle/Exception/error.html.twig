@@ -1,0 +1,29 @@
+{#
+    The error pages of the production environment (APP_DEBUG=0). In debug mode, Symfony
+    shows its own page with the exception instead. To see these pages in development,
+    open /_error/404 or /_error/500.
+#}
+{% extends 'base.html.twig' %}
+
+{% set error_key = status_code == 404 ? 'not_found' : (status_code == 403 ? 'forbidden' : 'server') %}
+
+{% block title %}{{ ('error.' ~ error_key ~ '.title')|trans }} | DZ API{% endblock %}
+
+{% block meta_robots %}noindex{% endblock %}
+
+{% block body_class %}page-error{% endblock %}
+
+{% block body %}
+    <section class="section">
+        <div class="container error-page">
+            <p class="error-code" dir="ltr">{{ status_code }}</p>
+            <h1>{{ ('error.' ~ error_key ~ '.title')|trans }}</h1>
+            <p>{{ ('error.' ~ error_key ~ '.text')|trans }}</p>
+            <div class="error-actions">
+                <a class="btn btn-primary" href="{{ path('app_home') }}">{{ 'error.home'|trans }}</a>
+                <a class="btn btn-outline" href="{{ path('app_docs') }}">{{ 'nav.api'|trans }}</a>
+                <a class="btn btn-outline" href="{{ path('app_contact') }}">{{ 'nav.contact'|trans }}</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

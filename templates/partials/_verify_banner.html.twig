@@ -1,0 +1,17 @@
+{# Shown on every page to a member who did not confirm the email address yet. #}
+<div class="verify-banner" role="status">
+    <div class="container verify-banner-inner">
+        {{ include('icons/mail.svg') }}
+        <p>
+            <strong>{{ 'registration.banner.title'|trans }}</strong>
+            {{ 'registration.banner.text'|trans({'%email%': app.user.email}) }}
+            {% for message in app.flashes('verify_banner') %}
+                <span class="verify-banner-flash">{{ message|trans }}</span>
+            {% endfor %}
+        </p>
+        <form method="post" action="{{ path('app_register_resend') }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('resend_verification') }}">
+            <button type="submit" class="btn btn-sm btn-outline">{{ 'registration.banner.resend'|trans }}</button>
+        </form>
+    </div>
+</div>

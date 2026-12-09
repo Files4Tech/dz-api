@@ -18,6 +18,7 @@ nav:
     contact: Contact
     api: "API"
     tools: "Outils"
+    register: "Créer un compte"
 
 footer:
     about: "Des services techniques pour les développeurs et les entreprises en Algérie : documentation et API de données publiques."
@@ -29,6 +30,7 @@ footer:
     rights: "© %year% DZ API. Tous droits réservés."
     made_in: Fait en Algérie
     newsletter: "Newsletter"
+    legal_label: "Informations légales"
 
 home:
     title: "DZ API : documentation et API publiques sur l'Algérie"
@@ -78,25 +80,17 @@ home:
         soon: Bientôt
         available: Disponible
         read_docs: Lire la documentation
-        wilayas:
-            title: Wilayas
-            text: Les 58 wilayas, avec leur code, leurs noms en arabe, en français et en anglais, et leur chef-lieu.
-        communes:
-            title: Communes
-            text: Les 1 541 communes, rattachées à leur wilaya.
-        holidays:
-            title: Jours fériés
-            text: Les dates des jours fériés, année par année.
         map:
             title: "Carte des wilayas"
             text: "Les limites des 58 wilayas dans un fichier GeoJSON, à télécharger librement."
         open_tool: "Voir l'outil"
+        locked: "Confirmez votre e-mail"
     start:
         kicker: Démarrer
         title: Votre première requête en trois étapes
         step1:
-            title: "Connectez-vous"
-            text: "Connectez-vous à <a href=\"%url%\">votre compte</a>. Pas encore de compte ? Demandez-en un avec le formulaire de contact."
+            title: "Créez un compte"
+            text: "<a href=\"%register%\">Créez un compte gratuit</a>, ou connectez-vous à <a href=\"%url%\">votre compte</a>."
         step2:
             title: "Créez un token"
             text: "Dans « Mon compte », créez un token pour l'API que vous voulez utiliser. Copiez-le : il ne s'affiche qu'une fois."
@@ -123,6 +117,7 @@ login:
     forgot: Mot de passe oublié ?
     remember_me: Se souvenir de moi
     submit: Se connecter
+    no_account: "Pas encore de compte ?"
 
 reset_password:
     back_to_login: Retour à la connexion
@@ -177,11 +172,38 @@ account:
         new_title: "Votre nouveau token pour l'API « %service% »"
         new_help: "Copiez-le maintenant : il ne sera plus affiché. Si vous le perdez, régénérez-le."
         quota: "Chaque token permet 1 000 appels par jour."
+        not_verified: "Confirmez votre adresse e-mail pour créer des tokens. Le lien est dans l'e-mail que nous vous avons envoyé."
     settings:
         title: Paramètres du compte
         name: Nom
         email: Adresse e-mail
         member_since: Membre depuis
+    email:
+        title: "Changer d'adresse e-mail"
+        lead: "Adresse actuelle : %email%. Elle reste valable tant que la nouvelle n'est pas confirmée."
+        new: "Nouvelle adresse e-mail"
+        password: "Mot de passe actuel"
+        help: "Nous envoyons un lien de confirmation à la nouvelle adresse. Le changement se fait au clic sur ce lien."
+        submit: "Envoyer le lien de confirmation"
+        back: "Retour à mon compte"
+        change: "Changer"
+        pending: "En attente de confirmation"
+        cancel: "Annuler le changement"
+        sent: "Un lien de confirmation a été envoyé à la nouvelle adresse. Il est valable 24 heures."
+        cancelled: "Le changement d'adresse est annulé."
+        changed: "Votre adresse e-mail a été changée."
+        invalid_link: "Ce lien ne fonctionne plus. Il est valable 24 heures, et seul le dernier lien envoyé compte. Demandez un nouveau changement depuis votre compte."
+        taken_meanwhile: "Un autre compte utilise maintenant cette adresse. Le changement est annulé."
+        confirm_email:
+            subject: "Confirmez votre nouvelle adresse e-mail"
+            text: "Vous avez demandé à utiliser l'adresse %email% pour votre compte DZ API. Cliquez sur le bouton pour confirmer le changement."
+            button: "Confirmer cette adresse"
+            ignore: "Si vous n'avez pas fait cette demande, ignorez cet e-mail : votre compte garde son adresse actuelle."
+        changed_email:
+            subject: "L'adresse de votre compte DZ API a changé"
+            text: "Votre compte DZ API utilise maintenant l'adresse %email%. Cette adresse-ci ne reçoit plus nos e-mails."
+            not_you: "Si vous n'avez pas fait ce changement, écrivez-nous tout de suite."
+            button: "Nous contacter"
 
 contact:
     title: Contactez-nous
@@ -256,7 +278,7 @@ docs:
         quota_value: "1 000 appels par jour et par token"
         start:
             title: "Pour commencer"
-            account: "Connectez-vous à <a href=\"%url%\">votre compte</a>. Pas encore de compte ? Écrivez-nous avec le <a href=\"%contact%\">formulaire de contact</a>."
+            account: "<a href=\"%register%\">Créez un compte gratuit</a>, ou connectez-vous à <a href=\"%url%\">votre compte</a>."
             token: "Créez un token pour l'API que vous voulez utiliser. Il s'affiche une seule fois : copiez-le."
             call: "Envoyez le token dans l'en-tête Authorization de chaque appel. Les détails sont sur la page <a href=\"%url%\">Authentification</a>."
     services:
@@ -452,6 +474,8 @@ admin:
         male: Homme
         female: Femme
         created_at: Inscrit le
+        verified_at: "E-mail confirmé le"
+        pending_email: "Nouvelle adresse en attente"
     holiday:
         singular: Jour férié
         plural: Jours fériés
@@ -600,7 +624,7 @@ admin:
 newsletter:
     title: "Restez informé des nouveautés"
     text: "Nouvelles API, nouveaux jeux de données et nouveaux outils : recevez un court e-mail à chaque nouveauté."
-    note: "Un e-mail de confirmation vous sera envoyé. Désinscription en un clic."
+    note: "Un e-mail de confirmation vous sera envoyé."
     form:
         email: "Adresse e-mail"
         placeholder: "vous@exemple.com"
@@ -640,3 +664,58 @@ newsletter:
             text: "Cliquez sur le bouton pour ne plus recevoir la newsletter de DZ API."
         footer: "Vous recevez cet e-mail car vous êtes abonné aux nouveautés de DZ API."
         unsubscribe: "Se désabonner"
+legal:
+    todo: "[à compléter]"
+    updated_at: "Dernière mise à jour : %date%"
+    notice:
+        title: "Mentions légales"
+        lead: "L'éditeur, l'hébergeur et les conditions d'utilisation du site DZ API."
+    privacy:
+        title: "Politique de confidentialité"
+        lead: "Les données personnelles collectées par DZ API, leur durée de conservation et vos droits."
+error:
+    home: "Retour à l'accueil"
+    not_found:
+        title: "Page introuvable"
+        text: "Cette page n'existe pas ou a été déplacée. Vérifiez l'adresse, ou repartez de l'accueil."
+    forbidden:
+        title: "Accès refusé"
+        text: "Vous n'avez pas le droit d'ouvrir cette page. Connectez-vous avec un compte qui a ce droit."
+    server:
+        title: "Une erreur est survenue"
+        text: "Le site a rencontré un problème. L'équipe est prévenue. Réessayez dans quelques minutes."
+
+registration:
+    title: "Créer un compte"
+    lead: "Un compte gratuit vous donne un token pour chaque API, avec 1 000 appels par jour."
+    submit: "Créer mon compte"
+    have_account: "Déjà un compte ?"
+    too_many_requests: "Trop de demandes depuis votre connexion. Réessayez dans une heure."
+    verified: "Votre adresse est confirmée. Vous pouvez utiliser les API."
+    form:
+        first_name: "Prénom"
+        last_name: "Nom"
+        email: "Adresse e-mail"
+        password: "Mot de passe"
+        password_repeat: "Confirmez le mot de passe"
+        agree_privacy: "J'ai lu la <a href=\"%url%\" target=\"_blank\">politique de confidentialité</a>."
+    invalid_link:
+        title: "Lien invalide ou expiré"
+        text: "Ce lien de confirmation ne fonctionne plus. Il est valable 24 heures. Connectez-vous, puis cliquez sur « Renvoyer le lien » dans le bandeau en haut de la page."
+    email:
+        subject: "Confirmez votre adresse e-mail"
+        text: "Merci pour votre inscription sur DZ API. Cliquez sur le bouton pour confirmer votre adresse e-mail et activer votre compte."
+        button: "Confirmer mon adresse"
+        expires: "Le lien est valable 24 heures."
+        ignore: "Si vous n'avez pas créé de compte, ignorez cet e-mail : le compte sera supprimé."
+    banner:
+        title: "Confirmez votre adresse e-mail."
+        text: "Nous avons envoyé un lien à %email%. Les API restent indisponibles tant que l'adresse n'est pas confirmée. Sans confirmation sous 7 jours, le compte est supprimé."
+        resend: "Renvoyer le lien"
+        sent: "Un nouveau lien vient d'être envoyé."
+    deleted_email:
+        subject: "Votre compte DZ API a été supprimé"
+        text: "Le compte créé avec l'adresse %email% a été supprimé, car l'adresse n'a pas été confirmée dans les 7 jours."
+        again: "Vous pouvez créer un nouveau compte à tout moment."
+        button: "Créer un compte"
+        ignore: "Si vous n'avez pas créé ce compte, vous n'avez rien à faire."

@@ -3,6 +3,7 @@
 namespace App\Tests\Controller\Account;
 
 use App\Entity\Account\User;
+use App\Factory\Api\ApiServiceFactory;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -54,6 +55,21 @@ final class SecurityControllerTest extends WebTestCase
         $this->client->followRedirect();
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.details', 'user@example.com');
+    }
+
+    public function testMemberWhoDidNotConfirmTheAddressLogsInAndGoesToTheAccountPage(): void
+    {
+        ApiServiceFactory::createDefaults();
+        $this->createUser('new@example.com')->setVerifiedAt(null);
+        static::getContainer()->get(EntityManagerInterface::class)->flush();
+
+        $this->logIn('/en/login', 'new@example.com', self::PASSWORD);
+
+        $this->assertResponseRedirects('/en/account');
+        $this->client->followRedirect();
+        $this->assertSelectorTextContains('.verify-banner', 'Confirm your email address.');
+        $this->assertSelectorTextContains('.verify-banner', 'new@example.com');
+        $this->assertSelectorExists('.token-item.is-locked button[disabled]');
     }
 
     public function testWrongPasswordShowsAnError(): void
@@ -114,7 +130,8 @@ final class SecurityControllerTest extends WebTestCase
             ->setEmail($email)
             ->setRoles($roles)
             ->setFirstName('Amine')
-            ->setLastName('Benali');
+            ->setLastName('Benali')
+            ->markAsVerified(new \DateTimeImmutable());
         $user->setPassword($container->get(UserPasswordHasherInterface::class)->hashPassword($user, self::PASSWORD));
 
         $entityManager = $container->get(EntityManagerInterface::class);

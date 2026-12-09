@@ -47,6 +47,8 @@ final class UserCrudController extends AbstractCrudController
         yield TextField::new('firstName', 'admin.user.first_name');
         yield TextField::new('lastName', 'admin.user.last_name');
         yield EmailField::new('email', 'admin.user.email');
+        // The member changes the address from the account page, with a confirmation link.
+        yield EmailField::new('pendingEmail', 'admin.user.pending_email')->onlyOnDetail();
         yield ChoiceField::new('roles', 'admin.user.roles')
             ->setChoices(['admin.user.role_user' => 'ROLE_USER', 'admin.user.role_admin' => 'ROLE_ADMIN'])
             ->allowMultipleChoices()
@@ -55,6 +57,10 @@ final class UserCrudController extends AbstractCrudController
             ->setChoices(['admin.user.male' => Gender::Male, 'admin.user.female' => Gender::Female])
             ->hideOnIndex();
         yield DateTimeField::new('createdAt', 'admin.user.created_at')
+            ->setFormat('short', 'short')
+            ->hideOnForm();
+        // Empty while the member has not clicked the link of the confirmation email.
+        yield DateTimeField::new('verifiedAt', 'admin.user.verified_at')
             ->setFormat('short', 'short')
             ->hideOnForm();
         yield DateTimeField::new('updatedAt', 'admin.common.updated_at')->setFormat('short', 'short')->onlyOnDetail();

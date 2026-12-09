@@ -5,6 +5,7 @@ namespace App\Command\Account;
 use App\Entity\Account\User;
 use App\Repository\Account\UserRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Clock\ClockInterface;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Attribute\Option;
@@ -33,6 +34,7 @@ final class CreateAdminCommand
         private readonly EntityManagerInterface $entityManager,
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly ValidatorInterface $validator,
+        private readonly ClockInterface $clock,
     ) {
     }
 
@@ -50,7 +52,8 @@ final class CreateAdminCommand
                 return 0;
             }
 
-            $user->setRoles([...array_diff($user->getRoles(), ['ROLE_USER']), self::ROLE]);
+            // The administrator who runs the command vouches for the address.
+            $user->setRoles([...array_diff($user->getRoles(), ['ROLE_USER']), self::ROLE])->markAsVerified($this->clock->now());
             $this->entityManager->flush();
             $io->success(\sprintf('%s is now an administrator. The password does not change.', $email));
 
@@ -60,6 +63,7 @@ final class CreateAdminCommand
         $user = (new User())
             ->setEmail($email)
             ->setRoles([self::ROLE])
+            ->markAsVerified($this->clock->now())
             ->setFirstName('' !== $firstName ? $firstName : (string) $io->ask('First name'))
             ->setLastName('' !== $lastName ? $lastName : (string) $io->ask('Last name'));
 

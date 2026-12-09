@@ -24,6 +24,7 @@
                     <a class="btn btn-ghost btn-sm" href="{{ path('app_account') }}">{{ include('icons/user.svg') }} {{ 'nav.account'|trans }}</a>
                 {% else %}
                     <a class="btn btn-ghost btn-sm" href="{{ path('app_login') }}">{{ include('icons/user.svg') }} {{ 'nav.login'|trans }}</a>
+                    <a class="btn btn-primary btn-sm" href="{{ path('app_register') }}"{% if route == 'app_register' %} aria-current="page"{% endif %}>{{ 'nav.register'|trans }}</a>
                 {% endif %}
             </div>
         </nav>

@@ -1,0 +1,34 @@
+{% extends 'auth/layout.html.twig' %}
+
+{% block title %}{{ 'registration.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'registration.lead'|trans }}{% endblock %}
+
+{% block auth_content %}
+    <h1>{{ 'registration.title'|trans }}</h1>
+    <p class="auth-lead">{{ 'registration.lead'|trans }}</p>
+
+    {% for message in app.flashes('registration_error') %}
+        <div class="alert alert-error" role="alert">{{ message|trans }}</div>
+    {% endfor %}
+
+    {{ form_start(registrationForm, {attr: {class: 'form', novalidate: 'novalidate'}}) }}
+        <div class="form-cols">
+            {{ form_row(registrationForm.firstName) }}
+            {{ form_row(registrationForm.lastName) }}
+        </div>
+        {{ form_row(registrationForm.email) }}
+        {{ form_row(registrationForm.plainPassword) }}
+        <div class="field{{ registrationForm.agreePrivacy.vars.errors|length ? ' has-error' }}">
+            <label class="checkbox">
+                {{ form_widget(registrationForm.agreePrivacy) }}
+                <span>{{ 'registration.form.agree_privacy'|trans({'%url%': path('app_privacy')})|raw }}</span>
+            </label>
+            {{ form_errors(registrationForm.agreePrivacy) }}
+        </div>
+        {{ form_row(registrationForm.website) }}
+        <button type="submit" id="register-submit" class="btn btn-primary btn-block">{{ 'registration.submit'|trans }}</button>
+    {{ form_end(registrationForm) }}
+
+    <p class="auth-footer">{{ 'registration.have_account'|trans }} <a href="{{ path('app_login') }}">{{ 'login.submit'|trans }}</a></p>
+{% endblock %}

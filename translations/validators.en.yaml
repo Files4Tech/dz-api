@@ -25,3 +25,13 @@ newsletter:
     email:
         not_blank: "Type your email address."
         invalid: "This email address is not valid."
+
+registration:
+    email_taken: "An account already exists with this address. Log in, or ask for a new password."
+    form:
+        agree_privacy_required: "Read the privacy policy and tick the box."
+
+account:
+    email:
+        same: "This is already the address of your account."
+        wrong_password: "The password is wrong."
