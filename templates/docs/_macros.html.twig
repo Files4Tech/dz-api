@@ -3,7 +3,7 @@
     Import them in a page with: {% import 'docs/_macros.html.twig' as docs %}
 #}
 
-{# An endpoint line, for example: docs.endpoint('GET', '/api/algerian-holidays/{year}') #}
+{# An endpoint line, for example: docs.endpoint('GET', '/api/v1/algerian-holidays/{year}') #}
 {% macro endpoint(method, path) %}
     <div class="endpoint" dir="ltr">
         <span class="http-method http-{{ method|lower }}">{{ method }}</span>

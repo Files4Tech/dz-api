@@ -1,0 +1,149 @@
+{% extends 'docs/layout.html.twig' %}
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block title %}{{ 'docs.services.dairas.title'|trans }} | {{ 'docs.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'docs.services.dairas.summary'|trans }}{% endblock %}
+
+{% set url = app.request.schemeAndHttpHost ~ '/api/v1/dairas?wilaya=25' %}
+{# The examples print the names in the language of the page: fr, en or ar. #}
+{% set lang = app.request.locale %}
+
+{% block docs_content %}
+    <header class="docs-head">
+        <p class="section-kicker">{{ 'docs.dairas.kicker'|trans }}</p>
+        <h1>{{ 'docs.services.dairas.title'|trans }}</h1>
+        <p class="docs-lead">{{ 'docs.dairas.lead'|trans }}</p>
+    </header>
+
+    <section id="endpoints" class="docs-section">
+        <h2>{{ 'docs.dairas.endpoints.title'|trans }}</h2>
+        <p>{{ 'docs.dairas.endpoints.list'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/v1/dairas') }}
+        <p>{{ 'docs.dairas.endpoints.wilaya'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/v1/dairas?wilaya={code}') }}
+        <p>{{ 'docs.dairas.endpoints.item'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/v1/dairas/{code}') }}
+        <p>{{ 'docs.dairas.endpoints.slug'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/v1/dairas/slug/{slug}') }}
+        <p>{{ 'docs.dairas.endpoints.communes'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/v1/dairas/{code}/communes') }}
+    </section>
+
+    <section id="parameters" class="docs-section">
+        <h2>{{ 'docs.dairas.parameters.title'|trans }}</h2>
+        {{ docs.parameters([
+            {name: 'wilaya', type: 'string', required: false, description: 'docs.dairas.parameters.wilaya'|trans},
+            {name: 'code', type: 'string', required: true, description: 'docs.dairas.parameters.code'|trans},
+            {name: 'slug', type: 'string', required: true, description: 'docs.dairas.parameters.slug'|trans},
+        ]) }}
+    </section>
+
+    <section id="example" class="docs-section">
+        <h2>{{ 'docs.dairas.example.title'|trans }}</h2>
+        <p>{{ 'docs.dairas.example.text'|trans }}</p>
+        <p>{{ 'docs.authentication.example_note'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
+        {{ include('docs/_token_status.html.twig') }}
+        {{ docs.code_tabs('request', {
+            curl: 'curl -H "Authorization: Bearer $DZAPI_TOKEN" "' ~ url ~ '"',
+            javascript: "const response = await fetch('" ~ url ~ "', {\n    headers: { Authorization: `Bearer ${process.env.DZAPI_TOKEN}` },\n});\nconst dairas = await response.json();\n\nfor (const daira of dairas) {\n    console.log(daira.code, daira.name." ~ lang ~ ", daira.communeCount);\n}",
+            php: "$context = stream_context_create(['http' => [\n    'header' => 'Authorization: Bearer '.getenv('DZAPI_TOKEN'),\n]]);\n$json = file_get_contents('" ~ url ~ "', false, $context);\n$dairas = json_decode($json, true, flags: JSON_THROW_ON_ERROR);\n\nforeach ($dairas as $daira) {\n    echo $daira['code'], ' ', $daira['name']['" ~ lang ~ "'], ' ', $daira['communeCount'], PHP_EOL;\n}",
+            python: "import os\nimport requests\n\ndairas = requests.get(\n    \"" ~ url ~ "\",\n    headers={\"Authorization\": f\"Bearer {os.environ['DZAPI_TOKEN']}\"},\n    timeout=10,\n).json()\n\nfor daira in dairas:\n    print(daira[\"code\"], daira[\"name\"][\"" ~ lang ~ "\"], daira[\"communeCount\"])",
+        }) }}
+    </section>
+
+    <section id="response" class="docs-section">
+        <h2>{{ 'docs.dairas.response.title'|trans }}</h2>
+        <p>{{ 'docs.dairas.response.text'|trans }}</p>
+        {{ docs.response('response', '[
+  {
+    "code": "2502",
+    "slug": "constantine",
+    "name": {
+      "fr": "Constantine",
+      "en": "Constantine",
+      "ar": "قسنطينة"
+    },
+    "wilaya": {
+      "code": "25",
+      "name": {
+        "fr": "Constantine",
+        "en": "Constantine",
+        "ar": "قسنطينة"
+      }
+    },
+    "communeCount": 1
+  }
+]') }}
+
+        <h3>{{ 'docs.dairas.fields.title'|trans }}</h3>
+        {{ docs.fields([
+            {name: 'code', type: 'string', description: 'docs.dairas.fields.code'|trans},
+            {name: 'slug', type: 'string', description: 'docs.dairas.fields.slug'|trans},
+            {name: 'name', type: 'object', description: 'docs.dairas.fields.name'|trans},
+            {name: 'wilaya', type: 'object', description: 'docs.dairas.fields.wilaya'|trans},
+            {name: 'communeCount', type: 'integer', description: 'docs.dairas.fields.commune_count'|trans},
+        ]) }}
+    </section>
+
+    <section id="communes" class="docs-section">
+        <h2>{{ 'docs.dairas.communes.title'|trans }}</h2>
+        <p>{{ 'docs.dairas.communes.text'|trans }}</p>
+        {{ docs.response('communes-response', '[
+  {
+    "code": "2503",
+    "slug": "constantine",
+    "name": {
+      "fr": "Constantine",
+      "en": "Constantine",
+      "ar": "قسنطينة"
+    },
+    "wilaya": {
+      "code": "25",
+      "name": {
+        "fr": "Constantine",
+        "en": "Constantine",
+        "ar": "قسنطينة"
+      }
+    },
+    "daira": {
+      "code": "2502",
+      "name": {
+        "fr": "Constantine",
+        "en": "Constantine",
+        "ar": "قسنطينة"
+      }
+    }
+  }
+]') }}
+    </section>
+
+    <section id="errors" class="docs-section">
+        <h2>{{ 'docs.dairas.errors.title'|trans }}</h2>
+        <p>{{ 'docs.dairas.errors.text'|trans }}</p>
+        <p>{{ 'docs.authentication.errors_note'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
+    </section>
+
+    <section id="notes" class="docs-section">
+        <h2>{{ 'docs.dairas.notes.title'|trans }}</h2>
+        <ul>
+            <li>{{ 'docs.dairas.notes.codes'|trans }}</li>
+            <li>{{ 'docs.dairas.notes.division'|trans }}</li>
+        </ul>
+    </section>
+{% endblock %}
+
+{% block docs_toc %}
+    <nav class="docs-toc" aria-label="{{ 'docs.on_this_page'|trans }}">
+        <p class="docs-toc-title">{{ 'docs.on_this_page'|trans }}</p>
+        <ul>
+            <li><a href="#endpoints">{{ 'docs.dairas.endpoints.title'|trans }}</a></li>
+            <li><a href="#parameters">{{ 'docs.dairas.parameters.title'|trans }}</a></li>
+            <li><a href="#example">{{ 'docs.dairas.example.title'|trans }}</a></li>
+            <li><a href="#response">{{ 'docs.dairas.response.title'|trans }}</a></li>
+            <li><a href="#communes">{{ 'docs.dairas.communes.title'|trans }}</a></li>
+            <li><a href="#errors">{{ 'docs.dairas.errors.title'|trans }}</a></li>
+            <li><a href="#notes">{{ 'docs.dairas.notes.title'|trans }}</a></li>
+        </ul>
+    </nav>
+{% endblock %}

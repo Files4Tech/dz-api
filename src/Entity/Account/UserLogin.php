@@ -2,10 +2,10 @@
 
 namespace App\Entity\Account;
 
-use App\Analytics\IpLocation;
-use App\Analytics\Traceable;
 use App\Entity\BaseEntity;
 use App\Repository\Account\UserLoginRepository;
+use App\Service\Analytics\IpLocation;
+use App\Service\Analytics\Traceable;
 use Doctrine\ORM\Mapping as ORM;
 
 /**

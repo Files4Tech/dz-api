@@ -2,16 +2,16 @@
 
 namespace App\Command\Api;
 
-use App\Api\ApiServices;
 use App\Entity\Api\ApiService;
 use App\Repository\Api\ApiServiceRepository;
+use App\Service\Api\ApiServices;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'app:api:sync-services',
-    description: 'Creates the API services of App\Api\ApiServices that are missing in the database.',
+    description: 'Creates the API services of App\Service\Api\ApiServices that are missing in the database.',
 )]
 final class SyncServicesCommand
 {

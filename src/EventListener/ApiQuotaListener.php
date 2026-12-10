@@ -2,9 +2,9 @@
 
 namespace App\EventListener;
 
-use App\Api\ApiProblem;
 use App\Entity\Api\ApiToken;
 use App\Security\ApiTokenHandler;
+use App\Service\Api\ApiProblem;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;

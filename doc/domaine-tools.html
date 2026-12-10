@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Domaine Tools (outils) : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a class="active" href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Domaine Tools (outils)</h1>
+            <p class="subtitle">Ce que le site offre en dehors des API : la carte GeoJSON des wilayas.</p>
+        </div>
+
+        <ul>
+            <li><code>/{_locale}/tools</code> : liste des outils ; <code>/{_locale}/tools/wilaya-map</code> : aperçu, source, licence, date ; <code>/{_locale}/tools/wilaya-map/algeria-wilayas.geojson</code> : téléchargement.</li>
+            <li><code>App\Service\Tools\WilayaMap</code> : fichier <code>algeria-wilayas.geojson</code> et métadonnées <code>algeria-wilayas.json</code> dans <code>app.tools_dir</code> (<code>var/tools/</code>, hors de <code>public/</code>).</li>
+            <li><code>app:tools:import-wilaya-map &lt;fichier.geojson&gt; --source="OpenStreetMap" --license="ODbL 1.0"</code> crée ces fichiers.</li>
+            <li>Chaque téléchargement est compté comme une visite (<code>PageVisit.download</code>).</li>
+            <li>Règle du site : ce qui n'est pas une API (fichiers, cartes) va dans Outils.</li>
+        </ul>
+    </main>
+</div>
+</body>
+</html>

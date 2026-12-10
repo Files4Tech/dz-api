@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Domaine Account (comptes) : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a class="active" href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Domaine Account (comptes)</h1>
+            <p class="subtitle">Membres, inscription, confirmation de l'adresse, connexion, double authentification, mot de passe, changement d'e-mail, page « Mon compte ».</p>
+        </div>
+
+        <div class="toc">
+            <div class="group-title">Sur cette page</div>
+            <ul>
+                <li><a href="#entites">Entités</a></li>
+                <li><a href="#inscription">Inscription</a></li>
+                <li><a href="#connexion">Connexion</a></li>
+                <li><a href="#2fa">Double authentification</a></li>
+                <li><a href="#compte">Page « Mon compte »</a></li>
+                <li><a href="#email">Changement d'e-mail</a></li>
+                <li><a href="#mdp">Mot de passe oublié</a></li>
+                <li><a href="#admin">Back-office</a></li>
+                <li><a href="#commandes">Commandes</a></li>
+            </ul>
+        </div>
+        <h2 id="entites">Entités</h2>
+        <h3><code>User</code> (table <code>`user`</code>)</h3>
+        <table>
+            <tr><th>Champ</th><th>Type</th><th>Note</th></tr>
+            <tr><td><code>email</code></td><td>string(180), unique</td><td>Identifiant de connexion.</td></tr>
+            <tr><td><code>roles</code></td><td>json</td><td><code>ROLE_USER</code> est toujours ajouté ; <code>ROLE_ADMIN</code> pour l'administration.</td></tr>
+            <tr><td><code>password</code></td><td>string</td><td>Hash (hacheur <code>auto</code>).</td></tr>
+            <tr><td><code>firstName</code>, <code>lastName</code></td><td>string(100)</td><td></td></tr>
+            <tr><td><code>gender</code></td><td>enum <code>Gender</code>, nullable</td><td></td></tr>
+            <tr><td><code>verifiedAt</code></td><td>datetime, nullable</td><td>Vide tant que l'adresse n'est pas confirmée.</td></tr>
+            <tr><td><code>locale</code></td><td>string(2)</td><td>Langue des e-mails.</td></tr>
+            <tr><td><code>pendingEmail</code></td><td>string(180), nullable</td><td>Nouvelle adresse en attente de confirmation.</td></tr>
+            <tr><td><code>totpSecret</code></td><td>string(255), nullable</td><td>Secret TOTP, chiffré en base (<code>ENC1:...</code>) ; null = 2FA désactivée.</td></tr>
+        </table>
+        <p><code>User</code> implémente <code>UserInterface</code>, <code>PasswordAuthenticatedUserInterface</code> et
+            <code>Scheb\TwoFactorBundle\Model\Totp\TwoFactorInterface</code>. <code>__serialize()</code> retire le secret TOTP de la session.</p>
+
+        <h3><code>UserLogin</code></h3>
+        <p>Une tentative de connexion par formulaire : <code>user</code> (nullable, suppression en cascade),
+            <code>identifier</code> (adresse saisie), <code>loggedInAt</code>, <code>ipAddress</code>, <code>userAgent</code>,
+            <code>successful</code>, <code>country</code>, <code>city</code>, <code>fai</code>. Index sur <code>logged_in_at</code>.
+            Une adresse inconnue donne une ligne sans <code>user</code>.</p>
+
+        <h3><code>ResetPasswordRequest</code></h3>
+        <p>Demandes de SymfonyCasts ResetPasswordBundle (sélecteur et jeton haché, expiration).</p>
+
+        <h2 id="inscription">Inscription (<code>RegistrationController</code>)</h2>
+        <ol>
+            <li><code>/{_locale}/register</code> : prénom, nom, genre, e-mail, mot de passe (12 caractères minimum, <code>PasswordStrength</code>), champ piège <code>website</code>, limiteur <code>registration_form</code>.</li>
+            <li>Le membre est connecté tout de suite. Une bannière lui demande de confirmer son adresse ; les boutons de token sont désactivés.</li>
+            <li><code>RegistrationMailer</code> envoie un lien <code>/{_locale}/register/verify/{id}/{hash}</code> signé, valable 24 heures. Le hash de l'adresse fait partie du lien : il ne marche plus si l'adresse change.</li>
+            <li><code>/{_locale}/register/resend</code> renvoie le lien.</li>
+            <li>Un compte non confirmé après 7 jours est supprimé par <code>app:analytics:purge-traces</code>, avec un e-mail.</li>
+        </ol>
+
+        <h2 id="connexion">Connexion</h2>
+        <p>Voir <a href="securite.html#connexion">Sécurité</a>. <code>/{_locale}/login</code>, case « Se souvenir de moi »,
+            limitation à 5 essais en 15 minutes, historique dans <code>UserLogin</code>, redirection par <code>LoginSuccessHandler</code>.</p>
+
+        <h2 id="2fa">Double authentification</h2>
+        <table>
+            <tr><th>Route</th><th>Méthode</th><th>Rôle</th></tr>
+            <tr><td><code>/{_locale}/account/two-factor</code></td><td>GET</td><td>Activation (QR code, clé, champ du code) ou désactivation (mot de passe).</td></tr>
+            <tr><td><code>/{_locale}/account/two-factor/enable</code></td><td>POST</td><td>Vérifie le code avec le secret en session, puis l'enregistre.</td></tr>
+            <tr><td><code>/{_locale}/account/two-factor/disable</code></td><td>POST</td><td>Vérifie le mot de passe, puis efface le secret.</td></tr>
+            <tr><td><code>/{_locale}/2fa</code>, <code>/{_locale}/2fa-check</code></td><td>GET, POST</td><td>Saisie du code après le mot de passe (scheb).</td></tr>
+        </table>
+        <p>Le secret en attente reste le même après un code faux : le membre ne rescanne pas. Les codes faux
+            consomment le limiteur <code>two_factor_code</code>.</p>
+
+        <h2 id="compte">Page « Mon compte » (<code>AccountController</code>)</h2>
+        <ul>
+            <li><strong>Tokens API</strong> : un bloc par service actif ; créer, régénérer, suspendre, réactiver, supprimer (voir <a href="domaine-api.html">Api</a>). Après création, le token et une commande cURL prête à copier sont affichés une fois.</li>
+            <li><strong>Paramètres du compte</strong> : nom, e-mail (lien « Modifier »), adresse en attente (annulable), membre depuis, état de la 2FA (lien « Activer » ou « Gérer »), dernière connexion réussie.</li>
+            <li><strong>Historique des connexions</strong> (repliable) : les 10 dernières tentatives (<code>UserLoginRepository::findRecent()</code>), avec date, « Réussie » ou « Échouée », navigateur et système, ville et pays (nom traduit par <code>symfony/intl</code>), IP. Lien vers le changement de mot de passe.</li>
+        </ul>
+
+        <h2 id="email">Changement d'e-mail (<code>AccountEmailController</code>)</h2>
+        <ol>
+            <li><code>/{_locale}/account/email</code> : nouvelle adresse + mot de passe actuel, limiteur <code>registration_form</code>.</li>
+            <li>L'adresse va dans <code>pendingEmail</code> ; un lien signé est envoyé à la nouvelle adresse, un avis à l'ancienne.</li>
+            <li><code>/{_locale}/account/email/confirm/{id}/{hash}</code> remplace l'adresse ; <code>/cancel</code> annule.</li>
+        </ol>
+
+        <h2 id="mdp">Mot de passe oublié (<code>ResetPasswordController</code>)</h2>
+        <p><code>/{_locale}/reset-password</code> (limiteur <code>password_reset_form</code>), <code>/check-email</code>,
+            <code>/reset/{token}</code>. La réponse ne dit jamais si l'adresse existe. Un mot de passe changé par ce lien
+            confirme aussi l'adresse (<code>markAsVerified</code>).</p>
+
+        <h2 id="admin">Back-office</h2>
+        <ul>
+            <li><strong>Membres</strong> (<code>UserCrudController</code>) : liste, détail, modification ; pas de création. Colonne « Double authentification » en lecture seule.</li>
+            <li><strong>Connexions</strong> (<code>UserLoginCrudController</code>) : lecture seule.</li>
+        </ul>
+
+        <h2 id="commandes">Commandes</h2>
+        <ul>
+            <li><code>app:account:create-admin &lt;email&gt;</code> : premier administrateur.</li>
+            <li><code>app:account:disable-two-factor &lt;email&gt;</code> : 2FA perdue.</li>
+        </ul>
+    </main>
+</div>
+</body>
+</html>

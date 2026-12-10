@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Domaine Newsletter : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a class="active" href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Domaine Newsletter</h1>
+            <p class="subtitle">Abonnement en double opt-in, désinscription sans mot de passe, rédaction et envoi depuis le back-office.</p>
+        </div>
+
+        <div class="toc">
+            <div class="group-title">Sur cette page</div>
+            <ul>
+                <li><a href="#entites">Entités</a></li>
+                <li><a href="#abonnement">Abonnement</a></li>
+                <li><a href="#envoi">Envoi</a></li>
+            </ul>
+        </div>
+        <h2 id="entites">Entités</h2>
+        <ul>
+            <li><code>NewsletterSubscriber</code> : <code>email</code> (unique, sans <code>UniqueEntity</code>), <code>locale</code>, <code>token</code> (64 caractères, unique), <code>confirmedAt</code>, <code>unsubscribedAt</code>, <code>ipAddress</code>.</li>
+            <li><code>Newsletter</code> : <code>subject</code>, <code>content</code> (texte simple : une ligne vide commence un paragraphe, les URL deviennent des liens), <code>locale</code> (null = toutes les langues), <code>sentAt</code>, <code>recipientCount</code>.</li>
+        </ul>
+
+        <h2 id="abonnement">Abonnement (<code>NewsletterController</code>)</h2>
+        <ol>
+            <li>Formulaire en bas de l'accueil → POST <code>/{_locale}/newsletter</code> (limiteur <code>newsletter_form</code>).</li>
+            <li>La réponse est la même pour une adresse nouvelle, en attente ou confirmée : le site ne révèle pas qui est inscrit.</li>
+            <li>E-mail avec <code>/{_locale}/newsletter/confirm/{token}</code> (double opt-in, gardé volontairement).</li>
+            <li>Chaque e-mail contient <code>/{_locale}/newsletter/unsubscribe/{token}</code>. <code>/{_locale}/newsletter/unsubscribe</code> envoie ce lien à qui ne l'a plus.</li>
+            <li>Abonnés non confirmés supprimés après 7 jours.</li>
+        </ol>
+
+        <h2 id="envoi">Envoi</h2>
+        <p>Back-office <strong>Newsletters</strong> : rédiger, « Envoyer un test » à sa propre adresse, puis « Envoyer »
+            aux abonnés confirmés de la langue choisie. Une newsletter envoyée ne peut plus être modifiée, supprimée ni renvoyée.
+            <strong>Abonnés</strong> : lecture et suppression.</p>
+    </main>
+</div>
+</body>
+</html>

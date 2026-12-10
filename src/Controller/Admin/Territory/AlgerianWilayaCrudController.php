@@ -62,6 +62,7 @@ final class AlgerianWilayaCrudController extends AbstractCrudController
                     ->setParameter('wilaya', $wilaya instanceof AlgerianWilaya ? $wilaya->getId() : 0)
                     ->orderBy(\sprintf('%s.nameFr', $alias), 'ASC');
             });
+        yield IntegerField::new('dairaCount', 'admin.wilaya.daira_count')->hideOnForm();
         yield IntegerField::new('communeCount', 'admin.wilaya.commune_count')->hideOnForm();
         yield FormField::addFieldset('admin.wilaya.statistics');
         yield NumberField::new('area', 'admin.wilaya.area')->setNumDecimals(2)->setHelp('admin.wilaya.area_help');

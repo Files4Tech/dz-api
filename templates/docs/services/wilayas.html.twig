@@ -5,7 +5,7 @@
 
 {% block meta_description %}{{ 'docs.services.wilayas.summary'|trans }}{% endblock %}
 
-{% set url = app.request.schemeAndHttpHost ~ '/api/algerian-wilayas/16' %}
+{% set url = app.request.schemeAndHttpHost ~ '/api/v1/wilayas/16' %}
 {# The examples print the names in the language of the page: fr, en or ar. #}
 {% set lang = app.request.locale %}
 
@@ -19,9 +19,9 @@
     <section id="endpoints" class="docs-section">
         <h2>{{ 'docs.wilayas.endpoints.title'|trans }}</h2>
         <p>{{ 'docs.wilayas.endpoints.item'|trans }}</p>
-        {{ docs.endpoint('GET', '/api/algerian-wilayas/{code}') }}
+        {{ docs.endpoint('GET', '/api/v1/wilayas/{code}') }}
         <p>{{ 'docs.wilayas.endpoints.list'|trans }}</p>
-        {{ docs.endpoint('GET', '/api/algerian-wilayas') }}
+        {{ docs.endpoint('GET', '/api/v1/wilayas') }}
     </section>
 
     <section id="parameters" class="docs-section">
@@ -35,11 +35,12 @@
         <h2>{{ 'docs.wilayas.example.title'|trans }}</h2>
         <p>{{ 'docs.wilayas.example.text'|trans }}</p>
         <p>{{ 'docs.authentication.example_note'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
+        {{ include('docs/_token_status.html.twig') }}
         {{ docs.code_tabs('request', {
             curl: 'curl -H "Authorization: Bearer $DZAPI_TOKEN" "' ~ url ~ '"',
-            javascript: "const response = await fetch('" ~ url ~ "', {\n    headers: { Authorization: `Bearer ${process.env.DZAPI_TOKEN}` },\n});\nconst wilaya = await response.json();\n\nconsole.log(wilaya.name." ~ lang ~ ", wilaya.communeCount);\nfor (const commune of wilaya.communes) {\n    console.log(commune.name." ~ lang ~ ");\n}",
-            php: "$context = stream_context_create(['http' => [\n    'header' => 'Authorization: Bearer '.getenv('DZAPI_TOKEN'),\n]]);\n$json = file_get_contents('" ~ url ~ "', false, $context);\n$wilaya = json_decode($json, true, flags: JSON_THROW_ON_ERROR);\n\necho $wilaya['name']['" ~ lang ~ "'], ' ', $wilaya['communeCount'], PHP_EOL;\nforeach ($wilaya['communes'] as $commune) {\n    echo $commune['name']['" ~ lang ~ "'], PHP_EOL;\n}",
-            python: "import os\nimport requests\n\nwilaya = requests.get(\n    \"" ~ url ~ "\",\n    headers={\"Authorization\": f\"Bearer {os.environ['DZAPI_TOKEN']}\"},\n    timeout=10,\n).json()\n\nprint(wilaya[\"name\"][\"" ~ lang ~ "\"], wilaya[\"communeCount\"])\nfor commune in wilaya[\"communes\"]:\n    print(commune[\"name\"][\"" ~ lang ~ "\"])",
+            javascript: "const response = await fetch('" ~ url ~ "', {\n    headers: { Authorization: `Bearer ${process.env.DZAPI_TOKEN}` },\n});\nconst wilaya = await response.json();\n\nconsole.log(wilaya.name." ~ lang ~ ", wilaya.chefLieu?." ~ lang ~ ");\nconsole.log(wilaya.dairaCount, wilaya.communeCount);",
+            php: "$context = stream_context_create(['http' => [\n    'header' => 'Authorization: Bearer '.getenv('DZAPI_TOKEN'),\n]]);\n$json = file_get_contents('" ~ url ~ "', false, $context);\n$wilaya = json_decode($json, true, flags: JSON_THROW_ON_ERROR);\n\necho $wilaya['name']['" ~ lang ~ "'], ' ', $wilaya['chefLieu']['" ~ lang ~ "'] ?? '', PHP_EOL;\necho $wilaya['dairaCount'], ' ', $wilaya['communeCount'], PHP_EOL;",
+            python: "import os\nimport requests\n\nwilaya = requests.get(\n    \"" ~ url ~ "\",\n    headers={\"Authorization\": f\"Bearer {os.environ['DZAPI_TOKEN']}\"},\n    timeout=10,\n).json()\n\nprint(wilaya[\"name\"][\"" ~ lang ~ "\"], (wilaya[\"chefLieu\"] or {}).get(\"" ~ lang ~ "\"))\nprint(wilaya[\"dairaCount\"], wilaya[\"communeCount\"])",
         }) }}
     </section>
 
@@ -61,16 +62,8 @@
   "area": null,
   "population": null,
   "populationYear": null,
-  "communeCount": 57,
-  "communes": [
-    {
-      "name": {
-        "fr": "Alger Centre",
-        "en": "Alger Centre",
-        "ar": "الجزائر الوسطى"
-      }
-    }
-  ]
+  "dairaCount": 13,
+  "communeCount": 57
 }') }}
 
         <h3>{{ 'docs.wilayas.fields.title'|trans }}</h3>
@@ -81,8 +74,8 @@
             {name: 'area', type: 'number|null', description: 'docs.wilayas.fields.area'|trans},
             {name: 'population', type: 'integer|null', description: 'docs.wilayas.fields.population'|trans},
             {name: 'populationYear', type: 'integer|null', description: 'docs.wilayas.fields.population_year'|trans},
+            {name: 'dairaCount', type: 'integer', description: 'docs.wilayas.fields.daira_count'|trans},
             {name: 'communeCount', type: 'integer', description: 'docs.wilayas.fields.commune_count'|trans},
-            {name: 'communes', type: 'array', description: 'docs.wilayas.fields.communes'|trans},
         ]) }}
     </section>
 

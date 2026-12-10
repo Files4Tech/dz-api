@@ -2,10 +2,10 @@
 
 namespace App\Tests\Controller\Admin;
 
-use App\Api\ApiServices;
 use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
+use App\Service\Api\ApiServices;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
@@ -57,7 +57,7 @@ final class DashboardControllerTest extends WebTestCase
         $client = static::createClient();
         $client->loginUser(UserFactory::new()->admin()->create());
 
-        foreach (['Wilayas', 'Communes'] as $menuItem) {
+        foreach (['Wilayas', 'Daïras', 'Communes'] as $menuItem) {
             $client->request('GET', '/admin');
             $client->clickLink($menuItem);
 

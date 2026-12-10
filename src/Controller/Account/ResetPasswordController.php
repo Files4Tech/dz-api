@@ -6,6 +6,7 @@ use App\Entity\Account\User;
 use App\Form\Account\ChangePasswordFormType;
 use App\Form\Account\ResetPasswordRequestFormType;
 use Doctrine\ORM\EntityManagerInterface;
+use Psr\Clock\ClockInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -14,6 +15,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use SymfonyCasts\Bundle\ResetPassword\Controller\ResetPasswordControllerTrait;
@@ -27,7 +29,9 @@ class ResetPasswordController extends AbstractController
 
     public function __construct(
         private ResetPasswordHelperInterface $resetPasswordHelper,
-        private EntityManagerInterface $entityManager
+        private EntityManagerInterface $entityManager,
+        private RateLimiterFactoryInterface $passwordResetFormLimiter,
+        private ClockInterface $clock,
     ) {
     }
 
@@ -41,6 +45,14 @@ class ResetPasswordController extends AbstractController
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
+            // The bundle limits the requests per account: this limits them per IP address,
+            // so that nobody can send emails to many addresses.
+            if (!$this->passwordResetFormLimiter->create($request->getClientIp())->consume()->isAccepted()) {
+                $this->addFlash('reset_password_error', $translator->trans('registration.too_many_requests'));
+
+                return $this->redirectToRoute('app_forgot_password_request');
+            }
+
             /** @var string $email */
             $email = $form->get('email')->getData();
 
@@ -113,7 +125,8 @@ class ResetPasswordController extends AbstractController
             $plainPassword = $form->get('plainPassword')->getData();
 
             // Encode(hash) the plain password, and set it.
-            $user->setPassword($passwordHasher->hashPassword($user, $plainPassword));
+            // The link came by email: the member owns the address.
+            $user->setPassword($passwordHasher->hashPassword($user, $plainPassword))->markAsVerified($this->clock->now());
             $this->entityManager->flush();
 
             // The session is cleaned up after the password has been changed.

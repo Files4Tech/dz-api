@@ -2,8 +2,8 @@
 
 namespace App\Tests\Command\Api;
 
-use App\Api\ApiServices;
 use App\Repository\Api\ApiServiceRepository;
+use App\Service\Api\ApiServices;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;

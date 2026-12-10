@@ -11,6 +11,13 @@ parameters:
     # generated on the server by commands, so they are not in public/.
     app.tools_dir: '%kernel.project_dir%/var/tools'
 
+    # The flag of the maintenance mode. public/index.php reads the same path.
+    app.maintenance_flag: '%kernel.project_dir%/var/maintenance.flag'
+
+    # The backups of the database (app:backup-database). The folder is outside public/
+    # and ignored by git.
+    app.backup_dir: '%kernel.project_dir%/files/dump'
+
     # The facts shown on the legal pages (/legal-notice and /privacy). The pages show
     # an empty value as "[to complete]". These facts are public: no secret here.
     app.legal:
@@ -54,3 +61,6 @@ services:
 when@test:
     parameters:
         app.tools_dir: '%kernel.cache_dir%/tools'
+        # The tests must not put the real site in maintenance or touch the real backups.
+        app.maintenance_flag: '%kernel.cache_dir%/maintenance.flag'
+        app.backup_dir: '%kernel.cache_dir%/dump'

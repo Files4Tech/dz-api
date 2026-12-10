@@ -2,9 +2,9 @@
 
 namespace App\Command\Calendar;
 
-use App\Calendar\AlgerianHolidays;
 use App\Entity\Calendar\AlgerianHoliday;
 use App\Repository\Calendar\AlgerianHolidayRepository;
+use App\Service\Calendar\AlgerianHolidays;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;

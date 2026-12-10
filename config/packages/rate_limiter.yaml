@@ -19,6 +19,20 @@ rate_limiter:
             limit: 5
             interval: '1 hour'
 
+        # Password reset requests, per IP address: each one can send an email
+        password_reset_form:
+            policy: sliding_window
+            limit: 5
+            interval: '1 hour'
+
+        # Codes of the two-factor authentication, per user: 5 wrong codes, then a wait.
+        # Without it, a person who knows the password could try the 1 000 000 codes.
+        # See App\EventListener\TwoFactorCodeThrottleListener.
+        two_factor_code:
+            policy: sliding_window
+            limit: 5
+            interval: '15 minutes'
+
         # API calls, per token (see App\EventListener\ApiQuotaListener)
         api_token:
             policy: fixed_window
@@ -36,6 +50,13 @@ when@test:
                 policy: no_limit
             registration_form:
                 policy: no_limit
+            password_reset_form:
+                policy: no_limit
+            two_factor_code:
+                policy: sliding_window
+                limit: 5
+                interval: '15 minutes'
+                cache_pool: cache.rate_limiter_test
             # The ids of the tokens start at 1 again in every test: the state
             # of the quota must not outlive the kernel of a test.
             api_token:

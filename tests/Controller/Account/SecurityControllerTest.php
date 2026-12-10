@@ -3,8 +3,10 @@
 namespace App\Tests\Controller\Account;
 
 use App\Entity\Account\User;
+use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use Doctrine\ORM\EntityManagerInterface;
+use OTPHP\TOTP;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
@@ -34,7 +36,41 @@ final class SecurityControllerTest extends WebTestCase
         $this->assertSelectorExists('form[action="/fr/login-check"] input[name="_username"]');
     }
 
-    public function testAdministratorIsRedirectedToTheAdminDashboard(): void
+    public function testAdministratorTypesTheCodeOfTheAppThenEntersTheAdminDashboard(): void
+    {
+        $this->createUser('admin@example.com', ['ROLE_ADMIN'], UserFactory::ADMIN_TOTP_SECRET);
+
+        $this->logIn('/fr/login', 'admin@example.com', self::PASSWORD);
+        $this->assertResponseRedirects();
+        $this->client->followRedirect();
+        // The firewall sends the user to the form of the code before any other page.
+        $this->assertResponseRedirects('/fr/2fa');
+        $this->client->followRedirect();
+        $this->assertSelectorExists('form[action="/fr/2fa-check"] input[name="_auth_code"]');
+
+        $this->client->submitForm('two-factor-submit', ['_auth_code' => TOTP::createFromSecret(UserFactory::ADMIN_TOTP_SECRET)->now()]);
+
+        $this->assertResponseRedirects('/admin');
+        $this->client->followRedirect();
+        $this->assertResponseIsSuccessful();
+    }
+
+    public function testWrongCodeOfTheAppKeepsTheUserOnTheForm(): void
+    {
+        $this->createUser('user@example.com', [], UserFactory::ADMIN_TOTP_SECRET);
+        $this->logIn('/fr/login', 'user@example.com', self::PASSWORD);
+        $this->client->request('GET', '/fr/2fa');
+        $wrongCode = '000000' === TOTP::createFromSecret(UserFactory::ADMIN_TOTP_SECRET)->now() ? '111111' : '000000';
+
+        $this->client->submitForm('two-factor-submit', ['_auth_code' => $wrongCode]);
+        $this->client->followRedirect();
+
+        $this->assertSelectorTextContains('.alert-error', "Ce code n'est pas valide");
+        $this->client->request('GET', '/fr/account');
+        $this->assertResponseRedirects('/fr/2fa');
+    }
+
+    public function testAdministratorWithoutTwoFactorAuthenticationIsSentToItsActivation(): void
     {
         $this->createUser('admin@example.com', ['ROLE_ADMIN']);
 
@@ -42,7 +78,9 @@ final class SecurityControllerTest extends WebTestCase
 
         $this->assertResponseRedirects('/admin');
         $this->client->followRedirect();
-        $this->assertResponseIsSuccessful();
+        $this->assertResponseRedirects('/fr/account/two-factor');
+        $this->client->followRedirect();
+        $this->assertSelectorExists('.two-factor-qr');
     }
 
     public function testUserIsRedirectedToTheAccountPageInTheLocaleOfTheLoginPage(): void
@@ -84,6 +122,40 @@ final class SecurityControllerTest extends WebTestCase
         $this->assertInputValueSame('_username', 'user@example.com');
     }
 
+    public function testLoginIsBlockedAfterFiveFailedAttempts(): void
+    {
+        $this->createUser('user@example.com');
+        // The failed logins are counted in an array cache: the kernel must not restart between the requests.
+        $this->client->disableReboot();
+
+        for ($attempt = 1; $attempt <= 5; ++$attempt) {
+            $this->logIn('/en/login', 'user@example.com', 'wrong-password');
+        }
+        // Even the right password is refused now.
+        $this->logIn('/en/login', 'user@example.com', self::PASSWORD);
+
+        $this->assertResponseRedirects('/en/login');
+        $this->client->followRedirect();
+        $this->assertSelectorExists('.alert-error');
+        $this->assertNull(static::getContainer()->get('security.token_storage')->getToken()?->getUser());
+    }
+
+    public function testLogoutNeedsTheCsrfTokenOfTheLink(): void
+    {
+        $this->client->loginUser($this->createUser('user@example.com'));
+
+        // A link or an image on another site has no token: the member stays logged in.
+        $this->client->request('GET', '/logout');
+        $this->client->request('GET', '/fr/account');
+        $this->assertResponseIsSuccessful();
+
+        $this->client->clickLink('Se déconnecter');
+        $this->assertResponseRedirects();
+        $this->assertResponseHeaderSame('Clear-Site-Data', '"cookies", "storage"');
+        $this->client->request('GET', '/fr/account');
+        $this->assertResponseRedirects('/fr/login');
+    }
+
     public function testAnonymousVisitorIsSentToTheLoginPage(): void
     {
         $this->client->request('GET', '/admin');
@@ -123,7 +195,7 @@ final class SecurityControllerTest extends WebTestCase
     /**
      * @param list<string> $roles
      */
-    private function createUser(string $email, array $roles = []): User
+    private function createUser(string $email, array $roles = [], ?string $totpSecret = null): User
     {
         $container = static::getContainer();
         $user = (new User())
@@ -131,7 +203,8 @@ final class SecurityControllerTest extends WebTestCase
             ->setRoles($roles)
             ->setFirstName('Amine')
             ->setLastName('Benali')
-            ->markAsVerified(new \DateTimeImmutable());
+            ->markAsVerified(new \DateTimeImmutable())
+            ->setTotpSecret($totpSecret);
         $user->setPassword($container->get(UserPasswordHasherInterface::class)->hashPassword($user, self::PASSWORD));
 
         $entityManager = $container->get(EntityManagerInterface::class);

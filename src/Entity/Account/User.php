@@ -6,6 +6,9 @@ use App\Entity\BaseEntity;
 use App\Enum\Account\Gender;
 use App\Repository\Account\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Scheb\TwoFactorBundle\Model\Totp\TotpConfiguration;
+use Scheb\TwoFactorBundle\Model\Totp\TotpConfigurationInterface;
+use Scheb\TwoFactorBundle\Model\Totp\TwoFactorInterface;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -14,7 +17,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
 #[UniqueEntity('email', message: 'registration.email_taken')]
-class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUserInterface
+class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUserInterface, TwoFactorInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -66,6 +69,13 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
      */
     #[ORM\Column(length: 180, nullable: true)]
     private ?string $pendingEmail = null;
+
+    /**
+     * The secret of the two-factor authentication (TOTP), or null when it is off. In the
+     * database, App\EventListener\TotpSecretEncryptionListener encrypts it with APP_STORAGE_KEY.
+     */
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $totpSecret = null;
 
     public function getId(): ?int
     {
@@ -229,6 +239,48 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
         $this->locale = $locale;
 
         return $this;
+    }
+
+    public function getTotpSecret(): ?string
+    {
+        return $this->totpSecret;
+    }
+
+    public function setTotpSecret(#[\SensitiveParameter] ?string $totpSecret): static
+    {
+        $this->totpSecret = $totpSecret;
+
+        return $this;
+    }
+
+    public function isTotpAuthenticationEnabled(): bool
+    {
+        return null !== $this->totpSecret;
+    }
+
+    public function getTotpAuthenticationUsername(): string
+    {
+        return (string) $this->email;
+    }
+
+    /**
+     * 6 digits every 30 seconds with SHA-1: the settings that every authenticator app reads.
+     */
+    public function getTotpAuthenticationConfiguration(): ?TotpConfigurationInterface
+    {
+        return null === $this->totpSecret ? null : new TotpConfiguration($this->totpSecret, TotpConfiguration::ALGORITHM_SHA1, 30, 6);
+    }
+
+    /**
+     * The session keeps the user without the TOTP secret. The user provider reloads the
+     * user from the database on each request.
+     */
+    public function __serialize(): array
+    {
+        $data = (array) $this;
+        unset($data["\0".self::class."\0totpSecret"]);
+
+        return $data;
     }
 
     public function __toString(): string

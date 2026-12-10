@@ -51,3 +51,12 @@ document.addEventListener('click', (event) => {
         });
     }
 });
+
+// Asks for a confirmation before a form with a data-confirm attribute is sent.
+// The Content Security Policy blocks the inline onsubmit attributes.
+document.addEventListener('submit', (event) => {
+    const message = event.target.dataset.confirm;
+    if (message && !window.confirm(message)) {
+        event.preventDefault();
+    }
+});

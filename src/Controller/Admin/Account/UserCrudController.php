@@ -8,6 +8,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\EmailField;
@@ -62,6 +63,11 @@ final class UserCrudController extends AbstractCrudController
         // Empty while the member has not clicked the link of the confirmation email.
         yield DateTimeField::new('verifiedAt', 'admin.user.verified_at')
             ->setFormat('short', 'short')
+            ->hideOnForm();
+        // Read-only: the member turns it on in the account page. To turn it off for a member
+        // who lost the phone: bin/console app:account:disable-two-factor <email>.
+        yield BooleanField::new('totpAuthenticationEnabled', 'admin.user.two_factor')
+            ->renderAsSwitch(false)
             ->hideOnForm();
         yield DateTimeField::new('updatedAt', 'admin.common.updated_at')->setFormat('short', 'short')->onlyOnDetail();
     }

@@ -4,7 +4,7 @@ namespace App\Command\Tools;
 
 use App\Entity\Territory\AlgerianWilaya;
 use App\Repository\Territory\AlgerianWilayaRepository;
-use App\Tools\WilayaMap;
+use App\Service\Tools\WilayaMap;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;

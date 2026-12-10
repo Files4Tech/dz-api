@@ -30,7 +30,7 @@ final class PurgeTracesCommandTest extends KernelTestCase
         foreach (['2026-12-01', '2025-01-01'] as $date) {
             $at = new \DateTimeImmutable($date);
             $entityManager->persist(new PageVisit('/fr', '127.0.0.1', $at));
-            $entityManager->persist(new ApiCall('GET', '/api/algerian-wilayas', 200, '127.0.0.1', $at));
+            $entityManager->persist(new ApiCall('GET', '/api/v1/wilayas', 200, '127.0.0.1', $at));
             $entityManager->persist((new UserLogin())->setLoggedInAt($at)->setIdentifier('user@example.com'));
         }
         $entityManager->flush();

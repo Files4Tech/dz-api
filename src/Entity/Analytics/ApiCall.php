@@ -2,12 +2,12 @@
 
 namespace App\Entity\Analytics;
 
-use App\Analytics\IpLocation;
-use App\Analytics\Traceable;
 use App\Entity\Account\User;
 use App\Entity\Api\ApiToken;
 use App\Entity\BaseEntity;
 use App\Repository\Analytics\ApiCallRepository;
+use App\Service\Analytics\IpLocation;
+use App\Service\Analytics\Traceable;
 use Doctrine\ORM\Mapping as ORM;
 
 /**
@@ -30,7 +30,7 @@ class ApiCall extends BaseEntity implements Traceable
     private string $method;
 
     /**
-     * The path and the query string, such as /api/algerian-holidays/2027?type=national.
+     * The path and the query string, such as /api/v1/algerian-holidays/2027?type=national.
      */
     #[ORM\Column(length: 255)]
     private string $path;

@@ -2,9 +2,10 @@
 
 namespace App\Tests\Controller;
 
-use App\Api\ApiServices;
 use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
+use App\Factory\Api\ApiTokenFactory;
+use App\Service\Api\ApiServices;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Zenstruck\Foundry\Test\ResetDatabase;
@@ -31,7 +32,7 @@ final class DocsControllerTest extends WebTestCase
         $client->request('GET', '/ar/docs/holidays');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.endpoint', '/api/algerian-holidays/{year}');
+        $this->assertSelectorTextContains('.endpoint', '/api/v1/algerian-holidays/{year}');
         $this->assertSelectorExists('.docs-sidebar a[aria-current="page"][href="/ar/docs/holidays"]');
         $this->assertSelectorCount(4, '#example [role="tab"]');
     }
@@ -43,8 +44,33 @@ final class DocsControllerTest extends WebTestCase
         $client->request('GET', '/en/docs/wilayas');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('#endpoints', '/api/algerian-wilayas/{code}');
+        $this->assertSelectorTextContains('#endpoints', '/api/v1/wilayas/{code}');
         $this->assertSelectorExists('.docs-sidebar a[aria-current="page"][href="/en/docs/wilayas"]');
+    }
+
+    public function testDairasPageDocumentsTheEndpoints(): void
+    {
+        $client = static::createClient();
+        ApiServiceFactory::createDefaults();
+        $client->request('GET', '/fr/docs/dairas');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorCount(5, '#endpoints .endpoint');
+        $this->assertSelectorTextContains('#endpoints', '/api/v1/dairas/slug/{slug}');
+        $this->assertSelectorTextContains('#endpoints', '/api/v1/dairas/{code}/communes');
+        $this->assertSelectorExists('.docs-sidebar a[aria-current="page"][href="/fr/docs/dairas"]');
+    }
+
+    public function testCommunesPageDocumentsTheEndpoints(): void
+    {
+        $client = static::createClient();
+        ApiServiceFactory::createDefaults();
+        $client->request('GET', '/ar/docs/communes');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorCount(5, '#endpoints .endpoint');
+        $this->assertSelectorTextContains('#endpoints', '/api/v1/communes?daira={code}');
+        $this->assertSelectorExists('.docs-sidebar a[aria-current="page"][href="/ar/docs/communes"]');
     }
 
     public function testAuthenticationPageExplainsTheTokens(): void
@@ -98,6 +124,74 @@ final class DocsControllerTest extends WebTestCase
 
         $client->request('GET', '/api/docs.jsonopenapi');
         $this->assertResponseRedirects('/fr/login');
+    }
+
+    public function testVisitorSeesNoTokenBox(): void
+    {
+        $client = static::createClient();
+        ApiServiceFactory::createDefaults();
+        $client->request('GET', '/fr/docs/holidays');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorNotExists('.token-status-box');
+    }
+
+    public function testMemberWithoutTokenCanCreateOneFromTheDocumentation(): void
+    {
+        $client = static::createClient();
+        ApiServiceFactory::createDefaults();
+        $client->loginUser(UserFactory::createOne());
+
+        $client->request('GET', '/fr/docs/holidays');
+        $this->assertSelectorTextContains('.token-status-box', "Vous n'avez pas encore de token");
+
+        $client->submitForm('Créer un token');
+        $this->assertResponseRedirects('/fr/account');
+        $client->followRedirect();
+        $this->assertSelectorExists('.token-new .token-value');
+    }
+
+    public function testMemberWithATokenIsSentToTheAccountPage(): void
+    {
+        $client = static::createClient();
+        $services = ApiServiceFactory::createDefaults();
+        $user = UserFactory::createOne();
+        $token = ApiTokenFactory::createOne(['user' => $user, 'service' => $services[ApiServices::HOLIDAYS]]);
+        $client->loginUser($user);
+
+        $client->request('GET', '/fr/docs/holidays');
+
+        $this->assertSelectorTextContains('.token-status-box', 'Vous avez un token pour cette API.');
+        // The start of the token is not shown: a member could copy it instead of the token.
+        $this->assertSelectorTextNotContains('.token-status-box', $token->getHint());
+        $this->assertSelectorExists('.token-status-box a[href="/fr/account#tokens"]');
+        $this->assertSelectorNotExists('.token-status-box form');
+    }
+
+    public function testMemberWithARevokedTokenCannotCreateAnother(): void
+    {
+        $client = static::createClient();
+        $services = ApiServiceFactory::createDefaults();
+        $user = UserFactory::createOne();
+        ApiTokenFactory::new()->revoked()->create(['user' => $user, 'service' => $services[ApiServices::HOLIDAYS]]);
+        $client->loginUser($user);
+
+        $client->request('GET', '/fr/docs/holidays');
+
+        $this->assertSelectorTextContains('.token-status-box', 'révoqué');
+        $this->assertSelectorNotExists('.token-status-box form');
+    }
+
+    public function testMemberWhoDidNotConfirmTheAddressCannotCreateAToken(): void
+    {
+        $client = static::createClient();
+        ApiServiceFactory::createDefaults();
+        $client->loginUser(UserFactory::new()->unverified()->create());
+
+        $client->request('GET', '/fr/docs/holidays');
+
+        $this->assertSelectorTextContains('.token-status-box', 'Confirmez votre adresse e-mail');
+        $this->assertSelectorNotExists('.token-status-box form');
     }
 
     public function testAdministratorCanReadTheOpenApiSpecification(): void

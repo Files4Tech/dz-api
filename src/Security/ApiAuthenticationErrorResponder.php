@@ -2,7 +2,7 @@
 
 namespace App\Security;
 
-use App\Api\ApiProblem;
+use App\Service\Api\ApiProblem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -11,7 +11,7 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationFailureHandlerI
 use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface;
 
 /**
- * The 401 responses of the API, in JSON: a token is missing, unknown or revoked.
+ * The 401 responses of the API, in JSON: a token is missing, unknown, suspended or revoked.
  *
  * The WWW-Authenticate header follows RFC 6750, section 3.
  */
@@ -35,7 +35,7 @@ final class ApiAuthenticationErrorResponder implements AuthenticationEntryPointI
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): Response
     {
         return $this->unauthorized(
-            \sprintf('The API token is invalid or revoked. Check it, or create a new token in your account: %s', $this->accountUrl()),
+            \sprintf('The API token is invalid, suspended or revoked. Check it in your account: %s', $this->accountUrl()),
             \sprintf('Bearer realm="%s", error="invalid_token"', self::REALM),
         );
     }

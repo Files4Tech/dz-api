@@ -2,7 +2,7 @@
 
 namespace App\EventListener;
 
-use App\Api\ApiProblem;
+use App\Service\Api\ApiProblem;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Response;

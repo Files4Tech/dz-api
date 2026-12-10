@@ -1,0 +1,31 @@
+{% extends 'auth/layout.html.twig' %}
+
+{# The form of the code after the password. The variables come from the FormController of scheb/2fa-bundle. #}
+{% block title %}{{ 'two_factor.title'|trans }} | DZ API{% endblock %}
+
+{% block auth_content %}
+    <h1>{{ 'two_factor.title'|trans }}</h1>
+    <p class="auth-lead">{{ 'two_factor.lead'|trans }}</p>
+
+    {% if authenticationError %}
+        {# A wrong code comes from the bundle, a blocked account from the Security component. #}
+        <div class="alert alert-error" role="alert">
+            {{ authenticationError in ['code_invalid', 'code_reused'] ? 'two_factor.invalid_code'|trans : authenticationError|trans(authenticationErrorData, 'security') }}
+        </div>
+    {% endif %}
+
+    <form method="post" action="{{ checkPathUrl ?: path(checkPathRoute, {_locale: app.request.locale}) }}" class="form">
+        <div class="field">
+            <label for="_auth_code">{{ 'two_factor.code'|trans }}</label>
+            <input type="text" id="_auth_code" name="{{ authCodeParameterName }}" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required autofocus dir="ltr">
+        </div>
+
+        {% if isCsrfProtectionEnabled %}
+            <input type="hidden" name="{{ csrfParameterName }}" value="{{ csrf_token(csrfTokenId) }}">
+        {% endif %}
+
+        <button type="submit" id="two-factor-submit" class="btn btn-primary btn-block">{{ 'two_factor.submit'|trans }}</button>
+    </form>
+
+    <p class="auth-footer">{{ 'two_factor.lost'|trans }} <a href="{{ logoutPath }}">{{ 'two_factor.cancel'|trans }}</a></p>
+{% endblock %}

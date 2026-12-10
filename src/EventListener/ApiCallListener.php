@@ -2,10 +2,10 @@
 
 namespace App\EventListener;
 
-use App\Analytics\TrafficRecorder;
 use App\Entity\Analytics\ApiCall;
 use App\Entity\Api\ApiToken;
 use App\Security\ApiTokenHandler;
+use App\Service\Analytics\TrafficRecorder;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpKernel\Event\ResponseEvent;
@@ -15,7 +15,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
  * Records each call of the API, with its status: the successful calls, and also the
  * refused ones (401, 403, 404, 429...), which show abuses.
  *
- * App\Analytics\TrafficRecorder saves the call after the response is sent.
+ * App\Service\Analytics\TrafficRecorder saves the call after the response is sent.
  */
 final readonly class ApiCallListener
 {

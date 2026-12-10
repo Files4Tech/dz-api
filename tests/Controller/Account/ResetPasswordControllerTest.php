@@ -78,6 +78,8 @@ final class ResetPasswordControllerTest extends WebTestCase
         $user = static::getContainer()->get(UserRepository::class)->findOneBy(['email' => 'me@example.com']);
         $this->assertInstanceOf(User::class, $user);
         $this->assertTrue(static::getContainer()->get(UserPasswordHasherInterface::class)->isPasswordValid($user, self::NEW_PASSWORD));
+        // The link came by email: the address is confirmed.
+        $this->assertTrue($user->isVerified());
     }
 
     public function testDifferentPasswordsAreRejected(): void

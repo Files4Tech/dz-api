@@ -2,7 +2,9 @@
 
 namespace App\Controller;
 
+use App\Entity\Account\User;
 use App\Repository\Api\ApiServiceRepository;
+use App\Repository\Api\ApiTokenRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -13,6 +15,7 @@ final class DocsController extends AbstractController
 {
     public function __construct(
         private readonly ApiServiceRepository $serviceRepository,
+        private readonly ApiTokenRepository $tokenRepository,
         private readonly Environment $twig,
     ) {
     }
@@ -43,9 +46,13 @@ final class DocsController extends AbstractController
             throw $this->createNotFoundException(\sprintf('No documented API service "%s".', $slug));
         }
 
+        $user = $this->getUser();
+
         return $this->render($service->getTemplate(), [
             'services' => $this->serviceRepository->findActive(),
             'service' => $service,
+            // The page tells a member whether they have a token for this service.
+            'token' => $user instanceof User ? $this->tokenRepository->findOneBy(['user' => $user, 'service' => $service]) : null,
         ]);
     }
 }

@@ -5,7 +5,7 @@ namespace App\Controller\Account;
 use App\Entity\Account\User;
 use App\Form\Account\RegistrationFormType;
 use App\Repository\Account\UserRepository;
-use App\Security\RegistrationMailer;
+use App\Service\Account\RegistrationMailer;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

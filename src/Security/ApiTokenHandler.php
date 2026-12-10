@@ -31,7 +31,7 @@ final readonly class ApiTokenHandler implements AccessTokenHandlerInterface
     {
         $token = $this->tokens->findOneByPlainToken($accessToken);
         // Only a confirmed member can create a token: the second check covers a token created some other way.
-        if (!$token instanceof ApiToken || $token->isRevoked() || !$token->getUser()->isVerified()) {
+        if (!$token instanceof ApiToken || !$token->isUsable() || !$token->getUser()->isVerified()) {
             throw new BadCredentialsException('Invalid API token.');
         }
 

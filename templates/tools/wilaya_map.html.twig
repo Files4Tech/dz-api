@@ -88,7 +88,7 @@
                 {{ docs.code_tabs('usage', {
                     javascript: "// Leaflet: https://leafletjs.com\nconst response = await fetch('" ~ download_url ~ "');\nconst wilayas = await response.json();\n\nL.geoJSON(wilayas, {\n    onEachFeature: (feature, layer) => layer.bindPopup(feature.properties.name." ~ app.request.locale ~ "),\n}).addTo(map);",
                     python: "# GeoPandas: https://geopandas.org\nimport geopandas\n\nwilayas = geopandas.read_file(\"" ~ download_url ~ "\")\nprint(wilayas[[\"code\", \"geometry\"]])",
-                    curl: 'curl -o ' ~ constant('App\\Tools\\WilayaMap::FILENAME') ~ ' "' ~ download_url ~ '"',
+                    curl: 'curl -o ' ~ constant('App\\Service\\Tools\\WilayaMap::FILENAME') ~ ' "' ~ download_url ~ '"',
                 }) }}
 
                 <h2>{{ 'tools.wilaya_map.notes.title'|trans }}</h2>

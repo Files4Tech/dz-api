@@ -8,7 +8,7 @@ use App\Entity\Analytics\PageVisit;
 use App\Entity\Contact\ContactMessage;
 use App\Repository\Account\UserRepository;
 use App\Repository\Newsletter\NewsletterSubscriberRepository;
-use App\Security\RegistrationMailer;
+use App\Service\Account\RegistrationMailer;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;

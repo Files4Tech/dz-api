@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>API publique : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a class="active" href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>API publique</h1>
+            <p class="subtitle">API Platform 5 en lecture seule : ressources, URL, versions, format, sécurité par service, erreurs et quota.</p>
+        </div>
+
+        <div class="toc">
+            <div class="group-title">Sur cette page</div>
+            <ul>
+                <li><a href="#principes">Principes</a></li>
+                <li><a href="#endpoints">Points d'accès</a></li>
+                <li><a href="#appel">Appel type</a></li>
+                <li><a href="#providers">Providers</a></li>
+                <li><a href="#erreurs">Erreurs</a></li>
+                <li><a href="#openapi">OpenAPI</a></li>
+                <li><a href="#ajouter">Ajouter une API</a></li>
+            </ul>
+        </div>
+        <h2 id="principes">Principes</h2>
+        <ul>
+            <li><strong>Lecture seule</strong> : seules des opérations <code>Get</code> et <code>GetCollection</code> existent.</li>
+            <li><strong>Version dans l'URL</strong> : <code>/api/v1/...</code> (<code>routePrefix: '/v1'</code> sur chaque <code>#[ApiResource]</code>). Une v2 aura le préfixe <code>/api/v2</code> ; la v1 restera disponible un temps.</li>
+            <li><strong>Nommage</strong> : <code>/api/v1/algerian-holidays</code> garde son préfixe ; le territoire n'en a pas : <code>/wilayas</code>, <code>/dairas</code>, <code>/communes</code>. Les entités s'appellent <code>AlgerianX</code>.</li>
+            <li><strong>Format</strong> : JSON simple (<code>formats: ['json' =&gt; ['application/json']]</code>), sans JSON-LD ni Hydra. Pas de pagination.</li>
+            <li><strong>Sans état</strong> (<code>stateless: true</code>) et en-tête <code>Vary: Content-Type, Authorization, Origin</code>.</li>
+            <li><strong>Identifiant public</strong> : le champ <code>code</code> (<code>ApiProperty(identifier: true)</code>), jamais l'<code>id</code> technique.</li>
+            <li>Groupes de sérialisation par entité (<code>algerian_daira:read</code>...). Les noms multilingues sont des objets <code>{"fr": ..., "en": ..., "ar": ...}</code>.</li>
+            <li>Point d'entrée, Swagger UI, ReDoc et Scalar désactivés (<code>api_platform.yaml</code>).</li>
+        </ul>
+
+        <h2 id="endpoints">Points d'accès</h2>
+        <table>
+            <tr><th>Service</th><th>Méthode et URL</th><th>Description</th></tr>
+            <tr><td rowspan="2"><code>holidays</code></td><td><code>GET /api/v1/algerian-holidays</code></td><td>Jours fériés de l'année en cours.</td></tr>
+            <tr><td><code>GET /api/v1/algerian-holidays/{year}</code></td><td>Jours fériés d'une année (4 chiffres). Filtre <code>?type=national|religious|exceptional</code>.</td></tr>
+            <tr><td rowspan="2"><code>wilayas</code></td><td><code>GET /api/v1/wilayas</code></td><td>Les 58 wilayas, triées par code.</td></tr>
+            <tr><td><code>GET /api/v1/wilayas/{code}</code></td><td>Une wilaya ; zéros à gauche ignorés (<code>/1</code>, <code>/01</code>, <code>/001</code>).</td></tr>
+            <tr><td rowspan="5"><code>dairas</code></td><td><code>GET /api/v1/dairas</code></td><td>Toutes les daïras. Filtre <code>?wilaya=25</code>.</td></tr>
+            <tr><td><code>GET /api/v1/dairas/{code}</code></td><td>Une daïra (code sur 4 chiffres).</td></tr>
+            <tr><td><code>GET /api/v1/dairas/slug/{slug}</code></td><td>Une daïra par son slug.</td></tr>
+            <tr><td><code>GET /api/v1/dairas/{code}/communes</code></td><td>Communes de la daïra ; 404 si la daïra n'existe pas. Exige le service <code>dairas</code>.</td></tr>
+            <tr><td colspan="2">Champs : <code>code</code>, <code>slug</code>, <code>name</code>, <code>wilaya</code> (code + noms), <code>communeCount</code>.</td></tr>
+            <tr><td rowspan="3"><code>communes</code></td><td><code>GET /api/v1/communes</code></td><td>Toutes les communes. Filtres <code>?wilaya=16</code>, <code>?daira=1601</code>.</td></tr>
+            <tr><td><code>GET /api/v1/communes/{code}</code></td><td>Une commune.</td></tr>
+            <tr><td><code>GET /api/v1/communes/slug/{slug}</code></td><td>Une commune par son slug.</td></tr>
+        </table>
+        <p>Les URL d'exemple de chaque service sont dans <code>ApiServices::EXAMPLE_PATHS</code> (page « Mon compte »).</p>
+
+        <h2 id="appel">Appel type</h2>
+<pre><code>curl -H "Authorization: Bearer dzapi_..." https://dz-api.clicease.com/api/v1/wilayas/16
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+X-RateLimit-Limit: 1000
+X-RateLimit-Remaining: 999</code></pre>
+        <p>Chemin dans le code : firewall <code>api</code> → <code>ApiTokenHandler</code> (hash SHA-256, token
+            utilisable, adresse confirmée, <code>lastUsedAt</code>) → <code>ApiQuotaListener</code> → opération API Platform
+            → <code>ApiServiceVoter</code> (le token appartient-il au service ?) → provider → sérialisation →
+            <code>ApiCallListener</code> enregistre l'appel.</p>
+
+        <h2 id="providers">Providers (<code>src/State/</code>)</h2>
+        <table>
+            <tr><th>Provider</th><th>Rôle</th></tr>
+            <tr><td><code>Calendar\AlgerianHolidayProvider</code></td><td>Année de l'URL ou année en cours, filtre <code>type</code>.</td></tr>
+            <tr><td><code>Territory\AlgerianWilayaProvider</code></td><td>Recherche par code quel que soit le nombre de zéros à gauche.</td></tr>
+            <tr><td><code>Territory\AlgerianDairaCollectionProvider</code></td><td>Filtre <code>wilaya</code> : pas un nombre → 400 ; 3 chiffres ou plus → liste vide.</td></tr>
+            <tr><td><code>Territory\AlgerianCommuneCollectionProvider</code></td><td>Filtres <code>wilaya</code> et <code>daira</code> (<code>\d{4}</code>, sinon 400).</td></tr>
+            <tr><td><code>Territory\AlgerianDairaCommunesProvider</code></td><td>Communes d'une daïra ; daïra inconnue → 404.</td></tr>
+            <tr><td><code>EntityProvider</code>, <code>EntityProcessor</code></td><td>Exemples non utilisés, gardés comme modèle.</td></tr>
+        </table>
+
+        <h2 id="erreurs">Erreurs</h2>
+        <p>Toutes les erreurs suivent la RFC 9457 : <code>application/problem+json</code>, corps
+            <code>{"title", "status", "detail"}</code> en anglais (<code>App\Service\Api\ApiProblem</code>).</p>
+        <table>
+            <tr><th>Code</th><th>Origine</th></tr>
+            <tr><td>400</td><td>Paramètre invalide (providers).</td></tr>
+            <tr><td>401</td><td><code>ApiAuthenticationErrorResponder</code> : token absent, inconnu, suspendu ou révoqué. En-tête <code>WWW-Authenticate: Bearer realm="DZ API", error="invalid_token"</code> (RFC 6750).</td></tr>
+            <tr><td>403</td><td>Le token appartient à un autre service.</td></tr>
+            <tr><td>404, 405</td><td><code>ApiExceptionListener</code> (priorité -64, avant API Platform).</td></tr>
+            <tr><td>429</td><td><code>ApiQuotaListener</code> : quota du jour épuisé, avec <code>Retry-After</code>.</td></tr>
+            <tr><td>503</td><td><code>public/index.php</code> en mode maintenance, même format JSON.</td></tr>
+        </table>
+        <p>La documentation publique des erreurs est <code>templates/docs/authentication.html.twig</code> (<code>/fr/docs/authentication</code>).</p>
+
+        <h2 id="openapi">OpenAPI</h2>
+        <p>La spécification est servie à <code>/api/docs.jsonopenapi</code>, pour les administrateurs seulement
+            (lien « OpenAPI » du back-office). Le public lit les pages Twig de <code>/fr/docs</code>.</p>
+
+        <h2 id="ajouter">Ajouter une API</h2>
+        <ol>
+            <li>Constante, icône et URL d'exemple dans <code>App\Service\Api\ApiServices</code>.</li>
+            <li>Entité avec <code>#[ApiResource(routePrefix: '/v1', formats: [...], security: "is_granted('API_SERVICE', '...')")]</code> et ses providers.</li>
+            <li>Page <code>templates/docs/services/{slug}.html.twig</code> et textes <code>docs.services.{slug}</code> dans les 3 langues.</li>
+            <li>Migration, puis <code>php bin/console app:api:sync-services</code> sur le serveur : le service apparaît dans la documentation, l'accueil et « Mon compte ».</li>
+            <li>Tests dans <code>tests/Api/</code>.</li>
+        </ol>
+    </main>
+</div>
+</body>
+</html>

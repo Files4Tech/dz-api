@@ -173,11 +173,21 @@ account:
         new_help: "Copiez-le maintenant : il ne sera plus affiché. Si vous le perdez, régénérez-le."
         quota: "Chaque token permet 1 000 appels par jour."
         not_verified: "Confirmez votre adresse e-mail pour créer des tokens. Le lien est dans l'e-mail que nous vous avons envoyé."
+        example_help: "Pour l'essayer, copiez cette commande : elle appelle l'API avec votre token."
+        suspended: "Suspendu"
+        suspended_help: "Suspendu le %date% : l'API refuse les appels avec ce token. Réactivez-le pour reprendre, avec la même clé. Si la clé a fuité, régénérez-la plutôt."
+        suspend: "Suspendre"
+        suspend_confirm: "Suspendre ce token ? L'API refusera les appels avec ce token jusqu'à ce que vous le réactiviez."
+        resume: "Réactiver"
+        suspended_message: "Le token est suspendu : l'API refuse les appels avec ce token."
+        resumed_message: "Le token est réactivé : il fonctionne de nouveau."
     settings:
         title: Paramètres du compte
         name: Nom
         email: Adresse e-mail
         member_since: Membre depuis
+        last_login: "Dernière connexion"
+        no_login: "Aucune connexion enregistrée"
     email:
         title: "Changer d'adresse e-mail"
         lead: "Adresse actuelle : %email%. Elle reste valable tant que la nouvelle n'est pas confirmée."
@@ -204,6 +214,36 @@ account:
             text: "Votre compte DZ API utilise maintenant l'adresse %email%. Cette adresse-ci ne reçoit plus nos e-mails."
             not_you: "Si vous n'avez pas fait ce changement, écrivez-nous tout de suite."
             button: "Nous contacter"
+    logins:
+        title: "Historique des connexions"
+        help: "Les 10 dernières tentatives de connexion à votre compte, réussies ou échouées. Le lieu est estimé à partir de l'adresse IP."
+        none: "Aucune connexion enregistrée pour le moment."
+        successful: "Réussie"
+        failed: "Échouée"
+        unknown_device: "Appareil inconnu"
+        warning: "Vous ne reconnaissez pas une connexion ? <a href=\"%url%\">Changez votre mot de passe</a>."
+    two_factor:
+        title: "Double authentification"
+        lead: "Après le mot de passe, la connexion demande un code à 6 chiffres donné par une application sur votre téléphone. Une personne qui connaît votre mot de passe ne peut pas se connecter sans ce téléphone."
+        on: "Activée"
+        off: "Désactivée"
+        enable: "Activer"
+        manage: "Gérer"
+        disable: "Désactiver"
+        step_app: "Installez une application d'authentification sur votre téléphone : Google Authenticator, Microsoft Authenticator, Aegis, 2FAS ou une autre."
+        step_scan: "Dans l'application, ajoutez un compte et scannez ce QR code :"
+        qr_alt: "QR code à scanner avec l'application d'authentification"
+        secret_help: "Vous ne pouvez pas scanner ? Saisissez cette clé dans l'application :"
+        step_code: "Saisissez le code à 6 chiffres que l'application affiche."
+        code: "Code de l'application"
+        invalid_code: "Ce code n'est pas valide. Vérifiez que l'heure de votre téléphone est juste, puis saisissez le nouveau code."
+        too_many: "Trop de codes erronés. Réessayez dans 15 minutes."
+        enabled: "La double authentification est activée. Elle vous sera demandée à la prochaine connexion."
+        disable_help: "Pour désactiver la double authentification, saisissez votre mot de passe. La connexion ne demandera plus que le mot de passe."
+        password: "Mot de passe actuel"
+        wrong_password: "Le mot de passe n'est pas correct."
+        disabled: "La double authentification est désactivée."
+        required_for_admin: "L'administration exige la double authentification : activez-la pour y accéder."
 
 contact:
     title: Contactez-nous
@@ -281,6 +321,10 @@ docs:
             account: "<a href=\"%register%\">Créez un compte gratuit</a>, ou connectez-vous à <a href=\"%url%\">votre compte</a>."
             token: "Créez un token pour l'API que vous voulez utiliser. Il s'affiche une seule fois : copiez-le."
             call: "Envoyez le token dans l'en-tête Authorization de chaque appel. Les détails sont sur la page <a href=\"%url%\">Authentification</a>."
+        versions:
+            title: "Versions"
+            text: "La version de l'API est dans l'URL : /api/v1/... La version actuelle est la v1. Une version ne change pas de façon incompatible : les champs existants gardent leur nom et leur format."
+            future: "Une v2 arrivera bientôt, à l'adresse /api/v2/... Elle sera annoncée ici et dans la newsletter. La v1 restera disponible un certain temps, pour vous laisser le temps de passer à la v2."
     services:
         title: "Services"
         soon: Bientôt
@@ -288,8 +332,14 @@ docs:
             title: Jours fériés
             summary: Les jours fériés nationaux et religieux en Algérie, année par année.
         wilayas:
-            title: "Wilayas et communes"
-            summary: "Les 58 wilayas d'Algérie, avec leurs noms, leur chef-lieu, leur superficie, leur population et la liste de leurs communes."
+            title: "Wilayas"
+            summary: "Les 58 wilayas d'Algérie, avec leurs noms, leur chef-lieu, leur superficie, leur population et leur nombre de daïras et de communes."
+        dairas:
+            title: "Daïras"
+            summary: "Les daïras d'Algérie, avec leurs noms, leur wilaya et la liste de leurs communes."
+        communes:
+            title: "Communes"
+            summary: "Les 1 541 communes d'Algérie, avec leurs noms, leur daïra et leur wilaya."
     authentication:
         title: "Authentification"
         lead: "Chaque appel à l'API doit envoyer un token. Un token donne accès à une seule API et permet 1 000 appels par jour."
@@ -315,7 +365,7 @@ docs:
             title: "Erreurs"
             text: "Toutes les erreurs de l'API ont le même format : un objet JSON avec les champs title, status et detail, et l'en-tête Content-Type: application/problem+json. Le message du champ detail est en anglais."
             status: "Code HTTP"
-            status_401: "Le token manque, est inconnu ou a été révoqué."
+            status_401: "Le token manque, est inconnu, a été suspendu par son propriétaire ou a été révoqué."
             status_403: "Le token est valide, mais pour une autre API, ou l'API est désactivée."
             status_404: "L'URL ne correspond à aucun point d'accès, ou la ressource demandée n'existe pas, par exemple une wilaya inconnue."
             status_405: "La méthode HTTP n'est pas permise. L'API accepte seulement les requêtes GET."
@@ -343,7 +393,7 @@ docs:
         lead: La liste des jours fériés en Algérie pour une année, avec le nom de chaque fête en français, en anglais et en arabe.
         endpoint:
             title: Point d'accès
-            text: "Ce point d'accès renvoie les jours fériés de l'année indiquée dans l'URL, triés par date. Sans année, /api/algerian-holidays renvoie ceux de l'année en cours."
+            text: "Ce point d'accès renvoie les jours fériés de l'année indiquée dans l'URL, triés par date. Sans année, /api/v1/algerian-holidays renvoie ceux de l'année en cours."
         parameters:
             title: Paramètres
             year: "Dans l'URL. Année sur 4 chiffres, par exemple 2027. Sans année, l'API renvoie l'année en cours."
@@ -371,11 +421,11 @@ docs:
             codes: Utilisez le champ code pour reconnaître une fête dans votre code, plutôt que son nom.
     wilayas:
         kicker: "Territoire"
-        lead: "Les informations d'une wilaya à partir de son code : noms en français, en anglais et en arabe, chef-lieu, superficie, population et liste des communes."
+        lead: "Les informations d'une wilaya à partir de son code : noms en français, en anglais et en arabe, chef-lieu, superficie, population, nombre de daïras et de communes."
         endpoints:
             title: "Points d'accès"
-            item: "Une wilaya et ses communes, à partir de son code :"
-            list: "Les 58 wilayas, triées par code, sans la liste des communes :"
+            item: "Une wilaya, à partir de son code :"
+            list: "Les 58 wilayas, triées par code :"
         parameters:
             title: "Paramètres"
             code: "Dans l'URL. Code de la wilaya. Les zéros à gauche sont ignorés : 5, 05 et 005 donnent Batna, 16 et 016 donnent Alger."
@@ -384,7 +434,7 @@ docs:
             text: "Cette requête demande la wilaya 16 (Alger)."
         response:
             title: "Réponse"
-            text: "La réponse est un objet JSON. La liste des wilayas renvoie les mêmes champs, sans le champ communes."
+            text: "La réponse est un objet JSON. La liste des wilayas renvoie un tableau d'objets avec les mêmes champs."
         fields:
             title: "Champs"
             code: "Code de la wilaya, toujours sur 2 chiffres, par exemple \"05\", même si l'URL contient 5 ou 005."
@@ -394,15 +444,95 @@ docs:
             population: "Nombre d'habitants. Vaut null tant que la donnée n'est pas renseignée."
             population_year: "Année du recensement ou de l'estimation de la population."
             commune_count: "Nombre de communes de la wilaya."
-            communes: "Liste des communes, triées par nom français. Chaque commune a un champ name avec une clé par langue."
+            daira_count: "Nombre de daïras de la wilaya."
         errors:
             title: "Erreurs"
-            text: "L'API répond avec le code HTTP 404 quand le code n'est pas un nombre, ou ne correspond à aucune wilaya, par exemple /api/algerian-wilayas/99 ou /api/algerian-wilayas/116."
+            text: "L'API répond avec le code HTTP 404 quand le code n'est pas un nombre, ou ne correspond à aucune wilaya, par exemple /api/v1/wilayas/99 ou /api/v1/wilayas/116."
         notes:
             title: "Bon à savoir"
             division: "L'API suit le découpage de 2019, en 58 wilayas. La loi n° 26-06 du 4 avril 2026 crée 11 nouvelles wilayas (59 à 69). Elles ne sont pas encore dans l'API."
             statistics: "La superficie et la population viennent de sources officielles. Elles sont ajoutées progressivement : un champ vaut null tant que la donnée manque."
-            list: "Pour afficher une liste de wilayas, appelez /api/algerian-wilayas : la réponse est plus légère, car elle ne contient pas les communes."
+            list: "Les listes des daïras et des communes ne sont pas dans cette API : elles auront leurs propres API."
+    token:
+        active: "Vous avez un token pour cette API."
+        variable: "Les exemples le lisent dans la variable DZAPI_TOKEN : export DZAPI_TOKEN=\"votre token\". Le token complet n'est affiché qu'à sa création."
+        manage: "Gérer mes tokens"
+        none: "Vous n'avez pas encore de token pour cette API."
+    dairas:
+        kicker: "Territoire"
+        lead: "Les daïras d'Algérie : noms en français, en anglais et en arabe, wilaya, nombre de communes et liste des communes. Chaque wilaya a une ou plusieurs daïras, et chaque daïra a une ou plusieurs communes."
+        endpoints:
+            title: "Points d'accès"
+            list: "Toutes les daïras, triées par code :"
+            wilaya: "Les daïras d'une wilaya, à partir du code de la wilaya :"
+            item: "Une daïra, à partir de son code :"
+            slug: "Une daïra, à partir de son slug :"
+            communes: "Les communes d'une daïra, triées par nom français :"
+        parameters:
+            title: "Paramètres"
+            wilaya: "Paramètre de requête, par exemple ?wilaya=25. Code de la wilaya. Les zéros à gauche sont ignorés : 5, 05 et 005 donnent Batna."
+            code: "Dans l'URL. Code de la daïra sur 4 chiffres : le code de la wilaya, puis le numéro de la daïra dans la wilaya, par exemple 2502."
+            slug: "Dans l'URL. Nom de la daïra en minuscules, sans accents, avec des tirets, par exemple constantine."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande les daïras de la wilaya 25 (Constantine)."
+        response:
+            title: "Réponse"
+            text: "La liste des daïras est un tableau JSON. Une daïra seule, par son code ou par son slug, est un objet avec les mêmes champs."
+        fields:
+            title: "Champs"
+            code: "Code de la daïra sur 4 chiffres, par exemple \"2502\". Les 2 premiers chiffres sont le code de la wilaya."
+            slug: "Identifiant lisible de la daïra, par exemple \"constantine\". Quand deux daïras ont le même nom, le slug se termine par le code de la wilaya."
+            name: "Nom de la daïra, avec une clé par langue : fr, en et ar."
+            wilaya: "La wilaya de la daïra : son code et son nom, avec une clé par langue."
+            commune_count: "Nombre de communes de la daïra."
+        communes:
+            title: "Communes d'une daïra"
+            text: "/api/v1/dairas/{code}/communes renvoie un tableau JSON, trié par nom français. Chaque commune a les mêmes champs que dans l'API des communes."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 400 quand le paramètre wilaya n'est pas un nombre, et avec le code 404 quand aucune daïra n'a le code ou le slug de l'URL. Une wilaya inconnue, par exemple ?wilaya=99, donne une liste vide."
+        notes:
+            title: "Bon à savoir"
+            codes: "Il n'existe pas de code officiel pour les daïras : DZ API donne les codes et les slugs. Ils ne changent pas une fois donnés : vous pouvez les enregistrer dans vos données."
+            division: "L'API suit le découpage de 2019, en 58 wilayas. Les daïras des 11 wilayas créées en 2026 ne sont pas encore dans l'API."
+    communes:
+        kicker: "Territoire"
+        lead: "Les communes d'Algérie : noms en français, en anglais et en arabe, daïra et wilaya. Vous pouvez demander toutes les communes, celles d'une wilaya ou celles d'une daïra."
+        endpoints:
+            title: "Points d'accès"
+            list: "Toutes les communes, triées par code :"
+            wilaya: "Les communes d'une wilaya, à partir du code de la wilaya :"
+            daira: "Les communes d'une daïra, à partir du code de la daïra :"
+            item: "Une commune, à partir de son code :"
+            slug: "Une commune, à partir de son slug :"
+        parameters:
+            title: "Paramètres"
+            wilaya: "Paramètre de requête, par exemple ?wilaya=16. Code de la wilaya. Les zéros à gauche sont ignorés : 5, 05 et 005 donnent Batna."
+            daira: "Paramètre de requête, par exemple ?daira=1601. Code de la daïra sur 4 chiffres (voir l'API des daïras). Il peut être combiné avec wilaya."
+            code: "Dans l'URL. Code de la commune sur 4 chiffres : le code de la wilaya, puis le numéro de la commune dans la wilaya, par exemple 1602."
+            slug: "Dans l'URL. Nom de la commune en minuscules, sans accents, avec des tirets, par exemple bab-el-oued."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande les communes de la daïra 1601."
+        response:
+            title: "Réponse"
+            text: "La liste des communes est un tableau JSON. Une commune seule, par son code ou par son slug, est un objet avec les mêmes champs."
+        fields:
+            title: "Champs"
+            code: "Code de la commune sur 4 chiffres, par exemple \"1602\". Les 2 premiers chiffres sont le code de la wilaya."
+            slug: "Identifiant lisible de la commune, par exemple \"bab-el-oued\". Quand deux communes ont le même nom, le slug se termine par le code de la wilaya."
+            name: "Nom de la commune, avec une clé par langue : fr, en et ar."
+            wilaya: "La wilaya de la commune : son code et son nom, avec une clé par langue."
+            daira: "La daïra de la commune : son code et son nom, avec une clé par langue. Vaut null si la daïra n'est pas encore renseignée."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 400 quand le paramètre wilaya n'est pas un nombre ou quand le paramètre daira n'a pas 4 chiffres, et avec le code 404 quand aucune commune n'a le code ou le slug de l'URL. Une wilaya ou une daïra inconnue donne une liste vide."
+        notes:
+            title: "Bon à savoir"
+            codes: "Ces codes ne sont pas les codes officiels de l'ONS : DZ API donne les codes et les slugs. Ils ne changent pas une fois donnés : vous pouvez les enregistrer dans vos données."
+            size: "La liste complète contient plus de 1 500 communes. Filtrez par wilaya ou par daïra pour recevoir une réponse plus légère."
+            division: "L'API suit le découpage de 2019, en 58 wilayas. Les 11 wilayas créées en 2026 ne sont pas encore dans l'API."
 admin:
     common:
         created_at: Créé le
@@ -435,6 +565,10 @@ admin:
         newsletter_section: "Newsletter"
         newsletters: "Newsletters"
         newsletter_subscribers: "Abonnés"
+        dairas: "Daïras"
+        system_section: "Système"
+        backups: "Sauvegardes"
+        documentation: "Documentation technique"
     dashboard:
         kicker: Administration
         hello: Bonjour %name%
@@ -476,6 +610,7 @@ admin:
         created_at: Inscrit le
         verified_at: "E-mail confirmé le"
         pending_email: "Nouvelle adresse en attente"
+        two_factor: "Double authentification"
     holiday:
         singular: Jour férié
         plural: Jours fériés
@@ -528,6 +663,7 @@ admin:
         revoked_at: "Révoqué le"
         revoke: "Révoquer"
         restore: "Rétablir"
+        suspended_at: "Suspendu par le membre le"
     page_visit:
         singular: "Visite"
         plural: "Visites"
@@ -561,6 +697,7 @@ admin:
         population: "Population"
         population_year: "Année de la population"
         population_year_help: "Année du recensement ou de l'estimation, par exemple 2008."
+        daira_count: "Daïras"
     commune:
         singular: "Commune"
         plural: "Communes"
@@ -568,6 +705,10 @@ admin:
         name_fr: "Nom (français)"
         name_en: "Nom (anglais)"
         name_ar: "Nom (arabe)"
+        daira: "Daïra"
+        code: "Code"
+        slug: "Slug"
+        slug_help: "Utilisé dans l'URL /api/v1/communes/slug/{slug}. Ne le changez qu'en cas d'erreur : les utilisateurs de l'API l'enregistrent."
     api_call:
         singular: "Appel API"
         plural: "Appels API"
@@ -621,6 +762,33 @@ admin:
         confirmed_at: "Confirmé le"
         unsubscribed_at: "Désabonné le"
         ip_address: "Adresse IP"
+    daira:
+        singular: "Daïra"
+        plural: "Daïras"
+        wilaya: "Wilaya"
+        name_fr: "Nom (français)"
+        name_en: "Nom (anglais)"
+        name_ar: "Nom (arabe)"
+        commune_count: "Communes"
+        code: "Code"
+        slug: "Slug"
+        slug_help: "Utilisé dans l'URL /api/v1/dairas/slug/{slug}. Ne le changez qu'en cas d'erreur : les utilisateurs de l'API l'enregistrent."
+    backup:
+        title: "Sauvegardes de la base de données"
+        count: "Sauvegardes"
+        total_size: "Taille totale"
+        retention: "Jours de conservation"
+        list: "Sauvegardes disponibles"
+        none: "Aucune sauvegarde. Lancez bin/console app:backup-database sur le serveur, ou attendez la tâche cron."
+        date: "Date"
+        file: "Fichier"
+        size: "Taille"
+        encryption: "Chiffrement"
+        encrypted: "Chiffrée"
+        clear: "En clair"
+        download: "Télécharger"
+        no_key: "APP_STORAGE_KEY n'est pas définie sur le serveur : les nouvelles sauvegardes ne sont pas chiffrées."
+        help: "Le fichier téléchargé est déchiffré : c'est un dump SQL compressé (.sql.gz). Gardez-le en lieu sûr, il contient toutes les données du site."
 newsletter:
     title: "Restez informé des nouveautés"
     text: "Nouvelles API, nouveaux jeux de données et nouveaux outils : recevez un court e-mail à chaque nouveauté."
@@ -719,3 +887,11 @@ registration:
         again: "Vous pouvez créer un nouveau compte à tout moment."
         button: "Créer un compte"
         ignore: "Si vous n'avez pas créé ce compte, vous n'avez rien à faire."
+two_factor:
+    title: "Code de vérification"
+    lead: "Ouvrez votre application d'authentification et saisissez le code à 6 chiffres de DZ API."
+    code: "Code à 6 chiffres"
+    submit: "Valider"
+    invalid_code: "Ce code n'est pas valide. Saisissez le code affiché maintenant par l'application."
+    lost: "Vous n'avez plus accès à l'application ? Contactez-nous."
+    cancel: "Annuler et se déconnecter"

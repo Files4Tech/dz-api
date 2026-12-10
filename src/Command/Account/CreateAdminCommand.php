@@ -15,7 +15,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 /**
- * The site has no registration page: this command creates the first administrator.
+ * The site has no page to create an administrator: this command creates the first one.
  *
  * The password is asked without being shown, so that it does not stay in the history
  * of the shell. When the address belongs to a member, the member becomes an

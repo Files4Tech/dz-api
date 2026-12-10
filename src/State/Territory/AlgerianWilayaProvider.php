@@ -10,7 +10,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 /**
  * Finds a wilaya by its code, whatever the number of zeros on the left:
- * /api/algerian-wilayas/1, /01 and /001 return the same wilaya, and /016 returns wilaya 16.
+ * /api/v1/wilayas/1, /01 and /001 return the same wilaya, and /016 returns wilaya 16.
  *
  * @implements ProviderInterface<AlgerianWilaya>
  */

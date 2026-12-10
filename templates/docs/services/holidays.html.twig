@@ -5,7 +5,7 @@
 
 {% block meta_description %}{{ 'docs.services.holidays.summary'|trans }}{% endblock %}
 
-{% set url = app.request.schemeAndHttpHost ~ '/api/algerian-holidays/2027' %}
+{% set url = app.request.schemeAndHttpHost ~ '/api/v1/algerian-holidays/2027' %}
 {# The examples print the name in the language of the page: fr, en or ar. #}
 {% set lang = app.request.locale %}
 
@@ -19,7 +19,7 @@
     <section id="endpoint" class="docs-section">
         <h2>{{ 'docs.holidays.endpoint.title'|trans }}</h2>
         <p>{{ 'docs.holidays.endpoint.text'|trans }}</p>
-        {{ docs.endpoint('GET', '/api/algerian-holidays/{year}') }}
+        {{ docs.endpoint('GET', '/api/v1/algerian-holidays/{year}') }}
     </section>
 
     <section id="parameters" class="docs-section">
@@ -34,6 +34,7 @@
         <h2>{{ 'docs.holidays.example.title'|trans }}</h2>
         <p>{{ 'docs.holidays.example.text'|trans }}</p>
         <p>{{ 'docs.authentication.example_note'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
+        {{ include('docs/_token_status.html.twig') }}
         {{ docs.code_tabs('request', {
             curl: 'curl -H "Authorization: Bearer $DZAPI_TOKEN" "' ~ url ~ '"',
             javascript: "const response = await fetch('" ~ url ~ "', {\n    headers: { Authorization: `Bearer ${process.env.DZAPI_TOKEN}` },\n});\nconst holidays = await response.json();\n\nfor (const holiday of holidays) {\n    console.log(holiday.date, holiday.name." ~ lang ~ ");\n}",

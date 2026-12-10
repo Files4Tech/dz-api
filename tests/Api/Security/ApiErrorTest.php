@@ -2,10 +2,10 @@
 
 namespace App\Tests\Api\Security;
 
-use App\Api\ApiServices;
 use App\EventListener\ApiExceptionListener;
 use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
+use App\Service\Api\ApiServices;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -28,7 +28,7 @@ final class ApiErrorTest extends WebTestCase
 
     public function testUnknownEndpointIsNotFound(): void
     {
-        $this->client->request('GET', '/api/postal-codes');
+        $this->client->request('GET', '/api/v1/postal-codes');
 
         $this->assertError(404, 'Not Found', 'This resource does not exist.');
         $this->assertStringContainsString('/en/docs', $this->getError()['detail']);
@@ -36,14 +36,14 @@ final class ApiErrorTest extends WebTestCase
 
     public function testUnknownWilayaIsNotFound(): void
     {
-        $this->client->request('GET', '/api/algerian-wilayas/99');
+        $this->client->request('GET', '/api/v1/wilayas/99');
 
         $this->assertError(404, 'Not Found', 'This resource does not exist.');
     }
 
     public function testOtherMethodsThanGetAreNotAllowed(): void
     {
-        $this->client->request('POST', '/api/algerian-wilayas');
+        $this->client->request('POST', '/api/v1/wilayas');
 
         $this->assertError(405, 'Method Not Allowed', 'The API accepts GET requests only.');
         $this->assertResponseHasHeader('Allow');
@@ -51,7 +51,7 @@ final class ApiErrorTest extends WebTestCase
 
     public function testServerErrorHidesTheMessageOfTheException(): void
     {
-        $request = Request::create('/api/algerian-wilayas/16');
+        $request = Request::create('/api/v1/wilayas/16');
         $event = new ExceptionEvent(static::$kernel, $request, HttpKernelInterface::MAIN_REQUEST, new \RuntimeException('SQLSTATE[HY000]: secret details'));
 
         static::getContainer()->get(ApiExceptionListener::class)($event);

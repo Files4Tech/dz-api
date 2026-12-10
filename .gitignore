@@ -6,6 +6,8 @@
 /.env.*.local
 /public/bundles/
 /var/
+# Backups of the database (app:backup-database)
+/files/
 /vendor/
 /.php-cs-fixer.php
 /.php-cs-fixer.cache

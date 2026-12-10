@@ -36,12 +36,27 @@ security:
                 check_path: app_login_check
                 enable_csrf: true
                 success_handler: App\Security\LoginSuccessHandler
-            login_throttling: null
+            # Against password guessing: after 5 failed logins for the same address from
+            # the same IP address, the next logins are refused for 15 minutes.
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+                cache_pool: cache.login_throttling
             remember_me:
                 secret: '%kernel.secret%'
+            # After the password, a member who turned the two-factor authentication on
+            # types the code of the authenticator app (config/packages/scheb_2fa.yaml).
+            two_factor:
+                auth_form_path: 2fa_login
+                check_path: 2fa_login_check
+                enable_csrf: true
+                success_handler: App\Security\LoginSuccessHandler
             logout:
                 path: /logout
                 target: app_root
+                # Another site cannot log the member out with a link or an image.
+                enable_csrf: true
+                clear_site_data: ['cookies', 'storage']
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -51,6 +66,7 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
+        - { path: ^/(fr|en|ar)/2fa, roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }
         - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/api/docs, roles: ROLE_ADMIN }
         - { path: ^/api/, roles: IS_AUTHENTICATED }

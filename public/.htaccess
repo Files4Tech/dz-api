@@ -1,7 +1,7 @@
 # Only these IP addresses can open the site. Other addresses get a 403 error.
 # This block is not inside <IfModule>: without mod_authz_core, Apache returns
 # a 500 error instead of opening the site to everyone.
-Require ip 185.198.227.122 127.0.0.1 105.107.140.93
+Require ip 185.198.227.122 127.0.0.1 105.106.137.250
 
 # Use the front controller as index file. It serves as a fallback solution when
 # every other rewrite/redirect fails (e.g. in an aliased environment without
@@ -9,6 +9,13 @@ Require ip 185.198.227.122 127.0.0.1 105.107.140.93
 # start page (path "/") because otherwise Apache will apply the rewriting rules
 # to each configured DirectoryIndex file (e.g. index.php, index.html, index.pl).
 DirectoryIndex index.php
+
+# The proxy of the host handles HTTPS and calls Apache with HTTP. Without this line,
+# Symfony believes the site is on HTTP: the session cookie has no Secure flag, and
+# the links of the emails start with http://. The proxy sets X-Forwarded-Proto.
+<IfModule mod_setenvif.c>
+    SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on
+</IfModule>
 
 # By default, Apache does not evaluate symbolic links if you did not enable this
 # feature in your server configuration. Uncomment the following line if you
@@ -93,4 +100,7 @@ DirectoryIndex index.php
     # Browsers use HTTPS only for this site during one year. Sent on HTTPS only:
     # browsers ignore it on HTTP.
     Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on' || %{HTTP:X-Forwarded-Proto} == 'https'"
+    # The version of PHP helps an attacker to choose a known flaw.
+    Header always unset X-Powered-By
+    Header unset X-Powered-By
 </IfModule>

@@ -51,6 +51,10 @@ class ApiToken extends BaseEntity
     #[ORM\Column(nullable: true)]
     private ?\DateTimeImmutable $revokedAt = null;
 
+    /** Set by the member, who can reactivate the token. A revocation by an administrator wins. */
+    #[ORM\Column(nullable: true)]
+    private ?\DateTimeImmutable $suspendedAt = null;
+
     public function __construct(User $user, ApiService $service, #[\SensitiveParameter] string $plainToken)
     {
         parent::__construct();
@@ -76,6 +80,8 @@ class ApiToken extends BaseEntity
     {
         $this->tokenHash = self::hash($plainToken);
         $this->hint = mb_substr($plainToken, 0, self::HINT_LENGTH);
+        // A new key works at once: the member replaces a suspended key that leaked.
+        $this->suspendedAt = null;
     }
 
     public function getId(): ?int
@@ -129,6 +135,37 @@ class ApiToken extends BaseEntity
     public function restore(): void
     {
         $this->revokedAt = null;
+    }
+
+    public function getSuspendedAt(): ?\DateTimeImmutable
+    {
+        return $this->suspendedAt;
+    }
+
+    public function isSuspended(): bool
+    {
+        return null !== $this->suspendedAt;
+    }
+
+    /**
+     * The member stops the calls with this token for a while, and keeps the same key.
+     */
+    public function suspend(\DateTimeImmutable $suspendedAt): void
+    {
+        $this->suspendedAt = $suspendedAt;
+    }
+
+    public function resume(): void
+    {
+        $this->suspendedAt = null;
+    }
+
+    /**
+     * A token that the API accepts: neither revoked nor suspended.
+     */
+    public function isUsable(): bool
+    {
+        return !$this->isRevoked() && !$this->isSuspended();
     }
 
     public function __toString(): string

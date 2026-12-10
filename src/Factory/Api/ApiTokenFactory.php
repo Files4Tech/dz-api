@@ -25,6 +25,13 @@ final class ApiTokenFactory extends PersistentObjectFactory
         });
     }
 
+    public function suspended(): self
+    {
+        return $this->afterInstantiate(static function (ApiToken $token): void {
+            $token->suspend(new \DateTimeImmutable('-1 hour'));
+        });
+    }
+
     protected function defaults(): array
     {
         return [

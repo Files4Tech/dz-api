@@ -2,11 +2,11 @@
 
 namespace App\Entity\Analytics;
 
-use App\Analytics\IpLocation;
-use App\Analytics\Traceable;
 use App\Entity\Account\User;
 use App\Entity\BaseEntity;
 use App\Repository\Analytics\PageVisitRepository;
+use App\Service\Analytics\IpLocation;
+use App\Service\Analytics\Traceable;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 

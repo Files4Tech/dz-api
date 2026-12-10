@@ -17,7 +17,7 @@
         <dl class="docs-facts">
             <div>
                 <dt>{{ 'docs.intro.base_url'|trans }}</dt>
-                <dd><code dir="ltr">{{ app.request.schemeAndHttpHost }}/api</code></dd>
+                <dd><code dir="ltr">{{ app.request.schemeAndHttpHost }}/api/v1</code></dd>
             </div>
             <div>
                 <dt>{{ 'docs.intro.method'|trans }}</dt>
@@ -45,6 +45,12 @@
             <li>{{ 'docs.intro.start.token'|trans }}</li>
             <li>{{ 'docs.intro.start.call'|trans({'%url%': path('app_docs_authentication')})|raw }}</li>
         </ol>
+    </section>
+
+    <section id="versions" class="docs-section">
+        <h2>{{ 'docs.intro.versions.title'|trans }}</h2>
+        <p>{{ 'docs.intro.versions.text'|trans }}</p>
+        <p>{{ 'docs.intro.versions.future'|trans }}</p>
     </section>
 
     <section id="services" class="docs-section">

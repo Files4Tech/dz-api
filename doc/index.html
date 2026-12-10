@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>DZ API : documentation technique : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a class="active" href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>DZ API : documentation technique</h1>
+            <p class="subtitle">Application Symfony 8.2 / PHP 8.4 : API publiques de données sur l'Algérie, leur documentation, un espace membre, un back-office EasyAdmin 5. Site en français, anglais et arabe.</p>
+        </div>
+
+        <div class="note">
+            <p>Cette documentation décrit l'état du code au <strong>10 décembre 2026</strong>. Elle a été écrite à partir
+                de la lecture du code source : entités, contrôleurs, services, listeners, commandes et configuration.
+                Les écarts entre le code, le README et les intentions du projet sont listés dans
+                <a href="ecarts.html">Écarts constatés</a>.</p>
+            <p>Elle est réservée aux administrateurs : <code>/admin/documentation/</code> exige <code>ROLE_ADMIN</code>
+                et la double authentification. Les fichiers sont dans <code>doc/</code> à la racine du projet.</p>
+        </div>
+
+        <h2>Présentation</h2>
+        <p>DZ API offre des services techniques aux développeurs algériens :</p>
+        <ul>
+            <li>des <strong>API REST</strong> en lecture seule : jours fériés, wilayas, daïras, communes ;</li>
+            <li>une <strong>documentation publique</strong> par API (<code>/fr/docs</code>), avec des exemples en
+                cURL, JavaScript, PHP et Python ;</li>
+            <li>un <strong>espace membre</strong> : inscription, confirmation de l'adresse, un token par API,
+                historique des connexions, double authentification ;</li>
+            <li>des <strong>outils</strong> hors API, par exemple la carte GeoJSON des wilayas (<code>/fr/tools</code>) ;</li>
+            <li>une <strong>newsletter</strong> en double opt-in et un <strong>formulaire de contact</strong> ;</li>
+            <li>un <strong>back-office</strong> EasyAdmin (<code>/admin</code>) : données, membres, tokens,
+                statistiques, newsletter, sauvegardes.</li>
+        </ul>
+
+        <div class="grid-cards">
+            <div class="card">
+                <h4>Stack technique</h4>
+                <ul>
+                    <li>Symfony 8.2, PHP 8.4 ou plus</li>
+                    <li>Doctrine ORM 3 et migrations, MariaDB</li>
+                    <li>API Platform 5 (JSON, lecture seule)</li>
+                    <li>EasyAdmin 5 (back-office)</li>
+                    <li>scheb/2fa-bundle + scheb/2fa-totp (TOTP)</li>
+                    <li>endroid/qr-code (QR code de la 2FA)</li>
+                    <li>SymfonyCasts ResetPasswordBundle</li>
+                    <li>Foundry (fixtures et tests), PHPUnit 13</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4>Front sans compilation</h4>
+                <p>Pas de Node.js, Webpack ni AssetMapper : le CSS, le JavaScript et les images sont dans
+                    <code>public/css</code>, <code>public/js</code> et <code>public/images</code>. Les icônes sont des
+                    fichiers SVG inclus par Twig (<code>templates/icons/</code>).</p>
+            </div>
+            <div class="card">
+                <h4>Langues</h4>
+                <p>3 langues : <code>fr</code> (par défaut), <code>en</code>, <code>ar</code> (de droite à gauche).
+                    Chaque route <code>#[Route]</code> reçoit le préfixe <code>/fr</code>, <code>/en</code> ou
+                    <code>/ar</code> (<code>config/routes.yaml</code>). <code>/</code> affiche l'accueil en français.
+                    Le back-office n'a pas de préfixe : sa langue est gardée en session.</p>
+            </div>
+            <div class="card">
+                <h4>Sécurité en bref</h4>
+                <ul>
+                    <li>Deux firewalls : <code>api</code> (token Bearer, sans session) et <code>main</code> (formulaire)</li>
+                    <li>2FA TOTP, obligatoire pour les administrateurs</li>
+                    <li>Tokens API stockés en SHA-256, un par API et par membre</li>
+                    <li>CSP, HSTS, limites de débit, protection CSRF</li>
+                    <li>Sauvegardes et secrets TOTP chiffrés en AES-256-GCM</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>Organisation du code</h2>
+        <p>Le code suit les dossiers de Symfony. Dans chaque dossier, un sous-dossier par domaine :
+            <code>Account</code>, <code>Analytics</code>, <code>Api</code>, <code>Calendar</code>, <code>Contact</code>,
+            <code>Newsletter</code>, <code>Territory</code>, <code>Tools</code>. Les classes de service sont dans
+            <code>src/Service/&lt;Domaine&gt;/</code>. Voir <a href="architecture.html">Architecture</a>.</p>
+
+        <div class="grid-cards">
+            <a class="card card-link" href="domaine-account.html"><h3>Account</h3><p>Membres, inscription, connexion, 2FA, mot de passe, e-mail.</p></a>
+            <a class="card card-link" href="domaine-api.html"><h3>Api</h3><p>Services API, tokens des membres, quota, erreurs.</p></a>
+            <a class="card card-link" href="domaine-analytics.html"><h3>Analytics</h3><p>Visites, appels API, connexions, géolocalisation IP, purge.</p></a>
+            <a class="card card-link" href="domaine-calendar.html"><h3>Calendar</h3><p>Jours fériés algériens et leur API.</p></a>
+            <a class="card card-link" href="domaine-territory.html"><h3>Territory</h3><p>Wilayas, daïras, communes, codes et slugs.</p></a>
+            <a class="card card-link" href="domaine-newsletter.html"><h3>Newsletter</h3><p>Abonnés en double opt-in, envoi depuis le back-office.</p></a>
+            <a class="card card-link" href="domaine-contact.html"><h3>Contact</h3><p>Formulaire de contact et messages.</p></a>
+            <a class="card card-link" href="domaine-tools.html"><h3>Tools</h3><p>Carte GeoJSON des wilayas à télécharger.</p></a>
+        </div>
+
+        <h2>Chiffres</h2>
+        <table>
+            <tr><th>Élément</th><th>Nombre</th></tr>
+            <tr><td>Entités Doctrine</td><td>15 (dont <code>BaseEntity</code>, abstraite)</td></tr>
+            <tr><td>API publiques (services)</td><td>4 : holidays, wilayas, dairas, communes</td></tr>
+            <tr><td>Commandes <code>app:*</code></td><td>9</td></tr>
+            <tr><td>Contrôleurs CRUD EasyAdmin</td><td>13, plus le tableau de bord, les sauvegardes et cette documentation</td></tr>
+            <tr><td>Migrations</td><td>13 dans <code>src/Migrations/</code> (namespace <code>App\Migrations</code>)</td></tr>
+        </table>
+    </main>
+</div>
+</body>
+</html>

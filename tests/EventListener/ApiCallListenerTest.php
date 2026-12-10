@@ -2,11 +2,11 @@
 
 namespace App\Tests\EventListener;
 
-use App\Api\ApiServices;
 use App\Entity\Analytics\ApiCall;
 use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
 use App\Repository\Analytics\ApiCallRepository;
+use App\Service\Api\ApiServices;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Zenstruck\Foundry\Test\ResetDatabase;
@@ -26,11 +26,11 @@ final class ApiCallListenerTest extends WebTestCase
     {
         $token = ApiTokenFactory::createOne(['service' => ApiServiceFactory::createDefaults()[ApiServices::WILAYAS], 'plainToken' => 'dzapi_test']);
 
-        $this->client->request('GET', '/api/algerian-wilayas?x=1', server: ['HTTP_AUTHORIZATION' => 'Bearer dzapi_test']);
+        $this->client->request('GET', '/api/v1/wilayas?x=1', server: ['HTTP_AUTHORIZATION' => 'Bearer dzapi_test']);
 
         $call = $this->findCall();
         $this->assertSame('GET', $call->getMethod());
-        $this->assertSame('/api/algerian-wilayas?x=1', $call->getPath());
+        $this->assertSame('/api/v1/wilayas?x=1', $call->getPath());
         $this->assertSame(200, $call->getStatusCode());
         $this->assertSame(ApiServices::WILAYAS, $call->getService());
         $this->assertSame($token->getId(), $call->getToken()?->getId());
@@ -40,7 +40,7 @@ final class ApiCallListenerTest extends WebTestCase
 
     public function testRefusedCallIsRecordedToo(): void
     {
-        $this->client->request('GET', '/api/algerian-wilayas');
+        $this->client->request('GET', '/api/v1/wilayas');
 
         $call = $this->findCall();
         $this->assertSame(401, $call->getStatusCode());

@@ -6,9 +6,9 @@ use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
-use App\Api\ApiServices;
 use App\Entity\BaseEntity;
 use App\Repository\Territory\AlgerianWilayaRepository;
+use App\Service\Api\ApiServices;
 use App\State\Territory\AlgerianWilayaProvider;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -19,7 +19,8 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * A wilaya of the division of 2019 (58 wilayas).
+ * A wilaya of the division of 2019 (58 wilayas). The API returns the wilaya only, with
+ * the number of its daïras and communes: the daïras and the communes will have their own APIs.
  *
  * The documentation of the API is templates/docs/services/wilayas.html.twig:
  * update it when the serialized fields change.
@@ -27,19 +28,21 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: AlgerianWilayaRepository::class)]
 #[UniqueEntity('code')]
 #[ApiResource(
+    // The version is in the URL: a v2 can run next to the v1 (/api/v2/...).
+    routePrefix: '/v1',
     operations: [
         new GetCollection(
-            uriTemplate: '/algerian-wilayas',
-            description: 'The 58 wilayas of Algeria, sorted by code, without their communes.',
+            uriTemplate: '/wilayas',
+            description: 'The 58 wilayas of Algeria, sorted by code.',
             paginationEnabled: false,
             order: ['code' => 'ASC'],
             normalizationContext: ['groups' => [self::LIST]],
         ),
         new Get(
-            uriTemplate: '/algerian-wilayas/{code}',
+            uriTemplate: '/wilayas/{code}',
             requirements: ['code' => '\d+'],
-            description: 'One wilaya, found by its code, with the list of its communes. The zeros on the left are ignored: 5, 05 and 005 give wilaya 05.',
-            normalizationContext: ['groups' => [self::LIST, self::ITEM]],
+            description: 'One wilaya, found by its code. The zeros on the left are ignored: 5, 05 and 005 give wilaya 05.',
+            normalizationContext: ['groups' => [self::LIST]],
             provider: AlgerianWilayaProvider::class,
         ),
     ],
@@ -51,7 +54,6 @@ use Symfony\Component\Validator\Constraints as Assert;
 class AlgerianWilaya extends BaseEntity
 {
     public const LIST = 'algerian_wilaya:list';
-    public const ITEM = 'algerian_wilaya:item';
 
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -103,15 +105,20 @@ class AlgerianWilaya extends BaseEntity
     #[ORM\JoinColumn(onDelete: 'SET NULL')]
     private ?AlgerianCommune $chefLieu = null;
 
+    /** @var Collection<int, AlgerianDaira> */
+    #[ORM\OneToMany(targetEntity: AlgerianDaira::class, mappedBy: 'wilaya', fetch: 'EXTRA_LAZY')]
+    #[ORM\OrderBy(['nameFr' => 'ASC'])]
+    private Collection $dairas;
+
     /** @var Collection<int, AlgerianCommune> */
     #[ORM\OneToMany(targetEntity: AlgerianCommune::class, mappedBy: 'wilaya', fetch: 'EXTRA_LAZY')]
     #[ORM\OrderBy(['nameFr' => 'ASC'])]
-    #[Groups([self::ITEM])]
     private Collection $communes;
 
     public function __construct()
     {
         parent::__construct();
+        $this->dairas = new ArrayCollection();
         $this->communes = new ArrayCollection();
     }
 
@@ -243,6 +250,30 @@ class AlgerianWilaya extends BaseEntity
     public function getChefLieuNames(): ?array
     {
         return $this->chefLieu?->getNames();
+    }
+
+    #[Groups([self::LIST])]
+    public function getDairaCount(): int
+    {
+        return $this->dairas->count();
+    }
+
+    /**
+     * @return Collection<int, AlgerianDaira>
+     */
+    public function getDairas(): Collection
+    {
+        return $this->dairas;
+    }
+
+    public function addDaira(AlgerianDaira $daira): static
+    {
+        if (!$this->dairas->contains($daira)) {
+            $this->dairas->add($daira);
+            $daira->setWilaya($this);
+        }
+
+        return $this;
     }
 
     #[Groups([self::LIST])]

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Domaine Contact : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a class="active" href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Domaine Contact</h1>
+            <p class="subtitle">Formulaire de contact, e-mail à l'équipe, messages dans le back-office.</p>
+        </div>
+
+        <ul>
+            <li><code>ContactMessage</code> : <code>name</code>, <code>email</code>, <code>subject</code> (enum <code>ContactSubject</code> : <code>new_dataset</code>, <code>feature</code>, <code>bug</code>, <code>partnership</code>, <code>other</code>), <code>message</code>, <code>locale</code>, <code>readAt</code>.</li>
+            <li><code>/{_locale}/contact</code> (<code>ContactController</code>) : champ piège <code>website</code>, limiteur <code>contact_form</code> (5 par heure et par IP). Le message est enregistré et envoyé à <code>CONTACT_EMAIL</code>, avec l'adresse du visiteur en réponse.</li>
+            <li>Back-office <strong>Messages</strong> : lecture seule, « Marquer comme lu / non lu », badge du nombre de messages non lus dans le menu. L'équipe répond par e-mail.</li>
+            <li>Messages supprimés après 3 ans par <code>app:analytics:purge-traces</code>.</li>
+        </ul>
+    </main>
+</div>
+</body>
+</html>

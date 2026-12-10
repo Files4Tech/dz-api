@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Sécurité : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a class="active" href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Sécurité</h1>
+            <p class="subtitle">Firewalls, connexion, double authentification, tokens API, en-têtes, limites de débit, chiffrement au repos.</p>
+        </div>
+
+        <div class="toc">
+            <div class="group-title">Sur cette page</div>
+            <ul>
+                <li><a href="#firewalls">Firewalls</a></li>
+                <li><a href="#acces">Contrôle d'accès</a></li>
+                <li><a href="#connexion">Connexion par formulaire</a></li>
+                <li><a href="#2fa">Double authentification</a></li>
+                <li><a href="#tokens">Tokens API</a></li>
+                <li><a href="#limites">Limites de débit</a></li>
+                <li><a href="#entetes">En-têtes HTTP</a></li>
+                <li><a href="#csrf">CSRF et formulaires</a></li>
+                <li><a href="#chiffrement">Chiffrement au repos</a></li>
+                <li><a href="#secrets">Secrets et variables</a></li>
+            </ul>
+        </div>
+        <h2 id="firewalls">Firewalls (<code>config/packages/security.yaml</code>)</h2>
+        <table>
+            <tr><th>Firewall</th><th>Pattern</th><th>Authentification</th><th>Particularités</th></tr>
+            <tr><td><code>dev</code></td><td><code>^/(_profiler|_wdt|assets|build)</code></td><td>aucune</td><td>Outils de développement.</td></tr>
+            <tr><td><code>api</code></td><td><code>^/api/(?!docs)</code></td><td><code>access_token</code> + <code>ApiTokenHandler</code></td><td>Sans session. Erreurs 401 en JSON par <code>ApiAuthenticationErrorResponder</code>. Pas de 2FA.</td></tr>
+            <tr><td><code>main</code></td><td>tout le reste</td><td><code>form_login</code>, <code>remember_me</code>, <code>two_factor</code></td><td>Session, <code>login_throttling</code>, déconnexion avec CSRF et <code>Clear-Site-Data</code>.</td></tr>
+        </table>
+        <p>Les mots de passe utilisent le hacheur <code>auto</code> (bcrypt ou argon2 selon PHP). Le fournisseur
+            d'utilisateurs lit <code>User</code> par <code>email</code>. <code>user_checker_on_refresh</code> recharge
+            le contrôle à chaque requête.</p>
+
+        <h2 id="acces">Contrôle d'accès</h2>
+        <table>
+            <tr><th>Chemin</th><th>Exigence</th></tr>
+            <tr><td><code>^/(fr|en|ar)/2fa</code></td><td><code>IS_AUTHENTICATED_2FA_IN_PROGRESS</code> : seulement pendant la saisie du code.</td></tr>
+            <tr><td><code>^/admin</code></td><td><code>ROLE_ADMIN</code>, plus la 2FA activée (<code>AdminTwoFactorListener</code>).</td></tr>
+            <tr><td><code>^/api/docs</code></td><td><code>ROLE_ADMIN</code> (spécification OpenAPI, réservée à l'administration).</td></tr>
+            <tr><td><code>^/api/</code></td><td><code>IS_AUTHENTICATED</code>, puis <code>is_granted('API_SERVICE', '&lt;slug&gt;')</code> sur chaque opération.</td></tr>
+            <tr><td>Espace membre</td><td><code>#[IsGranted]</code> sur les contrôleurs (<code>ROLE_USER</code>, <code>IS_AUTHENTICATED</code>, <code>IS_AUTHENTICATED_FULLY</code> pour la 2FA).</td></tr>
+        </table>
+        <p>Rôles : <code>ROLE_USER</code> (tout membre) et <code>ROLE_ADMIN</code>. Le premier administrateur est
+            créé avec <code>app:account:create-admin</code>.</p>
+
+        <h2 id="connexion">Connexion par formulaire</h2>
+        <ol>
+            <li><code>/{_locale}/login</code> (<code>SecurityController</code>) poste vers <code>/{_locale}/login-check</code>, avec jeton CSRF <code>authenticate</code>.</li>
+            <li><code>login_throttling</code> : 5 échecs pour la même adresse depuis la même IP, puis 15 minutes de blocage (pool <code>cache.login_throttling</code>).</li>
+            <li><code>LoginListener</code> enregistre chaque tentative, réussie ou non, dans <code>UserLogin</code> (IP, navigateur, lieu).</li>
+            <li><code>LoginSuccessHandler</code> mémorise la langue pour le back-office, puis redirige : <code>/admin</code> pour un administrateur, <code>/{_locale}/account</code> pour un membre.</li>
+            <li>Si le membre a activé la 2FA, scheb remplace le token par un <code>TwoFactorToken</code> : toute page renvoie vers <code>/{_locale}/2fa</code> jusqu'au bon code.</li>
+        </ol>
+        <p>Un membre dont l'adresse n'est pas confirmée peut se connecter, mais ne peut pas créer de token API.</p>
+
+        <h2 id="2fa">Double authentification (TOTP)</h2>
+        <ul>
+            <li>Bundle <code>scheb/2fa-bundle</code> + <code>scheb/2fa-totp</code>. Configuration : <code>config/packages/scheb_2fa.yaml</code> (émetteur « DZ API », template <code>security/two_factor.html.twig</code>) et la clé <code>two_factor</code> du firewall <code>main</code>.</li>
+            <li>Codes à 6 chiffres, toutes les 30 secondes, SHA-1 (<code>User::getTotpAuthenticationConfiguration()</code>) : compatible avec Google Authenticator, Microsoft Authenticator, Aegis, 2FAS.</li>
+            <li><strong>Activation</strong> (<code>/{_locale}/account/two-factor</code>, <code>TwoFactorController</code>) : un secret est généré et gardé en session, affiché en QR code SVG (endroid/qr-code, image <code>data:</code>) et en texte. Il n'est enregistré que si le membre saisit un code juste.</li>
+            <li><strong>Désactivation</strong> : formulaire avec le mot de passe actuel et un jeton CSRF.</li>
+            <li><strong>Obligatoire pour les administrateurs</strong> : <code>AdminTwoFactorListener</code> redirige toute requête <code>/admin</code> d'un administrateur sans 2FA vers la page d'activation.</li>
+            <li><strong>Limite</strong> : 5 codes faux en 15 minutes par utilisateur (limiteur <code>two_factor_code</code>, <code>TwoFactorCodeThrottleListener</code>). Le <code>login_throttling</code> ne couvre que le mot de passe.</li>
+            <li><strong>Secret chiffré</strong> en base par <code>TotpSecretEncryptionListener</code> (voir <a href="#chiffrement">Chiffrement</a>) et exclu de la session (<code>User::__serialize()</code>).</li>
+            <li><strong>Téléphone perdu</strong> : <code>php bin/console app:account:disable-two-factor &lt;email&gt;</code>.</li>
+            <li>Après le code, <code>LoginSuccessHandler</code> redirige comme pour une connexion simple (<code>success_handler</code> de <code>two_factor</code>).</li>
+            <li>Pas de SMS, pas d'appareil de confiance, pas de codes de secours.</li>
+        </ul>
+
+        <h2 id="tokens">Tokens API</h2>
+        <ul>
+            <li>Format : <code>dzapi_</code> + 40 caractères hexadécimaux (20 octets aléatoires).</li>
+            <li>Seul le <strong>hash SHA-256</strong> est stocké (<code>token_hash</code>, unique), avec les 12 premiers caractères (<code>hint</code>) pour que le membre reconnaisse son token. Le token complet n'est affiché qu'une fois, après sa création.</li>
+            <li>Un token par membre et par service API. Un token d'un service ne donne pas accès aux autres (<code>ApiServiceVoter</code>).</li>
+            <li>Refusé (401) si inconnu, révoqué par un administrateur, suspendu par le membre, ou si l'adresse du membre n'est pas confirmée (<code>ApiTokenHandler</code>).</li>
+            <li>Détails : <a href="domaine-api.html">domaine Api</a>.</li>
+        </ul>
+
+        <h2 id="limites">Limites de débit (<code>config/packages/rate_limiter.yaml</code>)</h2>
+        <table>
+            <tr><th>Limiteur</th><th>Clé</th><th>Limite</th><th>Usage</th></tr>
+            <tr><td><code>contact_form</code></td><td>IP</td><td>5 par heure</td><td>Messages de contact</td></tr>
+            <tr><td><code>newsletter_form</code></td><td>IP</td><td>5 par heure</td><td>Inscription et désinscription newsletter</td></tr>
+            <tr><td><code>registration_form</code></td><td>IP</td><td>5 par heure</td><td>Inscription, renvoi de confirmation, changement d'e-mail</td></tr>
+            <tr><td><code>password_reset_form</code></td><td>IP</td><td>5 par heure</td><td>Demandes de nouveau mot de passe</td></tr>
+            <tr><td><code>two_factor_code</code></td><td>utilisateur</td><td>5 par 15 minutes</td><td>Codes TOTP (connexion et activation)</td></tr>
+            <tr><td><code>api_token</code></td><td>id du token</td><td>1 000 par jour</td><td>Appels API (429 + <code>Retry-After</code>)</td></tr>
+            <tr><td><code>login_throttling</code></td><td>adresse + IP</td><td>5 par 15 minutes</td><td>Mot de passe (firewall)</td></tr>
+        </table>
+
+        <h2 id="entetes">En-têtes HTTP</h2>
+        <ul>
+            <li><code>SecurityHeadersListener</code> : <code>Content-Security-Policy</code> stricte (<code>'self'</code>, images <code>data:</code> autorisées pour le QR code) et <code>Cross-Origin-Opener-Policy: same-origin</code>, sauf sur <code>/admin</code>, <code>/api</code> et les outils de debug.</li>
+            <li><code>public/.htaccess</code> : redirection HTTP vers HTTPS, <code>Strict-Transport-Security</code>, <code>X-Content-Type-Options</code>, <code>X-Frame-Options: SAMEORIGIN</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>, suppression de <code>X-Powered-By</code>, et une liste <code>Require ip</code> tant que le site n'est pas ouvert au public.</li>
+            <li>CORS (<code>nelmio_cors.yaml</code>) : origines de <code>CORS_ALLOW_ORIGIN</code>, en-têtes exposés <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>Retry-After</code>.</li>
+            <li><code>robots.txt</code> interdit <code>/admin</code>, <code>/api/</code>, les pages de compte, de connexion, de 2FA et les liens personnels.</li>
+        </ul>
+
+        <h2 id="csrf">CSRF et formulaires</h2>
+        <ul>
+            <li>Formulaires Symfony protégés par CSRF ; les jetons sont sans état (vérification de l'en-tête <code>Origin</code>).</li>
+            <li>Actions POST de l'espace membre (tokens, 2FA, e-mail) : jeton CSRF explicite (<code>api_token</code>, <code>two_factor_enable</code>, <code>two_factor_disable</code>, <code>cancel_email_change</code>).</li>
+            <li>Champ piège <code>website</code> (honeypot) dans les formulaires de contact et d'inscription.</li>
+            <li>Liens des e-mails (confirmation d'adresse) signés par <code>UriSigner</code> avec <code>APP_SECRET</code>, valables 24 heures ; aucune donnée en base.</li>
+        </ul>
+
+        <h2 id="chiffrement">Chiffrement au repos</h2>
+        <p><code>App\Service\Security\StorageEncryption</code> chiffre en <strong>AES-256-GCM</strong> avec la clé
+            <code>APP_STORAGE_KEY</code> (32 octets en base64). Format : <code>ENC1:</code> + base64(IV 12 octets +
+            tag 16 octets + texte chiffré). C'est le format de clicease.</p>
+        <table>
+            <tr><th>Donnée</th><th>Mécanisme</th></tr>
+            <tr><td>Sauvegardes SQL (<code>files/dump</code>)</td><td>Fichier chiffré en place par <code>app:backup-database</code>, déchiffré à la volée pour le téléchargement.</td></tr>
+            <tr><td>Secret TOTP (<code>user.totp_secret</code>)</td><td><code>TotpSecretEncryptionListener</code> : chiffré à l'écriture (<code>prePersist</code>, <code>preUpdate</code>), déchiffré au chargement (<code>postLoad</code>).</td></tr>
+        </table>
+        <div class="warn">
+            <p>Sans <code>APP_STORAGE_KEY</code>, les sauvegardes et les secrets TOTP sont écrits en clair, avec un avertissement.
+                Si la clé est perdue, les sauvegardes chiffrées et les secrets TOTP ne sont plus lisibles : gardez une
+                copie de la clé hors du serveur. Changer la clé rend les anciennes données illisibles (pas de commande de rotation).</p>
+        </div>
+
+        <h2 id="secrets">Secrets et variables</h2>
+        <p><code>.env</code> est commité et ne contient que des valeurs par défaut. Les secrets vont dans
+            <code>.env.local</code> (serveur, <code>chmod 600</code>), jamais dans <code>.env</code> ou <code>.env.test</code>.
+            Voir la liste dans <a href="exploitation.html#variables">Exploitation</a>.</p>
+    </main>
+</div>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Tools\WilayaMap;
+use App\Service\Tools\WilayaMap;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 use Symfony\Component\HttpFoundation\Response;

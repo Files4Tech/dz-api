@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Domaine Api (services et tokens) : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a class="active" href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Domaine Api (services et tokens)</h1>
+            <p class="subtitle">Services API, tokens des membres, révocation, suspension, quota.</p>
+        </div>
+
+        <div class="toc">
+            <div class="group-title">Sur cette page</div>
+            <ul>
+                <li><a href="#entites">Entités</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#cycle">Cycle de vie d'un token</a></li>
+                <li><a href="#authentification">Authentification</a></li>
+                <li><a href="#admin">Back-office</a></li>
+            </ul>
+        </div>
+        <h2 id="entites">Entités</h2>
+        <h3><code>ApiService</code></h3>
+        <p><code>slug</code> (unique), <code>icon</code>, <code>active</code>, <code>position</code>. Une ligne par API.
+            Les textes sont dans les traductions (<code>docs.services.{slug}</code>).</p>
+        <h3><code>ApiToken</code></h3>
+        <table>
+            <tr><th>Champ</th><th>Note</th></tr>
+            <tr><td><code>user</code>, <code>service</code></td><td>Un token au plus par couple.</td></tr>
+            <tr><td><code>tokenHash</code></td><td>SHA-256 du token, unique.</td></tr>
+            <tr><td><code>hint</code></td><td>12 premiers caractères, affichés au membre et à l'administrateur.</td></tr>
+            <tr><td><code>lastUsedAt</code></td><td>Mis à jour à chaque appel accepté.</td></tr>
+            <tr><td><code>revokedAt</code></td><td>Révocation par un administrateur.</td></tr>
+            <tr><td><code>suspendedAt</code></td><td>Suspension par le membre.</td></tr>
+        </table>
+        <p><code>isUsable()</code> = ni révoqué ni suspendu. <code>replaceToken()</code> change le hash et lève la suspension.</p>
+
+        <h2 id="services">Services</h2>
+        <p><code>App\Service\Api\ApiServices</code> définit les constantes <code>HOLIDAYS</code>, <code>WILAYAS</code>,
+            <code>DAIRAS</code>, <code>COMMUNES</code>, leurs icônes (<code>ICONS</code>) et leurs URL d'exemple
+            (<code>EXAMPLE_PATHS</code>). <code>app:api:sync-services</code> crée les lignes manquantes sans toucher aux
+            autres. La documentation, l'accueil et « Mon compte » listent <code>ApiServiceRepository::findActive()</code>.</p>
+
+        <h2 id="cycle">Cycle de vie d'un token</h2>
+        <table>
+            <tr><th>Action</th><th>Qui</th><th>Route</th><th>Effet</th></tr>
+            <tr><td>Créer / régénérer</td><td>Membre confirmé</td><td>POST <code>/{_locale}/account/tokens/{slug}</code></td><td>Nouveau token affiché une fois ; l'ancien cesse de marcher.</td></tr>
+            <tr><td>Suspendre</td><td>Membre</td><td>POST <code>.../{slug}/suspend</code></td><td>401 sur les appels ; même clé conservée.</td></tr>
+            <tr><td>Réactiver</td><td>Membre</td><td>POST <code>.../{slug}/resume</code></td><td>La même clé remarche.</td></tr>
+            <tr><td>Supprimer</td><td>Membre</td><td>POST <code>.../{slug}/delete</code></td><td>Ligne supprimée.</td></tr>
+            <tr><td>Révoquer / rétablir</td><td>Administrateur</td><td>Actions du CRUD <code>ApiTokenCrudController</code></td><td>Un token révoqué ne peut être ni régénéré, ni suspendu, ni supprimé par le membre.</td></tr>
+        </table>
+        <p>Toutes les actions du membre exigent le jeton CSRF <code>api_token</code>. La documentation publique
+            de chaque service affiche un encadré selon l'état : pas de token, actif, suspendu, révoqué, adresse non confirmée.</p>
+
+        <h2 id="authentification">Authentification</h2>
+        <ul>
+            <li><code>ApiTokenHandler</code> lit <code>Authorization: Bearer</code>, cherche le hash, refuse un token non utilisable ou un membre non confirmé, met à jour <code>lastUsedAt</code>, garde le token dans l'attribut <code>_api_token</code>.</li>
+            <li><code>ApiServiceVoter</code> accorde <code>API_SERVICE</code> si le token de la requête appartient au service demandé.</li>
+            <li><code>ApiQuotaListener</code> : 1 000 appels par jour et par token (par id : un token régénéré garde le quota du jour).</li>
+        </ul>
+
+        <h2 id="admin">Back-office</h2>
+        <ul>
+            <li><strong>Services API</strong> : activer, désactiver, ordonner ; pas de création (il faut du code).</li>
+            <li><strong>Tokens API</strong> : lecture, filtres (membre, service, révoqué, suspendu, dernier appel), révoquer, rétablir. La suspension par le membre est visible mais pas modifiable.</li>
+            <li><strong>OpenAPI</strong> : <code>/api/docs.jsonopenapi</code>.</li>
+        </ul>
+    </main>
+</div>
+</body>
+</html>

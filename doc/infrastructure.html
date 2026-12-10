@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Infrastructure transverse : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a class="active" href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Infrastructure transverse</h1>
+            <p class="subtitle">Listeners, services partagés, e-mails, cache, verrous, langues, logs et alertes.</p>
+        </div>
+
+        <div class="toc">
+            <div class="group-title">Sur cette page</div>
+            <ul>
+                <li><a href="#listeners">Listeners</a></li>
+                <li><a href="#services">Services partagés</a></li>
+                <li><a href="#emails">E-mails</a></li>
+                <li><a href="#logs">Logs et alertes</a></li>
+                <li><a href="#cache">Cache, verrous, sessions</a></li>
+                <li><a href="#i18n">Traductions</a></li>
+                <li><a href="#admin">Back-office</a></li>
+            </ul>
+        </div>
+        <h2 id="listeners">Listeners (<code>src/EventListener/</code>)</h2>
+        <table>
+            <tr><th>Classe</th><th>Événement (priorité)</th><th>Rôle</th></tr>
+            <tr><td><code>AdminLocaleListener</code></td><td>request (20)</td><td>Langue du back-office depuis la session ou <code>?_locale=</code>.</td></tr>
+            <tr><td><code>ApiQuotaListener</code></td><td>request (7), response</td><td>Quota par token, en-têtes <code>X-RateLimit-*</code>, 429.</td></tr>
+            <tr><td><code>AdminTwoFactorListener</code></td><td>request (4)</td><td>Administrateur sans 2FA → page d'activation.</td></tr>
+            <tr><td><code>ApiExceptionListener</code></td><td>exception (-64)</td><td>Erreurs de l'API en JSON.</td></tr>
+            <tr><td><code>ErrorLocaleListener</code></td><td>exception</td><td>Page d'erreur dans la langue de l'URL.</td></tr>
+            <tr><td><code>SecurityHeadersListener</code></td><td>response (-10)</td><td>CSP et COOP.</td></tr>
+            <tr><td><code>ApiCallListener</code></td><td>response (-1024)</td><td>Trace de chaque appel API.</td></tr>
+            <tr><td><code>PageVisitListener</code></td><td>terminate</td><td>Trace de chaque page vue et de chaque téléchargement d'outil.</td></tr>
+            <tr><td><code>LoginListener</code></td><td>LoginSuccess, LoginFailure</td><td>Trace de chaque tentative de connexion par formulaire.</td></tr>
+            <tr><td><code>TwoFactorCodeThrottleListener</code></td><td>scheb CHECK, SUCCESS</td><td>5 codes TOTP faux en 15 minutes.</td></tr>
+            <tr><td><code>TotpSecretEncryptionListener</code></td><td>Doctrine postLoad, prePersist, postPersist, preUpdate sur <code>User</code></td><td>Chiffrement du secret TOTP.</td></tr>
+        </table>
+
+        <h2 id="services">Services partagés (<code>src/Service/</code>)</h2>
+        <table>
+            <tr><th>Service</th><th>Rôle</th></tr>
+            <tr><td><code>Analytics\TrafficRecorder</code></td><td>Garde les traces de la requête et les écrit sur <code>kernel.terminate</code> (-100), après l'envoi de la réponse.</td></tr>
+            <tr><td><code>Analytics\IpLocator</code></td><td>Pays, ville et fournisseur d'une IP par <code>API_IP_URL</code> (ipinfo.io par exemple). Cache d'une semaine, délai de 2 s, IP privées ignorées.</td></tr>
+            <tr><td><code>Analytics\UserAgentParser</code></td><td>Navigateur, système, robots.</td></tr>
+            <tr><td><code>Api\ApiServices</code>, <code>Api\ApiProblem</code></td><td>Liste des services ; corps des erreurs de l'API.</td></tr>
+            <tr><td><code>Account\RegistrationMailer</code></td><td>E-mails de confirmation d'adresse (liens signés, 24 h).</td></tr>
+            <tr><td><code>Newsletter\NewsletterMailer</code></td><td>Confirmation, désinscription, envoi des numéros.</td></tr>
+            <tr><td><code>Territory\TerritoryIdentifiers</code></td><td>Codes et slugs des daïras et communes.</td></tr>
+            <tr><td><code>Calendar\AlgerianHolidays</code></td><td>Liste légale des jours fériés.</td></tr>
+            <tr><td><code>Tools\WilayaMap</code></td><td>Fichier GeoJSON des wilayas et ses métadonnées.</td></tr>
+            <tr><td><code>Security\StorageEncryption</code></td><td>AES-256-GCM avec <code>APP_STORAGE_KEY</code>.</td></tr>
+            <tr><td><code>Backup\DatabaseBackups</code></td><td>Liste, résolution sûre et téléchargement des sauvegardes.</td></tr>
+            <tr><td><code>Maintenance\MaintenanceMode</code></td><td>Fichier drapeau du mode maintenance.</td></tr>
+        </table>
+
+        <h2 id="emails">E-mails</h2>
+        <ul>
+            <li>Symfony Mailer, DSN <code>MAILER_DSN</code> ; expéditeur et destinataire du contact : <code>CONTACT_EMAIL</code>.</li>
+            <li>E-mails envoyés tout de suite (pas de Messenger) : la requête attend l'envoi.</li>
+            <li>Templates Twig HTML et texte dans <code>templates/*/email/</code>, dans la langue du destinataire.</li>
+            <li>Envoi d'une newsletter : une boucle sur les abonnés confirmés, depuis le back-office.</li>
+        </ul>
+
+        <h2 id="logs">Logs et alertes</h2>
+        <ul>
+            <li>Production (<code>config/packages/monolog.yaml</code>) : <code>fingers_crossed</code> au niveau <code>error</code>, fichier JSON journalier <code>var/log/prod-AAAA-MM-JJ.log</code> gardé 14 jours ; dépréciations dans <code>var/log/deprecation.log</code> (7 jours).</li>
+            <li><strong>Alerte e-mail</strong> : handler <code>alert</code> (<code>fingers_crossed</code>, niveau <code>critical</code>, donc les erreurs 500) → <code>alert_deduplicated</code> (la même erreur une fois par heure au plus) → <code>alert_mailer</code> (<code>symfony_mailer</code>, HTML, de <code>CONTACT_EMAIL</code> à <code>ALERT_EMAIL</code>). L'e-mail contient les 50 dernières lignes de log de la requête. Les 404 et 405 ne déclenchent rien.</li>
+            <li>Développement : <code>var/log/dev.log</code> et le profiler (<code>/_profiler</code>).</li>
+        </ul>
+
+        <h2 id="cache">Cache, verrous, sessions</h2>
+        <ul>
+            <li>Cache applicatif par défaut (fichiers dans <code>var/cache</code>). Pool <code>cache.login_throttling</code>.</li>
+            <li>Doctrine en production : caches de requêtes et de résultats.</li>
+            <li>Verrous : <code>LOCK_DSN=flock</code>.</li>
+            <li>Sessions PHP natives ; <code>isolate_attributes: true</code>. L'objet <code>User</code> est sérialisé sans le secret TOTP.</li>
+        </ul>
+
+        <h2 id="i18n">Traductions</h2>
+        <ul>
+            <li><code>translations/messages.{fr,en,ar}.yaml</code> : site, documentation publique, back-office (clés <code>admin.*</code>).</li>
+            <li><code>validators.*</code> et <code>security.*</code> pour les messages de validation et de sécurité.</li>
+            <li>Arabe : <code>dir="rtl"</code> dans <code>base.html.twig</code>, et les codes, URL et tokens restent en <code>dir="ltr"</code>.</li>
+        </ul>
+
+        <h2 id="admin">Back-office</h2>
+        <ul>
+            <li><code>DashboardController</code> (<code>#[AdminDashboard(routePath: '/admin')]</code>) : statistiques (visites, visiteurs, appels API, membres), derniers membres, pages les plus vues.</li>
+            <li>Menu : Membres, Statistiques, Contact, Newsletter, Calendrier, Territoire, Site, API, Système (Sauvegardes, Documentation technique).</li>
+            <li>Pages hors CRUD avec <code>#[AdminRoute]</code> : <code>/admin/backups</code>, <code>/admin/documentation/{path}</code>.</li>
+            <li>Style : <code>public/css/admin.css</code>. Langue : menu utilisateur (Français, English, العربية).</li>
+        </ul>
+    </main>
+</div>
+</body>
+</html>

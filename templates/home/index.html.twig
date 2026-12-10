@@ -28,9 +28,9 @@
             <div class="code-window" dir="ltr" aria-label="{{ 'home.hero.example_label'|trans }}">
                 <div class="code-window-bar">
                     <i></i><i></i><i></i>
-                    <span>GET /api/algerian-holidays/2027</span>
+                    <span>GET /api/v1/algerian-holidays/2027</span>
                 </div>
-<pre><code><span class="tok-prompt">$ </span><span class="tok-cmd">curl</span> -H <span class="tok-str">"Authorization: Bearer $DZAPI_TOKEN"</span> <span class="tok-url">{{ app.request.schemeAndHttpHost }}/api/algerian-holidays/2027</span></code></pre>
+<pre><code><span class="tok-prompt">$ </span><span class="tok-cmd">curl</span> -H <span class="tok-str">"Authorization: Bearer $DZAPI_TOKEN"</span> <span class="tok-url">{{ app.request.schemeAndHttpHost }}/api/v1/algerian-holidays/2027</span></code></pre>
 <pre><code>[
   {
     <span class="tok-key">"date"</span>: <span class="tok-str">"2027-07-05"</span>,
@@ -157,7 +157,7 @@
                 <li>
                     <h3>{{ 'home.start.step3.title'|trans }}</h3>
                     <p>{{ 'home.start.step3.text'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
-                    <code class="steps-code" dir="ltr">curl -H "Authorization: Bearer $DZAPI_TOKEN" {{ app.request.schemeAndHttpHost }}/api/algerian-wilayas/16</code>
+                    <code class="steps-code" dir="ltr">curl -H "Authorization: Bearer $DZAPI_TOKEN" {{ app.request.schemeAndHttpHost }}/api/v1/wilayas/16</code>
                 </li>
             </ol>
         </div>

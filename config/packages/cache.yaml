@@ -18,8 +18,17 @@
     #pools:
         #my.dedicated.cache: null
 
+cache:
+    pools:
+        # The failed logins (login_throttling in security.yaml).
+        cache.login_throttling:
+            adapter: cache.app
+
 when@test:
     cache:
         pools:
             cache.rate_limiter_test:
+                adapter: cache.adapter.array
+            # Each test starts with no failed login.
+            cache.login_throttling:
                 adapter: cache.adapter.array

@@ -2,14 +2,17 @@
 
 namespace App\Tests\Controller\Account;
 
-use App\Api\ApiServices;
 use App\Entity\Account\User;
+use App\Entity\Account\UserLogin;
 use App\Entity\Api\ApiService;
 use App\Entity\Api\ApiToken;
 use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
 use App\Repository\Api\ApiTokenRepository;
+use App\Service\Analytics\IpLocation;
+use App\Service\Api\ApiServices;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Zenstruck\Foundry\Test\ResetDatabase;
@@ -45,8 +48,15 @@ final class AccountControllerTest extends WebTestCase
         $this->assertSame($this->user->getId(), $token?->getUser()->getId());
         $this->assertSame(ApiServices::HOLIDAYS, $token->getService()->getSlug());
 
+        // An example to copy, with the token and a call of the service.
+        $example = $this->client->getCrawler()->filter('.token-new [role="tabpanel"]')->text();
+        $this->assertStringContainsString('curl -H "Authorization: Bearer '.$plainToken.'"', $example);
+        $this->assertStringNotContainsString('export', $example);
+        $this->assertStringContainsString('http://localhost/api/v1/algerian-holidays/2027', $example);
+
         $this->client->request('GET', '/fr/account');
         $this->assertSelectorNotExists('.token-value');
+        $this->assertSelectorNotExists('.token-new');
         $this->assertSelectorTextContains('.token-list', substr($plainToken, 0, 12));
     }
 
@@ -72,6 +82,48 @@ final class AccountControllerTest extends WebTestCase
         $this->assertSame(0, $this->tokenRepository()->count(['user' => $this->user]));
     }
 
+    public function testSettingsShowTheLastLoginAndTheHistory(): void
+    {
+        $chrome = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+        $this->createLogin($this->user, '2026-03-01 09:15', true, $chrome, '203.0.113.7', new IpLocation('DZ', 'Oran'));
+        $this->createLogin($this->user, '2026-03-02 22:40', false);
+        $this->createLogin(UserFactory::createOne(), '2026-03-03 10:00', true, null, '198.51.100.9');
+
+        $this->client->request('GET', '/fr/account');
+
+        // A failed attempt is not the last login.
+        $this->assertSelectorTextContains('.details', '01/03/2026 09:15');
+        $this->assertSelectorCount(2, '.login-item');
+        $this->assertSelectorTextContains('.login-item:first-child', 'Échouée');
+        $this->assertSelectorTextContains('.login-item:last-child', 'Chrome · Windows · Oran, Algérie · 203.0.113.7');
+        $this->assertAnySelectorTextNotContains('.login-item', '198.51.100.9');
+    }
+
+    public function testMemberSuspendsATokenAndReactivatesIt(): void
+    {
+        ApiTokenFactory::createOne(['user' => $this->user, 'service' => $this->services[ApiServices::WILAYAS], 'plainToken' => 'dzapi_wilayas']);
+
+        $this->submitTokenForm('/fr/account/tokens/wilayas/suspend');
+        $this->assertSelectorTextContains('.token-list', 'Suspendu');
+        $this->assertTrue($this->tokenRepository()->findOneByPlainToken('dzapi_wilayas')?->isSuspended());
+
+        $this->submitTokenForm('/fr/account/tokens/wilayas/resume');
+        $this->assertSelectorTextContains('.token-list', 'Actif');
+        // The same key works again.
+        $this->assertTrue($this->tokenRepository()->findOneByPlainToken('dzapi_wilayas')?->isUsable());
+    }
+
+    public function testRegeneratingASuspendedTokenGivesAKeyThatWorks(): void
+    {
+        ApiTokenFactory::new()->suspended()->create(['user' => $this->user, 'service' => $this->services[ApiServices::WILAYAS], 'plainToken' => 'dzapi_leaked']);
+
+        $this->submitTokenForm('/fr/account/tokens/wilayas');
+
+        $this->assertNull($this->tokenRepository()->findOneByPlainToken('dzapi_leaked'));
+        $newToken = $this->tokenRepository()->findOneByPlainToken($this->client->getCrawler()->filter('.token-value')->text());
+        $this->assertTrue($newToken?->isUsable());
+    }
+
     public function testRevokedTokenCanBeNeitherReplacedNorDeleted(): void
     {
         ApiTokenFactory::new()->revoked()->create(['user' => $this->user, 'service' => $this->services[ApiServices::WILAYAS], 'plainToken' => 'dzapi_revoked']);
@@ -79,7 +131,7 @@ final class AccountControllerTest extends WebTestCase
         $this->assertSelectorNotExists('form[action="/fr/account/tokens/wilayas"]');
         $csrfToken = $crawler->filter('form[action="/fr/account/tokens/holidays"] input[name="_token"]')->attr('value');
 
-        foreach (['/fr/account/tokens/wilayas', '/fr/account/tokens/wilayas/delete'] as $url) {
+        foreach (['/fr/account/tokens/wilayas', '/fr/account/tokens/wilayas/delete', '/fr/account/tokens/wilayas/suspend', '/fr/account/tokens/wilayas/resume'] as $url) {
             $this->client->request('POST', $url, ['_token' => $csrfToken]);
             $this->client->followRedirect();
             $this->assertSelectorExists('.alert-error');
@@ -118,6 +170,23 @@ final class AccountControllerTest extends WebTestCase
 
         $this->assertResponseRedirects('/fr/account');
         $this->client->followRedirect();
+    }
+
+    private function createLogin(User $user, string $date, bool $successful, ?string $userAgent = null, ?string $ip = null, ?IpLocation $location = null): void
+    {
+        $login = (new UserLogin())
+            ->setUser($user)
+            ->setLoggedInAt(new \DateTimeImmutable($date))
+            ->setSuccessful($successful)
+            ->setUserAgent($userAgent)
+            ->setIpAddress($ip);
+        if (null !== $location) {
+            $login->setLocation($location);
+        }
+
+        $entityManager = static::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->persist($login);
+        $entityManager->flush();
     }
 
     private function tokenRepository(): ApiTokenRepository

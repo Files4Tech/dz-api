@@ -6,7 +6,7 @@ use App\Entity\Analytics\PageVisit;
 use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use App\Repository\Analytics\PageVisitRepository;
-use App\Tools\WilayaMap;
+use App\Service\Tools\WilayaMap;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Zenstruck\Foundry\Test\ResetDatabase;
@@ -74,7 +74,7 @@ final class PageVisitListenerTest extends WebTestCase
     {
         // A page that does not exist, the API, a bot and the back office.
         $this->client->request('GET', '/fr/unknown-page');
-        $this->client->request('GET', '/api/algerian-holidays/2027');
+        $this->client->request('GET', '/api/v1/algerian-holidays/2027');
         $this->client->request('GET', '/fr', server: ['HTTP_USER_AGENT' => 'Googlebot/2.1']);
         $this->client->loginUser(UserFactory::new()->admin()->create());
         $this->client->request('GET', '/admin');

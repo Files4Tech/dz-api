@@ -2,10 +2,10 @@
 
 namespace App\Story;
 
-use App\Api\ApiServices;
 use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
+use App\Service\Api\ApiServices;
 use Zenstruck\Foundry\Attribute\AsFixture;
 use Zenstruck\Foundry\Story;
 
@@ -25,6 +25,8 @@ final class AppStory extends Story
         'admin@example.com' => [
             ApiServices::HOLIDAYS => 'dzapi_dev_admin_holidays',
             ApiServices::WILAYAS => 'dzapi_dev_admin_wilayas',
+            ApiServices::DAIRAS => 'dzapi_dev_admin_dairas',
+            ApiServices::COMMUNES => 'dzapi_dev_admin_communes',
         ],
         'user@example.com' => [
             ApiServices::HOLIDAYS => 'dzapi_dev_user_holidays',

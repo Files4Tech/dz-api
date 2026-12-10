@@ -7,12 +7,14 @@ use App\Controller\Admin\Account\UserLoginCrudController;
 use App\Controller\Admin\Analytics\ApiCallCrudController;
 use App\Controller\Admin\Analytics\PageVisitCrudController;
 use App\Controller\Admin\Api\ApiServiceCrudController;
+use App\Controller\Admin\Backup\DatabaseBackupController;
 use App\Controller\Admin\Api\ApiTokenCrudController;
 use App\Controller\Admin\Calendar\AlgerianHolidayCrudController;
 use App\Controller\Admin\Contact\ContactMessageCrudController;
 use App\Controller\Admin\Newsletter\NewsletterCrudController;
 use App\Controller\Admin\Newsletter\NewsletterSubscriberCrudController;
 use App\Controller\Admin\Territory\AlgerianCommuneCrudController;
+use App\Controller\Admin\Territory\AlgerianDairaCrudController;
 use App\Controller\Admin\Territory\AlgerianWilayaCrudController;
 use App\Repository\Account\UserRepository;
 use App\Repository\Analytics\ApiCallRepository;
@@ -97,6 +99,7 @@ final class DashboardController extends AbstractDashboardController
 
         yield MenuItem::section('admin.menu.territory_section');
         yield MenuItem::linkTo(AlgerianWilayaCrudController::class, 'admin.menu.wilayas', 'fa fa-map');
+        yield MenuItem::linkTo(AlgerianDairaCrudController::class, 'admin.menu.dairas', 'fa fa-draw-polygon');
         yield MenuItem::linkTo(AlgerianCommuneCrudController::class, 'admin.menu.communes', 'fa fa-location-dot');
 
         yield MenuItem::section('admin.menu.site_section');
@@ -108,6 +111,13 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(ApiServiceCrudController::class, 'admin.menu.api_services', 'fa fa-plug');
         yield MenuItem::linkTo(ApiTokenCrudController::class, 'admin.menu.api_tokens', 'fa fa-key');
         yield MenuItem::linkToUrl('admin.menu.openapi', 'fa fa-file-code', '/api/docs.jsonopenapi');
+
+        yield MenuItem::section('admin.menu.system_section');
+        yield MenuItem::linkTo(DatabaseBackupController::class, 'admin.menu.backups', 'fa fa-database')->setAction('index');
+        // A direct link, opened in a new tab: the relative links of the pages (assets/style.css)
+        // must resolve against /admin/documentation/.
+        yield MenuItem::linkToUrl('admin.menu.documentation', 'fa fa-book-open', '/admin/documentation/index.html')
+            ->setLinkTarget('_blank');
     }
 
     public function configureUserMenu(UserInterface $user): UserMenu

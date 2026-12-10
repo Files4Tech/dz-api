@@ -2,7 +2,7 @@
 
 namespace App\Tests\Controller;
 
-use App\Tools\WilayaMap;
+use App\Service\Tools\WilayaMap;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Filesystem\Filesystem;

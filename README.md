@@ -47,6 +47,15 @@ MAILER_DSN=smtp://<user>:<password>@<host>:587
 # Optional. The service that finds the country and the provider of an IP address,
 # for the statistics. IP_VALUE stands for the address. Empty: no lookup.
 API_IP_URL="https://api.ipinfo.io/lite/IP_VALUE?token=<token>"
+
+# The AES-256 key that encrypts the database backups and the two-factor secrets.
+# Create it with: php -r "echo base64_encode(random_bytes(32)), PHP_EOL;"
+# Keep a copy outside the server: without the key, the backups cannot be read.
+# Empty: the backups and the secrets are stored in clear text, with a warning.
+APP_STORAGE_KEY=<base64 key>
+
+# The address that receives an email for each error 500 in production.
+ALERT_EMAIL=<address>
 ```
 
 Create `.env.test.local` with the URL of the test database. Give the name of the
@@ -87,8 +96,12 @@ The fixtures give these accounts (password: `password`):
 
 | Email | Role | API tokens |
 |---|---|---|
-| `admin@example.com` | Administrator | `dzapi_dev_admin_holidays`, `dzapi_dev_admin_wilayas` |
-| `user@example.com` | Member | `dzapi_dev_user_holidays` |
+| `admin@example.com` | Administrator | `dzapi_dev_admin_holidays`, `dzapi_dev_admin_wilayas`, `dzapi_dev_admin_dairas`, `dzapi_dev_admin_communes` |
+| `user@example.com` | Member | `dzapi_dev_user_holidays`, and a revoked token for the wilayas |
+
+The back office requires two-factor authentication. The administrator of the
+fixtures has the TOTP secret `JBSWY3DPEHPK3PXP`: add it to an authenticator app
+(Google Authenticator, Aegis, 2FAS...) to get the codes.
 
 ### Real data
 
@@ -96,14 +109,17 @@ Run these commands after the fixtures, because the fixtures empty the database.
 In production, run them without the fixtures.
 
 ```bash
-# The API services (holidays, wilayas), which the API tokens belong to.
+# The API services (holidays, wilayas, dairas, communes), which the API tokens belong to.
+# Run it again after a new service is added to App\Service\Api\ApiServices: the service then
+# appears in the documentation, on the home page and in the account page.
 php bin/console app:api:sync-services
 
 # The national holidays with a fixed date, for a range of years.
 php bin/console app:calendar:sync-holidays 2024 2030
 
-# The wilayas and the communes, from the CSV file of https://github.com/othmanus/algeria-cities.
-# The file is not in the repository: download it to var/ first.
+# The wilayas, the daïras and the communes, from the CSV file of https://github.com/othmanus/algeria-cities.
+# The file is not in the repository: download it to var/ first. The command can run again:
+# it creates what is missing and links the communes without a daïra to their daïra.
 mkdir -p var
 curl -fL -o var/communes.csv https://raw.githubusercontent.com/othmanus/algeria-cities/master/csv/algeria_cities.csv
 php bin/console app:territory:import-communes var/communes.csv
@@ -119,8 +135,8 @@ Correct them in the back office.
 
 ### The first administrator
 
-The site has no registration page. Without the fixtures, create the first
-administrator with this command. It asks for the names and the password, and
+The site has no page to create an administrator. Without the fixtures, create
+the first administrator with this command. It asks for the names and the password, and
 does not show the password:
 
 ```bash
@@ -129,6 +145,9 @@ php bin/console app:account:create-admin admin@example.dz
 
 When the address belongs to a member, the command gives the administrator role
 to the member, and the password does not change.
+
+At the first visit of `/admin`, the administrator must turn on two-factor
+authentication: scan the QR code with an authenticator app and type a code.
 
 ## 6. Run the site
 
@@ -144,7 +163,7 @@ back office is at `/admin`.
 To call the API with a token of the fixtures:
 
 ```bash
-curl -H "Authorization: Bearer dzapi_dev_admin_wilayas" http://127.0.0.1:8000/api/algerian-wilayas/16
+curl -H "Authorization: Bearer dzapi_dev_admin_wilayas" http://127.0.0.1:8000/api/v1/wilayas/16
 ```
 
 ## 7. Run the tests
@@ -188,15 +207,49 @@ Some files must be handled by hand:
 # subscriptions and the accounts that were not confirmed within 7 days, and the contact messages
 # older than 3 years. The privacy policy promises these periods.
 30 3 * * * cd ~/dz-api && php bin/console app:analytics:purge-traces
+
+# Saves the database in files/dump (compressed, encrypted with APP_STORAGE_KEY) and
+# deletes the backups older than 15 days. The back office lists them in System > Backups.
+0 3 * * * cd ~/dz-api && php bin/console app:backup-database --no-interaction >> var/log/backup.log 2>&1
 ```
 
-## 10. Before the first production release
+## 10. Operations
+
+```bash
+# Maintenance mode: every page answers 503, and the API answers a JSON error.
+# public/index.php reads var/maintenance.flag before Symfony starts.
+php bin/console app:maintenance enable --reason="Database update"
+php bin/console app:maintenance status
+php bin/console app:maintenance disable
+
+# Turns off two-factor authentication for a member or an administrator who lost the phone.
+php bin/console app:account:disable-two-factor <email>
+
+# Encrypts the backups that are still in clear text, after APP_STORAGE_KEY is set.
+php bin/console app:backup-database --encrypt-only
+```
+
+To restore a backup, download it from the back office (the file is decrypted),
+then run `gunzip < <file>.sql.gz | mariadb -u <user> -p <database>`.
+
+The technical documentation of the project is in `doc/`. Administrators read it
+in the back office: System > Technical documentation (`/admin/documentation/`).
+
+## 11. Before the first production release
 
 - In the `.env.local` file of the server: `APP_ENV=prod`, `APP_DEBUG=0`, a new
-  `APP_SECRET`, `DEFAULT_URI=https://<domain>`, a real `MAILER_DSN`, and
-  `API_IP_URL`.
+  `APP_SECRET`, `DEFAULT_URI=https://<domain>`, a real `MAILER_DSN`,
+  `API_IP_URL`, `APP_STORAGE_KEY` and `ALERT_EMAIL`.
+- Create the `files/` folder (`mkdir files`). It holds the backups, outside
+  `public/`, and git and the sync scripts ignore it.
 - Run `composer install --no-dev --optimize-autoloader`, then
   `php bin/console cache:clear`.
+- `APP_SECRET` is empty in `.env`: set it in `.env.local`, with a new value
+  (`php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'`). The value that was
+  committed before must never be used. Make `.env.local` readable by your account
+  only: `chmod 600 .env.local`.
+- Run `composer audit` after each `composer update`: it lists the installed
+  packages with a known security flaw.
 - Do not leave an old `.env.local.php` file. `composer dump-env` creates it,
   and when it exists, Symfony ignores all the `.env*` files. If you use
   `composer dump-env prod`, run it again after each change of `.env.local`.

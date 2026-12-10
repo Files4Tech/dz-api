@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Domaine Calendar (jours fériés) : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a class="active" href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Domaine Calendar (jours fériés)</h1>
+            <p class="subtitle">Jours fériés algériens : données légales, saisie des fêtes religieuses, API holidays.</p>
+        </div>
+
+        <div class="toc">
+            <div class="group-title">Sur cette page</div>
+            <ul>
+                <li><a href="#entite">Entité</a></li>
+                <li><a href="#donnees">Données</a></li>
+                <li><a href="#api">API</a></li>
+            </ul>
+        </div>
+        <h2 id="entite">Entité <code>AlgerianHoliday</code></h2>
+        <p><code>date</code> (date), <code>code</code> (ex. <code>independence_day</code>), <code>nameFr</code>, <code>nameEn</code>,
+            <code>nameAr</code>, <code>type</code> (enum <code>HolidayType</code> : <code>national</code>, <code>religious</code>, <code>exceptional</code>).</p>
+
+        <h2 id="donnees">Données</h2>
+        <ul>
+            <li><code>App\Service\Calendar\AlgerianHolidays</code> : liste de la loi 63-278 du 26 juillet 1963 modifiée. Fêtes à date fixe : Nouvel An, Yennayer (12 janvier), Fête du Travail, Indépendance (5 juillet), Révolution (1er novembre).</li>
+            <li><code>app:calendar:sync-holidays 2024 2030</code> crée ou met à jour les fêtes à date fixe.</li>
+            <li>Fêtes religieuses (calendrier hégirien : Awal Muharram, Achoura, Mawlid, Aïd el-Fitr, Aïd el-Adha) : un administrateur saisit leurs dates dans le back-office quand le gouvernement les annonce. Jours exceptionnels : même chose.</li>
+        </ul>
+
+        <h2 id="api">API</h2>
+        <p><code>GET /api/v1/algerian-holidays[/{year}]</code>, filtre <code>?type=</code>, service <code>holidays</code>,
+            provider <code>AlgerianHolidayProvider</code>. Documentation publique : <code>templates/docs/services/holidays.html.twig</code>.</p>
+    </main>
+</div>
+</body>
+</html>

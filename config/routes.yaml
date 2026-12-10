@@ -32,3 +32,18 @@ app_login_check:
     methods: [POST]
     requirements:
         _locale: fr|en|ar
+
+# The form of the code of the two-factor authentication, after the password. Same
+# reason as app_login_check: the firewall compares the exact route names.
+2fa_login:
+    path: /{_locale}/2fa
+    controller: scheb_two_factor.form_controller::form
+    methods: [GET]
+    requirements:
+        _locale: fr|en|ar
+
+2fa_login_check:
+    path: /{_locale}/2fa-check
+    methods: [POST]
+    requirements:
+        _locale: fr|en|ar

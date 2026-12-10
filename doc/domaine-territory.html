@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Domaine Territory (wilayas, daïras, communes) : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a class="active" href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Domaine Territory (wilayas, daïras, communes)</h1>
+            <p class="subtitle">Découpage administratif : 58 wilayas, daïras, communes ; import CSV, codes et slugs stables, trois API.</p>
+        </div>
+
+        <div class="toc">
+            <div class="group-title">Sur cette page</div>
+            <ul>
+                <li><a href="#entites">Entités</a></li>
+                <li><a href="#codes">Codes et slugs</a></li>
+                <li><a href="#import">Import</a></li>
+                <li><a href="#api">API</a></li>
+                <li><a href="#admin">Back-office</a></li>
+            </ul>
+        </div>
+        <h2 id="entites">Entités</h2>
+        <table>
+            <tr><th>Entité</th><th>Champs</th><th>Relations</th></tr>
+            <tr><td><code>AlgerianWilaya</code></td><td><code>code</code> (2, unique), noms fr/en/ar, <code>chefLieu</code>, <code>area</code>, <code>population</code>, <code>populationYear</code></td><td><code>dairas</code>, <code>communes</code> (EXTRA_LAZY, non sérialisées)</td></tr>
+            <tr><td><code>AlgerianDaira</code></td><td><code>code</code> (4, unique, nullable), <code>slug</code> (unique, nullable), noms</td><td><code>wilaya</code>, <code>communes</code> triées par nom français</td></tr>
+            <tr><td><code>AlgerianCommune</code></td><td><code>code</code>, <code>slug</code>, noms</td><td><code>wilaya</code>, <code>daira</code> (nullable en base, obligatoire à la validation, SET NULL)</td></tr>
+        </table>
+        <p><code>AlgerianDaira</code> et <code>AlgerianCommune</code> implémentent <code>App\Service\Territory\TerritoryUnit</code>.
+            <code>AlgerianCommune::setDaira()</code> fixe aussi la wilaya ; <code>AlgerianDaira::setWilaya()</code> met à jour ses communes.</p>
+
+        <h2 id="codes">Codes et slugs</h2>
+        <ul>
+            <li>Les données sources n'ont pas de code officiel pour les daïras ; les codes des communes ne sont pas ceux de l'ONS.</li>
+            <li>Code = code de la wilaya + numéro sur 2 chiffres dans la wilaya, dans l'ordre des noms français (ex. daïra <code>2502</code>).</li>
+            <li>Slug = nom français par <code>AsciiSlugger</code>, en minuscules ; en cas de doublon, suffixe <code>-{codeWilaya}</code>, puis <code>-{n}</code>.</li>
+            <li><strong>Un code ou un slug ne change jamais une fois donné</strong> : les utilisateurs de l'API les enregistrent.</li>
+            <li><code>TerritoryIdentifiers::complete()</code> traite toutes les unités en un appel (les slugs donnés dans le même import ne sont pas encore en base).</li>
+        </ul>
+
+        <h2 id="import">Import</h2>
+        <p><code>app:territory:import-communes var/communes.csv</code>, avec le CSV de
+            <code>github.com/othmanus/algeria-cities</code>. Colonnes lues : <code>wilaya_code</code>, <code>wilaya_name_fr</code>
+            (ou <code>_ascii</code>), <code>daira_name_fr</code>/<code>daira_name_ar</code>, <code>commune_name_fr</code>/<code>commune_name_ar</code>.
+            La commande crée ce qui manque, relie les communes sans daïra, donne codes et slugs, et signale les communes restées sans daïra.
+            Elle peut être relancée.</p>
+        <p>Le découpage suit 2019 (58 wilayas). Les 11 wilayas créées en 2026 ne sont pas encore dans les données.</p>
+
+        <h2 id="api">API</h2>
+        <p>Services <code>wilayas</code>, <code>dairas</code>, <code>communes</code> : voir <a href="api.html#endpoints">API publique</a>.
+            La wilaya expose <code>dairaCount</code> et <code>communeCount</code>, pas les listes.</p>
+
+        <h2 id="admin">Back-office</h2>
+        <ul>
+            <li>Wilayas, Daïras, Communes. À la création, le code est caché et donné automatiquement (<code>persistEntity</code>).</li>
+            <li>Le slug est modifiable avec un avertissement ; le code ne l'est pas.</li>
+            <li>Daïra : la wilaya n'est plus modifiable après création. Commune : le choix de la daïra est limité à la wilaya de la commune.</li>
+        </ul>
+    </main>
+</div>
+</body>
+</html>

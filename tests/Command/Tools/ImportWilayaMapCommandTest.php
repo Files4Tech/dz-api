@@ -3,7 +3,7 @@
 namespace App\Tests\Command\Tools;
 
 use App\Entity\Territory\AlgerianWilaya;
-use App\Tools\WilayaMap;
+use App\Service\Tools\WilayaMap;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;

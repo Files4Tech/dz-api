@@ -2,12 +2,12 @@
 
 namespace App\Tests\Api\Security;
 
-use App\Api\ApiServices;
 use App\Entity\Api\ApiService;
 use App\Entity\Api\ApiToken;
 use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
+use App\Service\Api\ApiServices;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -18,7 +18,7 @@ final class ApiTokenAuthenticationTest extends WebTestCase
 {
     use ResetDatabase;
 
-    private const URL = '/api/algerian-wilayas';
+    private const URL = '/api/v1/wilayas';
 
     private KernelBrowser $client;
 
@@ -58,6 +58,16 @@ final class ApiTokenAuthenticationTest extends WebTestCase
         $this->callWith('dzapi_revoked');
 
         $this->assertResponseStatusCodeSame(401);
+    }
+
+    public function testSuspendedTokenIsUnauthorized(): void
+    {
+        ApiTokenFactory::new()->suspended()->create(['service' => $this->services[ApiServices::WILAYAS], 'plainToken' => 'dzapi_suspended']);
+
+        $this->callWith('dzapi_suspended');
+
+        $this->assertResponseStatusCodeSame(401);
+        $this->assertStringContainsString('suspended', (string) $this->client->getResponse()->getContent());
     }
 
     public function testTokenOfAMemberWhoDidNotConfirmTheAddressIsUnauthorized(): void

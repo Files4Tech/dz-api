@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'account.two_factor.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_robots %}noindex{% endblock %}
+
+{% block body_class %}page-account{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <h1>{{ 'account.two_factor.title'|trans }}</h1>
+            <p>{{ 'account.two_factor.lead'|trans }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container account-email">
+            <div class="panel panel-body">
+                {% for message in app.flashes('error') %}
+                    <div class="alert alert-error" role="alert">{{ message|trans }}</div>
+                {% endfor %}
+
+                {% if app.user.totpAuthenticationEnabled %}
+                    <p><span class="token-status is-active">{{ 'account.two_factor.on'|trans }}</span></p>
+                    <p class="field-help">{{ 'account.two_factor.disable_help'|trans }}</p>
+                    <form method="post" action="{{ path('app_account_two_factor_disable') }}" class="form">
+                        <div class="field">
+                            <label for="two-factor-password">{{ 'account.two_factor.password'|trans }}</label>
+                            <input type="password" id="two-factor-password" name="password" autocomplete="current-password" required>
+                        </div>
+                        <input type="hidden" name="_token" value="{{ csrf_token('two_factor_disable') }}">
+                        <div class="form-actions">
+                            <button type="submit" id="two-factor-disable" class="btn btn-outline">{{ 'account.two_factor.disable'|trans }}</button>
+                            <a class="btn btn-ghost" href="{{ path('app_account') }}">{{ 'account.email.back'|trans }}</a>
+                        </div>
+                    </form>
+                {% else %}
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <div class="alert alert-error" role="alert">{{ 'account.two_factor.required_for_admin'|trans }}</div>
+                    {% endif %}
+                    <ol class="two-factor-steps">
+                        <li>{{ 'account.two_factor.step_app'|trans }}</li>
+                        <li>
+                            {{ 'account.two_factor.step_scan'|trans }}
+                            <img class="two-factor-qr" src="{{ qr_code }}" alt="{{ 'account.two_factor.qr_alt'|trans }}" width="220" height="220">
+                            <span class="field-help">{{ 'account.two_factor.secret_help'|trans }}</span>
+                            <code class="two-factor-secret" dir="ltr">{{ secret }}</code>
+                        </li>
+                        <li>{{ 'account.two_factor.step_code'|trans }}</li>
+                    </ol>
+                    <form method="post" action="{{ path('app_account_two_factor_enable') }}" class="form">
+                        <div class="field">
+                            <label for="two-factor-code">{{ 'account.two_factor.code'|trans }}</label>
+                            <input type="text" id="two-factor-code" name="code" inputmode="numeric" pattern="[0-9 ]*" maxlength="7" autocomplete="one-time-code" required autofocus dir="ltr">
+                        </div>
+                        <input type="hidden" name="_token" value="{{ csrf_token('two_factor_enable') }}">
+                        <div class="form-actions">
+                            <button type="submit" id="two-factor-enable" class="btn btn-primary">{{ 'account.two_factor.enable'|trans }}</button>
+                            <a class="btn btn-ghost" href="{{ path('app_account') }}">{{ 'account.email.back'|trans }}</a>
+                        </div>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

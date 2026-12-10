@@ -1,0 +1,27 @@
+{#
+    The token of the logged-in member for the service of the page.
+    The token itself is shown once, when it is created. Its first characters are not shown here:
+    a member could copy them instead of the token.
+#}
+{% if app.user %}
+    <div class="token-status-box" role="note">
+        {% if token and token.revoked %}
+            <p>{{ 'account.tokens.revoked_help'|trans }}</p>
+        {% elseif token and token.suspended %}
+            <p>{{ 'account.tokens.suspended_help'|trans({'%date%': token.suspendedAt|date('d/m/Y H:i')}) }}</p>
+            <a class="btn btn-sm btn-outline" href="{{ path('app_account') }}#tokens">{{ 'docs.token.manage'|trans }}</a>
+        {% elseif token %}
+            <p>{{ 'docs.token.active'|trans }}</p>
+            <p>{{ 'docs.token.variable'|trans }}</p>
+            <a class="btn btn-sm btn-outline" href="{{ path('app_account') }}#tokens">{{ 'docs.token.manage'|trans }}</a>
+        {% elseif not app.user.verified %}
+            <p>{{ 'account.tokens.not_verified'|trans }}</p>
+        {% else %}
+            <p>{{ 'docs.token.none'|trans }}</p>
+            <form method="post" action="{{ path('app_account_token_generate', {slug: service.slug}) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('api_token') }}">
+                <button type="submit" class="btn btn-sm btn-primary">{{ 'account.tokens.generate'|trans }}</button>
+            </form>
+        {% endif %}
+    </div>
+{% endif %}

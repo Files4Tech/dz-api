@@ -1,0 +1,125 @@
+{% extends 'docs/layout.html.twig' %}
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block title %}{{ 'docs.services.communes.title'|trans }} | {{ 'docs.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'docs.services.communes.summary'|trans }}{% endblock %}
+
+{% set url = app.request.schemeAndHttpHost ~ '/api/v1/communes?daira=1601' %}
+{# The examples print the names in the language of the page: fr, en or ar. #}
+{% set lang = app.request.locale %}
+
+{% block docs_content %}
+    <header class="docs-head">
+        <p class="section-kicker">{{ 'docs.communes.kicker'|trans }}</p>
+        <h1>{{ 'docs.services.communes.title'|trans }}</h1>
+        <p class="docs-lead">{{ 'docs.communes.lead'|trans }}</p>
+    </header>
+
+    <section id="endpoints" class="docs-section">
+        <h2>{{ 'docs.communes.endpoints.title'|trans }}</h2>
+        <p>{{ 'docs.communes.endpoints.list'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/v1/communes') }}
+        <p>{{ 'docs.communes.endpoints.wilaya'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/v1/communes?wilaya={code}') }}
+        <p>{{ 'docs.communes.endpoints.daira'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/v1/communes?daira={code}') }}
+        <p>{{ 'docs.communes.endpoints.item'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/v1/communes/{code}') }}
+        <p>{{ 'docs.communes.endpoints.slug'|trans }}</p>
+        {{ docs.endpoint('GET', '/api/v1/communes/slug/{slug}') }}
+    </section>
+
+    <section id="parameters" class="docs-section">
+        <h2>{{ 'docs.communes.parameters.title'|trans }}</h2>
+        {{ docs.parameters([
+            {name: 'wilaya', type: 'string', required: false, description: 'docs.communes.parameters.wilaya'|trans},
+            {name: 'daira', type: 'string', required: false, description: 'docs.communes.parameters.daira'|trans},
+            {name: 'code', type: 'string', required: true, description: 'docs.communes.parameters.code'|trans},
+            {name: 'slug', type: 'string', required: true, description: 'docs.communes.parameters.slug'|trans},
+        ]) }}
+    </section>
+
+    <section id="example" class="docs-section">
+        <h2>{{ 'docs.communes.example.title'|trans }}</h2>
+        <p>{{ 'docs.communes.example.text'|trans }}</p>
+        <p>{{ 'docs.authentication.example_note'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
+        {{ include('docs/_token_status.html.twig') }}
+        {{ docs.code_tabs('request', {
+            curl: 'curl -H "Authorization: Bearer $DZAPI_TOKEN" "' ~ url ~ '"',
+            javascript: "const response = await fetch('" ~ url ~ "', {\n    headers: { Authorization: `Bearer ${process.env.DZAPI_TOKEN}` },\n});\nconst communes = await response.json();\n\nfor (const commune of communes) {\n    console.log(commune.code, commune.name." ~ lang ~ ");\n}",
+            php: "$context = stream_context_create(['http' => [\n    'header' => 'Authorization: Bearer '.getenv('DZAPI_TOKEN'),\n]]);\n$json = file_get_contents('" ~ url ~ "', false, $context);\n$communes = json_decode($json, true, flags: JSON_THROW_ON_ERROR);\n\nforeach ($communes as $commune) {\n    echo $commune['code'], ' ', $commune['name']['" ~ lang ~ "'], PHP_EOL;\n}",
+            python: "import os\nimport requests\n\ncommunes = requests.get(\n    \"" ~ url ~ "\",\n    headers={\"Authorization\": f\"Bearer {os.environ['DZAPI_TOKEN']}\"},\n    timeout=10,\n).json()\n\nfor commune in communes:\n    print(commune[\"code\"], commune[\"name\"][\"" ~ lang ~ "\"])",
+        }) }}
+    </section>
+
+    <section id="response" class="docs-section">
+        <h2>{{ 'docs.communes.response.title'|trans }}</h2>
+        <p>{{ 'docs.communes.response.text'|trans }}</p>
+        {{ docs.response('response', '[
+  {
+    "code": "1602",
+    "slug": "bab-el-oued",
+    "name": {
+      "fr": "Bab El Oued",
+      "en": "Bab El Oued",
+      "ar": "باب الوادي"
+    },
+    "wilaya": {
+      "code": "16",
+      "name": {
+        "fr": "Alger",
+        "en": "Algiers",
+        "ar": "الجزائر"
+      }
+    },
+    "daira": {
+      "code": "1601",
+      "name": {
+        "fr": "Bab El Oued",
+        "en": "Bab El Oued",
+        "ar": "باب الوادي"
+      }
+    }
+  }
+]') }}
+
+        <h3>{{ 'docs.communes.fields.title'|trans }}</h3>
+        {{ docs.fields([
+            {name: 'code', type: 'string', description: 'docs.communes.fields.code'|trans},
+            {name: 'slug', type: 'string', description: 'docs.communes.fields.slug'|trans},
+            {name: 'name', type: 'object', description: 'docs.communes.fields.name'|trans},
+            {name: 'wilaya', type: 'object', description: 'docs.communes.fields.wilaya'|trans},
+            {name: 'daira', type: 'object|null', description: 'docs.communes.fields.daira'|trans},
+        ]) }}
+    </section>
+
+    <section id="errors" class="docs-section">
+        <h2>{{ 'docs.communes.errors.title'|trans }}</h2>
+        <p>{{ 'docs.communes.errors.text'|trans }}</p>
+        <p>{{ 'docs.authentication.errors_note'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
+    </section>
+
+    <section id="notes" class="docs-section">
+        <h2>{{ 'docs.communes.notes.title'|trans }}</h2>
+        <ul>
+            <li>{{ 'docs.communes.notes.codes'|trans }}</li>
+            <li>{{ 'docs.communes.notes.size'|trans }}</li>
+            <li>{{ 'docs.communes.notes.division'|trans }}</li>
+        </ul>
+    </section>
+{% endblock %}
+
+{% block docs_toc %}
+    <nav class="docs-toc" aria-label="{{ 'docs.on_this_page'|trans }}">
+        <p class="docs-toc-title">{{ 'docs.on_this_page'|trans }}</p>
+        <ul>
+            <li><a href="#endpoints">{{ 'docs.communes.endpoints.title'|trans }}</a></li>
+            <li><a href="#parameters">{{ 'docs.communes.parameters.title'|trans }}</a></li>
+            <li><a href="#example">{{ 'docs.communes.example.title'|trans }}</a></li>
+            <li><a href="#response">{{ 'docs.communes.response.title'|trans }}</a></li>
+            <li><a href="#errors">{{ 'docs.communes.errors.title'|trans }}</a></li>
+            <li><a href="#notes">{{ 'docs.communes.notes.title'|trans }}</a></li>
+        </ul>
+    </nav>
+{% endblock %}

@@ -2,9 +2,9 @@
 
 namespace App\EventListener;
 
-use App\Analytics\TrafficRecorder;
 use App\Entity\Account\User;
 use App\Entity\Account\UserLogin;
+use App\Service\Analytics\TrafficRecorder;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Request;

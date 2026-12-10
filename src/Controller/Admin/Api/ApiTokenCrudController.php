@@ -67,7 +67,7 @@ final class ApiTokenCrudController extends AbstractCrudController
 
     public function configureFilters(Filters $filters): Filters
     {
-        return $filters->add('user')->add('service')->add('revokedAt')->add('lastUsedAt');
+        return $filters->add('user')->add('service')->add('revokedAt')->add('suspendedAt')->add('lastUsedAt');
     }
 
     public function configureFields(string $pageName): iterable
@@ -78,6 +78,8 @@ final class ApiTokenCrudController extends AbstractCrudController
         yield DateTimeField::new('createdAt', 'admin.common.created_at')->setFormat('short', 'short');
         yield DateTimeField::new('lastUsedAt', 'admin.api_token.last_used_at')->setFormat('short', 'short');
         yield DateTimeField::new('revokedAt', 'admin.api_token.revoked_at')->setFormat('short', 'short');
+        // Set by the member in the account page: the administrator does not change it.
+        yield DateTimeField::new('suspendedAt', 'admin.api_token.suspended_at')->setFormat('short', 'short');
         yield DateTimeField::new('updatedAt', 'admin.common.updated_at')->setFormat('short', 'short')->onlyOnDetail();
     }
 

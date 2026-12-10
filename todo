@@ -1,1 +1,76 @@
 claude --resume 90591afe-b219-4feb-8091-c83e5f137211
+
+01
+Wilayas
+/api/v1/wilayas
+Priorité maximale
+
+02
+Communes
+/api/v1/communes
+Priorité maximale
+
+03
+Daïras
+/api/v1/dairas
+Priorité maximale
+
+04
+Jours fériés
+/api/v1/holidays
+Priorité maximale
+
+05
+Codes postaux
+/api/v1/postal-codes
+Priorité maximale
+
+06
+Bureaux de poste
+/api/v1/post-offices
+Haute
+
+07
+Universités
+/api/v1/universities
+Haute
+
+08
+Hôpitaux
+/api/v1/hospitals
+Haute
+
+09
+Pharmacies
+/api/v1/pharmacies
+Haute
+
+10
+Banques
+/api/v1/banks
+Haute
+
+11
+Aéroports
+/api/v1/airports
+Moyenne
+
+12
+Mosquées
+/api/v1/mosques
+Moyenne
+
+13
+Sites touristiques
+/api/v1/tourism
+Moyenne
+
+14
+Météo
+/api/v1/weather
+Moyenne
+
+15
+Taux de change
+/api/v1/exchange-rates
+Moyenne

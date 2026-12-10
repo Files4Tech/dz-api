@@ -5,10 +5,10 @@ namespace App\Entity\Calendar;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
-use App\Api\ApiServices;
 use App\Entity\BaseEntity;
 use App\Enum\Calendar\HolidayType;
 use App\Repository\Calendar\AlgerianHolidayRepository;
+use App\Service\Api\ApiServices;
 use App\State\Calendar\AlgerianHolidayProvider;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
@@ -31,6 +31,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Index(columns: ['year'])]
 #[UniqueEntity(['code', 'date'], message: 'algerian_holiday.already_exists')]
 #[ApiResource(
+    // The version is in the URL: a v2 can run next to the v1 (/api/v2/...).
+    routePrefix: '/v1',
     operations: [
         new GetCollection(
             uriTemplate: '/algerian-holidays/{year}',

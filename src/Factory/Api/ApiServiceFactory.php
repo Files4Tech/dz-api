@@ -2,8 +2,8 @@
 
 namespace App\Factory\Api;
 
-use App\Api\ApiServices;
 use App\Entity\Api\ApiService;
+use App\Service\Api\ApiServices;
 use Zenstruck\Foundry\Persistence\PersistentObjectFactory;
 
 /**
@@ -17,7 +17,7 @@ final class ApiServiceFactory extends PersistentObjectFactory
     }
 
     /**
-     * The services of App\Api\ApiServices, as app:api:sync-services creates them.
+     * The services of App\Service\Api\ApiServices, as app:api:sync-services creates them.
      *
      * @return array<string, ApiService> indexed by slug
      */

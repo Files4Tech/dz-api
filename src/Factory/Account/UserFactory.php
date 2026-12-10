@@ -14,6 +14,13 @@ final class UserFactory extends PersistentObjectFactory
 {
     public const DEFAULT_PASSWORD = 'password';
 
+    /**
+     * The TOTP secret of the administrators of the tests and of the dev data: the back
+     * office requires the two-factor authentication. Add it to an authenticator app to
+     * log in as admin@example.com in dev. Never use it in production.
+     */
+    public const ADMIN_TOTP_SECRET = 'JBSWY3DPEHPK3PXP';
+
     public function __construct(
         private readonly UserPasswordHasherInterface $passwordHasher,
     ) {
@@ -26,7 +33,12 @@ final class UserFactory extends PersistentObjectFactory
 
     public function admin(): self
     {
-        return $this->with(['roles' => ['ROLE_ADMIN']]);
+        return $this->with(['roles' => ['ROLE_ADMIN'], 'totpSecret' => self::ADMIN_TOTP_SECRET]);
+    }
+
+    public function withTwoFactor(string $secret = self::ADMIN_TOTP_SECRET): self
+    {
+        return $this->with(['totpSecret' => $secret]);
     }
 
     /**

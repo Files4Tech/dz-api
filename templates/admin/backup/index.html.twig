@@ -1,0 +1,80 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_title %}{{ 'admin.backup.title'|trans }}{% endblock %}
+{% block content_title %}{{ 'admin.backup.title'|trans }}{% endblock %}
+
+{% block main %}
+    <div class="dz-dashboard">
+        {% if not encryption_enabled %}
+            <div class="alert alert-warning">{{ 'admin.backup.no_key'|trans }}</div>
+        {% endif %}
+
+        <section class="dz-stats">
+            <article class="dz-stat">
+                <span class="dz-stat-icon dz-green"><i class="fa fa-database"></i></span>
+                <div>
+                    <strong>{{ backups|length }}</strong>
+                    <span>{{ 'admin.backup.count'|trans }}</span>
+                </div>
+            </article>
+            <article class="dz-stat">
+                <span class="dz-stat-icon dz-blue"><i class="fa fa-hard-drive"></i></span>
+                <div>
+                    <strong>{{ (total_size / 1048576)|number_format(1, ',', ' ') }} Mo</strong>
+                    <span>{{ 'admin.backup.total_size'|trans }}</span>
+                </div>
+            </article>
+            <article class="dz-stat">
+                <span class="dz-stat-icon dz-amber"><i class="fa fa-clock-rotate-left"></i></span>
+                <div>
+                    <strong>{{ retention_days }}</strong>
+                    <span>{{ 'admin.backup.retention'|trans }}</span>
+                </div>
+            </article>
+        </section>
+
+        <section class="dz-card">
+            <header class="dz-card-head">
+                <h2><i class="fa fa-box-archive"></i> {{ 'admin.backup.list'|trans }}</h2>
+            </header>
+            {% if backups is empty %}
+                <p class="dz-empty">{{ 'admin.backup.none'|trans }}</p>
+            {% else %}
+                <table class="table datagrid">
+                    <thead>
+                        <tr>
+                            <th>{{ 'admin.backup.date'|trans }}</th>
+                            <th>{{ 'admin.backup.file'|trans }}</th>
+                            <th>{{ 'admin.backup.size'|trans }}</th>
+                            <th>{{ 'admin.backup.encryption'|trans }}</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for backup in backups %}
+                            <tr>
+                                <td>{{ backup.createdAt|date('d/m/Y H:i') }}</td>
+                                <td><code>{{ backup.filename }}</code></td>
+                                <td>{{ (backup.size / 1024)|number_format(0, ',', ' ') }} Ko</td>
+                                <td>
+                                    {% if backup.encrypted %}
+                                        <span class="badge badge-success"><i class="fa fa-lock"></i> {{ 'admin.backup.encrypted'|trans }}</span>
+                                    {% else %}
+                                        <span class="badge badge-warning"><i class="fa fa-lock-open"></i> {{ 'admin.backup.clear'|trans }}</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-secondary" href="{{ path('admin_backups_download', {filename: backup.filename}) }}">
+                                        <i class="fa fa-download"></i> {{ 'admin.backup.download'|trans }}
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </section>
+
+        <p class="dz-empty">{{ 'admin.backup.help'|trans }}</p>
+    </div>
+{% endblock %}

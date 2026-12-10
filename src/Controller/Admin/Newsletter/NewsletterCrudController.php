@@ -4,7 +4,7 @@ namespace App\Controller\Admin\Newsletter;
 
 use App\Entity\Account\User;
 use App\Entity\Newsletter\Newsletter;
-use App\Newsletter\NewsletterMailer;
+use App\Service\Newsletter\NewsletterMailer;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;

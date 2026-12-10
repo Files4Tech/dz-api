@@ -1859,6 +1859,32 @@ a.docs-service:hover {
     user-select: all;
 }
 
+.token-example-help {
+    margin-top: 12px !important;
+}
+
+.token-new .code-tabs {
+    margin: 0;
+}
+
+/* The token of the member, in the documentation page of a service. */
+.token-status-box {
+    margin: 16px 0;
+    padding: 16px;
+    border: 1px solid var(--green-100);
+    border-radius: 10px;
+    background: var(--green-50);
+    font-size: 14px;
+}
+
+.token-status-box p {
+    margin: 0 0 10px;
+}
+
+.token-status-box code {
+    font-family: var(--font-mono);
+}
+
 .token-intro {
     margin: 0;
     padding: 20px 24px 0;
@@ -1878,6 +1904,12 @@ a.docs-service:hover {
     justify-content: space-between;
     gap: 16px;
     padding: 16px 0;
+}
+
+/* The text takes the free space: the buttons stay against the edge of the row. */
+.token-info {
+    flex: 1;
+    min-width: 0;
 }
 
 .token-item + .token-item {
@@ -1918,6 +1950,11 @@ a.docs-service:hover {
     color: var(--green-700);
 }
 
+.token-status.is-suspended {
+    background: #fffbeb;
+    color: #92400e;
+}
+
 .token-status.is-revoked {
     background: #fff1f2;
     color: #9f1239;
@@ -1941,7 +1978,11 @@ a.docs-service:hover {
 @media (max-width: 560px) {
     .token-item {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+    }
+
+    .token-actions {
+        justify-content: flex-end;
     }
 }
 
@@ -2274,6 +2315,82 @@ a.docs-service:hover {
 }
 
 /* Change of the email address */
+.settings-message {
+    margin: 16px 24px 0;
+}
+
+.two-factor-steps {
+    margin: 0 0 20px;
+    padding-inline-start: 20px;
+    line-height: 1.7;
+}
+
+.two-factor-steps li + li {
+    margin-top: 12px;
+}
+
+.two-factor-qr {
+    display: block;
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    background: #fff;
+}
+
+.two-factor-secret {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+    word-break: break-all;
+}
+
+.login-history {
+    margin: 0 24px 16px;
+    border-top: 1px solid var(--color-border);
+    padding-top: 12px;
+}
+
+.login-history summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.login-history-help {
+    margin: 10px 0;
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
+.login-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.login-item {
+    padding: 10px 0;
+}
+
+.login-item + .login-item {
+    border-top: 1px solid var(--color-border);
+}
+
+.login-item div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.login-item .token-meta {
+    margin: 4px 0 0;
+}
+
 .details-action {
     display: block;
     margin-top: 4px;

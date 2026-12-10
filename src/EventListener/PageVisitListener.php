@@ -2,10 +2,10 @@
 
 namespace App\EventListener;
 
-use App\Analytics\TrafficRecorder;
-use App\Analytics\UserAgentParser;
 use App\Entity\Account\User;
 use App\Entity\Analytics\PageVisit;
+use App\Service\Analytics\TrafficRecorder;
+use App\Service\Analytics\UserAgentParser;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
@@ -18,7 +18,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
  * Records each visit of a page of the public site, and each download of a file of the
  * Tools pages, for the statistics of the back office.
  *
- * App\Analytics\TrafficRecorder saves the visit after the response is sent.
+ * App\Service\Analytics\TrafficRecorder saves the visit after the response is sent.
  */
 #[AsEventListener(event: KernelEvents::TERMINATE)]
 final readonly class PageVisitListener

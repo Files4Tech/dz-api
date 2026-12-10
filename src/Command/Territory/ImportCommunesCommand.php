@@ -3,9 +3,12 @@
 namespace App\Command\Territory;
 
 use App\Entity\Territory\AlgerianCommune;
+use App\Entity\Territory\AlgerianDaira;
 use App\Entity\Territory\AlgerianWilaya;
 use App\Repository\Territory\AlgerianCommuneRepository;
+use App\Repository\Territory\AlgerianDairaRepository;
 use App\Repository\Territory\AlgerianWilayaRepository;
+use App\Service\Territory\TerritoryIdentifiers;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
@@ -13,7 +16,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'app:territory:import-communes',
-    description: 'Creates the missing wilayas and communes of Algeria from a CSV file with one row per commune. Existing rows are not changed.',
+    description: 'Creates the missing wilayas, daïras and communes of Algeria from a CSV file with one row per commune, links the communes without a daïra to their daïra, and gives a code and a slug to the daïras and the communes without one. The names of the existing rows are not changed.',
 )]
 final class ImportCommunesCommand
 {
@@ -25,6 +28,8 @@ final class ImportCommunesCommand
         'wilaya_code' => ['wilaya_code'],
         'wilaya_name_fr' => ['wilaya_name_fr', 'wilaya_name_ascii'],
         'wilaya_name_ar' => ['wilaya_name_ar', 'wilaya_name'],
+        'daira_name_fr' => ['daira_name_fr', 'daira_name_ascii'],
+        'daira_name_ar' => ['daira_name_ar', 'daira_name'],
         'commune_name_fr' => ['commune_name_fr', 'commune_name_ascii'],
         'commune_name_ar' => ['commune_name_ar', 'commune_name'],
     ];
@@ -36,6 +41,8 @@ final class ImportCommunesCommand
         private readonly EntityManagerInterface $entityManager,
         private readonly AlgerianWilayaRepository $wilayaRepository,
         private readonly AlgerianCommuneRepository $communeRepository,
+        private readonly AlgerianDairaRepository $dairaRepository,
+        private readonly TerritoryIdentifiers $identifiers,
     ) {
     }
 
@@ -67,7 +74,9 @@ final class ImportCommunesCommand
         foreach ($this->wilayaRepository->findAll() as $wilaya) {
             $wilayas[(string) $wilaya->getCode()] = $wilaya;
         }
+        $createdDairas = 0;
         $createdCommunes = 0;
+        $linkedCommunes = 0;
         $line = 1;
 
         while (false !== ($row = fgetcsv($handle, escape: ''))) {
@@ -78,26 +87,50 @@ final class ImportCommunesCommand
             $value = static fn (string $column): string => trim((string) ($row[$positions[$column]] ?? ''));
 
             $code = str_pad($value('wilaya_code'), 2, '0', \STR_PAD_LEFT);
-            if (!preg_match('/^\d{2}$/', $code) || '' === $value('commune_name_fr') || '' === $value('commune_name_ar')) {
+            $names = [$value('daira_name_fr'), $value('daira_name_ar'), $value('commune_name_fr'), $value('commune_name_ar')];
+            if (!preg_match('/^\d{2}$/', $code) || \in_array('', $names, true)) {
                 $io->warning(\sprintf('Line %d is skipped: a code or a name is missing.', $line));
                 continue;
             }
 
             $wilaya = $wilayas[$code] ??= $this->createWilaya($code, $value('wilaya_name_fr'), $value('wilaya_name_ar'));
 
-            // Existing communes are not updated: the corrections made in the back office stay.
-            $exists = $wilaya->getCommunes()->exists(static fn (int $key, AlgerianCommune $commune): bool => $commune->getNameFr() === $value('commune_name_fr'));
-            if (!$exists) {
+            $daira = $wilaya->getDairas()->findFirst(static fn (int $key, AlgerianDaira $daira): bool => $daira->getNameFr() === $value('daira_name_fr'));
+            if (null === $daira) {
+                $daira = (new AlgerianDaira())
+                    ->setNameFr($value('daira_name_fr'))
+                    ->setNameEn($value('daira_name_fr'))
+                    ->setNameAr($value('daira_name_ar'));
+                $wilaya->addDaira($daira);
+                $this->entityManager->persist($daira);
+                ++$createdDairas;
+            }
+
+            // The names of the existing communes are not updated, and a commune that has
+            // a daïra keeps it: the corrections made in the back office stay.
+            $commune = $wilaya->getCommunes()->findFirst(static fn (int $key, AlgerianCommune $commune): bool => $commune->getNameFr() === $value('commune_name_fr'));
+            if (null === $commune) {
                 $commune = (new AlgerianCommune())
                     ->setNameFr($value('commune_name_fr'))
                     ->setNameEn($value('commune_name_fr'))
                     ->setNameAr($value('commune_name_ar'));
                 $wilaya->addCommune($commune);
+                $daira->addCommune($commune);
                 $this->entityManager->persist($commune);
                 ++$createdCommunes;
+            } elseif (null === $commune->getDaira()) {
+                $daira->addCommune($commune);
+                ++$linkedCommunes;
             }
         }
         fclose($handle);
+
+        // One call for all the wilayas: the slugs given in this call are not in the database yet.
+        $units = [];
+        foreach ($wilayas as $wilaya) {
+            array_push($units, ...$wilaya->getDairas(), ...$wilaya->getCommunes());
+        }
+        $this->identifiers->complete($units);
 
         $withoutChefLieu = [];
         foreach ($wilayas as $wilaya) {
@@ -109,7 +142,19 @@ final class ImportCommunesCommand
 
         $this->entityManager->flush();
 
-        $io->success(\sprintf('%d wilayas and %d communes in the database: %d communes created.', \count($wilayas), $this->communeRepository->count(), $createdCommunes));
+        $io->success(\sprintf(
+            '%d wilayas, %d daïras and %d communes in the database: %d daïras created, %d communes created, %d communes linked to their daïra.',
+            \count($wilayas),
+            $this->dairaRepository->count(),
+            $this->communeRepository->count(),
+            $createdDairas,
+            $createdCommunes,
+            $linkedCommunes,
+        ));
+        $withoutDaira = $this->communeRepository->count(['daira' => null]);
+        if ($withoutDaira > 0) {
+            $io->warning(\sprintf('%d communes have no daïra: they are not in the file. Choose their daïra in the back office, in Territoire > Communes.', $withoutDaira));
+        }
         if ([] !== $withoutChefLieu) {
             $io->note(\sprintf('No chef-lieu was found for the wilayas %s. Choose it in the back office, in Territoire > Wilayas.', implode(', ', $withoutChefLieu)));
         }

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Architecture : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a class="active" href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Architecture</h1>
+            <p class="subtitle">Dossiers, conventions, routes, entités de base et flux d'une requête.</p>
+        </div>
+
+        <div class="toc">
+            <div class="group-title">Sur cette page</div>
+            <ul>
+                <li><a href="#dossiers">Dossiers de src/</a></li>
+                <li><a href="#conventions">Conventions</a></li>
+                <li><a href="#routes">Routes et langues</a></li>
+                <li><a href="#entites">Entités</a></li>
+                <li><a href="#requete">Cycle d'une requête</a></li>
+                <li><a href="#templates">Templates et front</a></li>
+                <li><a href="#tests">Tests</a></li>
+            </ul>
+        </div>
+        <h2 id="dossiers">Dossiers de <code>src/</code></h2>
+        <table>
+            <tr><th>Dossier</th><th>Contenu</th></tr>
+            <tr><td><code>Command/&lt;Domaine&gt;/</code></td><td>Commandes console <code>app:*</code>, en classes invocables avec <code>#[AsCommand]</code>, <code>#[Argument]</code> et <code>#[Option]</code>.</td></tr>
+            <tr><td><code>Controller/</code></td><td>Pages publiques (<code>HomeController</code>, <code>DocsController</code>, <code>ToolsController</code>, <code>ContactController</code>, <code>NewsletterController</code>, <code>LegalController</code>).</td></tr>
+            <tr><td><code>Controller/Account/</code></td><td>Espace membre : connexion, inscription, compte, e-mail, mot de passe, 2FA.</td></tr>
+            <tr><td><code>Controller/Admin/</code></td><td>Back-office EasyAdmin : <code>DashboardController</code>, un CRUD par entité, <code>Backup/DatabaseBackupController</code>, <code>DocumentationController</code>.</td></tr>
+            <tr><td><code>Entity/&lt;Domaine&gt;/</code></td><td>Entités Doctrine (attributs PHP). Les entités exposées par l'API portent aussi <code>#[ApiResource]</code>.</td></tr>
+            <tr><td><code>Enum/&lt;Domaine&gt;/</code></td><td><code>Gender</code>, <code>HolidayType</code>, <code>ContactSubject</code>.</td></tr>
+            <tr><td><code>EventListener/</code></td><td>Listeners du noyau, de la sécurité, de Doctrine et de scheb (voir <a href="infrastructure.html">Infrastructure</a>).</td></tr>
+            <tr><td><code>Factory/</code>, <code>Story/</code>, <code>DataFixtures/</code></td><td>Foundry : données de développement et de test.</td></tr>
+            <tr><td><code>Form/&lt;Domaine&gt;/</code></td><td>Formulaires Symfony.</td></tr>
+            <tr><td><code>Repository/&lt;Domaine&gt;/</code></td><td>Requêtes Doctrine.</td></tr>
+            <tr><td><code>Security/</code></td><td>Authentification par token (<code>ApiTokenHandler</code>), voter <code>ApiServiceVoter</code>, réponses 401, redirection après connexion.</td></tr>
+            <tr><td><code>Service/&lt;Domaine&gt;/</code></td><td>Classes de service : mailers, géolocalisation IP, identifiants du territoire, chiffrement, sauvegardes, maintenance...</td></tr>
+            <tr><td><code>State/</code></td><td>Providers API Platform (lecture des données de l'API).</td></tr>
+            <tr><td><code>Twig/</code></td><td><code>NewsletterExtension</code>.</td></tr>
+            <tr><td><code>Migrations/</code></td><td>Migrations Doctrine (namespace <code>App\Migrations</code>).</td></tr>
+        </table>
+
+        <h2 id="conventions">Conventions</h2>
+        <ul>
+            <li><strong>Pas de dossier de domaine à la racine de <code>src/</code></strong> : un service va dans <code>src/Service/&lt;Domaine&gt;/</code>.</li>
+            <li>Attributs plutôt que YAML : <code>#[Route]</code>, <code>#[AdminRoute]</code>, <code>#[IsGranted]</code>, <code>#[AsEventListener]</code>, <code>#[AsEntityListener]</code>, <code>#[Autowire]</code>.</li>
+            <li>Services autowirés et autoconfigurés (<code>config/services.yaml</code> : <code>App\: resource: '../src/'</code>).</li>
+            <li>Commentaires, messages de commit et textes techniques en anglais simple (voir <code>AGENTS.md</code>). Les textes du site sont dans <code>translations/messages.{fr,en,ar}.yaml</code>.</li>
+            <li>Paramètres applicatifs dans <code>config/services.yaml</code> : <code>app.tools_dir</code>, <code>app.maintenance_flag</code>, <code>app.backup_dir</code>, <code>app.legal</code>. En test, les chemins pointent vers le cache du noyau.</li>
+            <li>Chaque configuration de composant est à sa propre clé racine (Symfony 8.2) : <code>cache:</code>, <code>mailer:</code>, <code>rate_limiter:</code>, <code>lock:</code>...</li>
+        </ul>
+
+        <h2 id="routes">Routes et langues</h2>
+        <p><code>config/routes.yaml</code> importe tous les contrôleurs avec un préfixe par langue :
+            <code>/fr</code>, <code>/en</code>, <code>/ar</code>. Une route <code>#[Route('/account')]</code> donne donc
+            <code>/fr/account</code>, <code>/en/account</code> et <code>/ar/account</code>, avec les noms
+            <code>app_account.fr</code>, <code>app_account.en</code>... et le nom canonique <code>app_account</code>.</p>
+        <p>Routes déclarées à part dans <code>config/routes.yaml</code> :</p>
+        <table>
+            <tr><th>Nom</th><th>Chemin</th><th>Raison</th></tr>
+            <tr><td><code>app_root</code></td><td><code>/</code></td><td>Accueil en français sans préfixe.</td></tr>
+            <tr><td><code>app_login_check</code></td><td><code>/{_locale}/login-check</code></td><td>Le firewall compare le nom exact de la route ; une route localisée s'appellerait <code>app_login_check.fr</code>.</td></tr>
+            <tr><td><code>2fa_login</code></td><td><code>/{_locale}/2fa</code></td><td>Formulaire du code TOTP (contrôleur de scheb), même raison.</td></tr>
+            <tr><td><code>2fa_login_check</code></td><td><code>/{_locale}/2fa-check</code></td><td>Vérification du code par le firewall.</td></tr>
+        </table>
+        <p>Routes sans langue :</p>
+        <ul>
+            <li><code>/admin/...</code> : routes générées par EasyAdmin (<code>#[AdminDashboard]</code>, <code>#[AdminRoute]</code>). <code>AdminLocaleListener</code> garde la langue en session (<code>?_locale=en</code> pour la changer).</li>
+            <li><code>/api/v1/...</code> : API Platform, préfixe <code>/api</code> + <code>routePrefix: '/v1'</code> de chaque ressource.</li>
+            <li><code>/logout</code> : déconnexion, protégée par jeton CSRF.</li>
+        </ul>
+
+        <h2 id="entites">Entités</h2>
+        <p>Toutes les entités héritent de <code>App\Entity\BaseEntity</code> : <code>createdAt</code> (rempli dans le
+            constructeur) et <code>updatedAt</code> (rempli par un callback Doctrine à chaque mise à jour). Ces dates
+            viennent de l'horloge système, pas du composant Clock, car un callback de cycle de vie ne reçoit pas de service.</p>
+        <table>
+            <tr><th>Domaine</th><th>Entités</th></tr>
+            <tr><td>Account</td><td><code>User</code>, <code>UserLogin</code>, <code>ResetPasswordRequest</code></td></tr>
+            <tr><td>Analytics</td><td><code>PageVisit</code>, <code>ApiCall</code></td></tr>
+            <tr><td>Api</td><td><code>ApiService</code>, <code>ApiToken</code></td></tr>
+            <tr><td>Calendar</td><td><code>AlgerianHoliday</code></td></tr>
+            <tr><td>Contact</td><td><code>ContactMessage</code></td></tr>
+            <tr><td>Newsletter</td><td><code>Newsletter</code>, <code>NewsletterSubscriber</code></td></tr>
+            <tr><td>Territory</td><td><code>AlgerianWilaya</code>, <code>AlgerianDaira</code>, <code>AlgerianCommune</code></td></tr>
+        </table>
+        <p>Stratégie de nommage <code>underscore</code> : <code>firstName</code> devient la colonne <code>first_name</code>.
+            La table des utilisateurs s'appelle <code>`user`</code> (mot réservé, entre guillemets).</p>
+
+        <h2 id="requete">Cycle d'une requête</h2>
+        <ol>
+            <li><code>public/index.php</code> : si <code>var/maintenance.flag</code> existe, réponse 503 sans démarrer le noyau (voir <a href="exploitation.html#maintenance">Maintenance</a>).</li>
+            <li>Routeur (priorité 32), <code>AdminLocaleListener</code> (20), <code>LocaleListener</code> de Symfony (16).</li>
+            <li>Firewall (8) : session ou token Bearer ; scheb redirige vers <code>/{_locale}/2fa</code> si le code TOTP est attendu.</li>
+            <li><code>ApiQuotaListener</code> (7) : quota de 1 000 appels par jour et par token.</li>
+            <li><code>AdminTwoFactorListener</code> (4) : un administrateur sans 2FA est envoyé vers son activation.</li>
+            <li>Contrôleur ou API Platform.</li>
+            <li>Réponse : <code>SecurityHeadersListener</code> (CSP), en-têtes de quota, <code>ApiCallListener</code> (-1024).</li>
+            <li><code>kernel.terminate</code> : <code>PageVisitListener</code>, puis <code>TrafficRecorder</code> géolocalise les IP et enregistre les traces après l'envoi de la réponse.</li>
+        </ol>
+
+        <h2 id="templates">Templates et front</h2>
+        <ul>
+            <li><code>templates/base.html.twig</code> : en-tête, pied de page, sélecteur de langue, <code>dir="rtl"</code> en arabe, bannière de confirmation d'e-mail (<code>partials/_verify_banner.html.twig</code>).</li>
+            <li><code>templates/docs/</code> : documentation publique, une page Twig par API (<code>docs/services/{slug}.html.twig</code>), macros des onglets de code (<code>_macros.html.twig</code>), encadré du token (<code>_token_status.html.twig</code>).</li>
+            <li><code>templates/admin/</code> : tableau de bord et page des sauvegardes (étendent <code>@EasyAdmin/page/content.html.twig</code>).</li>
+            <li><code>templates/security/two_factor.html.twig</code> : formulaire du code, déclaré dans <code>config/packages/scheb_2fa.yaml</code>.</li>
+            <li><code>public/css/app.css</code> (site), <code>public/css/admin.css</code> (back-office), <code>public/js/app.js</code> (menus, onglets de code, copie, confirmations <code>data-confirm</code>).</li>
+        </ul>
+
+        <h2 id="tests">Tests</h2>
+        <ul>
+            <li><code>php bin/phpunit</code>. Base <code>&lt;base&gt;_test</code> (suffixe ajouté par <code>dbname_suffix</code>), URL dans <code>.env.test.local</code>.</li>
+            <li><code>WebTestCase</code> pour les pages et l'API, <code>KernelTestCase</code> pour les services et les commandes, <code>ResetDatabase</code> de Foundry.</li>
+            <li><code>UserFactory::new()-&gt;admin()</code> donne un administrateur avec un secret TOTP connu (<code>UserFactory::ADMIN_TOTP_SECRET</code>), car l'administration exige la 2FA.</li>
+            <li>Les limites de débit sont désactivées en test, sauf <code>api_token</code> et <code>two_factor_code</code> (cache en mémoire).</li>
+            <li><code>.env.test</code> contient une clé <code>APP_STORAGE_KEY</code> de test, qui ne protège aucune donnée réelle.</li>
+        </ul>
+    </main>
+</div>
+</body>
+</html>
