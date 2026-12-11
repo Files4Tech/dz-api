@@ -54,7 +54,7 @@ final class BackupDatabaseCommandTest extends KernelTestCase
 
         $this->command->execute([]);
 
-        $this->command->assertCommandIsSuccessful();
+        $this->command->assertCommandIsSuccessful($this->command->getDisplay());
         $this->assertFileDoesNotExist($old);
         $backups = $this->backups->list();
         $this->assertCount(1, $backups);

@@ -35,6 +35,9 @@ jobs:
                   extensions: ctype, iconv, intl, mbstring, pdo_mysql
                   coverage: none
             - uses: ramsey/composer-install@v4
+            # app:backup-database needs mariadb-dump: the mysqldump of the runner (MySQL 8) cannot
+            # read a MariaDB server.
+            - run: sudo apt-get update && sudo apt-get install -y mariadb-client
             - run: php bin/console lint:container
             - run: php bin/console lint:yaml config translations --parse-tags
             - run: php bin/console lint:twig templates
