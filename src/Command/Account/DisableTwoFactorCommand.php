@@ -11,8 +11,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 /**
  * For a member, or an administrator, who lost the phone with the authenticator app: the
- * next login asks for the password only. An administrator then turns the two-factor
- * authentication on again before entering the back office.
+ * next login asks for the password only.
  */
 #[AsCommand(
     name: 'app:account:disable-two-factor',

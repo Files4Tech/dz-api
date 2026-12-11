@@ -17,7 +17,7 @@
     <form method="post" action="{{ checkPathUrl ?: path(checkPathRoute, {_locale: app.request.locale}) }}" class="form">
         <div class="field">
             <label for="_auth_code">{{ 'two_factor.code'|trans }}</label>
-            <input type="text" id="_auth_code" name="{{ authCodeParameterName }}" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" required autofocus dir="ltr">
+            <input type="text" id="_auth_code" name="{{ authCodeParameterName }}" inputmode="numeric" pattern="[0-9 \-]*" maxlength="14" autocomplete="one-time-code" required autofocus dir="ltr">
         </div>
 
         {% if isCsrfProtectionEnabled %}
@@ -27,5 +27,6 @@
         <button type="submit" id="two-factor-submit" class="btn btn-primary btn-block">{{ 'two_factor.submit'|trans }}</button>
     </form>
 
+    <p class="field-help">{{ 'two_factor.backup'|trans }}</p>
     <p class="auth-footer">{{ 'two_factor.lost'|trans }} <a href="{{ logoutPath }}">{{ 'two_factor.cancel'|trans }}</a></p>
 {% endblock %}

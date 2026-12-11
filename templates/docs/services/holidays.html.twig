@@ -26,7 +26,6 @@
         <h2>{{ 'docs.holidays.parameters.title'|trans }}</h2>
         {{ docs.parameters([
             {name: 'year', type: 'integer', required: false, description: 'docs.holidays.parameters.year'|trans},
-            {name: 'type', type: 'string', required: false, description: 'docs.holidays.parameters.type'|trans},
         ]) }}
     </section>
 
@@ -43,6 +42,10 @@
         }) }}
     </section>
 
+    {{ docs.try_it([
+        {path: '/api/v1/algerian-holidays/{year}', example: {year: '2027'}},
+    ]) }}
+
     <section id="response" class="docs-section">
         <h2>{{ 'docs.holidays.response.title'|trans }}</h2>
         <p>{{ 'docs.holidays.response.text'|trans }}</p>
@@ -55,7 +58,6 @@
       "en": "New Year\'s Day",
       "ar": "رأس السنة الميلادية"
     },
-    "type": "national",
     "day": 1
   },
   {
@@ -66,7 +68,6 @@
       "en": "Yennayer (Amazigh New Year)",
       "ar": "يناير (رأس السنة الأمازيغية)"
     },
-    "type": "national",
     "day": 1
   }
 ]') }}
@@ -76,7 +77,6 @@
             {name: 'date', type: 'string', description: 'docs.holidays.fields.date'|trans},
             {name: 'code', type: 'string', description: 'docs.holidays.fields.code'|trans},
             {name: 'name', type: 'object', description: 'docs.holidays.fields.name'|trans},
-            {name: 'type', type: 'string', description: 'docs.holidays.fields.type'|trans},
             {name: 'day', type: 'integer', description: 'docs.holidays.fields.day'|trans},
         ]) }}
     </section>
@@ -90,7 +90,7 @@
     <section id="notes" class="docs-section">
         <h2>{{ 'docs.holidays.notes.title'|trans }}</h2>
         <ul>
-            <li>{{ 'docs.holidays.notes.religious'|trans }}</li>
+            <li>{{ 'docs.holidays.notes.moon'|trans }}</li>
             <li>{{ 'docs.holidays.notes.several_days'|trans }}</li>
             <li>{{ 'docs.holidays.notes.codes'|trans }}</li>
         </ul>
@@ -104,6 +104,7 @@
             <li><a href="#endpoint">{{ 'docs.holidays.endpoint.title'|trans }}</a></li>
             <li><a href="#parameters">{{ 'docs.holidays.parameters.title'|trans }}</a></li>
             <li><a href="#example">{{ 'docs.holidays.example.title'|trans }}</a></li>
+            <li><a href="#try">{{ 'docs.try.title'|trans }}</a></li>
             <li><a href="#response">{{ 'docs.holidays.response.title'|trans }}</a></li>
             <li><a href="#errors">{{ 'docs.holidays.errors.title'|trans }}</a></li>
             <li><a href="#notes">{{ 'docs.holidays.notes.title'|trans }}</a></li>

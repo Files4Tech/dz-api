@@ -7,6 +7,8 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
+use ApiPlatform\OpenApi\Model\Operation;
+use ApiPlatform\OpenApi\Model\Parameter;
 use App\Entity\BaseEntity;
 use App\Repository\Territory\AlgerianDairaRepository;
 use App\Service\Api\ApiServices;
@@ -42,6 +44,9 @@ use Symfony\Component\Validator\Constraints as Assert;
             description: 'The daïras of Algeria, sorted by code. Optional query parameter: wilaya (code of a wilaya, for example 25).',
             paginationEnabled: false,
             provider: AlgerianDairaCollectionProvider::class,
+            openapi: new Operation(parameters: [
+                new Parameter('wilaya', 'query', 'Code of a wilaya, for example 16.', schema: ['type' => 'string']),
+            ]),
         ),
         new Get(
             uriTemplate: '/dairas/{code}',

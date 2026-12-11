@@ -10,6 +10,7 @@ use App\Repository\Api\ApiServiceRepository;
 use App\Repository\Api\ApiTokenRepository;
 use App\Service\Analytics\UserAgentParser;
 use App\Service\Api\ApiServices;
+use App\Service\Api\ApiUsage;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -36,15 +37,20 @@ final class AccountController extends AbstractController
         private readonly ClockInterface $clock,
         private readonly UserLoginRepository $loginRepository,
         private readonly UserAgentParser $userAgentParser,
+        private readonly ApiUsage $apiUsage,
     ) {
     }
 
     #[Route('/account', name: 'app_account', methods: ['GET'])]
     public function index(#[CurrentUser] User $user, Request $request): Response
     {
+        $tokens = $this->tokenRepository->findByUserIndexedByService($user);
+
         return $this->render('account/index.html.twig', [
             'services' => $this->serviceRepository->findActive(),
-            'tokens' => $this->tokenRepository->findByUserIndexedByService($user),
+            'tokens' => $tokens,
+            'quotas' => $this->apiUsage->getQuotas($tokens),
+            'usage' => $this->apiUsage->getHistory($user),
             'last_login' => $this->loginRepository->findLastSuccessful($user),
             'logins' => array_map(
                 fn (UserLogin $login): array => $this->describeLogin($login, $request->getLocale()),

@@ -41,7 +41,7 @@
     <main>
         <div class="page-header">
             <h1>Domaine Calendar (jours fériés)</h1>
-            <p class="subtitle">Jours fériés algériens : données légales, saisie des fêtes religieuses, API holidays.</p>
+            <p class="subtitle">Jours fériés algériens : données légales, saisie des dates annoncées, API holidays.</p>
         </div>
 
         <div class="toc">
@@ -54,17 +54,17 @@
         </div>
         <h2 id="entite">Entité <code>AlgerianHoliday</code></h2>
         <p><code>date</code> (date), <code>code</code> (ex. <code>independence_day</code>), <code>nameFr</code>, <code>nameEn</code>,
-            <code>nameAr</code>, <code>type</code> (enum <code>HolidayType</code> : <code>national</code>, <code>religious</code>, <code>exceptional</code>).</p>
+            <code>nameAr</code>.</p>
 
         <h2 id="donnees">Données</h2>
         <ul>
             <li><code>App\Service\Calendar\AlgerianHolidays</code> : liste de la loi 63-278 du 26 juillet 1963 modifiée. Fêtes à date fixe : Nouvel An, Yennayer (12 janvier), Fête du Travail, Indépendance (5 juillet), Révolution (1er novembre).</li>
             <li><code>app:calendar:sync-holidays 2024 2030</code> crée ou met à jour les fêtes à date fixe.</li>
-            <li>Fêtes religieuses (calendrier hégirien : Awal Muharram, Achoura, Mawlid, Aïd el-Fitr, Aïd el-Adha) : un administrateur saisit leurs dates dans le back-office quand le gouvernement les annonce. Jours exceptionnels : même chose.</li>
+            <li>Fêtes sans date fixe (calendrier hégirien : Awal Muharram, Achoura, Mawlid, Aïd el-Fitr, Aïd el-Adha) : un administrateur saisit leurs dates dans le back-office quand le gouvernement les annonce. Jours exceptionnels : même chose.</li>
         </ul>
 
         <h2 id="api">API</h2>
-        <p><code>GET /api/v1/algerian-holidays[/{year}]</code>, filtre <code>?type=</code>, service <code>holidays</code>,
+        <p><code>GET /api/v1/algerian-holidays[/{year}]</code>, service <code>holidays</code>,
             provider <code>AlgerianHolidayProvider</code>. Documentation publique : <code>templates/docs/services/holidays.html.twig</code>.</p>
     </main>
 </div>

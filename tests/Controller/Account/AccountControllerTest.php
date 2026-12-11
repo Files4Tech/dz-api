@@ -4,6 +4,7 @@ namespace App\Tests\Controller\Account;
 
 use App\Entity\Account\User;
 use App\Entity\Account\UserLogin;
+use App\Entity\Analytics\ApiCall;
 use App\Entity\Api\ApiService;
 use App\Entity\Api\ApiToken;
 use App\Factory\Account\UserFactory;
@@ -80,6 +81,26 @@ final class AccountControllerTest extends WebTestCase
 
         $this->assertSelectorTextContains('.alert-success', 'Le token a été supprimé.');
         $this->assertSame(0, $this->tokenRepository()->count(['user' => $this->user]));
+    }
+
+    public function testAccountShowsTheUsageOfTheApi(): void
+    {
+        $tokenId = ApiTokenFactory::createOne(['user' => $this->user, 'service' => $this->services[ApiServices::HOLIDAYS]])->getId();
+        $this->client->request('GET', '/fr/account');
+        $this->assertSelectorTextContains('.token-quota-bar', '0 appels sur 1000');
+        $this->assertSelectorTextContains('#usage', "Aucun appel à l'API");
+
+        $entityManager = static::getContainer()->get(EntityManagerInterface::class);
+        $token = $entityManager->find(ApiToken::class, $tokenId);
+        foreach ([[200, '-1 minute'], [404, '-1 minute'], [200, '-5 days'], [200, '-40 days']] as [$statusCode, $date]) {
+            $call = new ApiCall('GET', '/api/v1/algerian-holidays/2027', $statusCode, '203.0.113.7', new \DateTimeImmutable($date));
+            $entityManager->persist($call->setToken($token));
+        }
+        $entityManager->flush();
+
+        $this->client->request('GET', '/fr/account');
+        $this->assertSelectorTextContains('.usage-totals', '3');
+        $this->assertSelectorCount(30, '.usage-chart g');
     }
 
     public function testSettingsShowTheLastLoginAndTheHistory(): void

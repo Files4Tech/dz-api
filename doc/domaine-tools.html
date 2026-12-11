@@ -41,13 +41,20 @@
     <main>
         <div class="page-header">
             <h1>Domaine Tools (outils)</h1>
-            <p class="subtitle">Ce que le site offre en dehors des API : la carte GeoJSON des wilayas.</p>
+            <p class="subtitle">Ce que le site offre en dehors des API : les données du territoire, les cartes GeoJSON et les cartes SVG.</p>
         </div>
 
         <ul>
-            <li><code>/{_locale}/tools</code> : liste des outils ; <code>/{_locale}/tools/wilaya-map</code> : aperçu, source, licence, date ; <code>/{_locale}/tools/wilaya-map/algeria-wilayas.geojson</code> : téléchargement.</li>
-            <li><code>App\Service\Tools\WilayaMap</code> : fichier <code>algeria-wilayas.geojson</code> et métadonnées <code>algeria-wilayas.json</code> dans <code>app.tools_dir</code> (<code>var/tools/</code>, hors de <code>public/</code>).</li>
-            <li><code>app:tools:import-wilaya-map &lt;fichier.geojson&gt; --source="OpenStreetMap" --license="ODbL 1.0"</code> crée ces fichiers.</li>
+            <li><code>/{_locale}/tools</code> : liste des outils.</li>
+            <li><code>/{_locale}/tools/territory-data</code> : wilayas, daïras et communes en CSV, JSON et SQL, et listes déroulantes à copier ; <code>/{_locale}/tools/territory-data/{file}</code> : téléchargement. Page écrite en dur dans <code>templates/tools/territory_data.html.twig</code>, fichiers dans <code>public/territory/</code>, liste dans <code>ToolsController::TERRITORY_FILES</code>.</li>
+            <li>Ces fichiers viennent du CSV <a href="https://github.com/othmanus/algeria-cities">algeria-cities</a>, pas de la base : une correction faite dans l'administration n'y apparaît pas. Les <code>id</code> sont propres à ces fichiers.</li>
+            <li>L'exemple de la page exécute les mêmes fichiers que le code à copier (<code>wilayas-select-*.html</code> et <code>communes-select-*.js</code>).</li>
+            <li><code>/{_locale}/tools/geojson-maps</code> : cartes GeoJSON ; <code>/{_locale}/tools/geojson-maps/{name}.geojson</code> : téléchargement.</li>
+            <li>Les cartes GeoJSON sont écrites en dur dans <code>templates/tools/geojson_maps.html.twig</code>. Pour en ajouter une : déposer le fichier dans <code>public/geojson/</code> et son aperçu SVG dans <code>public/images/cards/</code>, l'ajouter à <code>ToolsController::GEOJSON_MAPS</code>, copier un bloc <code>&lt;article&gt;</code> du template et ajouter ses textes dans les trois traductions.</li>
+            <li>Source des limites : jeu de données <a href="https://data.humdata.org/dataset/cod-ab-dza">cod-ab-dza</a> (UNHCR, HDX), issu d'OpenStreetMap, sous licence ODbL 1.0. Les noms et le rattachement des communes viennent du même fichier CSV que l'API (<a href="https://github.com/othmanus/algeria-cities">algeria-cities</a>). Les limites des daïras et des wilayas sont la réunion de leurs communes.</li>
+            <li>Quatre communes n'ont pas la même wilaya dans les deux sources. Les cartes suivent l'API : Tabelbala (08), El Alia et El Hadjira (55), Mansoura (47). HDX les place en 52, 30 et 58.</li>
+            <li><code>/{_locale}/tools/svg-maps</code> : cartes SVG ; <code>/{_locale}/tools/svg-maps/{name}.svg</code> : téléchargement.</li>
+            <li>Les cartes SVG sont écrites en dur dans <code>templates/tools/svg_maps.html.twig</code>. Pour en ajouter une : déposer le fichier dans <code>public/images/cards/</code>, l'ajouter à <code>ToolsController::SVG_MAPS</code>, copier un bloc <code>&lt;article&gt;</code> du template et ajouter ses textes dans les trois traductions.</li>
             <li>Chaque téléchargement est compté comme une visite (<code>PageVisit.download</code>).</li>
             <li>Règle du site : ce qui n'est pas une API (fichiers, cartes) va dans Outils.</li>
         </ul>

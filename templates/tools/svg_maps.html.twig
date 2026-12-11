@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'tools.svg_maps.title'|trans }} | {{ 'tools.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'tools.svg_maps.summary'|trans }}{% endblock %}
+
+{% block body_class %}page-tools{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
+            <h1>{{ 'tools.svg_maps.title'|trans }}</h1>
+            <p>{{ 'tools.svg_maps.lead'|trans }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container">
+            {# The files are in public/images/cards/. The downloads go through ToolsController, which names the files and counts the downloads. #}
+            <div class="cards">
+                <article class="card svg-map">
+                    <img class="svg-map-preview" src="{{ asset('images/cards/carte-dz.svg') }}" alt="{{ 'tools.svg_maps.wilayas.title'|trans }}" loading="lazy">
+                    <h2 class="card-title">{{ 'tools.svg_maps.wilayas.title'|trans }}</h2>
+                    <p>{{ 'tools.svg_maps.wilayas.text'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_svg_map_download', {name: 'algeria-wilayas'}) }}" download>
+                        {{ 'tools.svg_maps.download'|trans }} <span dir="ltr">(302 KB)</span>
+                    </a>
+                </article>
+
+                <article class="card svg-map">
+                    <img class="svg-map-preview" src="{{ asset('images/cards/carte-dz-noms.svg') }}" alt="{{ 'tools.svg_maps.names_fr.title'|trans }}" loading="lazy">
+                    <h2 class="card-title">{{ 'tools.svg_maps.names_fr.title'|trans }}</h2>
+                    <p>{{ 'tools.svg_maps.names_fr.text'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_svg_map_download', {name: 'algeria-wilayas-names-fr'}) }}" download>
+                        {{ 'tools.svg_maps.download'|trans }} <span dir="ltr">(566 KB)</span>
+                    </a>
+                </article>
+
+                <article class="card svg-map">
+                    <img class="svg-map-preview" src="{{ asset('images/cards/carte-dz-noms-ar.svg') }}" alt="{{ 'tools.svg_maps.names_ar.title'|trans }}" loading="lazy">
+                    <h2 class="card-title">{{ 'tools.svg_maps.names_ar.title'|trans }}</h2>
+                    <p>{{ 'tools.svg_maps.names_ar.text'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_svg_map_download', {name: 'algeria-wilayas-names-ar'}) }}" download>
+                        {{ 'tools.svg_maps.download'|trans }} <span dir="ltr">(566 KB)</span>
+                    </a>
+                </article>
+            </div>
+
+            <p class="svg-map-credits">
+                {{ 'tools.svg_maps.credits'|trans }}
+                <a href="https://simplemaps.com/resources/svg-maps" rel="noopener">Simplemaps.com</a>
+                (<a href="https://simplemaps.com/resources/svg-license" rel="noopener">{{ 'tools.svg_maps.read_license'|trans }}</a>).
+            </p>
+        </div>
+    </section>
+{% endblock %}

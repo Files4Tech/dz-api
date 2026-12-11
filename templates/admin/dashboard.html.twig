@@ -1,5 +1,7 @@
 {% extends '@EasyAdmin/page/content.html.twig' %}
 
+{% import 'admin/analytics/_macros.html.twig' as charts %}
+
 {% block page_title %}{{ 'admin.menu.dashboard'|trans }}{% endblock %}
 {% block content_title %}{% endblock %}
 
@@ -56,7 +58,7 @@
             <section class="dz-card">
                 <header class="dz-card-head">
                     <h2><i class="fa fa-chart-line"></i> {{ 'admin.dashboard.traffic'|trans }}</h2>
-                    <a href="{{ path('admin_page_visit_index') }}">{{ 'admin.dashboard.see_all'|trans }} <i class="fa fa-arrow-right dz-arrow"></i></a>
+                    <a href="{{ path('admin_statistics_index') }}">{{ 'admin.dashboard.see_all'|trans }} <i class="fa fa-arrow-right dz-arrow"></i></a>
                 </header>
                 <div class="dz-traffic">
                     <div><strong>{{ visits_today }}</strong><span>{{ 'admin.dashboard.visits_today'|trans }}</span></div>
@@ -70,14 +72,12 @@
                 <header class="dz-card-head">
                     <h2><i class="fa fa-ranking-star"></i> {{ 'admin.dashboard.most_visited_pages'|trans }}</h2>
                 </header>
-                {% if most_visited_pages is empty %}
+                {% if top_pages.visits == 0 %}
                     <p class="dz-empty">{{ 'admin.dashboard.no_visits'|trans }}</p>
                 {% else %}
-                    <ol class="dz-top-pages">
-                        {% for row in most_visited_pages %}
-                            <li><code dir="ltr">{{ row.page }}</code><strong>{{ row.visits }}</strong></li>
-                        {% endfor %}
-                    </ol>
+                    <div class="dz-top-pages">
+                        {{ charts.donut(top_pages.slices, top_pages.visits, 'admin.dashboard.most_visited_pages'|trans, 'globalPage') }}
+                    </div>
                 {% endif %}
             </section>
         </div>

@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'status.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'status.lead'|trans }}{% endblock %}
+
+{% block body_class %}page-status{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <h1>{{ 'status.title'|trans }}</h1>
+            <p>{{ 'status.lead'|trans }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container">
+            <p class="status-summary{{ status.working ? '' : ' is-down' }}" role="status">
+                {{ include('icons/zap.svg') }} {{ (status.working ? 'status.all_working' : 'status.problem')|trans }}
+            </p>
+
+            <div class="docs-table-wrap">
+                <table class="docs-table">
+                    <thead>
+                        <tr>
+                            <th>{{ 'status.service'|trans }}</th>
+                            <th>{{ 'status.state'|trans }}</th>
+                            <th>{{ 'status.success_rate'|trans({'%days%': days}) }}</th>
+                            <th>{{ 'status.duration'|trans({'%days%': days}) }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for service in status.services %}
+                            <tr>
+                                <td>{{ ('docs.services.' ~ service.slug ~ '.title')|trans }}</td>
+                                <td>
+                                    {% if service.working %}
+                                        <span class="token-status is-active">{{ 'status.working'|trans }}</span>
+                                    {% else %}
+                                        <span class="token-status is-revoked">{{ 'status.down'|trans }}</span>
+                                    {% endif %}
+                                </td>
+                                {# Rounded down: 99.99 % must not become 100 %. #}
+                                <td>{% if service.success_rate is not null %}<bdi dir="ltr">{{ service.success_rate|round(1, 'floor')|number_format(1, ',') }} %</bdi>{% else %}-{% endif %}</td>
+                                <td>{% if service.duration is not null %}<bdi dir="ltr">{{ service.duration }} ms</bdi>{% else %}-{% endif %}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="field-help">{{ 'status.help'|trans({'%date%': status.checked_at|date('d/m/Y H:i')}) }}</p>
+            <p class="field-help">{{ 'status.contact'|trans({'%url%': path('app_contact')})|raw }}</p>
+        </div>
+    </section>
+{% endblock %}

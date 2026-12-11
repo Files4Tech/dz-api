@@ -1,0 +1,16 @@
+{% extends '@!EasyAdmin/layout.html.twig' %}
+
+{# The warning of the site (partials/_two_factor_banner.html.twig), on every page of the back office. #}
+{% block content_header_wrapper %}
+    {% if app.user and not app.user.totpAuthenticationEnabled %}
+        <div class="alert alert-warning dz-two-factor-banner" role="status">
+            <i class="fa fa-shield-halved"></i>
+            <span>
+                <strong>{{ 'account.two_factor.banner.title'|trans }}</strong>
+                {{ 'account.two_factor.banner.text'|trans }}
+            </span>
+            <a class="btn btn-sm btn-warning" href="{{ path('app_account_two_factor') }}">{{ 'account.two_factor.banner.action'|trans }}</a>
+        </div>
+    {% endif %}
+    {{ parent() }}
+{% endblock %}

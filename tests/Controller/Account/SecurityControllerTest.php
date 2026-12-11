@@ -4,6 +4,7 @@ namespace App\Tests\Controller\Account;
 
 use App\Entity\Account\User;
 use App\Factory\Account\UserFactory;
+use App\Service\Account\BackupCodes;
 use App\Factory\Api\ApiServiceFactory;
 use Doctrine\ORM\EntityManagerInterface;
 use OTPHP\TOTP;
@@ -38,7 +39,7 @@ final class SecurityControllerTest extends WebTestCase
 
     public function testAdministratorTypesTheCodeOfTheAppThenEntersTheAdminDashboard(): void
     {
-        $this->createUser('admin@example.com', ['ROLE_ADMIN'], UserFactory::ADMIN_TOTP_SECRET);
+        $this->createUser('admin@example.com', ['ROLE_ADMIN'], UserFactory::TOTP_SECRET);
 
         $this->logIn('/fr/login', 'admin@example.com', self::PASSWORD);
         $this->assertResponseRedirects();
@@ -48,7 +49,7 @@ final class SecurityControllerTest extends WebTestCase
         $this->client->followRedirect();
         $this->assertSelectorExists('form[action="/fr/2fa-check"] input[name="_auth_code"]');
 
-        $this->client->submitForm('two-factor-submit', ['_auth_code' => TOTP::createFromSecret(UserFactory::ADMIN_TOTP_SECRET)->now()]);
+        $this->client->submitForm('two-factor-submit', ['_auth_code' => TOTP::createFromSecret(UserFactory::TOTP_SECRET)->now()]);
 
         $this->assertResponseRedirects('/admin');
         $this->client->followRedirect();
@@ -57,10 +58,10 @@ final class SecurityControllerTest extends WebTestCase
 
     public function testWrongCodeOfTheAppKeepsTheUserOnTheForm(): void
     {
-        $this->createUser('user@example.com', [], UserFactory::ADMIN_TOTP_SECRET);
+        $this->createUser('user@example.com', [], UserFactory::TOTP_SECRET);
         $this->logIn('/fr/login', 'user@example.com', self::PASSWORD);
         $this->client->request('GET', '/fr/2fa');
-        $wrongCode = '000000' === TOTP::createFromSecret(UserFactory::ADMIN_TOTP_SECRET)->now() ? '111111' : '000000';
+        $wrongCode = '000000' === TOTP::createFromSecret(UserFactory::TOTP_SECRET)->now() ? '111111' : '000000';
 
         $this->client->submitForm('two-factor-submit', ['_auth_code' => $wrongCode]);
         $this->client->followRedirect();
@@ -70,7 +71,27 @@ final class SecurityControllerTest extends WebTestCase
         $this->assertResponseRedirects('/fr/2fa');
     }
 
-    public function testAdministratorWithoutTwoFactorAuthenticationIsSentToItsActivation(): void
+    public function testBackupCodeReplacesTheCodeOfTheAppOnce(): void
+    {
+        $user = $this->createUser('user@example.com', [], UserFactory::TOTP_SECRET);
+        $codes = (new BackupCodes())->renew($user);
+        static::getContainer()->get(EntityManagerInterface::class)->flush();
+
+        $this->logIn('/fr/login', 'user@example.com', self::PASSWORD);
+        $this->client->request('GET', '/fr/2fa');
+        $this->client->submitForm('two-factor-submit', ['_auth_code' => $codes[0]]);
+        $this->client->request('GET', '/fr/account');
+        $this->assertResponseIsSuccessful();
+
+        $this->client->getCookieJar()->clear();
+        $this->logIn('/fr/login', 'user@example.com', self::PASSWORD);
+        $this->client->request('GET', '/fr/2fa');
+        $this->client->submitForm('two-factor-submit', ['_auth_code' => $codes[0]]);
+        $this->client->request('GET', '/fr/account');
+        $this->assertResponseRedirects('/fr/2fa');
+    }
+
+    public function testAdministratorWithoutTwoFactorAuthenticationEntersTheAdminDashboardWithAWarning(): void
     {
         $this->createUser('admin@example.com', ['ROLE_ADMIN']);
 
@@ -78,9 +99,9 @@ final class SecurityControllerTest extends WebTestCase
 
         $this->assertResponseRedirects('/admin');
         $this->client->followRedirect();
-        $this->assertResponseRedirects('/fr/account/two-factor');
-        $this->client->followRedirect();
-        $this->assertSelectorExists('.two-factor-qr');
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('.dz-two-factor-banner', 'Protégez votre compte.');
+        $this->assertSelectorExists('.dz-two-factor-banner a[href="/fr/account/two-factor"]');
     }
 
     public function testUserIsRedirectedToTheAccountPageInTheLocaleOfTheLoginPage(): void

@@ -6,6 +6,7 @@ use App\Entity\BaseEntity;
 use App\Enum\Account\Gender;
 use App\Repository\Account\UserRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Scheb\TwoFactorBundle\Model\BackupCodeInterface;
 use Scheb\TwoFactorBundle\Model\Totp\TotpConfiguration;
 use Scheb\TwoFactorBundle\Model\Totp\TotpConfigurationInterface;
 use Scheb\TwoFactorBundle\Model\Totp\TwoFactorInterface;
@@ -17,8 +18,11 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: UserRepository::class)]
 #[ORM\Table(name: '`user`')]
 #[UniqueEntity('email', message: 'registration.email_taken')]
-class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUserInterface, TwoFactorInterface
+class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUserInterface, TwoFactorInterface, BackupCodeInterface
 {
+    /** The number of digits of a backup code (App\Service\Account\BackupCodes). */
+    public const BACKUP_CODE_LENGTH = 12;
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -76,6 +80,14 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
      */
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $totpSecret = null;
+
+    /**
+     * The hashes of the backup codes that were not used yet.
+     *
+     * @var list<string>|null
+     */
+    #[ORM\Column(nullable: true)]
+    private ?array $backupCodes = null;
 
     public function getId(): ?int
     {
@@ -249,8 +261,51 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
     public function setTotpSecret(#[\SensitiveParameter] ?string $totpSecret): static
     {
         $this->totpSecret = $totpSecret;
+        if (null === $totpSecret) {
+            $this->backupCodes = null;
+        }
 
         return $this;
+    }
+
+    /**
+     * @param list<string> $hashes
+     */
+    public function setBackupCodes(array $hashes): static
+    {
+        $this->backupCodes = $hashes;
+
+        return $this;
+    }
+
+    public function countBackupCodes(): int
+    {
+        return \count($this->backupCodes ?? []);
+    }
+
+    public function isBackupCode(#[\SensitiveParameter] string $code): bool
+    {
+        return null !== $this->findBackupCode($code);
+    }
+
+    public function invalidateBackupCode(#[\SensitiveParameter] string $code): void
+    {
+        $index = $this->findBackupCode($code);
+        if (null !== $index) {
+            unset($this->backupCodes[$index]);
+            $this->backupCodes = array_values($this->backupCodes);
+        }
+    }
+
+    private function findBackupCode(#[\SensitiveParameter] string $code): ?int
+    {
+        $digits = preg_replace('/[\s-]+/', '', $code);
+        // A code of the app has 6 digits: no slow password_verify() for it.
+        if (self::BACKUP_CODE_LENGTH !== \strlen((string) $digits)) {
+            return null;
+        }
+
+        return array_find_key($this->backupCodes ?? [], static fn (string $hash): bool => password_verify((string) $digits, $hash));
     }
 
     public function isTotpAuthenticationEnabled(): bool
@@ -272,13 +327,13 @@ class User extends BaseEntity implements UserInterface, PasswordAuthenticatedUse
     }
 
     /**
-     * The session keeps the user without the TOTP secret. The user provider reloads the
+     * The session keeps the user without the TOTP secret and the backup codes. The user provider reloads the
      * user from the database on each request.
      */
     public function __serialize(): array
     {
         $data = (array) $this;
-        unset($data["\0".self::class."\0totpSecret"]);
+        unset($data["\0".self::class."\0totpSecret"], $data["\0".self::class."\0backupCodes"]);
 
         return $data;
     }

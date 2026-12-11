@@ -18,15 +18,25 @@
         <div class="container">
             <div class="cards">
                 <article class="card">
-                    {% if wilaya_map %}
-                        <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
-                    {% else %}
-                        <span class="card-tag">{{ 'home.data.soon'|trans }}</span>
-                    {% endif %}
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/pin.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.territory_data.title'|trans }}</h2>
+                    <p>{{ 'tools.territory_data.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_territory_data') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
                     <div class="card-icon">{{ include('icons/map.svg') }}</div>
-                    <h2 class="card-title">{{ 'tools.wilaya_map.title'|trans }}</h2>
-                    <p>{{ 'tools.wilaya_map.summary'|trans }}</p>
-                    <a class="card-link" href="{{ path('app_tools_wilaya_map') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                    <h2 class="card-title">{{ 'tools.geojson_maps.title'|trans }}</h2>
+                    <p>{{ 'tools.geojson_maps.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_geojson_maps') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/layers.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.svg_maps.title'|trans }}</h2>
+                    <p>{{ 'tools.svg_maps.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_svg_maps') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
                 </article>
             </div>
         </div>

@@ -3,7 +3,6 @@
 namespace App\Repository\Calendar;
 
 use App\Entity\Calendar\AlgerianHoliday;
-use App\Enum\Calendar\HolidayType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -20,18 +19,14 @@ class AlgerianHolidayRepository extends ServiceEntityRepository
     /**
      * @return list<AlgerianHoliday>
      */
-    public function findByYear(int $year, ?HolidayType $type = null): array
+    public function findByYear(int $year): array
     {
-        $queryBuilder = $this->createQueryBuilder('h')
+        return $this->createQueryBuilder('h')
             ->where('h.year = :year')
             ->setParameter('year', $year)
             ->orderBy('h.date', 'ASC')
-            ->addOrderBy('h.code', 'ASC');
-
-        if (null !== $type) {
-            $queryBuilder->andWhere('h.type = :type')->setParameter('type', $type);
-        }
-
-        return $queryBuilder->getQuery()->getResult();
+            ->addOrderBy('h.code', 'ASC')
+            ->getQuery()
+            ->getResult();
     }
 }

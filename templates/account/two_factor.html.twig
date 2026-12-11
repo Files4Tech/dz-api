@@ -17,12 +17,42 @@
     <section class="section section-tight">
         <div class="container account-email">
             <div class="panel panel-body">
+                {% for message in app.flashes('success') %}
+                    <div class="alert alert-success" role="status">{{ message|trans }}</div>
+                {% endfor %}
                 {% for message in app.flashes('error') %}
                     <div class="alert alert-error" role="alert">{{ message|trans }}</div>
                 {% endfor %}
 
                 {% if app.user.totpAuthenticationEnabled %}
                     <p><span class="token-status is-active">{{ 'account.two_factor.on'|trans }}</span></p>
+
+                    {% for codes in app.flashes('backup_codes') %}
+                        <div class="token-new" role="status">
+                            <p><strong>{{ 'account.two_factor.backup.new_title'|trans }}</strong></p>
+                            <p>{{ 'account.two_factor.backup.new_help'|trans }}</p>
+                            <ul class="backup-codes" dir="ltr">
+                                {% for code in codes %}<li><code>{{ code }}</code></li>{% endfor %}
+                            </ul>
+                        </div>
+                    {% endfor %}
+
+                    <section class="two-factor-codes">
+                        <h2>{{ 'account.two_factor.backup.title'|trans }}</h2>
+                        <p class="field-help">{{ 'account.two_factor.backup.help'|trans({'%count%': app.user.countBackupCodes}) }}</p>
+                        <form method="post" action="{{ path('app_account_two_factor_backup_codes') }}" class="form">
+                            <div class="field">
+                                <label for="backup-codes-password">{{ 'account.two_factor.password'|trans }}</label>
+                                <input type="password" id="backup-codes-password" name="password" autocomplete="current-password" required>
+                            </div>
+                            <input type="hidden" name="_token" value="{{ csrf_token('two_factor_backup_codes') }}">
+                            <div class="form-actions">
+                                <button type="submit" id="two-factor-backup-codes" class="btn btn-outline">{{ 'account.two_factor.backup.renew'|trans }}</button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <h2>{{ 'account.two_factor.disable'|trans }}</h2>
                     <p class="field-help">{{ 'account.two_factor.disable_help'|trans }}</p>
                     <form method="post" action="{{ path('app_account_two_factor_disable') }}" class="form">
                         <div class="field">
@@ -36,9 +66,6 @@
                         </div>
                     </form>
                 {% else %}
-                    {% if is_granted('ROLE_ADMIN') %}
-                        <div class="alert alert-error" role="alert">{{ 'account.two_factor.required_for_admin'|trans }}</div>
-                    {% endif %}
                     <ol class="two-factor-steps">
                         <li>{{ 'account.two_factor.step_app'|trans }}</li>
                         <li>

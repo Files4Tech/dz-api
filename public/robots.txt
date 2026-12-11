@@ -9,3 +9,5 @@ Disallow: /*/2fa
 Disallow: /*/reset-password
 Disallow: /*/register/
 Disallow: /*/newsletter/
+
+Sitemap: https://dz-api.clicease.com/sitemap.xml

@@ -51,6 +51,7 @@
                 <li><a href="#services">Services</a></li>
                 <li><a href="#cycle">Cycle de vie d'un token</a></li>
                 <li><a href="#authentification">Authentification</a></li>
+                <li><a href="#etat">État des services et essai</a></li>
                 <li><a href="#admin">Back-office</a></li>
             </ul>
         </div>
@@ -93,6 +94,13 @@
             <li><code>ApiTokenHandler</code> lit <code>Authorization: Bearer</code>, cherche le hash, refuse un token non utilisable ou un membre non confirmé, met à jour <code>lastUsedAt</code>, garde le token dans l'attribut <code>_api_token</code>.</li>
             <li><code>ApiServiceVoter</code> accorde <code>API_SERVICE</code> si le token de la requête appartient au service demandé.</li>
             <li><code>ApiQuotaListener</code> : 1 000 appels par jour et par token (par id : un token régénéré garde le quota du jour).</li>
+        </ul>
+
+        <h2 id="etat">État des services et essai</h2>
+        <ul>
+            <li><code>/{_locale}/status</code> (<code>Service/Api/ApiStatus</code>) : un service fonctionne si ses données sont lisibles et présentes. La page donne aussi le taux d'appels sans erreur 5xx et la durée moyenne sur 7 jours. Elle répond 503 en cas de problème, pour un service de surveillance.</li>
+            <li>Formulaire « Essayer » des pages de documentation : macro <code>docs.try_it()</code> et <code>public/js/api-try.js</code>. Le token saisi n'est pas enregistré.</li>
+            <li><code>/{_locale}/docs/changelog</code> : nouveautés, écrites en dur dans <code>templates/docs/changelog.html.twig</code>.</li>
         </ul>
 
         <h2 id="admin">Back-office</h2>

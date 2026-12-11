@@ -72,7 +72,7 @@ home:
             text: Chaque token permet 1 000 requêtes par jour, pour que le service reste disponible pour tout le monde.
         holidays:
             title: Jours fériés
-            text: Les jours fériés nationaux et religieux, pour planifier des livraisons, des rendez-vous ou des paies.
+            text: "Les jours fériés en Algérie, pour planifier des livraisons, des rendez-vous ou des paies."
     data:
         kicker: Données
         title: Les jeux de données disponibles
@@ -81,8 +81,8 @@ home:
         available: Disponible
         read_docs: Lire la documentation
         map:
-            title: "Carte des wilayas"
-            text: "Les limites des 58 wilayas dans un fichier GeoJSON, à télécharger librement."
+            title: "Cartes GeoJSON"
+            text: "Les limites du pays, des wilayas, des daïras et des communes, à télécharger librement."
         open_tool: "Voir l'outil"
         locked: "Confirmez votre e-mail"
     start:
@@ -159,9 +159,11 @@ account:
         none: "Pas encore de token pour cette API."
         generate: "Créer un token"
         regenerate: "Régénérer"
-        regenerate_confirm: "Le token actuel cessera de fonctionner tout de suite. Continuer ?"
+        regenerate_confirm_title: "Régénérer ce token ?"
+        regenerate_confirm: "Le token actuel cessera de fonctionner tout de suite."
         delete: "Supprimer"
-        delete_confirm: "Supprimer ce token ? Les applications qui l'utilisent ne pourront plus appeler l'API."
+        delete_confirm_title: "Supprimer ce token ?"
+        delete_confirm: "Les applications qui l'utilisent ne pourront plus appeler l'API."
         deleted: "Le token a été supprimé."
         active: "Actif"
         revoked: "Révoqué"
@@ -177,7 +179,9 @@ account:
         suspended: "Suspendu"
         suspended_help: "Suspendu le %date% : l'API refuse les appels avec ce token. Réactivez-le pour reprendre, avec la même clé. Si la clé a fuité, régénérez-la plutôt."
         suspend: "Suspendre"
-        suspend_confirm: "Suspendre ce token ? L'API refusera les appels avec ce token jusqu'à ce que vous le réactiviez."
+        suspend_confirm_title: "Suspendre ce token ?"
+        suspend_confirm: "L'API refusera les appels avec ce token jusqu'à ce que vous le réactiviez."
+        cancel: "Annuler"
         resume: "Réactiver"
         suspended_message: "Le token est suspendu : l'API refuse les appels avec ce token."
         resumed_message: "Le token est réactivé : il fonctionne de nouveau."
@@ -243,7 +247,43 @@ account:
         password: "Mot de passe actuel"
         wrong_password: "Le mot de passe n'est pas correct."
         disabled: "La double authentification est désactivée."
-        required_for_admin: "L'administration exige la double authentification : activez-la pour y accéder."
+        backup:
+            title: "Codes de secours"
+            help: "Un code de secours remplace le code de l'application si vous perdez votre téléphone. Chaque code fonctionne une seule fois. Codes restants : %count%."
+            new_title: "Vos codes de secours"
+            new_help: "Copiez-les maintenant dans un endroit sûr, hors de votre téléphone : ils ne seront plus affichés."
+            renew: "Créer de nouveaux codes"
+        banner:
+            title: "Protégez votre compte."
+            text: "La double authentification n'est pas activée. Nous vous conseillons de l'activer : un code de votre téléphone sera demandé en plus du mot de passe."
+            action: "Activer la double authentification"
+    usage:
+        title: "Utilisation de l'API (%days% jours)"
+        quota: "%used% appels sur %limit% dans la période de 24 heures"
+        none: "Aucun appel à l'API pendant cette période."
+        calls: "Appels"
+        errors: "Erreurs (4xx et 5xx)"
+        chart: "Nombre d'appels à l'API par jour"
+        day: "%calls% appels, dont %errors% en erreur"
+        table: "Voir les chiffres par jour"
+        date: "Date"
+    data:
+        title: "Mes données"
+        help: "Téléchargez une copie de vos données personnelles (fichier JSON), ou supprimez votre compte."
+        download: "Télécharger mes données"
+    delete:
+        title: "Supprimer mon compte"
+        lead: "Le compte %email% et vos tokens seront supprimés."
+        tokens: "Vos tokens cessent de fonctionner tout de suite. Les applications qui les utilisent ne pourront plus appeler l'API."
+        newsletter: "Votre abonnement à la newsletter est supprimé."
+        traces: "Les visites, les appels à l'API et les messages de contact déjà enregistrés ne sont plus liés à votre compte. Ils sont supprimés à la fin de leur durée de conservation."
+        final: "La suppression est définitive : nous ne pouvons pas rétablir un compte supprimé. Vous pourrez créer un nouveau compte quand vous voulez, avec la même adresse e-mail, mais il sera vide."
+        submit: "Supprimer définitivement mon compte"
+        last_admin: "Ce compte est le seul administrateur du site. Donnez d'abord le rôle d'administrateur à un autre compte."
+    deleted:
+        title: "Votre compte est supprimé"
+        text: "Votre compte et vos tokens n'existent plus. Merci d'avoir utilisé DZ API."
+        home: "Retour à l'accueil"
 
 contact:
     title: Contactez-nous
@@ -272,32 +312,96 @@ tools:
     title: "Outils"
     lead: "En plus des API : des cartes et des fichiers sur l'Algérie, prêts à l'emploi."
     open: "Ouvrir l'outil"
-    wilaya_map:
-        title: "Carte des wilayas (GeoJSON)"
-        summary: "Les limites des 58 wilayas d'Algérie dans un fichier GeoJSON, pour vos cartes : Leaflet, OpenLayers, QGIS…"
-        lead: "Les limites des 58 wilayas (découpage de 2019) dans un fichier GeoJSON, avec leurs noms en français, en anglais et en arabe. Le téléchargement est libre, sans compte ni token."
-        preview: "Carte des wilayas d'Algérie"
-        hover: "Survolez une wilaya pour voir son code et son nom."
-        file: "Le fichier"
-        format: "Format"
-        count: "Wilayas"
-        size: "Taille"
-        source: "Source"
-        updated_at: "Mis à jour le"
-        download: "Télécharger le GeoJSON"
-        unavailable: "La carte n'est pas encore disponible. Revenez bientôt."
-        properties:
-            title: "Propriétés"
-            text: "Chaque wilaya est un objet Feature, avec un polygone ou un multipolygone. Ses propriétés reprennent le code et les noms de <a href=\"%url%\">l'API des wilayas</a> : vous pouvez relier la carte aux données de l'API."
-            code: "Code de la wilaya sur 2 chiffres, par exemple \"16\". C'est aussi l'id de l'objet Feature."
-            name: "Nom de la wilaya, avec une clé par langue : fr, en et ar."
-        usage:
-            title: "Utilisation"
-            text: "Chargez le fichier dans une bibliothèque de cartes, ou téléchargez-le."
+    territory_data:
+        title: "Wilayas, daïras et communes"
+        summary: "Les 58 wilayas, 548 daïras et 1541 communes en CSV, JSON et SQL, et des listes déroulantes prêtes à copier."
+        lead: "Le découpage de l'Algérie à télécharger pour remplir votre base de données, et deux listes déroulantes wilaya et commune à copier dans vos formulaires. Tout est libre, sans compte ni token."
+        wilayas: "58 wilayas"
+        dairas: "548 daïras"
+        communes: "1541 communes"
+        all: "Tout en un seul fichier"
+        csv:
+            title: "CSV"
+            text: "Un fichier par niveau, avec une ligne de titres. Séparateur : la virgule. Encodage : UTF-8."
+        json:
+            title: "JSON"
+            text: "Un fichier par niveau, ou un seul fichier qui range les communes dans leur daïra et les daïras dans leur wilaya."
+        sql:
+            title: "SQL"
+            text: "Trois tables liées, avec leurs données : wilayas, dairas et communes. Compatible MySQL, MariaDB, PostgreSQL et SQLite."
+        lists:
+            title: "Listes wilaya et commune à copier"
+            text: "Choisissez une wilaya : la liste des communes se remplit. Cet exemple utilise exactement le code ci-dessous, sans bibliothèque ni appel à l'API."
+            step_html: "Copiez le code HTML dans votre formulaire."
+            step_js: "Copiez le code JavaScript de la même langue dans un fichier, et chargez ce fichier avec l'attribut defer."
+            step_values: "Le formulaire envoie le code de la wilaya (champ wilaya) et le nom de la commune (champ commune)."
+        fields:
+            title: "Colonnes des fichiers"
+            code: "Wilayas : code sur 2 chiffres, par exemple \"16\". Gardez-le en texte, sinon \"01\" devient 1."
+            id: "Daïras et communes : numéro de la ligne. Il sert à relier ces fichiers entre eux et n'existe pas dans l'API."
+            wilaya_code: "Daïras et communes : code de la wilaya."
+            daira_id: "Communes : id de la daïra."
+            names: "Nom en français, en anglais et en arabe. Le fichier JSON unique les groupe dans un objet name."
         notes:
             title: "Bon à savoir"
-            division: "La carte suit le découpage de 2019, en 58 wilayas, comme l'API. Les 11 wilayas créées en 2026 n'y sont pas encore."
-            license: "Les limites viennent de %source%, sous licence %license%. Citez cette source si vous réutilisez le fichier."
+            division: "Les données suivent le découpage de 2019, en 58 wilayas. Les 11 wilayas créées en 2026 n'y sont pas encore."
+            api: "Pour des données toujours à jour, utilisez plutôt <a href=\"%url%\">les API</a>."
+            source: "Les noms viennent de"
+    geojson_maps:
+        title: "Cartes GeoJSON"
+        summary: "Les limites de l'Algérie, de ses wilayas, daïras et communes en GeoJSON, pour Leaflet, OpenLayers, QGIS…"
+        lead: "Les limites de l'Algérie à télécharger en GeoJSON, pour vos cartes interactives et vos analyses (Leaflet, OpenLayers, QGIS). Les noms sont en français, en anglais et en arabe. Le téléchargement est libre, sans compte ni token."
+        download: "Télécharger le GeoJSON"
+        credits: "Cartes établies par DZ API à partir des données de"
+        reuse: "Si vous réutilisez un fichier, citez ces sources."
+        country:
+            title: "Contour de l'Algérie"
+            text: "La frontière du pays dans un seul objet, pour un fond de carte ou pour centrer une carte."
+        wilayas:
+            title: "Carte des 58 wilayas"
+            text: "Les limites précises de chaque wilaya (découpage de 2019), pour les analyses et les zooms rapprochés."
+        wilayas_light:
+            title: "Carte des 58 wilayas, version légère"
+            text: "Les mêmes wilayas avec des limites simplifiées : le fichier se charge vite dans une page web ou sur mobile."
+        centers:
+            title: "Centres des 58 wilayas"
+            text: "Un point à l'intérieur de chaque wilaya, pour placer un marqueur, un nom ou un chiffre. Ce point n'est pas la position du chef-lieu."
+        dairas:
+            title: "Carte des 548 daïras"
+            text: "Les limites de chaque daïra, avec son nom et le code de sa wilaya."
+        communes:
+            title: "Carte des 1541 communes"
+            text: "Les limites de chaque commune, avec son nom, sa daïra et le code de sa wilaya."
+        properties:
+            title: "Propriétés"
+            text: "Chaque territoire est un objet Feature. Le code des wilayas est celui de <a href=\"%url%\">l'API des wilayas</a> : vous pouvez relier la carte aux données de l'API."
+            name: "Nom du territoire, avec une clé par langue : fr, en et ar."
+            code: "Pays et wilayas : DZ pour le pays, ou le code de la wilaya sur 2 chiffres, par exemple \"16\". C'est aussi l'id de l'objet Feature."
+            wilaya_code: "Daïras et communes : code de la wilaya sur 2 chiffres."
+            daira: "Communes : nom de la daïra, avec les mêmes clés que name."
+        usage:
+            title: "Utilisation"
+            text: "Téléchargez le fichier, placez-le sur votre site, puis chargez-le dans une bibliothèque de cartes."
+        notes:
+            title: "Bon à savoir"
+            division: "Les cartes suivent le découpage de 2019, en 58 wilayas, comme l'API. Les 11 wilayas créées en 2026 n'y sont pas encore."
+            accuracy: "Les coordonnées sont en longitude et latitude (WGS 84). Les limites n'ont pas de valeur officielle."
+    svg_maps:
+        title: "Cartes SVG"
+        summary: "Des cartes vectorielles de l'Algérie à télécharger, pour vos sites, applications et documents."
+        lead: "Des cartes vectorielles de l'Algérie, à ouvrir dans un éditeur de code ou un logiciel de dessin (Inkscape, Illustrator, Figma). Le téléchargement est libre, sans compte ni token."
+        read_license: "Lire la licence"
+        download: "Télécharger le SVG"
+        credits: "Cartes établies par DZ API à partir des cartes de"
+        wilayas:
+            title: "Carte des 58 wilayas"
+            text: "Une forme par wilaya (découpage de 2019). L'id de chaque forme est « DZ » suivi du code de la wilaya, par exemple DZ16 pour Alger."
+        names_fr:
+            title: "Carte des 58 wilayas avec les noms en français"
+            text: "Les noms des wilayas en français, avec un agrandissement du nord pour les lire facilement. Les noms sont du texte : vous pouvez changer leur police, leur taille et leur couleur."
+        names_ar:
+            title: "Carte des 58 wilayas avec les noms en arabe"
+            text: "Les noms des wilayas en arabe, avec un agrandissement du nord pour les lire facilement. Les noms sont du texte : vous pouvez changer leur police, leur taille et leur couleur."
 
 docs:
     title: Documentation
@@ -321,16 +425,50 @@ docs:
             account: "<a href=\"%register%\">Créez un compte gratuit</a>, ou connectez-vous à <a href=\"%url%\">votre compte</a>."
             token: "Créez un token pour l'API que vous voulez utiliser. Il s'affiche une seule fois : copiez-le."
             call: "Envoyez le token dans l'en-tête Authorization de chaque appel. Les détails sont sur la page <a href=\"%url%\">Authentification</a>."
+        openapi:
+            title: "Fichier OpenAPI"
+            text: "Ce fichier décrit tous les points d'accès. Importez-le dans Postman, Insomnia ou Bruno pour appeler l'API, ou générez un client dans votre langage."
+            download: "Télécharger openapi.json"
+        cache:
+            title: "Cache"
+            text: "Chaque réponse a un en-tête ETag. Renvoyez sa valeur dans l'en-tête If-None-Match de l'appel suivant : si les données n'ont pas changé, l'API répond 304, sans corps. Cet appel compte aussi dans le quota."
         versions:
             title: "Versions"
             text: "La version de l'API est dans l'URL : /api/v1/... La version actuelle est la v1. Une version ne change pas de façon incompatible : les champs existants gardent leur nom et leur format."
             future: "Une v2 arrivera bientôt, à l'adresse /api/v2/... Elle sera annoncée ici et dans la newsletter. La v1 restera disponible un certain temps, pour vous laisser le temps de passer à la v2."
+    try:
+        title: "Essayer"
+        text: "Appelez l'API depuis cette page avec votre token. Chaque appel compte dans votre quota."
+        no_script: "Cet essai a besoin de JavaScript."
+        endpoint: "Point d'accès"
+        token: "Votre token"
+        token_help: "Le token sert seulement à cet appel. Il n'est pas enregistré dans la page."
+        submit: "Envoyer la requête"
+        loading: "Appel en cours…"
+        remaining: "appels restants :"
+        error: "L'appel n'a pas abouti. Vérifiez votre connexion, puis réessayez."
+        truncated: "La réponse est longue : seul le début est affiché."
+    changelog:
+        title: "Nouveautés"
+        lead: "Les changements des API et du site, du plus récent au plus ancien."
+        entries:
+            holiday_type: "API des jours fériés : le champ type et le filtre ?type= sont retirés."
+            try_it: "Documentation : chaque service a un formulaire pour appeler l'API depuis la page."
+            openapi: "Documentation : le fichier OpenAPI est disponible au téléchargement, pour Postman et les générateurs de clients."
+            etag: "API : les réponses ont un en-tête ETag. Avec If-None-Match, l'API répond 304 quand les données n'ont pas changé."
+            status: "Site : une page affiche l'état de chaque API."
+            territory_data: "Outils : wilayas, daïras et communes en CSV, JSON et SQL, et listes déroulantes à copier."
+            geojson_maps: "Outils : six cartes GeoJSON (pays, wilayas, daïras et communes). Elles remplacent la carte unique des wilayas."
+            svg_maps: "Outils : cartes SVG des wilayas, avec ou sans les noms, en français et en arabe."
+            dairas: "API : nouveau service des daïras. Les communes indiquent leur daïra."
+            wilaya_map: "Outils : carte des wilayas au format GeoJSON."
+            first_apis: "API : premiers services, les jours fériés, les wilayas et les communes."
     services:
         title: "Services"
         soon: Bientôt
         holidays:
             title: Jours fériés
-            summary: Les jours fériés nationaux et religieux en Algérie, année par année.
+            summary: "Les jours fériés en Algérie, année par année."
         wilayas:
             title: "Wilayas"
             summary: "Les 58 wilayas d'Algérie, avec leurs noms, leur chef-lieu, leur superficie, leur population et leur nombre de daïras et de communes."
@@ -397,7 +535,6 @@ docs:
         parameters:
             title: Paramètres
             year: "Dans l'URL. Année sur 4 chiffres, par exemple 2027. Sans année, l'API renvoie l'année en cours."
-            type: "Paramètre de requête, par exemple ?type=religious. Filtre sur le type de fête : national, religious ou exceptional. Par défaut : tous les types."
         example:
             title: Exemple de requête
             text: Cette requête demande les jours fériés de 2027.
@@ -409,14 +546,13 @@ docs:
             date: Date du jour férié, au format AAAA-MM-JJ.
             code: Identifiant stable de la fête, par exemple independence_day. Il ne change pas d'une année à l'autre.
             name: "Nom de la fête, avec une clé par langue : fr, en et ar."
-            type: "Type de fête : national (date fixe), religious (calendrier hégirien) ou exceptional (jour décidé par le gouvernement)."
             day: Numéro du jour dans une fête de plusieurs jours, par exemple 1, 2 ou 3 pour l'Aïd el-Adha. Vaut 1 pour une fête d'un jour.
         errors:
             title: Erreurs
-            text: "L'API répond avec le code HTTP 404 quand l'année de l'URL n'a pas 4 chiffres, et avec le code 400 quand le type est inconnu. Le message d'erreur indique le paramètre en cause."
+            text: "L'API répond avec le code HTTP 404 quand l'année de l'URL n'a pas 4 chiffres."
         notes:
             title: Bon à savoir
-            religious: Les dates des fêtes religieuses dépendent de l'observation de la lune. Elles sont ajoutées quand le gouvernement les annonce. Pour une année future, la liste peut donc ne contenir que les fêtes nationales.
+            moon: "La date de certaines fêtes, comme l'Aïd el-Fitr, dépend de l'observation de la lune. Elle est ajoutée quand le gouvernement l'annonce : la liste d'une année future peut donc être incomplète."
             several_days: Une fête de plusieurs jours apparaît une fois par jour, avec le champ day.
             codes: Utilisez le champ code pour reconnaître une fête dans votre code, plutôt que son nom.
     wilayas:
@@ -557,6 +693,7 @@ admin:
         wilayas: "Wilayas"
         communes: "Communes"
         analytics_section: "Statistiques"
+        statistics: "Statistiques des visites"
         page_visits: "Visites"
         contact_section: "Contact"
         contact_messages: "Messages"
@@ -595,6 +732,40 @@ admin:
         no_visits: "Aucune visite enregistrée pour le moment."
         unread_messages: "Messages non lus"
         api_calls_today: "Appels API aujourd'hui"
+    statistics:
+        title: "Statistiques des visites"
+        period: "Période"
+        change: "par rapport à la période précédente"
+        page_views: "Pages vues"
+        visits: "visites"
+        visitors: "Visiteurs uniques"
+        visits_per_visitor: "Pages vues par visiteur"
+        downloads: "Téléchargements"
+        by_day: "Visites par jour"
+        by_month: "Visites par mois"
+        history: "Historique des visites"
+        tip: "%label% : %visits% visites, %visitors% visiteurs"
+        tip_hour: "De %from% h à %to% h : %visits% visites"
+        show_table: "Voir les chiffres dans un tableau"
+        date: "Date"
+        browsers: "Navigateurs"
+        operating_systems: "Systèmes"
+        languages: "Langues du site"
+        global_pages: "Pages globales les plus vues (toutes les langues)"
+        exact_pages: "Pages exactes les plus vues"
+        countries: "Pays"
+        referrers: "Provenance"
+        files: "Fichiers téléchargés"
+        hours: "Visites par heure de la journée"
+        others: "Autres ou inconnus"
+        unknown: "Inconnu"
+        direct: "Accès direct"
+        empty: "Aucune donnée pour cette période."
+        periods:
+            7: "7 jours"
+            30: "30 jours"
+            90: "90 jours"
+            365: "12 mois"
     user:
         singular: Utilisateur
         plural: Utilisateurs
@@ -614,16 +785,12 @@ admin:
     holiday:
         singular: Jour férié
         plural: Jours fériés
-        index_help: "Les fêtes nationales sont créées par la commande app:calendar:sync-holidays. Ajoutez ici les fêtes religieuses et exceptionnelles quand le gouvernement annonce leur date."
+        index_help: "La commande app:calendar:sync-holidays crée les jours fériés à date fixe. Ajoutez ici les autres quand le gouvernement annonce leur date."
         new_help: "Une fête de plusieurs jours, comme l'Aïd el-Adha, a une ligne par jour, avec le même code : jour 1, jour 2, jour 3."
         date: Date
         name_fr: Nom (français)
         name_en: Nom (anglais)
         name_ar: Nom (arabe)
-        type: Type
-        national: Nationale
-        religious: Religieuse
-        exceptional: Exceptionnelle
         day_number: Jour n°
         day_number_help: "1 pour une fête d'un jour. 1, 2 puis 3 pour les trois jours d'un Aïd."
         api_fieldset: API
@@ -668,7 +835,8 @@ admin:
         singular: "Visite"
         plural: "Visites"
         visited_at: "Date"
-        page: "Page"
+        global_page: "Page globale"
+        page: "Page exacte"
         locale: "Langue"
         browser: "Navigateur"
         operating_system: "Système d'exploitation"
@@ -887,11 +1055,26 @@ registration:
         again: "Vous pouvez créer un nouveau compte à tout moment."
         button: "Créer un compte"
         ignore: "Si vous n'avez pas créé ce compte, vous n'avez rien à faire."
+status:
+    title: "État des services"
+    lead: "L'état des API de DZ API, vérifié à l'ouverture de cette page."
+    all_working: "Toutes les API fonctionnent."
+    problem: "Au moins une API a un problème."
+    service: "Service"
+    state: "État"
+    working: "Fonctionne"
+    down: "En panne"
+    success_rate: "Appels sans erreur du serveur (%days% jours)"
+    duration: "Durée moyenne (%days% jours)"
+    help: "Vérifié le %date%. Cette page est sur le même serveur que les API : si tout le serveur est en panne, la page ne s'ouvre pas non plus."
+    contact: "Vous voyez un problème qui n'est pas indiqué ici ? <a href=\"%url%\">Contactez-nous</a>."
+
 two_factor:
     title: "Code de vérification"
     lead: "Ouvrez votre application d'authentification et saisissez le code à 6 chiffres de DZ API."
     code: "Code à 6 chiffres"
     submit: "Valider"
     invalid_code: "Ce code n'est pas valide. Saisissez le code affiché maintenant par l'application."
+    backup: "Vous n'avez plus votre téléphone ? Saisissez un de vos codes de secours à 12 chiffres."
     lost: "Vous n'avez plus accès à l'application ? Contactez-nous."
     cancel: "Annuler et se déconnecter"

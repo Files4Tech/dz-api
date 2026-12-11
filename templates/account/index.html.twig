@@ -6,6 +6,16 @@
 
 {% import 'docs/_macros.html.twig' as docs %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('lib/sweetalert2/sweetalert2.min.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('lib/sweetalert2/sweetalert2.min.js') }}" defer></script>
+{% endblock %}
+
 {% block body %}
     {% set user = app.user %}
     <section class="page-head">
@@ -17,6 +27,7 @@
 
     <section class="section section-tight">
         <div class="container account-grid">
+            <div class="account-column">
             <article class="panel" id="tokens">
                 <header class="panel-head">
                     <h2>{{ include('icons/code.svg') }} {{ 'account.tokens.title'|trans }}</h2>
@@ -81,6 +92,11 @@
                                         {% elseif token.suspended %}
                                             <p class="token-meta">{{ 'account.tokens.suspended_help'|trans({'%date%': token.suspendedAt|date('d/m/Y H:i')}) }}</p>
                                         {% endif %}
+                                        {% set quota = quotas[service.slug] %}
+                                        <label class="token-quota-bar">
+                                            {{ 'account.usage.quota'|trans({'%used%': quota.used, '%limit%': quota.limit}) }}
+                                            <progress value="{{ quota.used }}" max="{{ quota.limit }}"></progress>
+                                        </label>
                                     {% else %}
                                         <p class="token-meta">{{ 'account.tokens.none'|trans }}</p>
                                     {% endif %}
@@ -91,7 +107,10 @@
                                         {# The main button comes last: it is at the same place on every row. #}
                                         {% if token %}
                                             <form method="post" action="{{ path('app_account_token_delete', {slug: service.slug}) }}"
-                                                  data-confirm="{{ 'account.tokens.delete_confirm'|trans }}">
+                                                  data-confirm="{{ 'account.tokens.delete_confirm'|trans }}"
+                                                  data-confirm-title="{{ 'account.tokens.delete_confirm_title'|trans }}"
+                                                  data-confirm-button="{{ 'account.tokens.delete'|trans }}"
+                                                  data-confirm-cancel="{{ 'account.tokens.cancel'|trans }}" data-confirm-style="danger">
                                                 <input type="hidden" name="_token" value="{{ csrf_token('api_token') }}">
                                                 <button type="submit" class="btn btn-sm btn-ghost">{{ 'account.tokens.delete'|trans }}</button>
                                             </form>
@@ -102,14 +121,20 @@
                                                 </form>
                                             {% else %}
                                                 <form method="post" action="{{ path('app_account_token_suspend', {slug: service.slug}) }}"
-                                                      data-confirm="{{ 'account.tokens.suspend_confirm'|trans }}">
+                                                      data-confirm="{{ 'account.tokens.suspend_confirm'|trans }}"
+                                                      data-confirm-title="{{ 'account.tokens.suspend_confirm_title'|trans }}"
+                                                      data-confirm-button="{{ 'account.tokens.suspend'|trans }}"
+                                                      data-confirm-cancel="{{ 'account.tokens.cancel'|trans }}">
                                                     <input type="hidden" name="_token" value="{{ csrf_token('api_token') }}">
                                                     <button type="submit" class="btn btn-sm btn-ghost">{{ 'account.tokens.suspend'|trans }}</button>
                                                 </form>
                                             {% endif %}
                                         {% endif %}
                                         <form method="post" action="{{ path('app_account_token_generate', {slug: service.slug}) }}"
-                                              {% if token %}data-confirm="{{ 'account.tokens.regenerate_confirm'|trans }}"{% endif %}>
+                                              {% if token %}data-confirm="{{ 'account.tokens.regenerate_confirm'|trans }}"
+                                              data-confirm-title="{{ 'account.tokens.regenerate_confirm_title'|trans }}"
+                                              data-confirm-button="{{ 'account.tokens.regenerate'|trans }}"
+                                              data-confirm-cancel="{{ 'account.tokens.cancel'|trans }}"{% endif %}>
                                             <input type="hidden" name="_token" value="{{ csrf_token('api_token') }}">
                                             <button type="submit" class="btn btn-sm {{ token ? 'btn-outline' : 'btn-primary' }}"{{ user.verified ? '' : ' disabled' }}>
                                                 {{ (token ? 'account.tokens.regenerate' : 'account.tokens.generate')|trans }}
@@ -127,6 +152,57 @@
                 </footer>
             </article>
 
+            <article class="panel" id="usage">
+                <header class="panel-head">
+                    <h2>{{ include('icons/zap.svg') }} {{ 'account.usage.title'|trans({'%days%': usage.days|length}) }}</h2>
+                </header>
+                <div class="panel-text">
+                    {% if usage.calls == 0 %}
+                        <p class="field-help">{{ 'account.usage.none'|trans }}</p>
+                    {% else %}
+                        <dl class="usage-totals">
+                            <div>
+                                <dt>{{ 'account.usage.calls'|trans }}</dt>
+                                <dd>{{ usage.calls|number_format(0, ',', ' ') }}</dd>
+                            </div>
+                            <div>
+                                <dt>{{ 'account.usage.errors'|trans }}</dt>
+                                <dd>{{ usage.errors|number_format(0, ',', ' ') }}</dd>
+                            </div>
+                        </dl>
+                        {# One bar per day. The transparent bar behind it gives its text on hover. #}
+                        <div dir="ltr">
+                            <svg class="usage-chart" viewBox="0 0 {{ usage.days|length * 10 }} 100" preserveAspectRatio="none" role="img" aria-label="{{ 'account.usage.chart'|trans }}">
+                                {% for day in usage.days %}
+                                    {% set height = (day.calls / usage.max * 96)|round(2) %}
+                                    <g>
+                                        <title>{{ day.date|date('d/m/Y') }} : {{ 'account.usage.day'|trans({'%calls%': day.calls, '%errors%': day.errors}) }}</title>
+                                        <rect class="usage-hit" x="{{ loop.index0 * 10 }}" y="0" width="10" height="100"/>
+                                        <rect x="{{ loop.index0 * 10 + 1 }}" y="{{ 100 - height }}" width="8" height="{{ height }}"/>
+                                    </g>
+                                {% endfor %}
+                            </svg>
+                            <p class="usage-axis"><span>{{ (usage.days|first).date|date('d/m') }}</span><span>{{ (usage.days|last).date|date('d/m') }}</span></p>
+                        </div>
+                        <details>
+                            <summary>{{ 'account.usage.table'|trans }}</summary>
+                            <div class="docs-table-wrap">
+                                <table class="docs-table">
+                                    <thead><tr><th>{{ 'account.usage.date'|trans }}</th><th>{{ 'account.usage.calls'|trans }}</th><th>{{ 'account.usage.errors'|trans }}</th></tr></thead>
+                                    <tbody>
+                                        {% for day in usage.days|reverse|filter(day => day.calls > 0) %}
+                                            <tr><td>{{ day.date|date('d/m/Y') }}</td><td>{{ day.calls }}</td><td>{{ day.errors }}</td></tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </details>
+                    {% endif %}
+                </div>
+            </article>
+            </div>
+
+            <div class="account-column">
             <article class="panel">
                 <header class="panel-head">
                     <h2>{{ include('icons/shield.svg') }} {{ 'account.settings.title'|trans }}</h2>
@@ -210,6 +286,20 @@
                     <a class="btn btn-outline btn-sm" href="{{ logout_path() }}">{{ 'nav.logout'|trans }}</a>
                 </footer>
             </article>
+
+            <article class="panel" id="data">
+                <header class="panel-head">
+                    <h2>{{ include('icons/user.svg') }} {{ 'account.data.title'|trans }}</h2>
+                </header>
+                <div class="panel-text">
+                    <p class="field-help">{{ 'account.data.help'|trans }}</p>
+                    <div class="form-actions">
+                        <a class="btn btn-outline btn-sm" href="{{ path('app_account_data') }}">{{ 'account.data.download'|trans }}</a>
+                        <a class="btn btn-outline btn-sm" href="{{ path('app_account_delete') }}">{{ 'account.delete.title'|trans }}</a>
+                    </div>
+                </div>
+            </article>
+            </div>
         </div>
     </section>
 {% endblock %}

@@ -15,7 +15,7 @@ final class DisableTwoFactorCommandTest extends KernelTestCase
 
     public function testCommandTurnsOffTheTwoFactorAuthenticationOfAnAccount(): void
     {
-        UserFactory::new()->admin()->create(['email' => 'admin@example.com']);
+        UserFactory::new()->admin()->withTwoFactor()->create(['email' => 'admin@example.com']);
         $command = new CommandTester((new Application(self::bootKernel()))->find('app:account:disable-two-factor'));
 
         $command->execute(['email' => 'admin@example.com']);

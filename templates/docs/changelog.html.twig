@@ -1,0 +1,33 @@
+{% extends 'docs/layout.html.twig' %}
+
+{% block title %}{{ 'docs.changelog.title'|trans }} | {{ 'docs.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'docs.changelog.lead'|trans }}{% endblock %}
+
+{# Add each change that a developer can see, the newest first, with its text in translations/ (docs.changelog.entries). #}
+{% set entries = [
+    {date: '2026-12-11', changes: ['holiday_type', 'try_it', 'openapi', 'etag', 'status', 'territory_data', 'geojson_maps', 'svg_maps']},
+    {date: '2026-12-10', changes: ['dairas', 'wilaya_map']},
+    {date: '2026-12-09', changes: ['first_apis']},
+] %}
+
+{% block docs_content %}
+    <header class="docs-head">
+        <p class="section-kicker">{{ 'docs.title'|trans }}</p>
+        <h1>{{ 'docs.changelog.title'|trans }}</h1>
+        <p class="docs-lead">{{ 'docs.changelog.lead'|trans }}</p>
+    </header>
+
+    <ol class="changelog">
+        {% for entry in entries %}
+            <li>
+                <h2><time datetime="{{ entry.date }}">{{ entry.date|date('d/m/Y') }}</time></h2>
+                <ul>
+                    {% for change in entry.changes %}
+                        <li>{{ ('docs.changelog.entries.' ~ change)|trans }}</li>
+                    {% endfor %}
+                </ul>
+            </li>
+        {% endfor %}
+    </ol>
+{% endblock %}

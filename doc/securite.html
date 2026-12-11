@@ -74,7 +74,7 @@
         <table>
             <tr><th>Chemin</th><th>Exigence</th></tr>
             <tr><td><code>^/(fr|en|ar)/2fa</code></td><td><code>IS_AUTHENTICATED_2FA_IN_PROGRESS</code> : seulement pendant la saisie du code.</td></tr>
-            <tr><td><code>^/admin</code></td><td><code>ROLE_ADMIN</code>, plus la 2FA activée (<code>AdminTwoFactorListener</code>).</td></tr>
+            <tr><td><code>^/admin</code></td><td><code>ROLE_ADMIN</code>.</td></tr>
             <tr><td><code>^/api/docs</code></td><td><code>ROLE_ADMIN</code> (spécification OpenAPI, réservée à l'administration).</td></tr>
             <tr><td><code>^/api/</code></td><td><code>IS_AUTHENTICATED</code>, puis <code>is_granted('API_SERVICE', '&lt;slug&gt;')</code> sur chaque opération.</td></tr>
             <tr><td>Espace membre</td><td><code>#[IsGranted]</code> sur les contrôleurs (<code>ROLE_USER</code>, <code>IS_AUTHENTICATED</code>, <code>IS_AUTHENTICATED_FULLY</code> pour la 2FA).</td></tr>
@@ -98,12 +98,13 @@
             <li>Codes à 6 chiffres, toutes les 30 secondes, SHA-1 (<code>User::getTotpAuthenticationConfiguration()</code>) : compatible avec Google Authenticator, Microsoft Authenticator, Aegis, 2FAS.</li>
             <li><strong>Activation</strong> (<code>/{_locale}/account/two-factor</code>, <code>TwoFactorController</code>) : un secret est généré et gardé en session, affiché en QR code SVG (endroid/qr-code, image <code>data:</code>) et en texte. Il n'est enregistré que si le membre saisit un code juste.</li>
             <li><strong>Désactivation</strong> : formulaire avec le mot de passe actuel et un jeton CSRF.</li>
-            <li><strong>Obligatoire pour les administrateurs</strong> : <code>AdminTwoFactorListener</code> redirige toute requête <code>/admin</code> d'un administrateur sans 2FA vers la page d'activation.</li>
+            <li><strong>Conseillée, pas obligatoire</strong>, pour les membres comme pour les administrateurs. Tant qu'elle n'est pas activée, un bandeau d'avertissement s'affiche sur toutes les pages : <code>partials/_two_factor_banner.html.twig</code> sur le site (sauf sur la page d'activation), <code>bundles/EasyAdminBundle/layout.html.twig</code> dans l'administration. Le bandeau mène à la page d'activation.</li>
             <li><strong>Limite</strong> : 5 codes faux en 15 minutes par utilisateur (limiteur <code>two_factor_code</code>, <code>TwoFactorCodeThrottleListener</code>). Le <code>login_throttling</code> ne couvre que le mot de passe.</li>
             <li><strong>Secret chiffré</strong> en base par <code>TotpSecretEncryptionListener</code> (voir <a href="#chiffrement">Chiffrement</a>) et exclu de la session (<code>User::__serialize()</code>).</li>
-            <li><strong>Téléphone perdu</strong> : <code>php bin/console app:account:disable-two-factor &lt;email&gt;</code>.</li>
+            <li><strong>Codes de secours</strong> (<code>scheb/2fa-backup-code</code>, <code>Service/Account/BackupCodes</code>) : 8 codes de 12 chiffres, créés à l'activation et affichés une fois. Chacun remplace une fois le code de l'application. La base garde seulement leur empreinte bcrypt. Le membre peut les remplacer avec son mot de passe. La limite de 5 codes faux s'applique aussi.</li>
+            <li><strong>Téléphone et codes de secours perdus</strong> : <code>php bin/console app:account:disable-two-factor &lt;email&gt;</code>.</li>
             <li>Après le code, <code>LoginSuccessHandler</code> redirige comme pour une connexion simple (<code>success_handler</code> de <code>two_factor</code>).</li>
-            <li>Pas de SMS, pas d'appareil de confiance, pas de codes de secours.</li>
+            <li>Pas de SMS, pas d'appareil de confiance.</li>
         </ul>
 
         <h2 id="tokens">Tokens API</h2>
@@ -131,7 +132,7 @@
         <ul>
             <li><code>SecurityHeadersListener</code> : <code>Content-Security-Policy</code> stricte (<code>'self'</code>, images <code>data:</code> autorisées pour le QR code) et <code>Cross-Origin-Opener-Policy: same-origin</code>, sauf sur <code>/admin</code>, <code>/api</code> et les outils de debug.</li>
             <li><code>public/.htaccess</code> : redirection HTTP vers HTTPS, <code>Strict-Transport-Security</code>, <code>X-Content-Type-Options</code>, <code>X-Frame-Options: SAMEORIGIN</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>, suppression de <code>X-Powered-By</code>, et une liste <code>Require ip</code> tant que le site n'est pas ouvert au public.</li>
-            <li>CORS (<code>nelmio_cors.yaml</code>) : origines de <code>CORS_ALLOW_ORIGIN</code>, en-têtes exposés <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>Retry-After</code>.</li>
+            <li>CORS (<code>nelmio_cors.yaml</code>) : origines de <code>CORS_ALLOW_ORIGIN</code>, en-têtes exposés <code>ETag</code>, <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>Retry-After</code>.</li>
             <li><code>robots.txt</code> interdit <code>/admin</code>, <code>/api/</code>, les pages de compte, de connexion, de 2FA et les liens personnels.</li>
         </ul>
 

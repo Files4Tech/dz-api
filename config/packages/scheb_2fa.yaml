@@ -3,6 +3,9 @@
 # The API tokens are not concerned: the api firewall has no two_factor key.
 # See App\Controller\Account\TwoFactorController for the activation in the account page.
 scheb_two_factor:
+    # scheb/2fa-backup-code: see App\Service\Account\BackupCodes.
+    backup_codes:
+        enabled: true
     totp:
         enabled: true
         issuer: 'DZ API'

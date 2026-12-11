@@ -2,6 +2,25 @@
 
 {% block body_class %}page-docs{% endblock %}
 
+{% block structured_data %}
+    {% if service is defined %}
+        <script type="application/ld+json">{{ {
+            '@context': 'https://schema.org',
+            '@type': 'WebAPI',
+            name: 'DZ API: ' ~ ('docs.services.' ~ service.slug ~ '.title')|trans,
+            description: ('docs.services.' ~ service.slug ~ '.summary')|trans,
+            documentation: url('app_docs_service', {slug: service.slug}),
+            inLanguage: app.request.locale,
+            provider: {'@type': 'Organization', name: 'DZ API', url: url('app_home')},
+        }|json_encode|raw }}</script>
+    {% endif %}
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {% if service is defined %}<script src="{{ asset('js/api-try.js') }}" defer></script>{% endif %}
+{% endblock %}
+
 {% block body %}
     <div class="container docs">
         <aside class="docs-sidebar" aria-label="{{ 'docs.sidebar.label'|trans }}">
@@ -16,6 +35,11 @@
                     <li>
                         <a href="{{ path('app_docs_authentication') }}"{% if app.current_route == 'app_docs_authentication' %} aria-current="page"{% endif %}>
                             {{ include('icons/shield.svg') }} {{ 'docs.authentication.title'|trans }}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ path('app_docs_changelog') }}"{% if app.current_route == 'app_docs_changelog' %} aria-current="page"{% endif %}>
+                            {{ include('icons/zap.svg') }} {{ 'docs.changelog.title'|trans }}
                         </a>
                     </li>
                 </ul>

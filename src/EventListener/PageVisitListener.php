@@ -45,9 +45,11 @@ final readonly class PageVisitListener
 
         $userAgent = $request->headers->get('User-Agent');
         $member = $this->security->getUser();
+        $route = $request->attributes->get('_canonical_route') ?? $request->attributes->get('_route');
 
         $this->recorder->record((new PageVisit(mb_substr($request->getPathInfo(), 0, 255), (string) $request->getClientIp(), $this->clock->now()))
-            ->setRoute($request->attributes->get('_canonical_route') ?? $request->attributes->get('_route'))
+            ->setGlobalPage(mb_substr($this->getGlobalPage($request), 0, 255))
+            ->setRoute('app_root' === $route ? 'app_home' : $route)
             ->setLocale($request->getLocale())
             ->setBrowser($this->userAgentParser->getBrowser($userAgent))
             ->setOperatingSystem($this->userAgentParser->getOperatingSystem($userAgent))
@@ -55,6 +57,16 @@ final readonly class PageVisitListener
             ->setReferrer($this->getExternalReferrer($request))
             ->setMember($member instanceof User ? $member : null)
             ->setDownload($download));
+    }
+
+    /**
+     * The path without the locale: "/fr/contact" and "/ar/contact" are the same page, "/contact".
+     */
+    private function getGlobalPage(Request $request): string
+    {
+        $page = preg_replace('#^/'.preg_quote($request->getLocale(), '#').'(?=/|$)#', '', $request->getPathInfo());
+
+        return '' === $page ? '/' : (string) $page;
     }
 
     private function isVisit(Request $request, Response $response): bool

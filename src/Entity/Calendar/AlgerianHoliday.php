@@ -6,7 +6,6 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use App\Entity\BaseEntity;
-use App\Enum\Calendar\HolidayType;
 use App\Repository\Calendar\AlgerianHolidayRepository;
 use App\Service\Api\ApiServices;
 use App\State\Calendar\AlgerianHolidayProvider;
@@ -45,13 +44,13 @@ use Symfony\Component\Validator\Constraints as Assert;
                 ),
             ],
             requirements: ['year' => '\d{4}'],
-            description: 'The public holidays of one year in Algeria. Optional query parameter: type (national, religious or exceptional).',
+            description: 'The public holidays of one year in Algeria.',
             paginationEnabled: false,
             provider: AlgerianHolidayProvider::class,
         ),
         new GetCollection(
             uriTemplate: '/algerian-holidays',
-            description: 'The public holidays of the current year in Algeria. Optional query parameter: type (national, religious or exceptional).',
+            description: 'The public holidays of the current year in Algeria.',
             paginationEnabled: false,
             provider: AlgerianHolidayProvider::class,
         ),
@@ -103,11 +102,6 @@ class AlgerianHoliday extends BaseEntity
     #[Assert\NotBlank]
     #[Assert\Length(max: 120)]
     private ?string $nameAr = null;
-
-    #[ORM\Column(enumType: HolidayType::class)]
-    #[Groups([self::READ])]
-    #[Assert\NotNull]
-    private ?HolidayType $type = null;
 
     /** Position of the day in the holiday: 1, 2 or 3 for the three days of Eid al-Adha. */
     #[ORM\Column]
@@ -211,18 +205,6 @@ class AlgerianHoliday extends BaseEntity
             'ar' => $this->nameAr ?? $this->nameFr,
             default => $this->nameFr,
         };
-    }
-
-    public function getType(): ?HolidayType
-    {
-        return $this->type;
-    }
-
-    public function setType(?HolidayType $type): static
-    {
-        $this->type = $type;
-
-        return $this;
     }
 
     public function getDayNumber(): int

@@ -1,6 +1,6 @@
 {% set locales = {
     fr: {label: 'Français', flag: 'fr'},
-    en: {label: 'English', flag: 'en'},
+    en: {label: 'English', flag: 'us'},
     ar: {label: 'العربية', flag: 'dz'},
 } %}
 {% set current_route = app.request.attributes.get('_canonical_route') ?? app.request.attributes.get('_route') %}
@@ -18,7 +18,10 @@
         <meta name="description" content="{% block meta_description %}{{ 'meta.description'|trans }}{% endblock %}">
         {% if block('meta_robots') is defined %}<meta name="robots" content="{{ block('meta_robots') }}">{% endif %}
         <meta name="theme-color" content="#070d18">
+        <link rel="icon" href="/favicon.ico" sizes="32x32">
         <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
+        <link rel="apple-touch-icon" href="{{ asset('images/icons/apple-touch-icon.png') }}">
+        <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
 
         {% if current_route %}
             <link rel="canonical" href="{{ url(current_route, current_route_params) }}">
@@ -31,7 +34,15 @@
         <meta property="og:title" content="{{ block('title') }}">
         <meta property="og:description" content="{{ block('meta_description') }}">
         <meta property="og:type" content="website">
-        <meta property="og:locale" content="{{ app.request.locale }}">
+        <meta property="og:locale" content="{{ {fr: 'fr_FR', en: 'en_US', ar: 'ar_DZ'}[app.request.locale] ?? 'fr_FR' }}">
+        {% if current_route %}<meta property="og:url" content="{{ url(current_route, current_route_params) }}">{% endif %}
+
+        {# One image per language, 1200 x 630 pixels. #}
+        <meta property="og:image" content="{{ absolute_url(asset('images/share/' ~ app.request.locale ~ '.png')) }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta name="twitter:card" content="summary_large_image">
+        {% block structured_data %}{% endblock %}
 
         {% block stylesheets %}
             <link rel="stylesheet" href="{{ asset('css/app.css') }}">
@@ -57,6 +68,9 @@
 
         {% if app.user and not app.user.verified %}
             {{ include('partials/_verify_banner.html.twig') }}
+        {% endif %}
+        {% if app.user and not app.user.totpAuthenticationEnabled and app.current_route != 'app_account_two_factor' %}
+            {{ include('partials/_two_factor_banner.html.twig') }}
         {% endif %}
 
         <main id="contenu">

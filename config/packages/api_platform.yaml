@@ -1,14 +1,19 @@
 api_platform:
     title: DZ API
-    description: APIs publiques pour les développeurs algériens (jours fériés, wilayas, communes...).
+    description: APIs publiques pour les développeurs algériens (jours fériés, wilayas, daïras, communes...).
     version: 1.0.0
-    # The public documentation is in the /docs pages of the site. The OpenAPI
-    # specification stays at /api/docs.jsonopenapi, for ROLE_ADMIN only (see
-    # access_control in security.yaml).
+    # The public documentation is in the /docs pages of the site, with a copy of the OpenAPI
+    # specification to download (App\Controller\OpenApiController). /api/docs.jsonopenapi is
+    # for ROLE_ADMIN only (see access_control in security.yaml).
     enable_swagger_ui: false
     enable_re_doc: false
     enable_scalar: false
     enable_entrypoint: false
+    swagger:
+        http_auth:
+            # The authentication written in the OpenAPI specification.
+            Bearer:
+                scheme: bearer
     defaults:
         stateless: true
         cache_headers:

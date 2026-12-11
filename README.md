@@ -1,8 +1,8 @@
 # DZ API
 
 Technical services for developers in Algeria: public APIs with data about Algeria
-(holidays, wilayas, communes), their documentation, and tools such as a GeoJSON map
-of the wilayas.
+(holidays, wilayas, communes), their documentation, and tools such as GeoJSON maps
+of Algeria.
 
 The application uses Symfony 8.2, API Platform, EasyAdmin, Doctrine and MariaDB.
 
@@ -99,9 +99,8 @@ The fixtures give these accounts (password: `password`):
 | `admin@example.com` | Administrator | `dzapi_dev_admin_holidays`, `dzapi_dev_admin_wilayas`, `dzapi_dev_admin_dairas`, `dzapi_dev_admin_communes` |
 | `user@example.com` | Member | `dzapi_dev_user_holidays`, and a revoked token for the wilayas |
 
-The back office requires two-factor authentication. The administrator of the
-fixtures has the TOTP secret `JBSWY3DPEHPK3PXP`: add it to an authenticator app
-(Google Authenticator, Aegis, 2FAS...) to get the codes.
+Two-factor authentication is recommended, not required: until a user turns it
+on, every page shows a warning. To test it in dev, turn it on in the account page.
 
 ### Real data
 
@@ -114,7 +113,7 @@ In production, run them without the fixtures.
 # appears in the documentation, on the home page and in the account page.
 php bin/console app:api:sync-services
 
-# The national holidays with a fixed date, for a range of years.
+# The public holidays with a fixed date, for a range of years.
 php bin/console app:calendar:sync-holidays 2024 2030
 
 # The wilayas, the daïras and the communes, from the CSV file of https://github.com/othmanus/algeria-cities.
@@ -123,12 +122,7 @@ php bin/console app:calendar:sync-holidays 2024 2030
 mkdir -p var
 curl -fL -o var/communes.csv https://raw.githubusercontent.com/othmanus/algeria-cities/master/csv/algeria_cities.csv
 php bin/console app:territory:import-communes var/communes.csv
-
-# Optional. The GeoJSON map of the Tools page, from a file of the wilaya boundaries.
-php bin/console app:tools:import-wilaya-map <file.geojson> --source="OpenStreetMap" --license="ODbL 1.0"
 ```
-
-The map is saved in `var/tools/`, not in the database.
 
 Some French names of the CSV file have no accents (`Setif` instead of `Sétif`).
 Correct them in the back office.
@@ -146,8 +140,8 @@ php bin/console app:account:create-admin admin@example.dz
 When the address belongs to a member, the command gives the administrator role
 to the member, and the password does not change.
 
-At the first visit of `/admin`, the administrator must turn on two-factor
-authentication: scan the QR code with an authenticator app and type a code.
+Then turn on two-factor authentication: the warning on every page leads to the
+QR code to scan with an authenticator app (Google Authenticator, Aegis, 2FAS...).
 
 ## 6. Run the site
 
@@ -174,6 +168,9 @@ php bin/phpunit
 
 The tests use the test database of `.env.test.local`. Foundry creates its tables
 with the migrations before the first test, so the test database can be empty.
+
+GitHub also runs the tests for each push on `main` and `develop`
+(`.github/workflows/tests.yml`).
 
 ## 8. Development on the server
 

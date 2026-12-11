@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+    push:
+        branches: [main, develop]
+    pull_request:
+
+permissions:
+    contents: read
+
+jobs:
+    tests:
+        runs-on: ubuntu-latest
+        services:
+            mariadb:
+                image: mariadb:11.4
+                env:
+                    MARIADB_ROOT_PASSWORD: root
+                ports: ['3306:3306']
+                options: >-
+                    --health-cmd="healthcheck.sh --connect --innodb_initialized"
+                    --health-interval=5s
+                    --health-timeout=5s
+                    --health-retries=20
+        env:
+            APP_ENV: test
+            # Doctrine adds the suffix "_test" to the name of the database (config/packages/doctrine.yaml).
+            DATABASE_URL: mysql://root:root@127.0.0.1:3306/dzapi?serverVersion=11.4.0-MariaDB&charset=utf8mb4
+        steps:
+            - uses: actions/checkout@v5
+            - uses: shivammathur/setup-php@v2
+              with:
+                  php-version: '8.4'
+                  extensions: ctype, iconv, intl, mbstring, pdo_mysql
+                  coverage: none
+            - uses: ramsey/composer-install@v3
+            - run: php bin/console lint:container
+            - run: php bin/console lint:yaml config translations --parse-tags
+            - run: php bin/console lint:twig templates
+            - run: php bin/phpunit

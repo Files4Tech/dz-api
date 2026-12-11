@@ -3,10 +3,12 @@
 namespace App\EventListener;
 
 use App\Entity\Account\User;
+use Scheb\TwoFactorBundle\Security\TwoFactor\Event\BackupCodeEvents;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Event\TwoFactorAuthenticationEvent;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Event\TwoFactorAuthenticationEvents;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Event\TwoFactorCodeEvent;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
+use Symfony\Component\RateLimiter\RateLimit;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthenticationException;
 
@@ -31,7 +33,25 @@ final readonly class TwoFactorCodeThrottleListener
 
         $limit = $this->twoFactorCodeLimiter->create((string) $user->getId())->consume();
         if (!$limit->isAccepted()) {
-            throw new TooManyLoginAttemptsAuthenticationException((int) ceil(($limit->getRetryAfter()->getTimestamp() - time()) / 60));
+            throw $this->createException($limit);
+        }
+    }
+
+    /**
+     * The bundle checks each code as a backup code first, then as a code of the app. Only
+     * onCheck() counts the try, so that one code does not count twice.
+     */
+    #[AsEventListener(BackupCodeEvents::CHECK)]
+    public function onBackupCodeCheck(TwoFactorCodeEvent $event): void
+    {
+        $user = $event->getUser();
+        if (!$user instanceof User) {
+            return;
+        }
+
+        $limit = $this->twoFactorCodeLimiter->create((string) $user->getId())->consume(0);
+        if ($limit->getRemainingTokens() < 1) {
+            throw $this->createException($limit);
         }
     }
 
@@ -42,5 +62,10 @@ final readonly class TwoFactorCodeThrottleListener
         if ($user instanceof User) {
             $this->twoFactorCodeLimiter->create((string) $user->getId())->reset();
         }
+    }
+
+    private function createException(RateLimit $limit): TooManyLoginAttemptsAuthenticationException
+    {
+        return new TooManyLoginAttemptsAuthenticationException((int) ceil(($limit->getRetryAfter()->getTimestamp() - time()) / 60));
     }
 }

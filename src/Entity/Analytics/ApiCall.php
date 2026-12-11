@@ -30,7 +30,7 @@ class ApiCall extends BaseEntity implements Traceable
     private string $method;
 
     /**
-     * The path and the query string, such as /api/v1/algerian-holidays/2027?type=national.
+     * The path and the query string, such as /api/v1/communes?wilaya=16.
      */
     #[ORM\Column(length: 255)]
     private string $path;

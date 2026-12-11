@@ -72,7 +72,7 @@
     id: unique id in the page. examples: {curl: '...', javascript: '...', php: '...', python: '...'}
 #}
 {% macro code_tabs(id, examples) %}
-    {% set labels = {curl: 'cURL', javascript: 'JavaScript', php: 'PHP', python: 'Python', json: 'JSON'} %}
+    {% set labels = {curl: 'cURL', javascript: 'JavaScript', php: 'PHP', python: 'Python', json: 'JSON', html_fr: 'HTML (français)', js_fr: 'JavaScript (français)', html_ar: 'HTML (العربية)', js_ar: 'JavaScript (العربية)'} %}
     <div class="code-tabs" dir="ltr" data-code-tabs>
         <div class="code-tabs-bar">
             <div role="tablist">
@@ -93,4 +93,55 @@
 {% macro response(id, json) %}
     {% import _self as docs %}
     {{ docs.code_tabs(id, {json: json}) }}
+{% endmacro %}
+
+{#
+    A form that calls the API from the page (public/js/api-try.js). Without JavaScript, the form stays hidden.
+    endpoints: list of {path, example}, with the example values of the {parameters} of the path:
+    docs.try_it([{path: '/api/v1/wilayas/{code}', example: {code: '16'}}])
+#}
+{% macro try_it(endpoints) %}
+    <section id="try" class="docs-section">
+        <h2>{{ 'docs.try.title'|trans }}</h2>
+        <p>{{ 'docs.try.text'|trans }}</p>
+        <noscript><p>{{ 'docs.try.no_script'|trans }}</p></noscript>
+        <form class="try-it" method="post" data-try-it hidden data-loading="{{ 'docs.try.loading'|trans }}"
+              data-remaining="{{ 'docs.try.remaining'|trans }}" data-error="{{ 'docs.try.error'|trans }}">
+            <div class="field">
+                <label for="try-endpoint">{{ 'docs.try.endpoint'|trans }}</label>
+                <select id="try-endpoint" dir="ltr" data-try-endpoint>
+                    {% for endpoint in endpoints %}<option value="{{ endpoint.path }}">GET {{ endpoint.path }}</option>{% endfor %}
+                </select>
+            </div>
+            {% for endpoint in endpoints %}
+                {% set index = loop.index0 %}
+                {% if endpoint.example is not empty %}
+                    <fieldset class="try-it-params" data-try-params="{{ index }}">
+                        {% for name, value in endpoint.example %}
+                            <div class="field">
+                                <label for="try-{{ index }}-{{ name }}"><code dir="ltr">{{ name }}</code></label>
+                                <input type="text" id="try-{{ index }}-{{ name }}" data-name="{{ name }}" value="{{ value }}" required dir="ltr">
+                            </div>
+                        {% endfor %}
+                    </fieldset>
+                {% endif %}
+            {% endfor %}
+            <div class="field">
+                <label for="try-token">{{ 'docs.try.token'|trans }}</label>
+                <input type="password" id="try-token" autocomplete="off" spellcheck="false" required dir="ltr" data-try-token>
+                <p class="field-help">{{ 'docs.try.token_help'|trans }}</p>
+            </div>
+            <div>
+                <button type="submit" class="btn btn-primary">{{ 'docs.try.submit'|trans }}</button>
+            </div>
+            <div class="try-it-result" hidden>
+                <p class="try-it-status" role="status"></p>
+                <div class="code-tabs" dir="ltr">
+                    <div class="code-tabs-bar"><code data-try-url></code></div>
+                    <pre tabindex="0"><code data-try-body></code></pre>
+                </div>
+                <p class="field-help" data-try-truncated hidden>{{ 'docs.try.truncated'|trans }}</p>
+            </div>
+        </form>
+    </section>
 {% endmacro %}

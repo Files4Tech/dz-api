@@ -2,6 +2,17 @@
 
 {% block title %}{{ 'home.title'|trans }}{% endblock %}
 
+{% block structured_data %}
+        <script type="application/ld+json">{{ {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'DZ API',
+            description: 'meta.description'|trans,
+            url: url('app_home'),
+            inLanguage: app.request.locale,
+        }|json_encode|raw }}</script>
+{% endblock %}
+
 {% block body_class %}page-home{% endblock %}
 
 {% block body %}
@@ -40,7 +51,6 @@
       <span class="tok-key">"en"</span>: <span class="tok-str">"Independence Day"</span>,
       <span class="tok-key">"ar"</span>: <span class="tok-str">"عيد الاستقلال"</span>
     },
-    <span class="tok-key">"type"</span>: <span class="tok-str">"national"</span>,
     <span class="tok-key">"day"</span>: <span class="tok-num">1</span>
   },
   <span class="tok-muted">…</span>
@@ -132,7 +142,7 @@
                     <div class="card-icon">{{ include('icons/map.svg') }}</div>
                     <h3>{{ 'home.data.map.title'|trans }}</h3>
                     <p>{{ 'home.data.map.text'|trans }}</p>
-                    <a class="card-link" href="{{ path('app_tools_wilaya_map') }}">{{ 'home.data.open_tool'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                    <a class="card-link" href="{{ path('app_tools_geojson_maps') }}">{{ 'home.data.open_tool'|trans }} {{ include('icons/arrow-right.svg') }}</a>
                 </article>
             </div>
         </div>

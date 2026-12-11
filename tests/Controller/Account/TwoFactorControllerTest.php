@@ -34,10 +34,16 @@ final class TwoFactorControllerTest extends WebTestCase
 
         $this->client->submitForm('two-factor-enable', ['code' => TOTP::createFromSecret($secret)->now()]);
 
-        $this->assertResponseRedirects('/fr/account');
+        $this->assertResponseRedirects('/fr/account/two-factor');
         $this->client->followRedirect();
-        $this->assertSelectorTextContains('.settings-message', 'La double authentification est activée');
+        $this->assertSelectorTextContains('.alert-success', 'La double authentification est activée');
         $this->assertSame($secret, $this->reloadUser()->getTotpSecret());
+
+        // The backup codes are shown once.
+        $this->assertSelectorCount(8, '.backup-codes code');
+        $this->assertTrue($this->reloadUser()->isBackupCode($this->client->getCrawler()->filter('.backup-codes code')->first()->text()));
+        $this->client->request('GET', '/fr/account/two-factor');
+        $this->assertSelectorNotExists('.backup-codes');
 
         // The database keeps the secret encrypted with APP_STORAGE_KEY.
         $stored = static::getContainer()->get(Connection::class)
@@ -62,7 +68,7 @@ final class TwoFactorControllerTest extends WebTestCase
 
     public function testMemberTurnsItOffWithThePassword(): void
     {
-        $this->setSecret(UserFactory::ADMIN_TOTP_SECRET);
+        $this->setSecret(UserFactory::TOTP_SECRET);
 
         $this->client->request('GET', '/fr/account/two-factor');
         $this->client->submitForm('two-factor-disable', ['password' => 'wrong password']);
@@ -75,14 +81,35 @@ final class TwoFactorControllerTest extends WebTestCase
         $this->assertNull($this->reloadUser()->getTotpSecret());
     }
 
+    public function testMemberGetsNewBackupCodesWithThePassword(): void
+    {
+        $this->setSecret(UserFactory::TOTP_SECRET);
+
+        $this->client->request('GET', '/fr/account/two-factor');
+        $this->client->submitForm('two-factor-backup-codes', ['password' => 'wrong password']);
+        $this->client->followRedirect();
+        $this->assertSelectorTextContains('.alert-error', "Le mot de passe n'est pas correct");
+        $this->assertSame(0, $this->reloadUser()->countBackupCodes());
+
+        $this->client->submitForm('two-factor-backup-codes', ['password' => UserFactory::DEFAULT_PASSWORD]);
+        $this->client->followRedirect();
+        $this->assertSelectorCount(8, '.backup-codes code');
+        $this->assertSame(8, $this->reloadUser()->countBackupCodes());
+    }
+
     public function testAccountPageShowsTheStateOfTheTwoFactorAuthentication(): void
     {
         $this->client->request('GET', '/fr/account');
         $this->assertSelectorTextContains('.details', 'Désactivée');
+        $this->assertSelectorExists('.two-factor-banner a[href="/fr/account/two-factor"]');
+        // The page that turns it on does not repeat the warning.
+        $this->client->request('GET', '/fr/account/two-factor');
+        $this->assertSelectorNotExists('.two-factor-banner');
 
-        $this->setSecret(UserFactory::ADMIN_TOTP_SECRET);
+        $this->setSecret(UserFactory::TOTP_SECRET);
         $this->client->request('GET', '/fr/account');
         $this->assertSelectorTextContains('.details', 'Activée');
+        $this->assertSelectorNotExists('.two-factor-banner');
     }
 
     private function setSecret(string $secret): void

@@ -52,11 +52,42 @@ document.addEventListener('click', (event) => {
     }
 });
 
-// Asks for a confirmation before a form with a data-confirm attribute is sent.
-// The Content Security Policy blocks the inline onsubmit attributes.
+// Asks for a confirmation before a form with a data-confirm attribute is sent, with the
+// SweetAlert2 dialog (public/lib/sweetalert2/) when the page loads it.
 document.addEventListener('submit', (event) => {
-    const message = event.target.dataset.confirm;
-    if (message && !window.confirm(message)) {
-        event.preventDefault();
+    const form = event.target;
+    const { confirm: text, confirmTitle: title, confirmButton, confirmCancel, confirmStyle } = form.dataset;
+    if (!text) {
+        return;
     }
+
+    if (!window.Swal) {
+        if (!window.confirm(`${title}
+
+${text}`)) {
+            event.preventDefault();
+        }
+        return;
+    }
+
+    event.preventDefault();
+    window.Swal.fire({
+        icon: 'warning',
+        title,
+        text,
+        showCancelButton: true,
+        confirmButtonText: confirmButton,
+        cancelButtonText: confirmCancel,
+        reverseButtons: true,
+        focusCancel: true,
+        buttonsStyling: false,
+        customClass: {
+            confirmButton: `btn ${confirmStyle === 'danger' ? 'btn-danger' : 'btn-primary'}`,
+            cancelButton: 'btn btn-outline',
+        },
+    }).then((result) => {
+        if (result.isConfirmed) {
+            form.submit(); // Does not fire the submit event again.
+        }
+    });
 });

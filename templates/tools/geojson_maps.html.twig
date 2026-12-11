@@ -1,0 +1,115 @@
+{% extends 'base.html.twig' %}
+
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block title %}{{ 'tools.geojson_maps.title'|trans }} | {{ 'tools.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'tools.geojson_maps.summary'|trans }}{% endblock %}
+
+{% block body_class %}page-tools{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
+            <h1>{{ 'tools.geojson_maps.title'|trans }}</h1>
+            <p>{{ 'tools.geojson_maps.lead'|trans }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container">
+            {# The files are in public/geojson/ and the previews in public/images/cards/. The downloads go through ToolsController, which counts them. #}
+            <div class="cards">
+                <article class="card svg-map">
+                    <img class="svg-map-preview" src="{{ asset('images/cards/geojson-country.svg') }}" alt="{{ 'tools.geojson_maps.country.title'|trans }}" loading="lazy">
+                    <h2 class="card-title">{{ 'tools.geojson_maps.country.title'|trans }}</h2>
+                    <p>{{ 'tools.geojson_maps.country.text'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_geojson_map_download', {name: 'algeria-country'}) }}" download>
+                        {{ 'tools.geojson_maps.download'|trans }} <span dir="ltr">(748 KB)</span>
+                    </a>
+                </article>
+
+                <article class="card svg-map">
+                    <img class="svg-map-preview" src="{{ asset('images/cards/geojson-wilayas.svg') }}" alt="{{ 'tools.geojson_maps.wilayas.title'|trans }}" loading="lazy">
+                    <h2 class="card-title">{{ 'tools.geojson_maps.wilayas.title'|trans }}</h2>
+                    <p>{{ 'tools.geojson_maps.wilayas.text'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_geojson_map_download', {name: 'algeria-wilayas'}) }}" download>
+                        {{ 'tools.geojson_maps.download'|trans }} <span dir="ltr">(1.4 MB)</span>
+                    </a>
+                </article>
+
+                <article class="card svg-map">
+                    <img class="svg-map-preview" src="{{ asset('images/cards/geojson-wilayas-light.svg') }}" alt="{{ 'tools.geojson_maps.wilayas_light.title'|trans }}" loading="lazy">
+                    <h2 class="card-title">{{ 'tools.geojson_maps.wilayas_light.title'|trans }}</h2>
+                    <p>{{ 'tools.geojson_maps.wilayas_light.text'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_geojson_map_download', {name: 'algeria-wilayas-light'}) }}" download>
+                        {{ 'tools.geojson_maps.download'|trans }} <span dir="ltr">(89 KB)</span>
+                    </a>
+                </article>
+
+                <article class="card svg-map">
+                    <img class="svg-map-preview" src="{{ asset('images/cards/geojson-centers.svg') }}" alt="{{ 'tools.geojson_maps.centers.title'|trans }}" loading="lazy">
+                    <h2 class="card-title">{{ 'tools.geojson_maps.centers.title'|trans }}</h2>
+                    <p>{{ 'tools.geojson_maps.centers.text'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_geojson_map_download', {name: 'algeria-wilayas-centers'}) }}" download>
+                        {{ 'tools.geojson_maps.download'|trans }} <span dir="ltr">(10 KB)</span>
+                    </a>
+                </article>
+
+                <article class="card svg-map">
+                    <img class="svg-map-preview" src="{{ asset('images/cards/geojson-dairas.svg') }}" alt="{{ 'tools.geojson_maps.dairas.title'|trans }}" loading="lazy">
+                    <h2 class="card-title">{{ 'tools.geojson_maps.dairas.title'|trans }}</h2>
+                    <p>{{ 'tools.geojson_maps.dairas.text'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_geojson_map_download', {name: 'algeria-dairas'}) }}" download>
+                        {{ 'tools.geojson_maps.download'|trans }} <span dir="ltr">(1.2 MB)</span>
+                    </a>
+                </article>
+
+                <article class="card svg-map">
+                    <img class="svg-map-preview" src="{{ asset('images/cards/geojson-communes.svg') }}" alt="{{ 'tools.geojson_maps.communes.title'|trans }}" loading="lazy">
+                    <h2 class="card-title">{{ 'tools.geojson_maps.communes.title'|trans }}</h2>
+                    <p>{{ 'tools.geojson_maps.communes.text'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_geojson_map_download', {name: 'algeria-communes'}) }}" download>
+                        {{ 'tools.geojson_maps.download'|trans }} <span dir="ltr">(2.0 MB)</span>
+                    </a>
+                </article>
+            </div>
+
+            <p class="svg-map-credits">
+                {{ 'tools.geojson_maps.credits'|trans }}
+                <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>,
+                <a href="https://data.humdata.org/dataset/cod-ab-dza" rel="noopener">UNHCR / HDX</a>
+                (<a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL 1.0</a>).
+                {{ 'tools.geojson_maps.reuse'|trans }}
+            </p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container tool-docs">
+            <h2>{{ 'tools.geojson_maps.properties.title'|trans }}</h2>
+            <p>{{ 'tools.geojson_maps.properties.text'|trans({'%url%': path('app_docs_service', {slug: 'wilayas'})})|raw }}</p>
+            {{ docs.fields([
+                {name: 'name', type: 'object', description: 'tools.geojson_maps.properties.name'|trans},
+                {name: 'code', type: 'string', description: 'tools.geojson_maps.properties.code'|trans},
+                {name: 'wilaya_code', type: 'string', description: 'tools.geojson_maps.properties.wilaya_code'|trans},
+                {name: 'daira', type: 'object', description: 'tools.geojson_maps.properties.daira'|trans},
+            ]) }}
+
+            <h2>{{ 'tools.geojson_maps.usage.title'|trans }}</h2>
+            <p>{{ 'tools.geojson_maps.usage.text'|trans }}</p>
+            {{ docs.code_tabs('usage', {
+                javascript: "// Leaflet: https://leafletjs.com\nconst response = await fetch('/algeria-wilayas-light.geojson');\nconst wilayas = await response.json();\n\nL.geoJSON(wilayas, {\n    onEachFeature: (feature, layer) => layer.bindPopup(feature.properties.name." ~ app.request.locale ~ "),\n}).addTo(map);",
+                python: "# GeoPandas: https://geopandas.org\nimport geopandas\n\nwilayas = geopandas.read_file(\"algeria-wilayas.geojson\")\nprint(wilayas[[\"code\", \"geometry\"]])",
+                curl: 'curl -o algeria-wilayas.geojson "' ~ url('app_tools_geojson_map_download', {name: 'algeria-wilayas'}) ~ '"',
+            }) }}
+
+            <h2>{{ 'tools.geojson_maps.notes.title'|trans }}</h2>
+            <ul>
+                <li>{{ 'tools.geojson_maps.notes.division'|trans }}</li>
+                <li>{{ 'tools.geojson_maps.notes.accuracy'|trans }}</li>
+            </ul>
+        </div>
+    </section>
+{% endblock %}

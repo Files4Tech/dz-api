@@ -1,0 +1,88 @@
+{# The charts of the statistics page: HTML, SVG and CSS (public/css/admin.css), without JavaScript.
+   The thousands separator is a no-break space: with a normal space, "1 240" becomes "240 1" in Arabic. #}
+
+{% macro change(value) %}
+    {% if value is not null %}
+        <small class="dz-change {{ value > 0 ? 'is-up' : (value < 0 ? 'is-down' : '') }}">
+            <i class="fa {{ value > 0 ? 'fa-arrow-up' : (value < 0 ? 'fa-arrow-down' : 'fa-equals') }}"></i>
+            <bdi dir="ltr">{{ value > 0 ? '+' : '' }}{{ value }} %</bdi> {{ 'admin.statistics.change'|trans }}
+        </small>
+    {% endif %}
+{% endmacro %}
+
+{# columns: list of {label, visits, tip}. every: one label under the axis every N columns. #}
+{% macro columns(columns, scale, every, title) %}
+    <div class="dz-columns" dir="ltr" role="img" aria-label="{{ title }}">
+        <div class="dz-columns-plot">
+            {% for tick in scale.ticks %}
+                <span class="dz-tick" style="bottom: {{ (tick / scale.max * 100)|round(2) }}%"><em>{{ tick|number_format(0, ',', ' ') }}</em></span>
+            {% endfor %}
+            {% for column in columns %}
+                <div class="dz-column{{ loop.index0 < columns|length / 2 ? '' : ' is-end' }}">
+                    <span class="dz-column-bar" style="height: {{ (column.visits / scale.max * 100)|round(2) }}%"></span>
+                    <span class="dz-tip" dir="auto">{{ column.tip }}</span>
+                    {% if loop.index0 % every == 0 %}<span class="dz-column-label">{{ column.label }}</span>{% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endmacro %}
+
+{# filter: field of PageVisit, to link each slice with a label to the history of its visits. #}
+{% macro donut(slices, total, title, filter = null) %}
+    <div class="dz-donut">
+        <svg viewBox="0 0 120 120" role="img" aria-label="{{ title }}">
+            {% for slice in slices %}
+                {# pathLength: the lengths are in percent of the circle. A gap separates the slices. #}
+                <circle class="dz-slice dz-series-{{ slice.slot }}" cx="60" cy="60" r="46" pathLength="100"
+                        stroke-dasharray="{{ (slices|length > 1 ? max(slice.share - 0.8, 0.3) : 100)|round(2) }} 100"
+                        stroke-dashoffset="{{ (0 - slice.offset)|round(2) }}" transform="rotate(-90 60 60)">
+                    <title>{{ slice.label ?? 'admin.statistics.others'|trans }} : {{ slice.count|number_format(0, ',', ' ') }} ({{ slice.share|number_format(1, ',', ' ') }} %)</title>
+                </circle>
+            {% endfor %}
+            <text x="60" y="62" class="dz-donut-total">{{ total|number_format(0, ',', ' ') }}</text>
+            <text x="60" y="75" class="dz-donut-unit">{{ 'admin.statistics.visits'|trans }}</text>
+        </svg>
+        <ul class="dz-legend">
+            {% for slice in slices %}
+                <li>
+                    <i class="dz-swatch dz-series-{{ slice.slot }}"></i>
+                    {% if filter and slice.label is not null %}
+                        <a href="{{ path('admin_page_visit_index', {filters: {(filter): {comparison: '=', value: slice.label}}}) }}" title="{{ slice.label }}"><code dir="ltr">{{ slice.label }}</code></a>
+                    {% else %}
+                        <span>{{ slice.label ?? 'admin.statistics.others'|trans }}</span>
+                    {% endif %}
+                    <strong>{{ slice.share|number_format(1, ',', ' ') }} %</strong>
+                    <small>{{ slice.count|number_format(0, ',', ' ') }}</small>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endmacro %}
+
+{# unknown: text of the rows without a label. code: true when the labels are paths or host names.
+   filter: field of PageVisit, to link each row to the history of its visits. #}
+{% macro bars(rows, unknown, code, filter = null) %}
+    {% if rows is empty %}
+        <p class="dz-empty">{{ 'admin.statistics.empty'|trans }}</p>
+    {% else %}
+        <ul class="dz-bars">
+            {% for row in rows %}
+                <li>
+                    <div>
+                        {% if filter and row.label is not null %}
+                            <a href="{{ path('admin_page_visit_index', {filters: {(filter): {comparison: '=', value: row.label}}}) }}" title="{{ 'admin.statistics.history'|trans }}"><code dir="ltr">{{ row.label }}</code></a>
+                        {% elseif code and row.label is not null %}
+                            <code dir="ltr" title="{{ row.label }}">{{ row.label }}</code>
+                        {% else %}
+                            <span>{{ row.label ?? unknown }}</span>
+                        {% endif %}
+                        <strong>{{ row.count|number_format(0, ',', ' ') }}</strong>
+                        <small>{{ row.share|number_format(1, ',', ' ') }} %</small>
+                    </div>
+                    <span class="dz-bar"><span style="width: {{ (row.count / (rows|first).count * 100)|round(2) }}%"></span></span>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endmacro %}

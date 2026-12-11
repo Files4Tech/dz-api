@@ -12,7 +12,7 @@ use Symfony\Component\Console\Style\SymfonyStyle;
 
 #[AsCommand(
     name: 'app:calendar:sync-holidays',
-    description: 'Creates or updates the national holidays of Algeria, which have a fixed date, for a range of years.',
+    description: 'Creates or updates the public holidays of Algeria that have a fixed date, for a range of years.',
 )]
 final class SyncHolidaysCommand
 {
@@ -50,15 +50,14 @@ final class SyncHolidaysCommand
                 $holiday
                     ->setNameFr($definition['fr'])
                     ->setNameEn($definition['en'])
-                    ->setNameAr($definition['ar'])
-                    ->setType($definition['type']);
+                    ->setNameAr($definition['ar']);
             }
         }
 
         $this->entityManager->flush();
 
-        $io->success(\sprintf('National holidays from %d to %d are up to date: %d created.', $from, $to, $created));
-        $io->note('Enter the religious and exceptional holidays in the back office, in Calendrier > Jours fériés.');
+        $io->success(\sprintf('The holidays with a fixed date from %d to %d are up to date: %d created.', $from, $to, $created));
+        $io->note('Enter the other holidays in the back office, in Calendrier > Jours fériés.');
 
         return 0;
     }

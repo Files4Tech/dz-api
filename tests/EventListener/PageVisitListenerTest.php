@@ -6,7 +6,6 @@ use App\Entity\Analytics\PageVisit;
 use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use App\Repository\Analytics\PageVisitRepository;
-use App\Service\Tools\WilayaMap;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Zenstruck\Foundry\Test\ResetDatabase;
@@ -33,6 +32,7 @@ final class PageVisitListenerTest extends WebTestCase
         $visits = $this->findVisits();
         $this->assertCount(1, $visits);
         $this->assertSame('/en/docs/holidays', $visits[0]->getPage());
+        $this->assertSame('/docs/holidays', $visits[0]->getGlobalPage());
         $this->assertSame('app_docs_service', $visits[0]->getRoute());
         $this->assertSame('en', $visits[0]->getLocale());
         $this->assertSame('Chrome', $visits[0]->getBrowser());
@@ -41,6 +41,31 @@ final class PageVisitListenerTest extends WebTestCase
         $this->assertSame('127.0.0.1', $visits[0]->getIpAddress());
         $this->assertNull($visits[0]->getMember());
         $this->assertFalse($visits[0]->isDownload());
+    }
+
+    public function testGlobalPageIsTheSameInEveryLanguage(): void
+    {
+        foreach (['/fr/contact', '/en/contact', '/ar/contact'] as $path) {
+            $this->client->request('GET', $path);
+        }
+
+        $visits = $this->findVisits();
+        $this->assertSame(['/fr/contact', '/en/contact', '/ar/contact'], array_map(static fn (PageVisit $visit): string => $visit->getPage(), $visits));
+        $this->assertSame(['/contact', '/contact', '/contact'], array_map(static fn (PageVisit $visit): string => $visit->getGlobalPage(), $visits));
+    }
+
+    public function testGlobalPageOfTheHomePageIsTheSameWithAndWithoutLocale(): void
+    {
+        foreach (['/', '/fr', '/ar'] as $path) {
+            $this->client->request('GET', $path);
+        }
+
+        $visits = $this->findVisits();
+        $this->assertSame(['/', '/fr', '/ar'], array_map(static fn (PageVisit $visit): string => $visit->getPage(), $visits));
+        foreach ($visits as $visit) {
+            $this->assertSame('/', $visit->getGlobalPage());
+            $this->assertSame('app_home', $visit->getRoute());
+        }
     }
 
     public function testVisitKeepsTheMemberWhoIsLoggedIn(): void
@@ -56,18 +81,12 @@ final class PageVisitListenerTest extends WebTestCase
 
     public function testDownloadOfAFileIsRecorded(): void
     {
-        static::getContainer()->get(WilayaMap::class)->save(
-            ['type' => 'FeatureCollection', 'features' => []],
-            'OpenStreetMap',
-            'ODbL 1.0',
-            new \DateTimeImmutable('2026-12-01'),
-        );
-        $this->client->request('GET', '/fr/tools/wilaya-map/algeria-wilayas.geojson');
+        $this->client->request('GET', '/fr/tools/geojson-maps/algeria-wilayas.geojson');
 
         $visits = $this->findVisits();
         $this->assertCount(1, $visits);
         $this->assertTrue($visits[0]->isDownload());
-        $this->assertSame('/fr/tools/wilaya-map/algeria-wilayas.geojson', $visits[0]->getPage());
+        $this->assertSame('/tools/geojson-maps/algeria-wilayas.geojson', $visits[0]->getGlobalPage());
     }
 
     public function testOtherRequestsAreNotRecorded(): void

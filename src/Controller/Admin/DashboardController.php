@@ -6,6 +6,7 @@ use App\Controller\Admin\Account\UserCrudController;
 use App\Controller\Admin\Account\UserLoginCrudController;
 use App\Controller\Admin\Analytics\ApiCallCrudController;
 use App\Controller\Admin\Analytics\PageVisitCrudController;
+use App\Controller\Admin\Analytics\VisitStatisticsController;
 use App\Controller\Admin\Api\ApiServiceCrudController;
 use App\Controller\Admin\Backup\DatabaseBackupController;
 use App\Controller\Admin\Api\ApiTokenCrudController;
@@ -20,6 +21,7 @@ use App\Repository\Account\UserRepository;
 use App\Repository\Analytics\ApiCallRepository;
 use App\Repository\Analytics\PageVisitRepository;
 use App\Repository\Contact\ContactMessageRepository;
+use App\Service\Analytics\VisitStatistics;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
@@ -40,6 +42,7 @@ final class DashboardController extends AbstractDashboardController
         private readonly ContactMessageRepository $contactMessageRepository,
         private readonly PageVisitRepository $pageVisitRepository,
         private readonly ApiCallRepository $apiCallRepository,
+        private readonly VisitStatistics $visitStatistics,
     ) {
     }
 
@@ -52,7 +55,7 @@ final class DashboardController extends AbstractDashboardController
             'visits_30_days' => $this->pageVisitRepository->countSince($thirtyDaysAgo),
             'visitors_30_days' => $this->pageVisitRepository->countVisitorsSince($thirtyDaysAgo),
             'api_calls_today' => $this->apiCallRepository->countSince(new \DateTimeImmutable('today')),
-            'most_visited_pages' => $this->pageVisitRepository->findMostVisitedPagesSince($thirtyDaysAgo, 5),
+            'top_pages' => $this->visitStatistics->getTopPages(30),
             'user_count' => $this->userRepository->count(),
             'admin_count' => $this->userRepository->countAdmins(),
             'new_user_count' => $this->userRepository->countCreatedSince($thirtyDaysAgo),
@@ -81,6 +84,7 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(UserCrudController::class, 'admin.menu.users', 'fa fa-users');
 
         yield MenuItem::section('admin.menu.analytics_section');
+        yield MenuItem::linkTo(VisitStatisticsController::class, 'admin.menu.statistics', 'fa fa-chart-pie')->setAction('index');
         yield MenuItem::linkTo(PageVisitCrudController::class, 'admin.menu.page_visits', 'fa fa-chart-line');
         yield MenuItem::linkTo(ApiCallCrudController::class, 'admin.menu.api_calls', 'fa fa-satellite-dish');
         yield MenuItem::linkTo(UserLoginCrudController::class, 'admin.menu.user_logins', 'fa fa-right-to-bracket');

@@ -1,0 +1,549 @@
+id,wilaya_code,name_fr,name_en,name_ar
+1,01,Adrar,Adrar,أدرار
+2,01,Aoulef,Aoulef,أولف
+3,01,Fenoughil,Fenoughil,فنوغيل
+4,01,Reggane,Reggane,رقان
+5,01,Tsabit,Tsabit,تسابيت
+6,01,Zaouiat Kounta,Zaouiat Kounta,زاوية كنتة
+7,02,Abou El Hassane,Abou El Hassane,أبو الحسن
+8,02,Ain Merane,Ain Merane,عين مران
+9,02,Beni Haoua,Beni Haoua,بني حواء
+10,02,Boukadir,Boukadir,بوقادير
+11,02,Chlef,Chlef,الشلف
+12,02,El Karimia,El Karimia,الكريمية
+13,02,El Marsa,El Marsa,المرسى
+14,02,Oued Fodda,Oued Fodda,وادي الفضة
+15,02,Ouled Ben Abdelkader,Ouled Ben Abdelkader,أولاد بن عبد القادر
+16,02,Ouled Fares,Ouled Fares,أولاد فارس
+17,02,Taougrit,Taougrit,تاوقريت
+18,02,Tenes,Tenes,تنس
+19,02,Zeboudja,Zeboudja,الزبوجة
+20,03,Aflou,Aflou,أفلو
+21,03,Ain Madhi,Ain Madhi,عين ماضي
+22,03,Brida,Brida,بريدة
+23,03,El Ghicha,El Ghicha,الغيشة
+24,03,Gueltat Sidi Saad,Gueltat Sidi Saad,قتلة سيدي سعيد
+25,03,Hassi R'mel,Hassi R'mel,حاسي الرمل
+26,03,Ksar El Hirane,Ksar El Hirane,قصر الحيران
+27,03,Laghouat,Laghouat,الأغواط
+28,03,Oued Morra,Oued Morra,وادي مرة
+29,03,Sidi Makhlouf,Sidi Makhlouf,سيدي مخلوف
+30,04,Ain Babouche,Ain Babouche,عين ببوش
+31,04,Ain Beida,Ain Beida,عين البيضاء
+32,04,Ain Fekroun,Ain Fekroun,عين فكرون
+33,04,Ain Kercha,Ain Kercha,عين كرشة
+34,04,Ain M'lila,Ain M'lila,عين مليلة
+35,04,Dhalaa,Dhalaa,الضلعة
+36,04,F'kirina,F'kirina,فكيرينة
+37,04,Ksar Sbahi,Ksar Sbahi,قصر الصباحي
+38,04,Meskiana,Meskiana,مسكيانة
+39,04,Oum El Bouaghi,Oum El Bouaghi,أم البواقي
+40,04,Sigus,Sigus,سيقوس
+41,04,Souk Naamane,Souk Naamane,سوق نعمان
+42,05,Ain Djasser,Ain Djasser,عين جاسر
+43,05,Ain Touta,Ain Touta,عين التوتة
+44,05,Arris,Arris,أريس
+45,05,Barika,Barika,بريكة
+46,05,Batna,Batna,باتنة
+47,05,Bouzina,Bouzina,بوزينة
+48,05,Chemora,Chemora,الشمرة
+49,05,Djezzar,Djezzar,الجزار
+50,05,El Madher,El Madher,المعذر
+51,05,Ichemoul,Ichemoul,إشمول
+52,05,Menaa,Menaa,منعة
+53,05,Merouana,Merouana,مروانة
+54,05,N'gaous,N'gaous,نقاوس
+55,05,Ouled Si Slimane,Ouled Si Slimane,أولاد سي سليمان
+56,05,Ras El Aioun,Ras El Aioun,رأس العيون
+57,05,Seggana,Seggana,سقانة
+58,05,Seriana,Seriana,سريانة
+59,05,Tazoult,Tazoult,تازولت
+60,05,Theniet El Abed,Theniet El Abed,ثنية العابد
+61,05,Timgad,Timgad,تيمقاد
+62,05,Tkout,Tkout,تكوت
+63,06,Adekar,Adekar,أدكار
+64,06,Akbou,Akbou,أقبو
+65,06,Amizour,Amizour,أميزور
+66,06,Aokas,Aokas,أوقاس
+67,06,Barbacha,Barbacha,برباشة
+68,06,Bejaia,Bejaia,بجاية
+69,06,Beni Maouche,Beni Maouche,بني معوش
+70,06,Chemini,Chemini,شميني
+71,06,Darguina,Darguina,درقينة
+72,06,El Kseur,El Kseur,القصر
+73,06,Ifri Ouzellaguene,Ifri Ouzellaguene,إفري أوزلاقن
+74,06,Ighil Ali,Ighil Ali,إغيل علي
+75,06,Kherrata,Kherrata,خراطة
+76,06,Seddouk,Seddouk,صدوق
+77,06,Sidi Aich,Sidi Aich,سيدي عيش
+78,06,Souk El Tenine,Souk El Tenine,سوق الإثنين
+79,06,Tazmalt,Tazmalt,تازملت
+80,06,Tichy,Tichy,تيشي
+81,06,Timezrit,Timezrit,تيمزريت
+82,07,Biskra,Biskra,بسكرة
+83,07,Djemorah,Djemorah,جمورة
+84,07,El Kantara,El Kantara,القنطرة
+85,07,El Outaya,El Outaya,الوطاية
+86,07,Foughala,Foughala,فوغالة
+87,07,Mechouneche,Mechouneche,مشونش
+88,07,Ourlal,Ourlal,أورلال
+89,07,Sidi Okba,Sidi Okba,سيدي عقبة
+90,07,Tolga,Tolga,طولقة
+91,07,Zeribet El Oued,Zeribet El Oued,زريبة الوادي
+92,08,Abadla,Abadla,العبادلة
+93,08,Bechar,Bechar,بشار
+94,08,Beni Ounif,Beni Ounif,بني ونيف
+95,08,Kenadsa,Kenadsa,القنادسة
+96,08,Lahmar,Lahmar,لحمر
+97,08,Tabelbala,Tabelbala,تبلبالة
+98,08,Taghit,Taghit,تاغيت
+99,09,Blida,Blida,البليدة
+100,09,Boufarik,Boufarik,بوفاريك
+101,09,Bougara,Bougara,بوقرة
+102,09,Bouinan,Bouinan,بوعينان
+103,09,El Affroun,El Affroun,العفرون
+104,09,Larbaa,Larbaa,الأربعاء
+105,09,Meftah,Meftah,مفتاح
+106,09,Mouzaia,Mouzaia,موزاية
+107,09,Oued El Alleug,Oued El Alleug,وادي العلايق
+108,09,Ouled Yaich,Ouled Yaich,أولاد يعيش
+109,10,Ain Bessem,Ain Bessem,عين بسام
+110,10,Bechloul,Bechloul,بشلول
+111,10,Bir Ghbalou,Bir Ghbalou,بئر غبالو
+112,10,Bordj Okhriss,Bordj Okhriss,برج أوخريص
+113,10,Bouira,Bouira,البويرة
+114,10,El Hachimia,El Hachimia,الهاشمية
+115,10,Haizer,Haizer,الحيزر
+116,10,Kadiria,Kadiria,القادرية
+117,10,Lakhdaria,Lakhdaria,الأخضرية
+118,10,M'chedallah,M'chedallah,مشد الله
+119,10,Souk El Khemis,Souk El Khemis,سوق الخميس
+120,10,Sour El Ghozlane,Sour El Ghozlane,سور الغزلان
+121,11,Silet,Silet,سيلت
+122,11,Tamanrasset,Tamanrasset,تمنراست
+123,11,Tazrouk,Tazrouk,تاظروك
+124,12,Bir El Ater,Bir El Ater,بئر العاتر
+125,12,Bir Mokadem,Bir Mokadem,بئر مقدم
+126,12,Cheria,Cheria,الشريعة
+127,12,El Aouinet,El Aouinet,العوينات
+128,12,El Kouif,El Kouif,الكويف
+129,12,El Malabiod,El Malabiod,الماء الابيض
+130,12,El Ogla,El Ogla,العقلة
+131,12,Morsott,Morsott,مرسط
+132,12,Negrine,Negrine,نقرين
+133,12,Ouenza,Ouenza,الونزة
+134,12,Oum Ali,Oum Ali,أم علي
+135,12,Tebessa,Tebessa,تبسة
+136,13,Ain Tellout,Ain Tellout,عين تالوت
+137,13,Bab El Assa,Bab El Assa,باب العسة
+138,13,Beni Boussaid,Beni Boussaid,بني بوسعيد
+139,13,Beni Snous,Beni Snous,بني سنوس
+140,13,Bensekrane,Bensekrane,بن سكران
+141,13,Chetouane,Chetouane,شتوان
+142,13,Fellaoucene,Fellaoucene,فلاوسن
+143,13,Ghazaouet,Ghazaouet,الغزوات
+144,13,Hennaya,Hennaya,الحناية
+145,13,Honnaine,Honnaine,هنين
+146,13,Maghnia,Maghnia,مغنية
+147,13,Mansourah,Mansourah,منصورة
+148,13,Marsa Ben Mehdi,Marsa Ben Mehdi,مرسى بن مهيدي
+149,13,Nedroma,Nedroma,ندرومة
+150,13,Ouled Mimoun,Ouled Mimoun,أولاد ميمون
+151,13,Remchi,Remchi,الرمشي
+152,13,Sabra,Sabra,صبرة
+153,13,Sebdou,Sebdou,سبدو
+154,13,Sidi Djillali,Sidi Djillali,سيدي الجيلالي
+155,13,Tlemcen,Tlemcen,تلمسان
+156,14,Ain Deheb,Ain Deheb,عين الذهب
+157,14,Ain Kermes,Ain Kermes,عين كرمس
+158,14,Dahmouni,Dahmouni,دحموني
+159,14,Frenda,Frenda,فرندة
+160,14,Hamadia,Hamadia,حمادية
+161,14,Ksar Chellala,Ksar Chellala,قصر الشلالة
+162,14,Mahdia,Mahdia,مهدية
+163,14,Mechraa Sfa,Mechraa Sfa,مشرع الصفا
+164,14,Medroussa,Medroussa,مدروسة
+165,14,Meghila,Meghila,مغيلة
+166,14,Oued Lili,Oued Lili,وادي ليلي
+167,14,Rahouia,Rahouia,رحوية
+168,14,Sougueur,Sougueur,السوقر
+169,14,Tiaret,Tiaret,تيارت
+170,15,Ain El Hammam,Ain El Hammam,عين الحمام
+171,15,Azazga,Azazga,عزازقة
+172,15,Azeffoun,Azeffoun,أزفون
+173,15,Beni Douala,Beni Douala,بني دوالة
+174,15,Benni Yenni,Benni Yenni,بني يني
+175,15,Boghni,Boghni,بوغني
+176,15,Bouzeguene,Bouzeguene,بوزقن
+177,15,Draa Ben Khedda,Draa Ben Khedda,ذراع بن خدة
+178,15,Draa El Mizan,Draa El Mizan,ذراع الميزان
+179,15,Iferhounene,Iferhounene,إفرحونان
+180,15,Larbaa Nath Iraten,Larbaa Nath Iraten,الأربعاء ناث إيراثن
+181,15,Maatkas,Maatkas,معاتقة
+182,15,Makouda,Makouda,ماكودة
+183,15,Mekla,Mekla,مقلع
+184,15,Ouacif,Ouacif,واسيف
+185,15,Ouadhias,Ouadhias,واضية
+186,15,Ouaguenoun,Ouaguenoun,واقنون
+187,15,Tigzirt,Tigzirt,تيقزيرت
+188,15,Tizi Ouzou,Tizi Ouzou,تيزي وزو
+189,15,Tizi Rached,Tizi Rached,تيزي راشد
+190,15,Tizi-Ghenif,Tizi-Ghenif,تيزي غنيف
+191,16,Bab El Oued,Bab El Oued,باب الوادي
+192,16,Baraki,Baraki,براقي
+193,16,Bir Mourad Rais,Bir Mourad Rais,بئر مراد رايس
+194,16,Birtouta,Birtouta,بئر توتة
+195,16,Bouzareah,Bouzareah,بوزريعة
+196,16,Cheraga,Cheraga,الشراقة
+197,16,Dar El Beida,Dar El Beida,الدار البيضاء
+198,16,Draria,Draria,الدرارية
+199,16,El Harrach,El Harrach,الحراش
+200,16,Hussein Dey,Hussein Dey,حسين داي
+201,16,Rouiba,Rouiba,الرويبة
+202,16,Sidi M'hamed,Sidi M'hamed,سيدي امحمد
+203,16,Zeralda,Zeralda,زرالدة
+204,17,Ain El Ibel,Ain El Ibel,عين الإبل
+205,17,Ain Oussera,Ain Oussera,عين وسارة
+206,17,Birine,Birine,بيرين
+207,17,Charef,Charef,الشارف
+208,17,Dar Chioukh,Dar Chioukh,دار الشيوخ
+209,17,Djelfa,Djelfa,الجلفة
+210,17,El Idrissia,El Idrissia,الادريسية
+211,17,Faidh El Botma,Faidh El Botma,فيض البطمة
+212,17,Had Sahary,Had Sahary,حد الصحاري
+213,17,Hassi Bahbah,Hassi Bahbah,حاسي بحبح
+214,17,Messaad,Messaad,مسعد
+215,17,Sidi Laadjel,Sidi Laadjel,سيدي لعجال
+216,18,Chekfa,Chekfa,الشقفة
+217,18,Djimla,Djimla,جيملة
+218,18,El Ancer,El Ancer,العنصر
+219,18,El Aouana,El Aouana,العوانة
+220,18,El Milia,El Milia,الميلية
+221,18,Jijel,Jijel,جيجل
+222,18,Settara,Settara,السطارة
+223,18,Sidi Marouf,Sidi Marouf,سيدي معروف
+224,18,Taher,Taher,الطاهير
+225,18,Texenna,Texenna,تاكسنة
+226,18,Ziamah Mansouriah,Ziamah Mansouriah,زيامة منصورية
+227,19,Ain Arnat,Ain Arnat,عين أرنات
+228,19,Ain Azel,Ain Azel,عين أزال
+229,19,Ain El Kebira,Ain El Kebira,عين الكبيرة
+230,19,Ain Oulmene,Ain Oulmene,عين ولمان
+231,19,Amoucha,Amoucha,عموشة
+232,19,Babor,Babor,بابور
+233,19,Beni Aziz,Beni Aziz,بني عزيز
+234,19,Beni Ourtilane,Beni Ourtilane,بني ورتيلان
+235,19,Bir El Arch,Bir El Arch,بئر العرش
+236,19,Bouandas,Bouandas,بوعنداس
+237,19,Bougaa,Bougaa,بوقاعة
+238,19,Djemila,Djemila,جميلة
+239,19,El Eulma,El Eulma,العلمة
+240,19,Guenzet,Guenzet,قنزات
+241,19,Guidjel,Guidjel,قجال
+242,19,Hammam Guergour,Hammam Guergour,حمام قرقور
+243,19,Hammam Sokhna,Hammam Sokhna,حمام السخنة
+244,19,Maoklane,Maoklane,ماوكلان
+245,19,Salah Bey,Salah Bey,صالح باي
+246,19,Setif,Setif,سطيف
+247,20,Ain El Hadjar,Ain El Hadjar,عين الحجر
+248,20,El Hassasna,El Hassasna,الحساسنة
+249,20,Ouled Brahim,Ouled Brahim,أولاد ابراهيم
+250,20,Saida,Saida,سعيدة
+251,20,Sidi Boubekeur,Sidi Boubekeur,سيدي بوبكر
+252,20,Youb,Youb,يوب
+253,21,Ain Kechra,Ain Kechra,عين قشرة
+254,21,Azzaba,Azzaba,عزابة
+255,21,Ben Azzouz,Ben Azzouz,بن عزوز
+256,21,Collo,Collo,القل
+257,21,El Hadaiek,El Hadaiek,الحدائق
+258,21,El Harrouch,El Harrouch,الحروش
+259,21,Ouled Attia,Ouled Attia,أولاد عطية
+260,21,Oum Toub,Oum Toub,أم الطوب
+261,21,Ramdane Djamel,Ramdane Djamel,رمضان جمال
+262,21,Sidi Mezghiche,Sidi Mezghiche,سيدي مزغيش
+263,21,Skikda,Skikda,سكيكدة
+264,21,Tamalous,Tamalous,تمالوس
+265,21,Zitouna,Zitouna,الزيتونة
+266,22,Ain El Berd,Ain El Berd,عين البرد
+267,22,Ben Badis,Ben Badis,بن باديس
+268,22,Marhoum,Marhoum,مرحوم
+269,22,Merine,Merine,مرين
+270,22,Mostefa Ben Brahim,Mostefa Ben Brahim,مصطفى بن ابراهيم
+271,22,Moulay Slissen,Moulay Slissen,مولاي سليسن
+272,22,Ras El Ma,Ras El Ma,راس الماء
+273,22,Sfisef,Sfisef,سفيزف
+274,22,Sidi Ali Ben Youb,Sidi Ali Ben Youb,سيدي علي بن يوب
+275,22,Sidi Ali Boussidi,Sidi Ali Boussidi,سيدي علي بوسيدي
+276,22,Sidi Bel Abbes,Sidi Bel Abbes,سيدي بلعباس
+277,22,Sidi Lahcene,Sidi Lahcene,سيدي لحسن
+278,22,Telagh,Telagh,تلاغ
+279,22,Tenira,Tenira,تنيرة
+280,22,Tessala,Tessala,تسالة
+281,23,Ain El Berda,Ain El Berda,عين الباردة
+282,23,Annaba,Annaba,عنابة
+283,23,Berrahal,Berrahal,برحال
+284,23,Chetaibi,Chetaibi,شطايبي
+285,23,El Bouni,El Bouni,البوني
+286,23,El Hadjar,El Hadjar,الحجار
+287,24,Ain Hessainia,Ain Hessainia,عين حساينية
+288,24,Ain Makhlouf,Ain Makhlouf,عين مخلوف
+289,24,Bouchegouf,Bouchegouf,بوشقوف
+290,24,Guelaat Bousbaa,Guelaat Bousbaa,قلعة بوصبع
+291,24,Guelma,Guelma,قالمة
+292,24,Hammam Debagh,Hammam Debagh,حمام دباغ
+293,24,Hammam N'bails,Hammam N'bails,حمام النبايل
+294,24,Heliopolis,Heliopolis,هيليوبوليس
+295,24,Khezaras,Khezaras,خزارة
+296,24,Oued Zenati,Oued Zenati,وادي الزناتي
+297,25,Ain Abid,Ain Abid,عين عبيد
+298,25,Constantine,Constantine,قسنطينة
+299,25,El Khroub,El Khroub,الخروب
+300,25,Hamma Bouziane,Hamma Bouziane,حامة بوزيان
+301,25,Ibn Ziad,Ibn Ziad,ابن زياد
+302,25,Zighoud Youcef,Zighoud Youcef,زيغود يوسف
+303,26,Ain Boucif,Ain Boucif,عين بوسيف
+304,26,Aziz,Aziz,عزيز
+305,26,Beni Slimane,Beni Slimane,بني سليمان
+306,26,Berrouaghia,Berrouaghia,البرواقية
+307,26,Chahbounia,Chahbounia,الشهبونية
+308,26,Chellalat El Adhaoura,Chellalat El Adhaoura,شلالة العذاورة
+309,26,El Azizia,El Azizia,العزيزية
+310,26,El Omaria,El Omaria,العمارية
+311,26,Guelb El Kebir,Guelb El Kebir,القلب الكبير
+312,26,Ksar El Boukhari,Ksar El Boukhari,قصر البخاري
+313,26,Medea,Medea,المدية
+314,26,Ouamri,Ouamri,عوامري
+315,26,Ouled Antar,Ouled Antar,أولاد عنتر
+316,26,Ouzera,Ouzera,وزرة
+317,26,Seghouane,Seghouane,سغوان
+318,26,Si Mahdjoub,Si Mahdjoub,سي المحجوب
+319,26,Sidi Naamane,Sidi Naamane,سيدي نعمان
+320,26,Souaghi,Souaghi,السواقي
+321,26,Tablat,Tablat,تابلاط
+322,27,Achaacha,Achaacha,عشعاشة
+323,27,Ain Nouicy,Ain Nouicy,عين نويسي
+324,27,Ain Tedeles,Ain Tedeles,عين تادلس
+325,27,Bouguirat,Bouguirat,بوقيراط
+326,27,Hassi Mameche,Hassi Mameche,حاسي ماماش
+327,27,Kheir Eddine,Kheir Eddine,خير الدين
+328,27,Mesra,Mesra,ماسرة
+329,27,Mostaganem,Mostaganem,مستغانم
+330,27,Sidi Ali,Sidi Ali,سيدي علي
+331,27,Sidi Lakhdar,Sidi Lakhdar,سيدي لخضر
+332,28,Ain El Hadjel,Ain El Hadjel,عين الحجل
+333,28,Ain El Melh,Ain El Melh,عين الملح
+334,28,Ben Srour,Ben Srour,بن سرور
+335,28,Bousaada,Bousaada,بوسعادة
+336,28,Chellal,Chellal,شلال
+337,28,Djebel Messaad,Djebel Messaad,جبل مساعد
+338,28,Hammam Dalaa,Hammam Dalaa,حمام الضلعة
+339,28,Khoubana,Khoubana,خبانة
+340,28,M'sila,M'sila,المسيلة
+341,28,Magra,Magra,مقرة
+342,28,Medjedel,Medjedel,امجدل
+343,28,Ouled Derradj,Ouled Derradj,أولاد دراج
+344,28,Ouled Sidi Brahim,Ouled Sidi Brahim,أولاد سيدي ابراهيم
+345,28,Sidi Aissa,Sidi Aissa,سيدي عيسى
+346,28,Sidi Ameur,Sidi Ameur,سيدي عامر
+347,29,Ain Fares,Ain Fares,عين فارس
+348,29,Ain Fekan,Ain Fekan,عين فكان
+349,29,Aouf,Aouf,عوف
+350,29,Bouhanifia,Bouhanifia,بوحنيفية
+351,29,El Bordj,El Bordj,البرج
+352,29,Ghriss,Ghriss,غريس
+353,29,Hachem,Hachem,الحشم
+354,29,Mascara,Mascara,معسكر
+355,29,Mohammadia,Mohammadia,المحمدية
+356,29,Oggaz,Oggaz,عقاز
+357,29,Oued El Abtal,Oued El Abtal,وادي الأبطال
+358,29,Oued Taria,Oued Taria,وادي التاغية
+359,29,Sig,Sig,سيق
+360,29,Tighennif,Tighennif,تيغنيف
+361,29,Tizi,Tizi,تيزي
+362,29,Zahana,Zahana,زهانة
+363,30,El Borma,El Borma,البرمة
+364,30,Hassi Messaoud,Hassi Messaoud,حاسي مسعود
+365,30,N'goussa,N'goussa,انقوسة
+366,30,Ouargla,Ouargla,ورقلة
+367,30,Sidi Khouiled,Sidi Khouiled,سيدي خويلد
+368,31,Ain Turk,Ain Turk,عين الترك
+369,31,Arzew,Arzew,أرزيو
+370,31,Bethioua,Bethioua,بطيوة
+371,31,Bir El Djir,Bir El Djir,بئر الجير
+372,31,Boutlelis,Boutlelis,بوتليليس
+373,31,Es Senia,Es Senia,السانية
+374,31,Gdyel,Gdyel,قديل
+375,31,Oran,Oran,وهران
+376,31,Oued Tlelat,Oued Tlelat,وادي تليلات
+377,32,Boualem,Boualem,بوعلام
+378,32,Bougtoub,Bougtoub,بوقطب
+379,32,Boussemghoun,Boussemghoun,بوسمغون
+380,32,Brezina,Brezina,بريزينة
+381,32,Chellala,Chellala,شلالة
+382,32,El Bayadh,El Bayadh,البيض
+383,32,Labiodh Sidi Cheikh,Labiodh Sidi Cheikh,الأبيض سيدي الشيخ
+384,32,Rogassa,Rogassa,رقاصة
+385,33,Illizi,Illizi,إيليزي
+386,33,In Amenas,In Amenas,إن أمناس
+387,34,Ain Taghrout,Ain Taghrout,عين تاغروت
+388,34,Bir Kasdali,Bir Kasdali,بئر قاصد علي
+389,34,Bordj Bou Arreridj,Bordj Bou Arreridj,برج بوعريريج
+390,34,Bordj Ghedir,Bordj Ghedir,برج الغدير
+391,34,Bordj Zemmoura,Bordj Zemmoura,برج زمورة
+392,34,Djaafra,Djaafra,جعافرة
+393,34,El Hamadia,El Hamadia,الحمادية
+394,34,Mansourah,Mansourah,المنصورة
+395,34,Medjana,Medjana,مجانة
+396,34,Ras El Oued,Ras El Oued,رأس الوادي
+397,35,Baghlia,Baghlia,بغلية
+398,35,Bordj Menaiel,Bordj Menaiel,برج منايل
+399,35,Boudouaou,Boudouaou,بودواو
+400,35,Boumerdes,Boumerdes,بومرداس
+401,35,Dellys,Dellys,دلس
+402,35,Isser,Isser,يسر
+403,35,Khemis El Khechna,Khemis El Khechna,خميس الخشنة
+404,35,Naciria,Naciria,الناصرية
+405,35,Thenia,Thenia,الثنية
+406,36,Ben M'hidi,Ben M'hidi,بن مهيدي
+407,36,Besbes,Besbes,البسباس
+408,36,Bouhadjar,Bouhadjar,بوحجار
+409,36,Bouteldja,Bouteldja,بوثلجة
+410,36,Drean,Drean,الذرعان
+411,36,El Kala,El Kala,القالة
+412,36,El Tarf,El Tarf,الطارف
+413,37,Tindouf,Tindouf,تندوف
+414,38,Ammari,Ammari,عماري
+415,38,Bordj Bounaama,Bordj Bounaama,برج بونعامة
+416,38,Bordj Emir Abdelkader,Bordj Emir Abdelkader,برج الأمير عبد القادر
+417,38,Khemisti,Khemisti,خميستي
+418,38,Lardjem,Lardjem,لرجام
+419,38,Lazharia,Lazharia,الأزهرية
+420,38,Theniet El Had,Theniet El Had,ثنية الاحد
+421,38,Tissemsilt,Tissemsilt,تيسمسيلت
+422,39,Bayadha,Bayadha,البياضة
+423,39,Debila,Debila,الدبيلة
+424,39,El Oued,El Oued,الوادي
+425,39,Guemar,Guemar,قمار
+426,39,Hassi Khalifa,Hassi Khalifa,حاسي خليفة
+427,39,Magrane,Magrane,المقرن
+428,39,Mih Ouensa,Mih Ouensa,اميه وانسة
+429,39,Reguiba,Reguiba,الرقيبة
+430,39,Robbah,Robbah,الرباح
+431,39,Taleb Larbi,Taleb Larbi,الطالب العربي
+432,40,Ain Touila,Ain Touila,عين الطويلة
+433,40,Babar,Babar,بابار
+434,40,Bouhmama,Bouhmama,بوحمامة
+435,40,Chechar,Chechar,ششار
+436,40,El Hamma,El Hamma,الحامة
+437,40,Kais,Kais,قايس
+438,40,Khenchela,Khenchela,خنشلة
+439,40,Ouled Rechache,Ouled Rechache,أولاد رشاش
+440,41,Bir Bouhouche,Bir Bouhouche,بئر بوحوش
+441,41,Haddada,Haddada,الحدادة
+442,41,M'daourouche,M'daourouche,مداوروش
+443,41,Mechroha,Mechroha,المشروحة
+444,41,Merahna,Merahna,المراهنة
+445,41,Ouled Driss,Ouled Driss,أولاد إدريس
+446,41,Oum El Adhaim,Oum El Adhaim,أم العظايم
+447,41,Sedrata,Sedrata,سدراتة
+448,41,Souk Ahras,Souk Ahras,سوق أهراس
+449,41,Taoura,Taoura,تاورة
+450,42,Ahmar El Ain,Ahmar El Ain,أحمر العين
+451,42,Bou Ismail,Bou Ismail,بواسماعيل
+452,42,Cherchell,Cherchell,شرشال
+453,42,Damous,Damous,الداموس
+454,42,Fouka,Fouka,فوكة
+455,42,Gouraya,Gouraya,قوراية
+456,42,Hadjout,Hadjout,حجوط
+457,42,Kolea,Kolea,القليعة
+458,42,Sidi Amar,Sidi Amar,سيدي أعمر
+459,42,Tipaza,Tipaza,تيبازة
+460,43,Ain Beida Harriche,Ain Beida Harriche,عين البيضاء أحريش
+461,43,Bouhatem,Bouhatem,بوحاتم
+462,43,Chelghoum Laid,Chelghoum Laid,شلغوم العيد
+463,43,Ferdjioua,Ferdjioua,فرجيوة
+464,43,Grarem Gouga,Grarem Gouga,القرارم قوقة
+465,43,Mila,Mila,ميلة
+466,43,Oued Endja,Oued Endja,وادي النجاء
+467,43,Rouached,Rouached,الرواشد
+468,43,Sidi Merouane,Sidi Merouane,سيدي مروان
+469,43,Tadjenanet,Tadjenanet,تاجنانت
+470,43,Tassadane Haddada,Tassadane Haddada,تسدان حدادة
+471,43,Teleghma,Teleghma,التلاغمة
+472,43,Terrai Bainen,Terrai Bainen,ترعي باينان
+473,44,Ain Defla,Ain Defla,عين الدفلى
+474,44,Ain Lechiakh,Ain Lechiakh,عين الاشياخ
+475,44,Bathia,Bathia,بطحية
+476,44,Bordj El Emir Khaled,Bordj El Emir Khaled,برج الأمير خالد
+477,44,Boumedfaa,Boumedfaa,بومدفع
+478,44,Djelida,Djelida,جليدة
+479,44,Djendel,Djendel,جندل
+480,44,El Abadia,El Abadia,العبادية
+481,44,El Amra,El Amra,العامرة
+482,44,El Attaf,El Attaf,العطاف
+483,44,Hammam Righa,Hammam Righa,حمام ريغة
+484,44,Khemis,Khemis,خميس
+485,44,Miliana,Miliana,مليانة
+486,44,Rouina,Rouina,الروينة
+487,45,Ain Sefra,Ain Sefra,عين الصفراء
+488,45,Asla,Asla,عسلة
+489,45,Mecheria,Mecheria,المشرية
+490,45,Mekmen Ben Amar,Mekmen Ben Amar,مكمن بن عمار
+491,45,Moghrar,Moghrar,مغرار
+492,45,Naama,Naama,النعامة
+493,45,Sfissifa,Sfissifa,سفيسيفة
+494,46,Ain Kihel,Ain Kihel,عين الكيحل
+495,46,Ain Larbaa,Ain Larbaa,عين الأربعاء
+496,46,Ain Temouchent,Ain Temouchent,عين تموشنت
+497,46,Beni Saf,Beni Saf,بني صاف
+498,46,El Amria,El Amria,العامرية
+499,46,El Maleh,El Maleh,المالح
+500,46,Hammam Bou Hadjar,Hammam Bou Hadjar,حمام بوحجر
+501,46,Oulhassa Gheraba,Oulhassa Gheraba,ولهاصة الغرابة
+502,47,Berriane,Berriane,بريان
+503,47,Bounoura,Bounoura,بونورة
+504,47,Dhayet Ben Dhahoua,Dhayet Ben Dhahoua,ضاية بن ضحوة
+505,47,El Guerrara,El Guerrara,القرارة
+506,47,Ghardaia,Ghardaia,غرداية
+507,47,Mansourah,Mansourah,المنصورة
+508,47,Metlili,Metlili,متليلي
+509,47,Zelfana,Zelfana,زلفانة
+510,48,Ain Tarek,Ain Tarek,عين طارق
+511,48,Ammi Moussa,Ammi Moussa,عمي موسى
+512,48,Djidiouia,Djidiouia,جديوية
+513,48,El H'madna,El H'madna,الحمادنة
+514,48,El Matmar,El Matmar,المطمر
+515,48,Mazouna,Mazouna,مازونة
+516,48,Mendes,Mendes,منداس
+517,48,Oued Rhiou,Oued Rhiou,وادي رهيو
+518,48,Ramka,Ramka,الرمكة
+519,48,Relizane,Relizane,غليزان
+520,48,Sidi M'hamed Ben Ali,Sidi M'hamed Ben Ali,سيدي أمحمد بن علي
+521,48,Yellel,Yellel,يلل
+522,48,Zemmoura,Zemmoura,زمورة
+523,49,Aougrout,Aougrout,أوقروت
+524,49,Charouine,Charouine,شروين
+525,49,Timimoun,Timimoun,تيميمون
+526,49,Tinerkouk,Tinerkouk,تنركوك
+527,50,Bordj Badji Mokhtar,Bordj Badji Mokhtar,برج باجي مختار
+528,51,Ouled Djellal,Ouled Djellal,أولاد جلال
+529,51,Sidi Khaled,Sidi Khaled,سيدي خالد
+530,52,Beni Abbes,Beni Abbes,بني عباس
+531,52,El Ouata,El Ouata,الواتة
+532,52,Igli,Igli,إقلي
+533,52,Kerzaz,Kerzaz,كرزاز
+534,52,Ouled Khodeir,Ouled Khodeir,أولاد خضير
+535,53,In Ghar,In Ghar,إينغر
+536,53,In Salah,In Salah,عين صالح
+537,54,In Guezzam,In Guezzam,عين قزام
+538,54,Tin Zouatine,Tin Zouatine,تين زواتين
+539,55,El-Hadjira,El-Hadjira,الحجيرة
+540,55,Megarine,Megarine,المقارين
+541,55,Taibet,Taibet,الطيبات
+542,55,Temacine,Temacine,تماسين
+543,55,Touggourt,Touggourt,تقرت
+544,56,Djanet,Djanet,جانت
+545,57,Djamaa,Djamaa,جامعة
+546,57,El Meghaier,El Meghaier,المغير
+547,58,El Menia,El Menia,المنيعة
+548,58,Mansourah,Mansourah,المنصورة

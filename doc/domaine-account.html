@@ -52,6 +52,7 @@
                 <li><a href="#connexion">Connexion</a></li>
                 <li><a href="#2fa">Double authentification</a></li>
                 <li><a href="#compte">Page « Mon compte »</a></li>
+                <li><a href="#donnees">Données personnelles</a></li>
                 <li><a href="#email">Changement d'e-mail</a></li>
                 <li><a href="#mdp">Mot de passe oublié</a></li>
                 <li><a href="#admin">Back-office</a></li>
@@ -71,9 +72,10 @@
             <tr><td><code>locale</code></td><td>string(2)</td><td>Langue des e-mails.</td></tr>
             <tr><td><code>pendingEmail</code></td><td>string(180), nullable</td><td>Nouvelle adresse en attente de confirmation.</td></tr>
             <tr><td><code>totpSecret</code></td><td>string(255), nullable</td><td>Secret TOTP, chiffré en base (<code>ENC1:...</code>) ; null = 2FA désactivée.</td></tr>
+            <tr><td><code>backupCodes</code></td><td>json, nullable</td><td>Empreintes bcrypt des codes de secours qui n'ont pas servi. Effacées avec le secret.</td></tr>
         </table>
         <p><code>User</code> implémente <code>UserInterface</code>, <code>PasswordAuthenticatedUserInterface</code> et
-            <code>Scheb\TwoFactorBundle\Model\Totp\TwoFactorInterface</code>. <code>__serialize()</code> retire le secret TOTP de la session.</p>
+            <code>Scheb\TwoFactorBundle\Model\Totp\TwoFactorInterface</code>. <code>__serialize()</code> retire le secret TOTP et les codes de secours de la session.</p>
 
         <h3><code>UserLogin</code></h3>
         <p>Une tentative de connexion par formulaire : <code>user</code> (nullable, suppression en cascade),
@@ -103,6 +105,7 @@
             <tr><td><code>/{_locale}/account/two-factor</code></td><td>GET</td><td>Activation (QR code, clé, champ du code) ou désactivation (mot de passe).</td></tr>
             <tr><td><code>/{_locale}/account/two-factor/enable</code></td><td>POST</td><td>Vérifie le code avec le secret en session, puis l'enregistre.</td></tr>
             <tr><td><code>/{_locale}/account/two-factor/disable</code></td><td>POST</td><td>Vérifie le mot de passe, puis efface le secret.</td></tr>
+            <tr><td><code>/{_locale}/account/two-factor/backup-codes</code></td><td>POST</td><td>Vérifie le mot de passe, puis remplace les codes de secours.</td></tr>
             <tr><td><code>/{_locale}/2fa</code>, <code>/{_locale}/2fa-check</code></td><td>GET, POST</td><td>Saisie du code après le mot de passe (scheb).</td></tr>
         </table>
         <p>Le secret en attente reste le même après un code faux : le membre ne rescanne pas. Les codes faux
@@ -113,6 +116,16 @@
             <li><strong>Tokens API</strong> : un bloc par service actif ; créer, régénérer, suspendre, réactiver, supprimer (voir <a href="domaine-api.html">Api</a>). Après création, le token et une commande cURL prête à copier sont affichés une fois.</li>
             <li><strong>Paramètres du compte</strong> : nom, e-mail (lien « Modifier »), adresse en attente (annulable), membre depuis, état de la 2FA (lien « Activer » ou « Gérer »), dernière connexion réussie.</li>
             <li><strong>Historique des connexions</strong> (repliable) : les 10 dernières tentatives (<code>UserLoginRepository::findRecent()</code>), avec date, « Réussie » ou « Échouée », navigateur et système, ville et pays (nom traduit par <code>symfony/intl</code>), IP. Lien vers le changement de mot de passe.</li>
+            <li><strong>Utilisation de l'API</strong> (<code>Service/Api/ApiUsage</code>) : quota consommé par token, appels et erreurs par jour sur 30 jours.</li>
+            <li><strong>Mes données</strong> : téléchargement et suppression du compte (voir ci-dessous).</li>
+        </ul>
+
+        <h2 id="donnees">Données personnelles (<code>PersonalDataController</code>, <code>Service/Account/PersonalData</code>)</h2>
+        <ul>
+            <li><code>/{_locale}/account/data</code> : copie des données en JSON (compte, newsletter, tokens, connexions, visites, appels, messages).</li>
+            <li><code>/{_locale}/account/delete</code> : suppression avec le mot de passe. Les tokens et les connexions sont supprimés en cascade, l'abonnement à la newsletter aussi. Les visites, les appels et les messages perdent leur lien avec le compte.</li>
+            <li>Le dernier administrateur ne peut pas supprimer son compte.</li>
+            <li>Ces deux pages demandent une connexion complète (<code>IS_AUTHENTICATED_FULLY</code>). Une nouvelle donnée liée à un membre doit être ajoutée à <code>PersonalData</code> et à la politique de confidentialité.</li>
         </ul>
 
         <h2 id="email">Changement d'e-mail (<code>AccountEmailController</code>)</h2>

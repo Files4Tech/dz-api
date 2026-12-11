@@ -14,6 +14,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\CountryField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Filter\TextFilter;
 
 /**
  * The visits are read-only: App\EventListener\PageVisitListener records them.
@@ -32,7 +33,7 @@ final class PageVisitCrudController extends AbstractCrudController
         return $crud
             ->setEntityLabelInSingular('admin.page_visit.singular')
             ->setEntityLabelInPlural('admin.page_visit.plural')
-            ->setSearchFields(['page', 'ipAddress', 'referrer', 'city', 'fai', 'member.email'])
+            ->setSearchFields(['page', 'globalPage', 'ipAddress', 'referrer', 'city', 'fai', 'member.email'])
             ->setDefaultSort(['visitedAt' => 'DESC'])
             ->setPaginatorPageSize(50);
     }
@@ -48,7 +49,8 @@ final class PageVisitCrudController extends AbstractCrudController
     {
         return $filters
             ->add('visitedAt')
-            ->add('page')
+            ->add(TextFilter::new('globalPage', 'admin.page_visit.global_page'))
+            ->add(TextFilter::new('page', 'admin.page_visit.page'))
             ->add('download')
             ->add('member')
             ->add('locale')
@@ -63,6 +65,7 @@ final class PageVisitCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         yield DateTimeField::new('visitedAt', 'admin.page_visit.visited_at')->setFormat('short', 'medium');
+        yield TextField::new('globalPage', 'admin.page_visit.global_page');
         yield TextField::new('page', 'admin.page_visit.page');
         yield BooleanField::new('download', 'admin.page_visit.download')->renderAsSwitch(false)->hideOnIndex();
         yield TextField::new('locale', 'admin.page_visit.locale');

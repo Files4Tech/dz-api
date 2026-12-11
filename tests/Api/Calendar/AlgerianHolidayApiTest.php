@@ -3,7 +3,6 @@
 namespace App\Tests\Api\Calendar;
 
 use App\Entity\Calendar\AlgerianHoliday;
-use App\Enum\Calendar\HolidayType;
 use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
 use App\Service\Api\ApiServices;
@@ -26,10 +25,10 @@ final class AlgerianHolidayApiTest extends WebTestCase
         ApiTokenFactory::createOne(['service' => ApiServiceFactory::createDefaults()[ApiServices::HOLIDAYS], 'plainToken' => 'dzapi_test']);
         $this->client->setServerParameter('HTTP_AUTHORIZATION', 'Bearer dzapi_test');
 
-        $this->createHoliday('independence_day', "Fête de l'Indépendance", HolidayType::National, '2027-07-05');
-        $this->createHoliday('independence_day', "Fête de l'Indépendance", HolidayType::National, '2026-07-05');
-        $this->createHoliday('eid_al_adha', 'Aïd el-Adha', HolidayType::Religious, '2027-05-17', 2);
-        $this->createHoliday('eid_al_adha', 'Aïd el-Adha', HolidayType::Religious, '2027-05-16', 1);
+        $this->createHoliday('independence_day', "Fête de l'Indépendance", '2027-07-05');
+        $this->createHoliday('independence_day', "Fête de l'Indépendance", '2026-07-05');
+        $this->createHoliday('eid_al_adha', 'Aïd el-Adha', '2027-05-17', 2);
+        $this->createHoliday('eid_al_adha', 'Aïd el-Adha', '2027-05-16', 1);
         static::getContainer()->get(EntityManagerInterface::class)->flush();
     }
 
@@ -43,16 +42,8 @@ final class AlgerianHolidayApiTest extends WebTestCase
             'date' => '2027-05-17',
             'code' => 'eid_al_adha',
             'name' => ['fr' => 'Aïd el-Adha', 'en' => 'Aïd el-Adha (en)', 'ar' => 'Aïd el-Adha (ar)'],
-            'type' => 'religious',
             'day' => 2,
         ], $holidays[1]);
-    }
-
-    public function testHolidaysCanBeFilteredByType(): void
-    {
-        $holidays = $this->getHolidays('/api/v1/algerian-holidays/2027?type=national');
-
-        $this->assertSame(['independence_day'], array_column($holidays, 'code'));
     }
 
     public function testYearDefaultsToTheCurrentYear(): void
@@ -64,13 +55,10 @@ final class AlgerianHolidayApiTest extends WebTestCase
         $this->assertSame(['2026-07-05'], array_column($holidays, 'date'));
     }
 
-    public function testInvalidParametersAreRejected(): void
+    public function testInvalidYearIsRejected(): void
     {
         $this->client->request('GET', '/api/v1/algerian-holidays/27');
         $this->assertResponseStatusCodeSame(404);
-
-        $this->client->request('GET', '/api/v1/algerian-holidays/2027?type=birthday');
-        $this->assertResponseStatusCodeSame(400);
     }
 
     /**
@@ -86,14 +74,13 @@ final class AlgerianHolidayApiTest extends WebTestCase
         return json_decode((string) $this->client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
     }
 
-    private function createHoliday(string $code, string $name, HolidayType $type, string $date, int $dayNumber = 1): void
+    private function createHoliday(string $code, string $name, string $date, int $dayNumber = 1): void
     {
         static::getContainer()->get(EntityManagerInterface::class)->persist((new AlgerianHoliday())
             ->setCode($code)
             ->setNameFr($name)
             ->setNameEn($name.' (en)')
             ->setNameAr($name.' (ar)')
-            ->setType($type)
             ->setDate(new \DateTimeImmutable($date))
             ->setDayNumber($dayNumber));
     }

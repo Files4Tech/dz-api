@@ -2,10 +2,12 @@
 
 namespace App\Tests\Controller\Admin;
 
+use App\Entity\Analytics\PageVisit;
 use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
 use App\Service\Api\ApiServices;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
@@ -26,6 +28,28 @@ final class DashboardControllerTest extends WebTestCase
         $this->assertSelectorTextContains('.dz-hero h1', 'Bonjour Nadia');
         $this->assertSelectorTextContains('.dz-stats', '2');
         $this->assertSelectorTextContains('.dz-users', 'nouveau@example.com');
+    }
+
+    public function testDashboardShowsTheMostVisitedPagesInADonut(): void
+    {
+        $client = static::createClient();
+        $client->loginUser(UserFactory::new()->admin()->create());
+        $entityManager = static::getContainer()->get(EntityManagerInterface::class);
+        // 7 pages: the 5 most visited ones have a slice, the 2 others share one.
+        foreach (['/contact' => 8, '/docs' => 7, '/' => 6, '/tools' => 5, '/status' => 4, '/privacy' => 1, '/legal-notice' => 1] as $page => $count) {
+            for ($i = 0; $i < $count; ++$i) {
+                $visit = new PageVisit((0 === $i % 2 ? '/fr' : '/ar').$page, '203.0.113.7', new \DateTimeImmutable('-1 day'));
+                $entityManager->persist($visit->setGlobalPage($page));
+            }
+        }
+        $entityManager->flush();
+
+        $crawler = $client->request('GET', '/admin');
+
+        $this->assertSelectorCount(6, '.dz-top-pages .dz-slice');
+        $this->assertSelectorTextContains('.dz-top-pages .dz-donut-total', '32');
+        $this->assertSelectorTextContains('.dz-top-pages .dz-legend li', '/contact');
+        $this->assertStringContainsString('Autres', $crawler->filter('.dz-top-pages .dz-legend li')->last()->text());
     }
 
     public function testAdministratorCanOpenTheUserList(): void

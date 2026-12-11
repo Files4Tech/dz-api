@@ -13,7 +13,7 @@ final class SyncHolidaysCommandTest extends KernelTestCase
 {
     use ResetDatabase;
 
-    public function testCommandCreatesTheNationalHolidaysOnlyOnce(): void
+    public function testCommandCreatesTheHolidaysWithAFixedDateOnlyOnce(): void
     {
         $command = new CommandTester((new Application(self::bootKernel()))->find('app:calendar:sync-holidays'));
 
@@ -23,7 +23,7 @@ final class SyncHolidaysCommandTest extends KernelTestCase
         $command->assertCommandIsSuccessful();
 
         $repository = static::getContainer()->get(AlgerianHolidayRepository::class);
-        // 5 national holidays at a fixed date, for 2 years. Religious holidays are entered by hand.
+        // 5 holidays with a fixed date, for 2 years. The others are entered by hand.
         $this->assertSame(10, $repository->count());
         $this->assertSame(['2024-07-05', '2025-07-05'], array_map(
             static fn (AlgerianHoliday $holiday): string => $holiday->getDate()->format('Y-m-d'),

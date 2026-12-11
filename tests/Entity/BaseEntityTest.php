@@ -3,7 +3,6 @@
 namespace App\Tests\Entity;
 
 use App\Entity\Calendar\AlgerianHoliday;
-use App\Enum\Calendar\HolidayType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Zenstruck\Foundry\Test\ResetDatabase;
@@ -20,7 +19,6 @@ final class BaseEntityTest extends KernelTestCase
             ->setNameFr('Fête du Travail')
             ->setNameEn('Labour Day')
             ->setNameAr('عيد العمال')
-            ->setType(HolidayType::National)
             ->setDate(new \DateTimeImmutable('2027-05-01'));
         $entityManager->persist($holiday);
         $entityManager->flush();

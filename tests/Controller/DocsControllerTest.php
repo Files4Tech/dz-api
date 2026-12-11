@@ -204,4 +204,39 @@ final class DocsControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertJson((string) $client->getResponse()->getContent());
     }
+
+    public function testServicePageHasAFormToCallTheApi(): void
+    {
+        $client = static::createClient();
+        ApiServiceFactory::createDefaults();
+        $client->request('GET', '/fr/docs/dairas');
+
+        $this->assertSelectorExists('#try form[data-try-it][hidden]');
+        $this->assertSelectorCount(5, '#try [data-try-endpoint] option');
+        $this->assertSelectorExists('script[src^="/js/api-try.js?v="]');
+        $this->assertSelectorTextContains('script[type="application/ld+json"]', 'WebAPI');
+    }
+
+    public function testChangelogPage(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/fr/docs/changelog');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('.changelog time[datetime="2026-12-09"]');
+    }
+
+    public function testOpenApiFileDescribesTheApi(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/fr/docs/openapi.json');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertResponseHeaderSame('Content-Disposition', 'attachment; filename=dz-api-openapi.json');
+        $openApi = json_decode((string) $client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR);
+        $this->assertSame('http://localhost', $openApi['servers'][0]['url']);
+        $this->assertSame('bearer', $openApi['components']['securitySchemes']['Bearer']['scheme']);
+        $this->assertContains('wilaya', array_column($openApi['paths']['/api/v1/dairas']['get']['parameters'], 'name'));
+        $this->assertNotEmpty($openApi['paths']['/api/v1/dairas']['get']['responses']);
+    }
 }

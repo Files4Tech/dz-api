@@ -72,7 +72,7 @@ home:
             text: Each token allows 1,000 requests per day, so that the service stays available for everyone.
         holidays:
             title: Public holidays
-            text: National and religious public holidays, to plan deliveries, appointments or payrolls.
+            text: "The public holidays in Algeria, to plan deliveries, appointments or payrolls."
     data:
         kicker: Data
         title: Available datasets
@@ -81,8 +81,8 @@ home:
         available: Available
         read_docs: Read the documentation
         map:
-            title: "Map of the wilayas"
-            text: "The boundaries of the 58 wilayas in a GeoJSON file, free to download."
+            title: "GeoJSON maps"
+            text: "The boundaries of the country, the wilayas, the daïras and the communes, free to download."
         open_tool: "See the tool"
         locked: "Confirm your email"
     start:
@@ -159,9 +159,11 @@ account:
         none: "No token for this API yet."
         generate: "Create a token"
         regenerate: "Regenerate"
-        regenerate_confirm: "The current token will stop working at once. Continue?"
+        regenerate_confirm_title: "Regenerate this token?"
+        regenerate_confirm: "The current token will stop working at once."
         delete: "Delete"
-        delete_confirm: "Delete this token? The applications that use it will no longer be able to call the API."
+        delete_confirm_title: "Delete this token?"
+        delete_confirm: "The applications that use it will no longer be able to call the API."
         deleted: "The token was deleted."
         active: "Active"
         revoked: "Revoked"
@@ -177,7 +179,9 @@ account:
         suspended: "Suspended"
         suspended_help: "Suspended on %date%: the API refuses the calls with this token. Reactivate it to start again, with the same key. If the key leaked, regenerate it instead."
         suspend: "Suspend"
-        suspend_confirm: "Suspend this token? The API will refuse the calls with this token until you reactivate it."
+        suspend_confirm_title: "Suspend this token?"
+        suspend_confirm: "The API will refuse the calls with this token until you resume it."
+        cancel: "Cancel"
         resume: "Reactivate"
         suspended_message: "The token is suspended: the API refuses the calls with this token."
         resumed_message: "The token is reactivated: it works again."
@@ -243,7 +247,43 @@ account:
         password: "Current password"
         wrong_password: "The password is not correct."
         disabled: "The two-factor authentication is off."
-        required_for_admin: "The back office requires the two-factor authentication: turn it on to enter it."
+        backup:
+            title: "Backup codes"
+            help: "A backup code replaces the code of the app if you lose your phone. Each code works once. Codes left: %count%."
+            new_title: "Your backup codes"
+            new_help: "Copy them now to a safe place, not on your phone: they will not be shown again."
+            renew: "Create new codes"
+        banner:
+            title: "Protect your account."
+            text: "Two-factor authentication is off. We recommend that you turn it on: a code from your phone is then asked for in addition to the password."
+            action: "Turn on two-factor authentication"
+    usage:
+        title: "API usage (%days% days)"
+        quota: "%used% calls out of %limit% in the 24-hour period"
+        none: "No API call during this period."
+        calls: "Calls"
+        errors: "Errors (4xx and 5xx)"
+        chart: "Number of API calls per day"
+        day: "%calls% calls, %errors% with an error"
+        table: "See the figures per day"
+        date: "Date"
+    data:
+        title: "My data"
+        help: "Download a copy of your personal data (JSON file), or delete your account."
+        download: "Download my data"
+    delete:
+        title: "Delete my account"
+        lead: "The account %email% and your tokens will be deleted."
+        tokens: "Your tokens stop working at once. The applications that use them will no longer be able to call the API."
+        newsletter: "Your newsletter subscription is deleted."
+        traces: "The visits, the API calls and the contact messages already recorded are no longer linked to your account. They are deleted at the end of their retention period."
+        final: "The deletion is final: we cannot restore a deleted account. You can create a new account at any time, with the same email address, but it will be empty."
+        submit: "Delete my account permanently"
+        last_admin: "This account is the only administrator of the site. First give the administrator role to another account."
+    deleted:
+        title: "Your account is deleted"
+        text: "Your account and your tokens no longer exist. Thank you for using DZ API."
+        home: "Back to the home page"
 
 contact:
     title: Contact us
@@ -272,32 +312,96 @@ tools:
     title: "Tools"
     lead: "Besides the APIs: maps and files about Algeria, ready to use."
     open: "Open the tool"
-    wilaya_map:
-        title: "Map of the wilayas (GeoJSON)"
-        summary: "The boundaries of the 58 wilayas of Algeria in a GeoJSON file, for your maps: Leaflet, OpenLayers, QGIS…"
-        lead: "The boundaries of the 58 wilayas (division of 2019) in a GeoJSON file, with their names in French, English and Arabic. The download is free, without an account or a token."
-        preview: "Map of the wilayas of Algeria"
-        hover: "Move the pointer over a wilaya to see its code and its name."
-        file: "The file"
-        format: "Format"
-        count: "Wilayas"
-        size: "Size"
-        source: "Source"
-        updated_at: "Updated on"
-        download: "Download the GeoJSON"
-        unavailable: "The map is not available yet. Come back soon."
-        properties:
-            title: "Properties"
-            text: "Each wilaya is a Feature object, with a polygon or a multipolygon. Its properties are the code and the names of the <a href=\"%url%\">wilayas API</a>: you can link the map to the data of the API."
-            code: "Code of the wilaya with 2 digits, for example \"16\". It is also the id of the Feature object."
-            name: "Name of the wilaya, with one key per language: fr, en and ar."
-        usage:
-            title: "Usage"
-            text: "Load the file in a map library, or download it."
+    territory_data:
+        title: "Wilayas, daïras and communes"
+        summary: "The 58 wilayas, 548 daïras and 1541 communes in CSV, JSON and SQL, and dropdown lists ready to copy."
+        lead: "The administrative division of Algeria to download for your database, and two dropdown lists, wilaya and commune, to copy into your forms. Everything is free, without an account or a token."
+        wilayas: "58 wilayas"
+        dairas: "548 daïras"
+        communes: "1541 communes"
+        all: "Everything in one file"
+        csv:
+            title: "CSV"
+            text: "One file per level, with a header line. Separator: comma. Encoding: UTF-8."
+        json:
+            title: "JSON"
+            text: "One file per level, or a single file with the communes inside their daïra and the daïras inside their wilaya."
+        sql:
+            title: "SQL"
+            text: "Three linked tables with their data: wilayas, dairas and communes. Works with MySQL, MariaDB, PostgreSQL and SQLite."
+        lists:
+            title: "Wilaya and commune lists to copy"
+            text: "Choose a wilaya: the list of the communes is filled. This example runs exactly the code below, without a library or a call to the API. The lists are in French or in Arabic."
+            step_html: "Copy the HTML code into your form."
+            step_js: "Copy the JavaScript code of the same language into a file, and load this file with the defer attribute."
+            step_values: "The form sends the code of the wilaya (field wilaya) and the name of the commune (field commune)."
+        fields:
+            title: "Columns of the files"
+            code: "Wilayas: code with 2 digits, for example \"16\". Keep it as text, or \"01\" becomes 1."
+            id: "Daïras and communes: number of the row. It links these files together and does not exist in the API."
+            wilaya_code: "Daïras and communes: code of the wilaya."
+            daira_id: "Communes: id of the daïra."
+            names: "Name in French, English and Arabic. The single JSON file groups them in a name object."
         notes:
             title: "Good to know"
-            division: "The map follows the division of 2019, in 58 wilayas, like the API. The 11 wilayas created in 2026 are not in it yet."
-            license: "The boundaries come from %source%, under the %license% license. Credit this source if you reuse the file."
+            division: "The data follows the division of 2019, in 58 wilayas. The 11 wilayas created in 2026 are not in it yet."
+            api: "For data that is always up to date, use <a href=\"%url%\">the APIs</a> instead."
+            source: "The names come from"
+    geojson_maps:
+        title: "GeoJSON maps"
+        summary: "The boundaries of Algeria, its wilayas, daïras and communes in GeoJSON, for Leaflet, OpenLayers, QGIS…"
+        lead: "The boundaries of Algeria to download in GeoJSON, for your interactive maps and your analyses (Leaflet, OpenLayers, QGIS). The names are in French, English and Arabic. The download is free, without an account or a token."
+        download: "Download the GeoJSON"
+        credits: "Maps made by DZ API from the data of"
+        reuse: "Credit these sources if you reuse a file."
+        country:
+            title: "Outline of Algeria"
+            text: "The border of the country in one object, for a base map or to center a map."
+        wilayas:
+            title: "Map of the 58 wilayas"
+            text: "The detailed boundaries of each wilaya (division of 2019), for analyses and close zooms."
+        wilayas_light:
+            title: "Map of the 58 wilayas, light version"
+            text: "The same wilayas with simplified boundaries: the file loads fast in a web page or on a phone."
+        centers:
+            title: "Centers of the 58 wilayas"
+            text: "One point inside each wilaya, to place a marker, a name or a number. This point is not the position of the chef-lieu."
+        dairas:
+            title: "Map of the 548 daïras"
+            text: "The boundaries of each daïra, with its name and the code of its wilaya."
+        communes:
+            title: "Map of the 1541 communes"
+            text: "The boundaries of each commune, with its name, its daïra and the code of its wilaya."
+        properties:
+            title: "Properties"
+            text: "Each territory is a Feature object. The code of the wilayas is the code of the <a href=\"%url%\">wilayas API</a>: you can link the map to the data of the API."
+            name: "Name of the territory, with one key per language: fr, en and ar."
+            code: "Country and wilayas: DZ for the country, or the code of the wilaya with 2 digits, for example \"16\". It is also the id of the Feature object."
+            wilaya_code: "Daïras and communes: code of the wilaya with 2 digits."
+            daira: "Communes: name of the daïra, with the same keys as name."
+        usage:
+            title: "Usage"
+            text: "Download the file, put it on your website, then load it in a map library."
+        notes:
+            title: "Good to know"
+            division: "The maps follow the division of 2019, in 58 wilayas, like the API. The 11 wilayas created in 2026 are not in them yet."
+            accuracy: "The coordinates are in longitude and latitude (WGS 84). The boundaries have no official value."
+    svg_maps:
+        title: "SVG maps"
+        summary: "Vector maps of Algeria to download, for your websites, applications and documents."
+        lead: "Vector maps of Algeria, to open in a code editor or a drawing program (Inkscape, Illustrator, Figma). The download is free, without an account or a token."
+        read_license: "Read the license"
+        download: "Download the SVG"
+        credits: "Maps made by DZ API from the maps of"
+        wilayas:
+            title: "Map of the 58 wilayas"
+            text: "One shape per wilaya (division of 2019). The id of each shape is \"DZ\" followed by the code of the wilaya, for example DZ16 for Algiers."
+        names_fr:
+            title: "Map of the 58 wilayas with the names in French"
+            text: "The names of the wilayas in French, with an enlargement of the north to read them easily. The names are text: you can change their font, size and color."
+        names_ar:
+            title: "Map of the 58 wilayas with the names in Arabic"
+            text: "The names of the wilayas in Arabic, with an enlargement of the north to read them easily. The names are text: you can change their font, size and color."
 
 docs:
     title: Documentation
@@ -321,16 +425,50 @@ docs:
             account: "<a href=\"%register%\">Create a free account</a>, or log in to <a href=\"%url%\">your account</a>."
             token: "Create a token for the API that you want to use. It is shown once: copy it."
             call: "Send the token in the Authorization header of every call. The details are on the <a href=\"%url%\">Authentication</a> page."
+        openapi:
+            title: "OpenAPI file"
+            text: "This file describes all the endpoints. Import it into Postman, Insomnia or Bruno to call the API, or generate a client in your language."
+            download: "Download openapi.json"
+        cache:
+            title: "Cache"
+            text: "Every response has an ETag header. Send its value back in the If-None-Match header of the next call: if the data did not change, the API answers 304, without a body. This call also counts in the quota."
         versions:
             title: "Versions"
             text: "The version of the API is in the URL: /api/v1/... The current version is v1. A version does not change in an incompatible way: the existing fields keep their name and their format."
             future: "A v2 will come soon, at /api/v2/... It will be announced here and in the newsletter. The v1 will stay available for some time, so that you can move to the v2."
+    try:
+        title: "Try it"
+        text: "Call the API from this page with your token. Each call counts in your quota."
+        no_script: "This form needs JavaScript."
+        endpoint: "Endpoint"
+        token: "Your token"
+        token_help: "The token is used for this call only. The page does not store it."
+        submit: "Send the request"
+        loading: "Calling…"
+        remaining: "calls left:"
+        error: "The call did not complete. Check your connection, then try again."
+        truncated: "The response is long: only the beginning is shown."
+    changelog:
+        title: "Changelog"
+        lead: "The changes of the APIs and of the site, the newest first."
+        entries:
+            holiday_type: "Public holidays API: the type field and the ?type= filter are removed."
+            try_it: "Documentation: each service has a form to call the API from the page."
+            openapi: "Documentation: the OpenAPI file can be downloaded, for Postman and the client generators."
+            etag: "API: the responses have an ETag header. With If-None-Match, the API answers 304 when the data did not change."
+            status: "Site: a page shows the status of each API."
+            territory_data: "Tools: wilayas, daïras and communes in CSV, JSON and SQL, and dropdown lists to copy."
+            geojson_maps: "Tools: six GeoJSON maps (country, wilayas, daïras and communes). They replace the single map of the wilayas."
+            svg_maps: "Tools: SVG maps of the wilayas, with or without the names, in French and in Arabic."
+            dairas: "API: new dairas service. The communes give their daira."
+            wilaya_map: "Tools: map of the wilayas in GeoJSON."
+            first_apis: "API: first services, the public holidays, the wilayas and the communes."
     services:
         title: "Services"
         soon: Coming soon
         holidays:
             title: Public holidays
-            summary: National and religious public holidays in Algeria, year by year.
+            summary: "The public holidays in Algeria, year by year."
         wilayas:
             title: "Wilayas"
             summary: "The 58 wilayas of Algeria, with their names, their capital, their area, their population and their number of dairas and communes."
@@ -397,7 +535,6 @@ docs:
         parameters:
             title: Parameters
             year: "In the URL. Year with 4 digits, for example 2027. Without a year, the API returns the current year."
-            type: "Query parameter, for example ?type=religious. Filter on the type of holiday: national, religious or exceptional. Default: all types."
         example:
             title: Example request
             text: This request asks for the public holidays of 2027.
@@ -409,14 +546,13 @@ docs:
             date: Date of the public holiday, in the YYYY-MM-DD format.
             code: Stable identifier of the holiday, for example independence_day. It does not change from one year to the next.
             name: "Name of the holiday, with one key per language: fr, en and ar."
-            type: "Type of holiday: national (fixed date), religious (Hijri calendar) or exceptional (day decided by the government)."
             day: Number of the day in a holiday of several days, for example 1, 2 or 3 for Eid al-Adha. It is 1 for a holiday of one day.
         errors:
             title: Errors
-            text: "The API responds with the HTTP code 404 when the year of the URL does not have 4 digits, and with the code 400 when the type is unknown. The error message names the parameter."
+            text: "The API responds with the HTTP code 404 when the year of the URL does not have 4 digits."
         notes:
             title: Good to know
-            religious: The dates of the religious holidays depend on the sighting of the moon. They are added when the government announces them. For a future year, the list can contain only the national holidays.
+            moon: "The date of some holidays, such as Eid al-Fitr, depends on the sighting of the moon. It is added when the government announces it: the list of a future year can be incomplete."
             several_days: A holiday of several days appears once per day, with the day field.
             codes: Use the code field to recognise a holiday in your code, rather than its name.
     wilayas:
@@ -557,6 +693,7 @@ admin:
         wilayas: "Wilayas"
         communes: "Communes"
         analytics_section: "Statistics"
+        statistics: "Visit statistics"
         page_visits: "Visits"
         contact_section: "Contact"
         contact_messages: "Messages"
@@ -595,6 +732,40 @@ admin:
         no_visits: "No visits recorded yet."
         unread_messages: "Unread messages"
         api_calls_today: "API calls today"
+    statistics:
+        title: "Visit statistics"
+        period: "Period"
+        change: "compared with the previous period"
+        page_views: "Page views"
+        visits: "visits"
+        visitors: "Unique visitors"
+        visits_per_visitor: "Page views per visitor"
+        downloads: "Downloads"
+        by_day: "Visits per day"
+        by_month: "Visits per month"
+        history: "Visit history"
+        tip: "%label%: %visits% visits, %visitors% visitors"
+        tip_hour: "From %from%:00 to %to%:00: %visits% visits"
+        show_table: "Show the figures in a table"
+        date: "Date"
+        browsers: "Browsers"
+        operating_systems: "Operating systems"
+        languages: "Languages of the site"
+        global_pages: "Most viewed global pages (all languages)"
+        exact_pages: "Most viewed exact pages"
+        countries: "Countries"
+        referrers: "Traffic sources"
+        files: "Downloaded files"
+        hours: "Visits per hour of the day"
+        others: "Others or unknown"
+        unknown: "Unknown"
+        direct: "Direct access"
+        empty: "No data for this period."
+        periods:
+            7: "7 days"
+            30: "30 days"
+            90: "90 days"
+            365: "12 months"
     user:
         singular: User
         plural: Users
@@ -614,16 +785,12 @@ admin:
     holiday:
         singular: Public holiday
         plural: Public holidays
-        index_help: "The app:calendar:sync-holidays command creates the national holidays. Add the religious and exceptional holidays here when the government announces their date."
+        index_help: "The app:calendar:sync-holidays command creates the public holidays with a fixed date. Add the others here when the government announces their date."
         new_help: "A holiday of several days, such as Eid al-Adha, has one row per day, with the same code: day 1, day 2, day 3."
         date: Date
         name_fr: Name (French)
         name_en: Name (English)
         name_ar: Name (Arabic)
-        type: Type
-        national: National
-        religious: Religious
-        exceptional: Exceptional
         day_number: Day no.
         day_number_help: "1 for a holiday of one day. 1, 2 then 3 for the three days of an Eid."
         api_fieldset: API
@@ -668,7 +835,8 @@ admin:
         singular: "Visit"
         plural: "Visits"
         visited_at: "Date"
-        page: "Page"
+        global_page: "Global page"
+        page: "Exact page"
         locale: "Language"
         browser: "Browser"
         operating_system: "Operating system"
@@ -887,11 +1055,26 @@ registration:
         again: "You can create a new account at any time."
         button: "Create an account"
         ignore: "If you did not create this account, you have nothing to do."
+status:
+    title: "Service status"
+    lead: "The status of the DZ API APIs, checked when this page opens."
+    all_working: "All the APIs are working."
+    problem: "At least one API has a problem."
+    service: "Service"
+    state: "Status"
+    working: "Working"
+    down: "Down"
+    success_rate: "Calls without a server error (%days% days)"
+    duration: "Average duration (%days% days)"
+    help: "Checked on %date%. This page is on the same server as the APIs: if the whole server is down, the page does not open either."
+    contact: "Do you see a problem that is not shown here? <a href=\"%url%\">Contact us</a>."
+
 two_factor:
     title: "Verification code"
     lead: "Open your authenticator app and type the 6-digit code of DZ API."
     code: "6-digit code"
     submit: "Confirm"
     invalid_code: "This code is not valid. Type the code that the app shows now."
+    backup: "You do not have your phone? Type one of your 12-digit backup codes."
     lost: "You lost access to the app? Contact us."
     cancel: "Cancel and log out"

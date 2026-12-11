@@ -7,6 +7,8 @@ use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
+use ApiPlatform\OpenApi\Model\Operation;
+use ApiPlatform\OpenApi\Model\Parameter;
 use App\Entity\BaseEntity;
 use App\Repository\Territory\AlgerianCommuneRepository;
 use App\Service\Api\ApiServices;
@@ -43,6 +45,10 @@ use Symfony\Component\Validator\Constraints as Assert;
             description: 'The communes of Algeria, sorted by code. Optional query parameters: wilaya (code of a wilaya, for example 16) and daira (code of a daïra, for example 1601).',
             paginationEnabled: false,
             provider: AlgerianCommuneCollectionProvider::class,
+            openapi: new Operation(parameters: [
+                new Parameter('wilaya', 'query', 'Code of a wilaya, for example 16.', schema: ['type' => 'string']),
+                new Parameter('daira', 'query', 'Code of a daïra, for example 1601.', schema: ['type' => 'string']),
+            ]),
             security: "is_granted('API_SERVICE', '".ApiServices::COMMUNES."')",
             securityMessage: 'This API token does not give access to this API.',
         ),

@@ -17,6 +17,7 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: PageVisitRepository::class)]
 #[ORM\Index(columns: ['visited_at'])]
 #[ORM\Index(columns: ['page'])]
+#[ORM\Index(columns: ['global_page'])]
 class PageVisit extends BaseEntity implements Traceable
 {
     #[ORM\Id]
@@ -24,9 +25,13 @@ class PageVisit extends BaseEntity implements Traceable
     #[ORM\Column]
     private ?int $id = null;
 
-    /** Path of the page, without the query string, for example "/fr/docs/holidays". */
+    /** Exact path of the page, without the query string, for example "/fr/docs/holidays". */
     #[ORM\Column(length: 255)]
     private string $page;
+
+    /** Path without the locale, the same for every language, for example "/docs/holidays". */
+    #[ORM\Column(length: 255)]
+    private string $globalPage;
 
     /** Name of the route without the locale suffix, for example "app_docs_service". */
     #[ORM\Column(length: 100, nullable: true)]
@@ -82,6 +87,7 @@ class PageVisit extends BaseEntity implements Traceable
     {
         parent::__construct();
         $this->page = $page;
+        $this->globalPage = $page;
         $this->ipAddress = $ipAddress;
         $this->visitedAt = $visitedAt;
     }
@@ -94,6 +100,18 @@ class PageVisit extends BaseEntity implements Traceable
     public function getPage(): string
     {
         return $this->page;
+    }
+
+    public function getGlobalPage(): string
+    {
+        return $this->globalPage;
+    }
+
+    public function setGlobalPage(string $globalPage): static
+    {
+        $this->globalPage = $globalPage;
+
+        return $this;
     }
 
     public function getRoute(): ?string

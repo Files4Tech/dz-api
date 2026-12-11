@@ -37,6 +37,14 @@ final class DocsController extends AbstractController
         ]);
     }
 
+    #[Route('/changelog', name: 'app_docs_changelog', methods: ['GET'], priority: 1)]
+    public function changelog(): Response
+    {
+        return $this->render('docs/changelog.html.twig', [
+            'services' => $this->serviceRepository->findActive(),
+        ]);
+    }
+
     #[Route('/{slug}', name: 'app_docs_service', requirements: ['slug' => '[a-z0-9-]+'], methods: ['GET'])]
     public function show(string $slug): Response
     {

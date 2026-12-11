@@ -53,6 +53,14 @@
         }) }}
     </section>
 
+    {{ docs.try_it([
+        {path: '/api/v1/communes?daira={code}', example: {code: '1601'}},
+        {path: '/api/v1/communes?wilaya={code}', example: {code: '16'}},
+        {path: '/api/v1/communes/{code}', example: {code: '1601'}},
+        {path: '/api/v1/communes/slug/{slug}', example: {slug: 'alger-centre'}},
+        {path: '/api/v1/communes', example: {}},
+    ]) }}
+
     <section id="response" class="docs-section">
         <h2>{{ 'docs.communes.response.title'|trans }}</h2>
         <p>{{ 'docs.communes.response.text'|trans }}</p>
@@ -117,6 +125,7 @@
             <li><a href="#endpoints">{{ 'docs.communes.endpoints.title'|trans }}</a></li>
             <li><a href="#parameters">{{ 'docs.communes.parameters.title'|trans }}</a></li>
             <li><a href="#example">{{ 'docs.communes.example.title'|trans }}</a></li>
+            <li><a href="#try">{{ 'docs.try.title'|trans }}</a></li>
             <li><a href="#response">{{ 'docs.communes.response.title'|trans }}</a></li>
             <li><a href="#errors">{{ 'docs.communes.errors.title'|trans }}</a></li>
             <li><a href="#notes">{{ 'docs.communes.notes.title'|trans }}</a></li>

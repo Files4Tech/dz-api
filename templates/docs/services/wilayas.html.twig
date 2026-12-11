@@ -44,6 +44,11 @@
         }) }}
     </section>
 
+    {{ docs.try_it([
+        {path: '/api/v1/wilayas/{code}', example: {code: '16'}},
+        {path: '/api/v1/wilayas', example: {}},
+    ]) }}
+
     <section id="response" class="docs-section">
         <h2>{{ 'docs.wilayas.response.title'|trans }}</h2>
         <p>{{ 'docs.wilayas.response.text'|trans }}</p>
@@ -102,6 +107,7 @@
             <li><a href="#endpoints">{{ 'docs.wilayas.endpoints.title'|trans }}</a></li>
             <li><a href="#parameters">{{ 'docs.wilayas.parameters.title'|trans }}</a></li>
             <li><a href="#example">{{ 'docs.wilayas.example.title'|trans }}</a></li>
+            <li><a href="#try">{{ 'docs.try.title'|trans }}</a></li>
             <li><a href="#response">{{ 'docs.wilayas.response.title'|trans }}</a></li>
             <li><a href="#errors">{{ 'docs.wilayas.errors.title'|trans }}</a></li>
             <li><a href="#notes">{{ 'docs.wilayas.notes.title'|trans }}</a></li>

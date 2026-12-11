@@ -57,7 +57,7 @@
         <h2 id="entites">Entités</h2>
         <table>
             <tr><th>Entité</th><th>Champs principaux</th><th>Source</th></tr>
-            <tr><td><code>PageVisit</code></td><td><code>page</code>, <code>route</code>, <code>locale</code>, <code>ipAddress</code>, <code>browser</code>, <code>operatingSystem</code>, <code>userAgent</code>, <code>referrer</code> (externe), <code>member</code>, <code>download</code>, lieu</td><td><code>PageVisitListener</code></td></tr>
+            <tr><td><code>PageVisit</code></td><td><code>page</code>, <code>globalPage</code>, <code>route</code>, <code>locale</code>, <code>ipAddress</code>, <code>browser</code>, <code>operatingSystem</code>, <code>userAgent</code>, <code>referrer</code> (externe), <code>member</code>, <code>download</code>, lieu</td><td><code>PageVisitListener</code></td></tr>
             <tr><td><code>ApiCall</code></td><td><code>method</code>, <code>path</code>, <code>service</code>, statut, <code>duration</code>, token, membre, <code>ipAddress</code>, <code>userAgent</code>, lieu</td><td><code>ApiCallListener</code></td></tr>
             <tr><td><code>UserLogin</code></td><td>voir <a href="domaine-account.html#entites">Account</a></td><td><code>LoginListener</code></td></tr>
         </table>
@@ -68,6 +68,7 @@
             <li>Les listeners appellent <code>TrafficRecorder::record()</code> pendant la requête.</li>
             <li>Sur <code>kernel.terminate</code>, après l'envoi de la réponse (PHP-FPM), <code>TrafficRecorder</code> géolocalise les IP et écrit les traces. Le visiteur n'attend pas.</li>
             <li>Visites ignorées : méthodes autres que GET, réponses non 2xx, robots, <code>/admin</code>, <code>/api</code>, outils Symfony, <code>login-check</code>, <code>logout</code>.</li>
+            <li><code>page</code> est la page exacte (<code>/fr/contact</code>). <code>globalPage</code> est la page globale, sans la langue : <code>/fr/contact</code>, <code>/en/contact</code> et <code>/ar/contact</code> donnent <code>/contact</code>, et l'accueil donne <code>/</code>.</li>
             <li>Appels API : tous, y compris les refusés (401, 403, 404, 429), pour repérer les abus.</li>
         </ul>
 
@@ -77,7 +78,8 @@
             Les adresses privées et réservées ne sont pas envoyées.</p>
 
         <h2 id="stats">Statistiques</h2>
-        <p>Tableau de bord : visites du jour et sur 30 jours, visiteurs distincts sur 30 jours, appels API du jour, pages les plus vues.
+        <p>Tableau de bord : visites du jour et sur 30 jours, visiteurs distincts sur 30 jours, appels API du jour, et un camembert des 5 pages globales les plus vues sur 30 jours (<code>VisitStatistics::getTopPages()</code>).
+            Page <code>/admin/statistics</code> (<code>VisitStatisticsController</code>, <code>VisitStatistics</code>) : évolution, navigateurs, systèmes, langues, pages, pays, provenance, fichiers et heures, sur 7, 30, 90 jours ou 12 mois. Graphiques en HTML, SVG et CSS, sans JavaScript.
             CRUD en lecture seule : Visites, Appels API, Connexions.</p>
 
         <h2 id="purge">Purge</h2>

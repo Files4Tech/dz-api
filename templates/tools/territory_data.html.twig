@@ -1,0 +1,122 @@
+{% extends 'base.html.twig' %}
+
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block title %}{{ 'tools.territory_data.title'|trans }} | {{ 'tools.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_description %}{{ 'tools.territory_data.summary'|trans }}{% endblock %}
+
+{% block body_class %}page-tools{% endblock %}
+
+{# The lists are in French or in Arabic: the English page shows the French lists first. #}
+{% set snippet_locale = app.request.locale == 'ar' ? 'ar' : 'fr' %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {# The example runs the same file as the code to copy. #}
+    <script src="{{ asset('territory/communes-select-' ~ snippet_locale ~ '.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
+            <h1>{{ 'tools.territory_data.title'|trans }}</h1>
+            <p>{{ 'tools.territory_data.lead'|trans }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container">
+            {# The files are in public/territory/. The downloads go through ToolsController, which counts them. #}
+            <div class="cards">
+                <article class="card svg-map">
+                    <h2 class="card-title">{{ 'tools.territory_data.csv.title'|trans }}</h2>
+                    <p>{{ 'tools.territory_data.csv.text'|trans }}</p>
+                    <div class="tool-downloads">
+                        <a class="btn btn-outline btn-block" href="{{ path('app_tools_territory_data_download', {file: 'algeria-wilayas.csv'}) }}" download>
+                            {{ 'tools.territory_data.wilayas'|trans }} <span dir="ltr">(2 KB)</span>
+                        </a>
+                        <a class="btn btn-outline btn-block" href="{{ path('app_tools_territory_data_download', {file: 'algeria-dairas.csv'}) }}" download>
+                            {{ 'tools.territory_data.dairas'|trans }} <span dir="ltr">(23 KB)</span>
+                        </a>
+                        <a class="btn btn-outline btn-block" href="{{ path('app_tools_territory_data_download', {file: 'algeria-communes.csv'}) }}" download>
+                            {{ 'tools.territory_data.communes'|trans }} <span dir="ltr">(73 KB)</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card svg-map">
+                    <h2 class="card-title">{{ 'tools.territory_data.json.title'|trans }}</h2>
+                    <p>{{ 'tools.territory_data.json.text'|trans }}</p>
+                    <div class="tool-downloads">
+                        <a class="btn btn-primary btn-block" href="{{ path('app_tools_territory_data_download', {file: 'algeria-territory.json'}) }}" download>
+                            {{ 'tools.territory_data.all'|trans }} <span dir="ltr">(297 KB)</span>
+                        </a>
+                        <a class="btn btn-outline btn-block" href="{{ path('app_tools_territory_data_download', {file: 'algeria-wilayas.json'}) }}" download>
+                            {{ 'tools.territory_data.wilayas'|trans }} <span dir="ltr">(5 KB)</span>
+                        </a>
+                        <a class="btn btn-outline btn-block" href="{{ path('app_tools_territory_data_download', {file: 'algeria-dairas.json'}) }}" download>
+                            {{ 'tools.territory_data.dairas'|trans }} <span dir="ltr">(61 KB)</span>
+                        </a>
+                        <a class="btn btn-outline btn-block" href="{{ path('app_tools_territory_data_download', {file: 'algeria-communes.json'}) }}" download>
+                            {{ 'tools.territory_data.communes'|trans }} <span dir="ltr">(200 KB)</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="card svg-map">
+                    <h2 class="card-title">{{ 'tools.territory_data.sql.title'|trans }}</h2>
+                    <p>{{ 'tools.territory_data.sql.text'|trans }}</p>
+                    <div class="tool-downloads">
+                        <a class="btn btn-primary btn-block" href="{{ path('app_tools_territory_data_download', {file: 'algeria-territory.sql'}) }}" download>
+                            {{ 'tools.territory_data.all'|trans }} <span dir="ltr">(141 KB)</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container tool-docs">
+            <h2>{{ 'tools.territory_data.lists.title'|trans }}</h2>
+            <p>{{ 'tools.territory_data.lists.text'|trans }}</p>
+
+            <div class="panel tool-demo">
+                {{ snippets['html_' ~ snippet_locale]|raw }}
+            </div>
+
+            <div class="tool-snippets">
+                {{ docs.code_tabs('lists', snippet_locale == 'ar'
+                    ? {html_ar: snippets.html_ar, js_ar: snippets.js_ar, html_fr: snippets.html_fr, js_fr: snippets.js_fr}
+                    : snippets) }}
+            </div>
+
+            <ol>
+                <li>{{ 'tools.territory_data.lists.step_html'|trans }}</li>
+                <li>{{ 'tools.territory_data.lists.step_js'|trans }}</li>
+                <li>{{ 'tools.territory_data.lists.step_values'|trans }}</li>
+            </ol>
+
+            <h2>{{ 'tools.territory_data.fields.title'|trans }}</h2>
+            {{ docs.fields([
+                {name: 'code', type: 'string', description: 'tools.territory_data.fields.code'|trans},
+                {name: 'id', type: 'integer', description: 'tools.territory_data.fields.id'|trans},
+                {name: 'wilaya_code', type: 'string', description: 'tools.territory_data.fields.wilaya_code'|trans},
+                {name: 'daira_id', type: 'integer', description: 'tools.territory_data.fields.daira_id'|trans},
+                {name: 'name_fr, name_en, name_ar', type: 'string', description: 'tools.territory_data.fields.names'|trans},
+            ]) }}
+
+            <h2>{{ 'tools.territory_data.notes.title'|trans }}</h2>
+            <ul>
+                <li>{{ 'tools.territory_data.notes.division'|trans }}</li>
+                <li>{{ 'tools.territory_data.notes.api'|trans({'%url%': path('app_docs')})|raw }}</li>
+                <li>
+                    {{ 'tools.territory_data.notes.source'|trans }}
+                    <a href="https://github.com/othmanus/algeria-cities" rel="noopener">algeria-cities</a>.
+                </li>
+            </ul>
+        </div>
+    </section>
+{% endblock %}

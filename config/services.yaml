@@ -7,10 +7,6 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
-    # The files of the Tools pages, such as the map of the wilayas. They are
-    # generated on the server by commands, so they are not in public/.
-    app.tools_dir: '%kernel.project_dir%/var/tools'
-
     # The flag of the maintenance mode. public/index.php reads the same path.
     app.maintenance_flag: '%kernel.project_dir%/var/maintenance.flag'
 
@@ -31,9 +27,9 @@ parameters:
         publication_director: ''
         contact_email: '%env(CONTACT_EMAIL)%'
         # The company that hosts the server.
-        host_name: ''
+        host_name: 'o2switch'
         host_address: ''
-        host_phone: ''
+        host_phone: '+33 4 44 44 60 40'
         # The number of the declaration of the processing of personal data to the
         # ANPDP (Algerian law 18-07).
         anpdp_number: ''
@@ -42,7 +38,7 @@ parameters:
         # The company that sends the emails (SMTP of MAILER_DSN), with its country.
         email_provider: ''
         # The date of the last change of the legal pages, as YYYY-MM-DD.
-        updated_at: '2026-12-09'
+        updated_at: '2026-12-11'
 
 services:
     # default configuration for services in *this* file
@@ -60,7 +56,6 @@ services:
 
 when@test:
     parameters:
-        app.tools_dir: '%kernel.cache_dir%/tools'
         # The tests must not put the real site in maintenance or touch the real backups.
         app.maintenance_flag: '%kernel.cache_dir%/maintenance.flag'
         app.backup_dir: '%kernel.cache_dir%/dump'

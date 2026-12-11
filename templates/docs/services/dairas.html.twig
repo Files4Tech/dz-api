@@ -52,6 +52,14 @@
         }) }}
     </section>
 
+    {{ docs.try_it([
+        {path: '/api/v1/dairas?wilaya={code}', example: {code: '25'}},
+        {path: '/api/v1/dairas/{code}', example: {code: '2502'}},
+        {path: '/api/v1/dairas/slug/{slug}', example: {slug: 'constantine'}},
+        {path: '/api/v1/dairas/{code}/communes', example: {code: '2502'}},
+        {path: '/api/v1/dairas', example: {}},
+    ]) }}
+
     <section id="response" class="docs-section">
         <h2>{{ 'docs.dairas.response.title'|trans }}</h2>
         <p>{{ 'docs.dairas.response.text'|trans }}</p>
@@ -140,6 +148,7 @@
             <li><a href="#endpoints">{{ 'docs.dairas.endpoints.title'|trans }}</a></li>
             <li><a href="#parameters">{{ 'docs.dairas.parameters.title'|trans }}</a></li>
             <li><a href="#example">{{ 'docs.dairas.example.title'|trans }}</a></li>
+            <li><a href="#try">{{ 'docs.try.title'|trans }}</a></li>
             <li><a href="#response">{{ 'docs.dairas.response.title'|trans }}</a></li>
             <li><a href="#communes">{{ 'docs.dairas.communes.title'|trans }}</a></li>
             <li><a href="#errors">{{ 'docs.dairas.errors.title'|trans }}</a></li>

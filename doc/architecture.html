@@ -60,11 +60,11 @@
         <table>
             <tr><th>Dossier</th><th>Contenu</th></tr>
             <tr><td><code>Command/&lt;Domaine&gt;/</code></td><td>Commandes console <code>app:*</code>, en classes invocables avec <code>#[AsCommand]</code>, <code>#[Argument]</code> et <code>#[Option]</code>.</td></tr>
-            <tr><td><code>Controller/</code></td><td>Pages publiques (<code>HomeController</code>, <code>DocsController</code>, <code>ToolsController</code>, <code>ContactController</code>, <code>NewsletterController</code>, <code>LegalController</code>).</td></tr>
+            <tr><td><code>Controller/</code></td><td>Pages publiques (<code>HomeController</code>, <code>DocsController</code>, <code>ToolsController</code>, <code>ContactController</code>, <code>NewsletterController</code>, <code>LegalController</code>, <code>StatusController</code>, <code>OpenApiController</code>).</td></tr>
             <tr><td><code>Controller/Account/</code></td><td>Espace membre : connexion, inscription, compte, e-mail, mot de passe, 2FA.</td></tr>
             <tr><td><code>Controller/Admin/</code></td><td>Back-office EasyAdmin : <code>DashboardController</code>, un CRUD par entité, <code>Backup/DatabaseBackupController</code>, <code>DocumentationController</code>.</td></tr>
             <tr><td><code>Entity/&lt;Domaine&gt;/</code></td><td>Entités Doctrine (attributs PHP). Les entités exposées par l'API portent aussi <code>#[ApiResource]</code>.</td></tr>
-            <tr><td><code>Enum/&lt;Domaine&gt;/</code></td><td><code>Gender</code>, <code>HolidayType</code>, <code>ContactSubject</code>.</td></tr>
+            <tr><td><code>Enum/&lt;Domaine&gt;/</code></td><td><code>Gender</code>, <code>ContactSubject</code>.</td></tr>
             <tr><td><code>EventListener/</code></td><td>Listeners du noyau, de la sécurité, de Doctrine et de scheb (voir <a href="infrastructure.html">Infrastructure</a>).</td></tr>
             <tr><td><code>Factory/</code>, <code>Story/</code>, <code>DataFixtures/</code></td><td>Foundry : données de développement et de test.</td></tr>
             <tr><td><code>Form/&lt;Domaine&gt;/</code></td><td>Formulaires Symfony.</td></tr>
@@ -82,7 +82,7 @@
             <li>Attributs plutôt que YAML : <code>#[Route]</code>, <code>#[AdminRoute]</code>, <code>#[IsGranted]</code>, <code>#[AsEventListener]</code>, <code>#[AsEntityListener]</code>, <code>#[Autowire]</code>.</li>
             <li>Services autowirés et autoconfigurés (<code>config/services.yaml</code> : <code>App\: resource: '../src/'</code>).</li>
             <li>Commentaires, messages de commit et textes techniques en anglais simple (voir <code>AGENTS.md</code>). Les textes du site sont dans <code>translations/messages.{fr,en,ar}.yaml</code>.</li>
-            <li>Paramètres applicatifs dans <code>config/services.yaml</code> : <code>app.tools_dir</code>, <code>app.maintenance_flag</code>, <code>app.backup_dir</code>, <code>app.legal</code>. En test, les chemins pointent vers le cache du noyau.</li>
+            <li>Paramètres applicatifs dans <code>config/services.yaml</code> : <code>app.maintenance_flag</code>, <code>app.backup_dir</code>, <code>app.legal</code>. En test, les chemins pointent vers le cache du noyau.</li>
             <li>Chaque configuration de composant est à sa propre clé racine (Symfony 8.2) : <code>cache:</code>, <code>mailer:</code>, <code>rate_limiter:</code>, <code>lock:</code>...</li>
         </ul>
 
@@ -129,7 +129,6 @@
             <li>Routeur (priorité 32), <code>AdminLocaleListener</code> (20), <code>LocaleListener</code> de Symfony (16).</li>
             <li>Firewall (8) : session ou token Bearer ; scheb redirige vers <code>/{_locale}/2fa</code> si le code TOTP est attendu.</li>
             <li><code>ApiQuotaListener</code> (7) : quota de 1 000 appels par jour et par token.</li>
-            <li><code>AdminTwoFactorListener</code> (4) : un administrateur sans 2FA est envoyé vers son activation.</li>
             <li>Contrôleur ou API Platform.</li>
             <li>Réponse : <code>SecurityHeadersListener</code> (CSP), en-têtes de quota, <code>ApiCallListener</code> (-1024).</li>
             <li><code>kernel.terminate</code> : <code>PageVisitListener</code>, puis <code>TrafficRecorder</code> géolocalise les IP et enregistre les traces après l'envoi de la réponse.</li>
@@ -137,18 +136,20 @@
 
         <h2 id="templates">Templates et front</h2>
         <ul>
-            <li><code>templates/base.html.twig</code> : en-tête, pied de page, sélecteur de langue, <code>dir="rtl"</code> en arabe, bannière de confirmation d'e-mail (<code>partials/_verify_banner.html.twig</code>).</li>
+            <li><code>templates/base.html.twig</code> : en-tête, pied de page, sélecteur de langue, <code>dir="rtl"</code> en arabe, bannière de confirmation d'e-mail (<code>partials/_verify_banner.html.twig</code>), bandeau de la 2FA (<code>partials/_two_factor_banner.html.twig</code>).</li>
+            <li><code>templates/bundles/EasyAdminBundle/layout.html.twig</code> : étend la mise en page d'EasyAdmin pour afficher le bandeau de la 2FA.</li>
             <li><code>templates/docs/</code> : documentation publique, une page Twig par API (<code>docs/services/{slug}.html.twig</code>), macros des onglets de code (<code>_macros.html.twig</code>), encadré du token (<code>_token_status.html.twig</code>).</li>
             <li><code>templates/admin/</code> : tableau de bord et page des sauvegardes (étendent <code>@EasyAdmin/page/content.html.twig</code>).</li>
             <li><code>templates/security/two_factor.html.twig</code> : formulaire du code, déclaré dans <code>config/packages/scheb_2fa.yaml</code>.</li>
             <li><code>public/css/app.css</code> (site), <code>public/css/admin.css</code> (back-office), <code>public/js/app.js</code> (menus, onglets de code, copie, confirmations <code>data-confirm</code>).</li>
+            <li><code>public/lib/sweetalert2/</code> : SweetAlert2 11.26.26 (licence MIT), chargé par la page Mon compte pour les confirmations. Garder les fichiers séparés <code>sweetalert2.min.js</code> et <code>sweetalert2.min.css</code> : la version <code>all</code> ajoute une balise <code>&lt;style&gt;</code>, que la CSP bloque. Une page qui utilise <code>data-confirm</code> doit charger ces deux fichiers, sinon la fenêtre du navigateur s'affiche.</li>
         </ul>
 
         <h2 id="tests">Tests</h2>
         <ul>
             <li><code>php bin/phpunit</code>. Base <code>&lt;base&gt;_test</code> (suffixe ajouté par <code>dbname_suffix</code>), URL dans <code>.env.test.local</code>.</li>
             <li><code>WebTestCase</code> pour les pages et l'API, <code>KernelTestCase</code> pour les services et les commandes, <code>ResetDatabase</code> de Foundry.</li>
-            <li><code>UserFactory::new()-&gt;admin()</code> donne un administrateur avec un secret TOTP connu (<code>UserFactory::ADMIN_TOTP_SECRET</code>), car l'administration exige la 2FA.</li>
+            <li><code>UserFactory::new()-&gt;withTwoFactor()</code> donne un utilisateur avec un secret TOTP connu (<code>UserFactory::TOTP_SECRET</code>) ; les tests calculent le code avec <code>OTPHP\TOTP</code>.</li>
             <li>Les limites de débit sont désactivées en test, sauf <code>api_token</code> et <code>two_factor_code</code> (cache en mémoire).</li>
             <li><code>.env.test</code> contient une clé <code>APP_STORAGE_KEY</code> de test, qui ne protège aucune donnée réelle.</li>
         </ul>

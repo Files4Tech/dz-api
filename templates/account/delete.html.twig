@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'account.delete.title'|trans }} | DZ API{% endblock %}
+
+{% block meta_robots %}noindex{% endblock %}
+
+{% block body_class %}page-account{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <h1>{{ 'account.delete.title'|trans }}</h1>
+            <p>{{ 'account.delete.lead'|trans({'%email%': app.user.email}) }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container account-email">
+            <div class="panel panel-body">
+                {% for message in app.flashes('error') %}
+                    <div class="alert alert-error" role="alert">{{ message|trans }}</div>
+                {% endfor %}
+
+                {% if is_last_admin %}
+                    <div class="alert alert-warning" role="note">{{ 'account.delete.last_admin'|trans }}</div>
+                    <a class="btn btn-outline" href="{{ path('app_account') }}">{{ 'account.email.back'|trans }}</a>
+                {% else %}
+                    <ul>
+                        <li>{{ 'account.delete.tokens'|trans }}</li>
+                        <li>{{ 'account.delete.newsletter'|trans }}</li>
+                        <li>{{ 'account.delete.traces'|trans }}</li>
+                        <li>{{ 'account.delete.final'|trans }}</li>
+                    </ul>
+                    <p><a href="{{ path('app_account_data') }}">{{ 'account.data.download'|trans }}</a></p>
+                    <form method="post" action="{{ path('app_account_delete') }}" class="form">
+                        <div class="field">
+                            <label for="delete-password">{{ 'account.two_factor.password'|trans }}</label>
+                            <input type="password" id="delete-password" name="password" autocomplete="current-password" required>
+                        </div>
+                        <input type="hidden" name="_token" value="{{ csrf_token('account_delete') }}">
+                        <div class="form-actions">
+                            <button type="submit" id="account-delete" class="btn btn-danger">{{ 'account.delete.submit'|trans }}</button>
+                            <a class="btn btn-outline" href="{{ path('app_account') }}">{{ 'account.email.back'|trans }}</a>
+                        </div>
+                    </form>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+{% endblock %}

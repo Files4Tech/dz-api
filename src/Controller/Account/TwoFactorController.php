@@ -3,6 +3,7 @@
 namespace App\Controller\Account;
 
 use App\Entity\Account\User;
+use App\Service\Account\BackupCodes;
 use Doctrine\ORM\EntityManagerInterface;
 use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\SvgWriter;
@@ -22,7 +23,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
  *
  * To turn it on, the member scans a QR code, then types a code of the app: the secret is
  * saved only when the code is right, so a member cannot lock the account with a wrong
- * scan. To turn it off, the member types the password.
+ * scan. To turn it off, or to get new backup codes, the member types the password.
  */
 #[Route('/account/two-factor')]
 #[IsGranted('IS_AUTHENTICATED_FULLY')]
@@ -35,6 +36,7 @@ final class TwoFactorController extends AbstractController
         private readonly TotpAuthenticatorInterface $totpAuthenticator,
         private readonly EntityManagerInterface $entityManager,
         private readonly RateLimiterFactoryInterface $twoFactorCodeLimiter,
+        private readonly BackupCodes $backupCodes,
     ) {
     }
 
@@ -87,12 +89,36 @@ final class TwoFactorController extends AbstractController
             return $this->redirectToRoute('app_account_two_factor');
         }
 
+        $codes = $this->backupCodes->renew($user);
         $this->entityManager->flush();
         $request->getSession()->remove(self::PENDING_SECRET);
         $this->twoFactorCodeLimiter->create((string) $user->getId())->reset();
-        $this->addFlash('settings', 'account.two_factor.enabled');
+        $this->addFlash('success', 'account.two_factor.enabled');
+        // The codes are shown once, on the next page: only their hashes are stored.
+        $this->addFlash('backup_codes', $codes);
 
-        return $this->redirectToRoute('app_account');
+        return $this->redirectToRoute('app_account_two_factor');
+    }
+
+    #[Route('/backup-codes', name: 'app_account_two_factor_backup_codes', methods: ['POST'])]
+    public function renewBackupCodes(#[CurrentUser] User $user, Request $request, UserPasswordHasherInterface $passwordHasher): RedirectResponse
+    {
+        $this->checkCsrfToken($request, 'two_factor_backup_codes');
+        if (!$user->isTotpAuthenticationEnabled()) {
+            return $this->redirectToRoute('app_account_two_factor');
+        }
+
+        if (!$passwordHasher->isPasswordValid($user, $request->getPayload()->getString('password'))) {
+            $this->addFlash('error', 'account.two_factor.wrong_password');
+
+            return $this->redirectToRoute('app_account_two_factor');
+        }
+
+        $codes = $this->backupCodes->renew($user);
+        $this->entityManager->flush();
+        $this->addFlash('backup_codes', $codes);
+
+        return $this->redirectToRoute('app_account_two_factor');
     }
 
     #[Route('/disable', name: 'app_account_two_factor_disable', methods: ['POST'])]

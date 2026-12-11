@@ -53,6 +53,7 @@
                 <li><a href="#providers">Providers</a></li>
                 <li><a href="#erreurs">Erreurs</a></li>
                 <li><a href="#openapi">OpenAPI</a></li>
+                <li><a href="#etag">ETag</a></li>
                 <li><a href="#ajouter">Ajouter une API</a></li>
             </ul>
         </div>
@@ -72,7 +73,7 @@
         <table>
             <tr><th>Service</th><th>Méthode et URL</th><th>Description</th></tr>
             <tr><td rowspan="2"><code>holidays</code></td><td><code>GET /api/v1/algerian-holidays</code></td><td>Jours fériés de l'année en cours.</td></tr>
-            <tr><td><code>GET /api/v1/algerian-holidays/{year}</code></td><td>Jours fériés d'une année (4 chiffres). Filtre <code>?type=national|religious|exceptional</code>.</td></tr>
+            <tr><td><code>GET /api/v1/algerian-holidays/{year}</code></td><td>Jours fériés d'une année (4 chiffres).</td></tr>
             <tr><td rowspan="2"><code>wilayas</code></td><td><code>GET /api/v1/wilayas</code></td><td>Les 58 wilayas, triées par code.</td></tr>
             <tr><td><code>GET /api/v1/wilayas/{code}</code></td><td>Une wilaya ; zéros à gauche ignorés (<code>/1</code>, <code>/01</code>, <code>/001</code>).</td></tr>
             <tr><td rowspan="5"><code>dairas</code></td><td><code>GET /api/v1/dairas</code></td><td>Toutes les daïras. Filtre <code>?wilaya=25</code>.</td></tr>
@@ -101,7 +102,7 @@ X-RateLimit-Remaining: 999</code></pre>
         <h2 id="providers">Providers (<code>src/State/</code>)</h2>
         <table>
             <tr><th>Provider</th><th>Rôle</th></tr>
-            <tr><td><code>Calendar\AlgerianHolidayProvider</code></td><td>Année de l'URL ou année en cours, filtre <code>type</code>.</td></tr>
+            <tr><td><code>Calendar\AlgerianHolidayProvider</code></td><td>Année de l'URL ou année en cours.</td></tr>
             <tr><td><code>Territory\AlgerianWilayaProvider</code></td><td>Recherche par code quel que soit le nombre de zéros à gauche.</td></tr>
             <tr><td><code>Territory\AlgerianDairaCollectionProvider</code></td><td>Filtre <code>wilaya</code> : pas un nombre → 400 ; 3 chiffres ou plus → liste vide.</td></tr>
             <tr><td><code>Territory\AlgerianCommuneCollectionProvider</code></td><td>Filtres <code>wilaya</code> et <code>daira</code> (<code>\d{4}</code>, sinon 400).</td></tr>
@@ -125,7 +126,14 @@ X-RateLimit-Remaining: 999</code></pre>
 
         <h2 id="openapi">OpenAPI</h2>
         <p>La spécification est servie à <code>/api/docs.jsonopenapi</code>, pour les administrateurs seulement
-            (lien « OpenAPI » du back-office). Le public lit les pages Twig de <code>/fr/docs</code>.</p>
+            (lien « OpenAPI » du back-office). Le public lit les pages Twig de <code>/fr/docs</code> et peut télécharger
+            la même spécification à <code>/fr/docs/openapi.json</code> (<code>OpenApiController</code>), avec l'URL du
+            serveur, pour Postman ou un générateur de clients.</p>
+
+        <h2 id="etag">ETag</h2>
+        <p><code>ApiCacheListener</code> ajoute <code>Cache-Control: private, no-cache</code> et un <code>ETag</code> à
+            chaque réponse 200. Si le client renvoie cette valeur dans <code>If-None-Match</code>, l'API répond 304 sans corps.
+            L'appel compte dans le quota. Le suffixe <code>-gzip</code> ou <code>-br</code> ajouté par Apache est ignoré.</p>
 
         <h2 id="ajouter">Ajouter une API</h2>
         <ol>

@@ -4,6 +4,8 @@ namespace App\Repository\Analytics;
 
 use App\Entity\Analytics\PageVisit;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -38,22 +40,93 @@ class PageVisitRepository extends ServiceEntityRepository
             ->getSingleScalarResult();
     }
 
-    /**
-     * @return list<array{page: string, visits: int}>
-     */
-    public function findMostVisitedPagesSince(\DateTimeImmutable $since, int $limit): array
+    public function countBetween(\DateTimeImmutable $since, \DateTimeImmutable $until, bool $download = false): int
     {
-        $rows = $this->createQueryBuilder('v')
-            ->select('v.page AS page', 'COUNT(v.id) AS visits')
-            ->where('v.visitedAt >= :since')
-            ->andWhere('v.download = false')
-            ->setParameter('since', $since)
-            ->groupBy('v.page')
+        return (int) $this->createPeriodQueryBuilder($since, $until, $download)
+            ->select('COUNT(v.id)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    public function countVisitorsBetween(\DateTimeImmutable $since, \DateTimeImmutable $until): int
+    {
+        return (int) $this->createPeriodQueryBuilder($since, $until)
+            ->select('COUNT(DISTINCT v.ipAddress)')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
+     * The most frequent values of a field.
+     *
+     * @param 'browser'|'country'|'globalPage'|'locale'|'operatingSystem'|'page'|'referrer' $field
+     *
+     * @return list<array{label: string|null, count: int}>
+     */
+    public function countByField(string $field, \DateTimeImmutable $since, \DateTimeImmutable $until, ?int $limit = null, bool $download = false): array
+    {
+        $rows = $this->createPeriodQueryBuilder($since, $until, $download)
+            ->select('v.'.$field.' AS label', 'COUNT(v.id) AS visits')
+            ->groupBy('v.'.$field)
             ->orderBy('visits', 'DESC')
+            ->addOrderBy('label', 'ASC')
             ->setMaxResults($limit)
             ->getQuery()
             ->getArrayResult();
 
-        return array_map(static fn (array $row): array => ['page' => (string) $row['page'], 'visits' => (int) $row['visits']], $rows);
+        return array_map(static fn (array $row): array => ['label' => $row['label'], 'count' => (int) $row['visits']], $rows);
+    }
+
+    /**
+     * In SQL, because DQL has no function to group dates by day or by month.
+     *
+     * @return array<string, array{visits: int, visitors: int}> Indexed by day ("2026-12-11") or by month ("2026-12")
+     */
+    public function countByDate(\DateTimeImmutable $since, \DateTimeImmutable $until, bool $byMonth): array
+    {
+        $format = $byMonth ? '%Y-%m' : '%Y-%m-%d';
+        $rows = $this->getEntityManager()->getConnection()->fetchAllAssociative(
+            "SELECT DATE_FORMAT(visited_at, '$format') AS visit_date, COUNT(*) AS visits, COUNT(DISTINCT ip_address) AS visitors
+                FROM page_visit
+                WHERE visited_at >= :since AND visited_at <= :until AND download = 0
+                GROUP BY visit_date",
+            ['since' => $since, 'until' => $until],
+            ['since' => Types::DATETIME_IMMUTABLE, 'until' => Types::DATETIME_IMMUTABLE],
+        );
+
+        $counts = [];
+        foreach ($rows as $row) {
+            $counts[(string) $row['visit_date']] = ['visits' => (int) $row['visits'], 'visitors' => (int) $row['visitors']];
+        }
+
+        return $counts;
+    }
+
+    /**
+     * @return array<int, int> Number of visits, indexed by hour of the day (0 to 23)
+     */
+    public function countByHour(\DateTimeImmutable $since, \DateTimeImmutable $until): array
+    {
+        $rows = $this->getEntityManager()->getConnection()->fetchAllKeyValue(
+            'SELECT HOUR(visited_at) AS visit_hour, COUNT(*) AS visits
+                FROM page_visit
+                WHERE visited_at >= :since AND visited_at <= :until AND download = 0
+                GROUP BY visit_hour',
+            ['since' => $since, 'until' => $until],
+            ['since' => Types::DATETIME_IMMUTABLE, 'until' => Types::DATETIME_IMMUTABLE],
+        );
+
+        return array_map(intval(...), $rows);
+    }
+
+    private function createPeriodQueryBuilder(\DateTimeImmutable $since, \DateTimeImmutable $until, bool $download = false): QueryBuilder
+    {
+        return $this->createQueryBuilder('v')
+            ->where('v.visitedAt >= :since')
+            ->andWhere('v.visitedAt <= :until')
+            ->andWhere('v.download = :download')
+            ->setParameter('since', $since)
+            ->setParameter('until', $until)
+            ->setParameter('download', $download);
     }
 }

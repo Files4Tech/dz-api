@@ -47,16 +47,13 @@
         <div class="note"><p>Chaque écart indique où il se trouve. Corriger un écart, puis le retirer de cette page.</p></div>
         <table>
             <tr><th>Sujet</th><th>Constat</th><th>Suite proposée</th></tr>
-            <tr><td>Plan du site</td><td><code>presta/sitemap-bundle</code> est installé, mais aucune route ni aucun listener ne produit <code>/sitemap.xml</code>.</td><td>Ajouter la route du bundle et les URL publiques, ou retirer le bundle.</td></tr>
             <tr><td>Exemples API Platform</td><td><code>State/EntityProvider</code> et <code>State/EntityProcessor</code> ne sont utilisés par aucune ressource ; <code>src/ApiResource/</code> est vide.</td><td>Les garder comme modèles ou les supprimer.</td></tr>
             <tr><td>Accès au site</td><td><code>public/.htaccess</code> contient <code>Require ip</code> : le site n'est ouvert qu'à quelques adresses.</td><td>Retirer la ligne à l'ouverture publique (voir README).</td></tr>
-            <tr><td>Pages légales</td><td>Les valeurs de <code>app.legal</code> (<code>config/services.yaml</code>) sont vides : les pages affichent « [à compléter] ».</td><td>Remplir l'éditeur, l'hébergeur, le prestataire e-mail, le service IP et la déclaration ANPDP.</td></tr>
+            <tr><td>Pages légales</td><td>Des valeurs de <code>app.legal</code> (<code>config/services.yaml</code>) sont vides : les pages affichent « [à compléter] ».</td><td>Remplir l'éditeur, l'adresse de l'hébergeur, le prestataire e-mail, le service IP et la déclaration ANPDP.</td></tr>
             <tr><td>Rotation de clé</td><td>Il n'existe pas de commande pour changer <code>APP_STORAGE_KEY</code> (clicease a <code>RotateStorageKeyCommand</code>).</td><td>À écrire si la clé doit changer un jour.</td></tr>
-            <tr><td>2FA</td><td>Pas de codes de secours : un administrateur sans téléphone dépend de l'accès console.</td><td>Ajouter <code>scheb/2fa-backup-code</code> si besoin.</td></tr>
             <tr><td>Tentatives 2FA</td><td>Les codes TOTP faux ne sont pas enregistrés dans l'historique des connexions (<code>UserLogin</code>) ; seul le mot de passe l'est.</td><td>Écouter <code>TwoFactorAuthenticationEvents::FAILURE</code> si besoin.</td></tr>
             <tr><td>Newsletter</td><td>L'envoi se fait dans la requête du back-office, abonné par abonné, sans Messenger.</td><td>Passer par Messenger si la liste grandit.</td></tr>
             <tr><td>Dépendances inutilisées</td><td><code>league/commonmark</code> et <code>twig/markdown-extra</code> sont dans <code>composer.json</code>, mais aucun template n'utilise de filtre Markdown.</td><td>Les retirer, ou écrire les newsletters en Markdown.</td></tr>
-            <tr><td>Description de l'API</td><td><code>api_platform.yaml</code> : « jours fériés, wilayas, communes... » ; les daïras n'y sont pas.</td><td>Mettre à jour la description.</td></tr>
         </table>
     </main>
 </div>

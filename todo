@@ -1,25 +1,5 @@
 claude --resume 90591afe-b219-4feb-8091-c83e5f137211
 
-01
-Wilayas
-/api/v1/wilayas
-Priorité maximale
-
-02
-Communes
-/api/v1/communes
-Priorité maximale
-
-03
-Daïras
-/api/v1/dairas
-Priorité maximale
-
-04
-Jours fériés
-/api/v1/holidays
-Priorité maximale
-
 05
 Codes postaux
 /api/v1/postal-codes

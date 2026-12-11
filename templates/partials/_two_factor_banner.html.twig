@@ -1,0 +1,11 @@
+{# Shown on every page to a user who did not turn on the two-factor authentication, which is recommended but not required. #}
+<div class="verify-banner two-factor-banner" role="status">
+    <div class="container verify-banner-inner">
+        {{ include('icons/shield.svg') }}
+        <p>
+            <strong>{{ 'account.two_factor.banner.title'|trans }}</strong>
+            {{ 'account.two_factor.banner.text'|trans }}
+        </p>
+        <a class="btn btn-sm btn-outline" href="{{ path('app_account_two_factor') }}">{{ 'account.two_factor.banner.action'|trans }}</a>
+    </div>
+</div>

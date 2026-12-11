@@ -49,8 +49,7 @@
                 de la lecture du code source : entités, contrôleurs, services, listeners, commandes et configuration.
                 Les écarts entre le code, le README et les intentions du projet sont listés dans
                 <a href="ecarts.html">Écarts constatés</a>.</p>
-            <p>Elle est réservée aux administrateurs : <code>/admin/documentation/</code> exige <code>ROLE_ADMIN</code>
-                et la double authentification. Les fichiers sont dans <code>doc/</code> à la racine du projet.</p>
+            <p>Elle est réservée aux administrateurs : <code>/admin/documentation/</code> exige <code>ROLE_ADMIN</code>. Les fichiers sont dans <code>doc/</code> à la racine du projet.</p>
         </div>
 
         <h2>Présentation</h2>
@@ -61,7 +60,7 @@
                 cURL, JavaScript, PHP et Python ;</li>
             <li>un <strong>espace membre</strong> : inscription, confirmation de l'adresse, un token par API,
                 historique des connexions, double authentification ;</li>
-            <li>des <strong>outils</strong> hors API, par exemple la carte GeoJSON des wilayas (<code>/fr/tools</code>) ;</li>
+            <li>des <strong>outils</strong> hors API, par exemple les cartes GeoJSON et SVG (<code>/fr/tools</code>) ;</li>
             <li>une <strong>newsletter</strong> en double opt-in et un <strong>formulaire de contact</strong> ;</li>
             <li>un <strong>back-office</strong> EasyAdmin (<code>/admin</code>) : données, membres, tokens,
                 statistiques, newsletter, sauvegardes.</li>
@@ -75,7 +74,7 @@
                     <li>Doctrine ORM 3 et migrations, MariaDB</li>
                     <li>API Platform 5 (JSON, lecture seule)</li>
                     <li>EasyAdmin 5 (back-office)</li>
-                    <li>scheb/2fa-bundle + scheb/2fa-totp (TOTP)</li>
+                    <li>scheb/2fa-bundle + scheb/2fa-totp + scheb/2fa-backup-code</li>
                     <li>endroid/qr-code (QR code de la 2FA)</li>
                     <li>SymfonyCasts ResetPasswordBundle</li>
                     <li>Foundry (fixtures et tests), PHPUnit 13</li>
@@ -98,7 +97,7 @@
                 <h4>Sécurité en bref</h4>
                 <ul>
                     <li>Deux firewalls : <code>api</code> (token Bearer, sans session) et <code>main</code> (formulaire)</li>
-                    <li>2FA TOTP, obligatoire pour les administrateurs</li>
+                    <li>2FA TOTP conseillée, avec un bandeau permanent tant qu'elle n'est pas activée</li>
                     <li>Tokens API stockés en SHA-256, un par API et par membre</li>
                     <li>CSP, HSTS, limites de débit, protection CSRF</li>
                     <li>Sauvegardes et secrets TOTP chiffrés en AES-256-GCM</li>
@@ -120,7 +119,7 @@
             <a class="card card-link" href="domaine-territory.html"><h3>Territory</h3><p>Wilayas, daïras, communes, codes et slugs.</p></a>
             <a class="card card-link" href="domaine-newsletter.html"><h3>Newsletter</h3><p>Abonnés en double opt-in, envoi depuis le back-office.</p></a>
             <a class="card card-link" href="domaine-contact.html"><h3>Contact</h3><p>Formulaire de contact et messages.</p></a>
-            <a class="card card-link" href="domaine-tools.html"><h3>Tools</h3><p>Carte GeoJSON des wilayas à télécharger.</p></a>
+            <a class="card card-link" href="domaine-tools.html"><h3>Tools</h3><p>Cartes GeoJSON et SVG à télécharger.</p></a>
         </div>
 
         <h2>Chiffres</h2>

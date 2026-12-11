@@ -1,0 +1,3 @@
+# /sitemap.xml and /sitemap.pages.xml. App\EventListener\SitemapListener gives the URLs.
+presta_sitemap:
+    resource: '@PrestaSitemapBundle/config/routing.php'
