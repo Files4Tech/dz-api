@@ -39,6 +39,7 @@ final readonly class NewsletterMailer
     {
         $this->mailer->send($this->createEmail($subscriber, 'newsletter.email.confirm.subject', 'newsletter/email/confirm.html.twig', [
             'confirm_url' => $this->url('app_newsletter_confirm', $subscriber),
+            'unsubscribe_url' => $this->url('app_newsletter_unsubscribe', $subscriber),
         ]));
     }
 

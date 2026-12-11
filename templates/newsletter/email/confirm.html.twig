@@ -6,5 +6,9 @@
     <p style="margin:0 0 24px;">
         <a href="{{ confirm_url }}" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#12a05f;color:#ffffff;font-weight:700;text-decoration:none;">{{ 'newsletter.email.confirm.button'|trans }}</a>
     </p>
-    <p style="margin:0;color:#64748b;font-size:13px;">{{ 'newsletter.email.confirm.ignore'|trans }}</p>
+    <div style="padding:16px 18px;border-radius:10px;background:#f1f5f9;font-size:14px;">
+        <strong>{{ 'newsletter.email.confirm.not_you'|trans }}</strong><br>
+        {{ 'newsletter.email.confirm.not_you_text'|trans }}
+        <a href="{{ unsubscribe_url }}" style="color:#b00d2b;font-weight:700;">{{ 'newsletter.unsubscribe.submit'|trans }}</a>
+    </div>
 {% endblock %}

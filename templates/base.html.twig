@@ -69,7 +69,7 @@
         {% if app.user and not app.user.verified %}
             {{ include('partials/_verify_banner.html.twig') }}
         {% endif %}
-        {% if app.user and not app.user.totpAuthenticationEnabled and app.current_route != 'app_account_two_factor' %}
+        {% if app.user and not app.user.totpAuthenticationEnabled and app.current_route not in ['app_account_two_factor', 'app_login'] %}
             {{ include('partials/_two_factor_banner.html.twig') }}
         {% endif %}
 

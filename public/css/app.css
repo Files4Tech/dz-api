@@ -240,6 +240,13 @@ pre {
     font-size: 14px;
 }
 
+.btn-xs {
+    height: 30px;
+    padding: 0 10px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+
 .btn-primary {
     background: var(--color-primary);
     color: #fff;
@@ -2523,6 +2530,7 @@ a.docs-service:hover {
 }
 
 .panel-text .form-actions {
+    justify-content: center;
     margin-top: 16px;
 }
 
@@ -2631,6 +2639,37 @@ a.docs-service:hover {
 .btn-danger:hover {
     background: #a80c29;
     color: #fff;
+}
+
+/* The settings of the account: a tinted header and a visible logout button. */
+.panel-settings {
+    overflow: hidden;
+    border-color: var(--tint-green-border);
+}
+
+.panel-settings .panel-head {
+    border-bottom-color: var(--tint-green-border);
+    background: var(--tint-green);
+}
+
+.panel-settings .panel-foot {
+    background: var(--color-surface);
+}
+
+.btn-logout {
+    border-color: var(--tint-red-border);
+    background: var(--tint-red);
+    color: var(--tint-red-text);
+}
+
+.btn-logout:hover {
+    border-color: var(--red-500);
+    background: var(--red-500);
+    color: #fff;
+}
+
+[dir="rtl"] .btn-logout .icon {
+    transform: scaleX(-1);
 }
 
 .backup-codes {

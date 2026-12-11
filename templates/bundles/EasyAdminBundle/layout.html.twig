@@ -1,5 +1,15 @@
 {% extends '@!EasyAdmin/layout.html.twig' %}
 
+{# The email address next to the avatar is a link to the account page. The avatar keeps the
+   menu of EasyAdmin: DashboardController::configureUserMenu() hides the name in its button. #}
+{% block header_custom_menu %}
+    <div class="dz-user-menu">
+        {{ parent() }}
+        <a class="dz-user-account" href="{{ path('app_account') }}" title="{{ 'admin.menu.my_account'|trans }}">{{ ea.userMenu.name }}</a>
+        <a class="dz-logout" href="{{ logout_path() }}"><i class="fa fa-right-from-bracket" aria-hidden="true"></i> {{ 'nav.logout'|trans }}</a>
+    </div>
+{% endblock %}
+
 {# The warning of the site (partials/_two_factor_banner.html.twig), on every page of the back office. #}
 {% block content_header_wrapper %}
     {% if app.user and not app.user.totpAuthenticationEnabled %}

@@ -83,7 +83,7 @@ final class RegistrationControllerTest extends WebTestCase
         $this->assertResponseRedirects('/en/account');
         $this->assertTrue($this->findUser('new@example.com')?->isVerified());
         $this->client->followRedirect();
-        $this->assertSelectorNotExists('.verify-banner');
+        $this->assertSelectorNotExists('.verify-banner:not(.two-factor-banner)');
         $this->assertSelectorNotExists('.token-item.is-locked');
         // The member creates the tokens of the chosen services: none is created for them.
         $this->assertSame(0, static::getContainer()->get(ApiTokenRepository::class)->count());
@@ -136,8 +136,9 @@ final class RegistrationControllerTest extends WebTestCase
         $this->client->submit($crawler->filter('.verify-banner form')->form());
 
         $this->assertResponseRedirects('http://localhost/en/account');
-        $this->assertEmailCount(1);
-        $this->assertEmailAddressContains($this->getMailerMessage(), 'To', 'new@example.com');
+        // The email of the registration, then the one of the banner.
+        $this->assertEmailCount(2);
+        $this->assertEmailAddressContains($this->getMailerMessage(1), 'To', 'new@example.com');
         $this->client->followRedirect();
         $this->assertSelectorTextContains('.verify-banner', 'A new link was just sent.');
     }
@@ -148,7 +149,7 @@ final class RegistrationControllerTest extends WebTestCase
 
         $this->client->request('GET', '/en');
 
-        $this->assertSelectorNotExists('.verify-banner');
+        $this->assertSelectorNotExists('.verify-banner:not(.two-factor-banner)');
         $this->assertSelectorNotExists('#donnees .card.is-locked');
     }
 

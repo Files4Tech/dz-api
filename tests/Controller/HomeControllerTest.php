@@ -49,6 +49,6 @@ final class HomeControllerTest extends WebTestCase
         );
 
         $this->assertSame([['fr', '/fr'], ['en', '/en'], ['ar', '/ar']], $links);
-        $this->assertSelectorExists('.lang-switcher a[hreflang="ar"] img[src$="/flags/dz.svg"]');
+        $this->assertSelectorExists('.lang-switcher a[hreflang="ar"] img[src*="/flags/dz.svg"]');
     }
 }

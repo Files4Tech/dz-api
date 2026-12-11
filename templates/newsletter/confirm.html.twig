@@ -10,14 +10,21 @@
     <section class="section">
         <div class="container newsletter-page">
             <div class="panel panel-body">
-                {% if subscriber %}
-                    <h1>{{ 'newsletter.confirmed.title'|trans }}</h1>
-                    <p>{{ 'newsletter.confirmed.text'|trans({'%email%': subscriber.email}) }}</p>
-                {% else %}
+                {% if subscriber is null %}
                     <h1>{{ 'newsletter.invalid_link.title'|trans }}</h1>
                     <p>{{ 'newsletter.invalid_link.text'|trans }}</p>
+                    <a class="btn btn-primary" href="{{ path('app_home') }}">{{ 'newsletter.back_home'|trans }}</a>
+                {% elseif subscriber.active %}
+                    <h1>{{ 'newsletter.confirmed.title'|trans }}</h1>
+                    <p>{{ 'newsletter.confirmed.text'|trans({'%email%': subscriber.email}) }}</p>
+                    <a class="btn btn-primary" href="{{ path('app_home') }}">{{ 'newsletter.back_home'|trans }}</a>
+                {% else %}
+                    <h1>{{ 'newsletter.confirm.title'|trans }}</h1>
+                    <p>{{ 'newsletter.confirm.text'|trans({'%email%': subscriber.email}) }}</p>
+                    {{ form_start(form) }}
+                        <button type="submit" id="confirm-submit" class="btn btn-primary">{{ 'newsletter.confirm.submit'|trans }}</button>
+                    {{ form_end(form) }}
                 {% endif %}
-                <a class="btn btn-primary" href="{{ path('app_home') }}">{{ 'newsletter.back_home'|trans }}</a>
             </div>
         </div>
     </section>

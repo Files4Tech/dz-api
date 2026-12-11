@@ -112,6 +112,8 @@ auth:
 login:
     title: Log in
     lead: Log in with your email address and your password.
+    confirm_title: Confirm your password
+    confirm_lead: This page is protected. Type your password to continue.
     email: Email address
     password: Password
     forgot: Forgot your password?
@@ -969,6 +971,10 @@ newsletter:
     invalid: "Type a valid email address."
     too_many_requests: "Too many requests from your connection. Try again in one hour."
     back_home: "Back to the home page"
+    confirm:
+        title: "Confirm your subscription"
+        text: "Click the button to receive the news of DZ API at %email%."
+        submit: "Confirm my subscription"
     confirmed:
         title: "Subscription confirmed"
         text: "The address %email% will now receive the news of DZ API."
@@ -994,6 +1000,8 @@ newsletter:
             text: "You asked to receive the news of DZ API. Click the button to confirm your address."
             button: "Confirm my subscription"
             ignore: "You did not ask for this? Ignore this email."
+            not_you: "You did not ask for this?"
+            not_you_text: "Do not click the button above: without a confirmation, you will not receive the newsletter. You can also refuse the subscription now:"
         unsubscribe_link:
             subject: "Your DZ API unsubscribe link"
             title: "Unsubscribe"

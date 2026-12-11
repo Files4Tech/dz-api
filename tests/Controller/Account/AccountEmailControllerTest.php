@@ -60,8 +60,9 @@ final class AccountEmailControllerTest extends WebTestCase
         $this->client->request('GET', $link);
 
         $this->assertResponseRedirects('/en/account');
-        $this->assertEmailCount(1);
-        $this->assertEmailAddressContains($this->getMailerMessage(), 'To', 'old@example.com');
+        // The link to the new address, then the notice to the old one.
+        $this->assertEmailCount(2);
+        $this->assertEmailAddressContains($this->getMailerMessage(1), 'To', 'old@example.com');
         $user = $this->user();
         $this->assertSame('new@example.com', $user->getEmail());
         $this->assertNull($user->getPendingEmail());

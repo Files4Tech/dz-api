@@ -26,6 +26,13 @@ final class SecurityControllerTest extends WebTestCase
         $this->client = static::createClient();
         // The CSRF tokens of this app are stateless: Symfony checks the Origin header.
         $this->client->setServerParameter('HTTP_ORIGIN', 'http://localhost');
+        $this->clearFailedLogins();
+    }
+
+    protected function tearDown(): void
+    {
+        $this->clearFailedLogins();
+        parent::tearDown();
     }
 
     public function testLoginPageIsDisplayed(): void
@@ -42,9 +49,6 @@ final class SecurityControllerTest extends WebTestCase
         $this->createUser('admin@example.com', ['ROLE_ADMIN'], UserFactory::TOTP_SECRET);
 
         $this->logIn('/fr/login', 'admin@example.com', self::PASSWORD);
-        $this->assertResponseRedirects();
-        $this->client->followRedirect();
-        // The firewall sends the user to the form of the code before any other page.
         $this->assertResponseRedirects('/fr/2fa');
         $this->client->followRedirect();
         $this->assertSelectorExists('form[action="/fr/2fa-check"] input[name="_auth_code"]');
@@ -146,8 +150,6 @@ final class SecurityControllerTest extends WebTestCase
     public function testLoginIsBlockedAfterFiveFailedAttempts(): void
     {
         $this->createUser('user@example.com');
-        // The failed logins are counted in an array cache: the kernel must not restart between the requests.
-        $this->client->disableReboot();
 
         for ($attempt = 1; $attempt <= 5; ++$attempt) {
             $this->logIn('/en/login', 'user@example.com', 'wrong-password');
@@ -202,6 +204,42 @@ final class SecurityControllerTest extends WebTestCase
         $this->client->request('GET', '/fr/login');
 
         $this->assertResponseRedirects('/fr/account');
+    }
+
+    public function testRememberedMemberConfirmsThePasswordThenOpensTheProtectedPage(): void
+    {
+        $this->createUser('user@example.com');
+        $this->client->request('GET', '/fr/login');
+        $this->client->submitForm('login-submit', [
+            '_username' => 'user@example.com',
+            '_password' => self::PASSWORD,
+            '_remember_me' => true,
+        ]);
+        // The session is over: only the "remember me" cookie logs the member in.
+        $this->client->getCookieJar()->expire('MOCKSESSID');
+        $this->client->request('GET', '/fr/account');
+        $this->assertResponseIsSuccessful();
+
+        $this->client->request('GET', '/fr/account/two-factor');
+        $this->assertResponseRedirects('/fr/login');
+        $this->client->followRedirect();
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1', 'Confirmez votre mot de passe');
+        $this->assertInputValueSame('_username', 'user@example.com');
+        $this->assertCheckboxChecked('_remember_me');
+
+        $this->client->submitForm('login-submit', ['_password' => self::PASSWORD]);
+        $this->assertResponseRedirects('/fr/account/two-factor');
+        $this->client->followRedirect();
+        $this->assertSelectorExists('img.two-factor-qr');
+    }
+
+    /**
+     * The cache of the failed logins outlives the tests.
+     */
+    private function clearFailedLogins(): void
+    {
+        static::getContainer()->get('cache.login_throttling')->clear();
     }
 
     private function logIn(string $loginUrl, string $email, string $password): void

@@ -29,6 +29,3 @@ when@test:
         pools:
             cache.rate_limiter_test:
                 adapter: cache.adapter.array
-            # Each test starts with no failed login.
-            cache.login_throttling:
-                adapter: cache.adapter.array

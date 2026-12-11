@@ -47,6 +47,8 @@ final class AlgerianWilayaCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
+        // The first fields are in a card too, as the fields after the next fieldset.
+        yield FormField::addFieldset();
         yield TextField::new('code', 'admin.wilaya.code')->setFormTypeOption('disabled', true);
         yield TextField::new('nameFr', 'admin.wilaya.name_fr');
         yield TextField::new('nameEn', 'admin.wilaya.name_en')->hideOnIndex();

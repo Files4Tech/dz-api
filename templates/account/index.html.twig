@@ -203,7 +203,7 @@
             </div>
 
             <div class="account-column">
-            <article class="panel">
+            <article class="panel panel-settings">
                 <header class="panel-head">
                     <h2>{{ include('icons/shield.svg') }} {{ 'account.settings.title'|trans }}</h2>
                 </header>
@@ -283,7 +283,7 @@
                     {% endif %}
                 </details>
                 <footer class="panel-foot">
-                    <a class="btn btn-outline btn-sm" href="{{ logout_path() }}">{{ 'nav.logout'|trans }}</a>
+                    <a class="btn btn-logout btn-block" href="{{ logout_path() }}">{{ include('icons/logout.svg') }} {{ 'nav.logout'|trans }}</a>
                 </footer>
             </article>
 
@@ -294,8 +294,8 @@
                 <div class="panel-text">
                     <p class="field-help">{{ 'account.data.help'|trans }}</p>
                     <div class="form-actions">
-                        <a class="btn btn-outline btn-sm" href="{{ path('app_account_data') }}">{{ 'account.data.download'|trans }}</a>
-                        <a class="btn btn-outline btn-sm" href="{{ path('app_account_delete') }}">{{ 'account.delete.title'|trans }}</a>
+                        <a class="btn btn-outline btn-xs" href="{{ path('app_account_data') }}">{{ 'account.data.download'|trans }}</a>
+                        <a class="btn btn-danger btn-xs" href="{{ path('app_account_delete') }}">{{ 'account.delete.title'|trans }}</a>
                     </div>
                 </div>
             </article>

@@ -10,7 +10,7 @@ This file explains how to set up a development environment for the first time.
 
 ## 1. Requirements
 
-- PHP 8.4 or later, with the `ctype`, `iconv`, `intl` and `pdo_mysql` extensions.
+- PHP 8.5 or later, with the `ctype`, `iconv`, `intl` and `pdo_mysql` extensions.
 - Composer 2.
 - MariaDB (or MySQL 8). You need two databases: one for the site and one for
   the tests.

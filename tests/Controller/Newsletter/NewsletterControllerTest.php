@@ -44,16 +44,25 @@ final class NewsletterControllerTest extends WebTestCase
         $this->assertSame('ar', $subscriber->getLocale());
         $this->assertFalse($subscriber->isConfirmed());
         $this->assertEmailHtmlBodyContains($email, '/ar/newsletter/confirm/'.$subscriber->getToken());
+        // A person who did not ask for the subscription can refuse it.
+        $this->assertEmailHtmlBodyContains($email, '/ar/newsletter/unsubscribe/'.$subscriber->getToken());
 
         $this->client->followRedirect();
         $this->assertSelectorExists('#newsletter .alert-success');
     }
 
-    public function testConfirmationLinkConfirmsTheSubscription(): void
+    public function testConfirmationNeedsAClickOnThePage(): void
     {
         $subscriber = $this->createSubscriber('user@example.com', confirmed: false);
 
         $this->client->request('GET', '/fr/newsletter/confirm/'.$subscriber->getToken());
+
+        // The robots of the mailboxes open the link: it must not confirm anything.
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('h1', 'Confirmez votre abonnement');
+        $this->assertFalse($this->findSubscriber('user@example.com')->isConfirmed());
+
+        $this->client->submitForm('confirm-submit');
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', 'Abonnement confirmé');

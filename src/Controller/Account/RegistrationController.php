@@ -86,7 +86,7 @@ final class RegistrationController extends AbstractController
     {
         $user = $userRepository->find($id);
         if (!$uriSigner->checkRequest($request) || null === $user || !hash_equals(RegistrationMailer::hash((string) $user->getEmail()), $hash)) {
-            return $this->render('registration/invalid_link.html.twig', status: Response::HTTP_NOT_FOUND);
+            return $this->render('registration/invalid_link.html.twig', response: new Response(status: Response::HTTP_NOT_FOUND));
         }
 
         $user->markAsVerified($this->clock->now());

@@ -87,8 +87,9 @@
             <li><code>/{_locale}/login</code> (<code>SecurityController</code>) poste vers <code>/{_locale}/login-check</code>, avec jeton CSRF <code>authenticate</code>.</li>
             <li><code>login_throttling</code> : 5 échecs pour la même adresse depuis la même IP, puis 15 minutes de blocage (pool <code>cache.login_throttling</code>).</li>
             <li><code>LoginListener</code> enregistre chaque tentative, réussie ou non, dans <code>UserLogin</code> (IP, navigateur, lieu).</li>
-            <li><code>LoginSuccessHandler</code> mémorise la langue pour le back-office, puis redirige : <code>/admin</code> pour un administrateur, <code>/{_locale}/account</code> pour un membre.</li>
-            <li>Si le membre a activé la 2FA, scheb remplace le token par un <code>TwoFactorToken</code> : toute page renvoie vers <code>/{_locale}/2fa</code> jusqu'au bon code.</li>
+            <li><code>LoginSuccessHandler</code> mémorise la langue pour le back-office, puis renvoie vers la page protégée demandée avant la connexion. Sans page demandée : <code>/admin</code> pour un administrateur, <code>/{_locale}/account</code> pour un membre.</li>
+            <li>Les pages <code>IS_AUTHENTICATED_FULLY</code> (2FA, export et suppression du compte) redemandent le mot de passe à un membre connecté par le cookie « Se souvenir de moi » : <code>/login</code> affiche alors « Confirmez votre mot de passe ».</li>
+            <li>Si le membre a activé la 2FA, scheb remplace le token par un <code>TwoFactorToken</code> : <code>LoginSuccessHandler</code> mène à <code>/{_locale}/2fa</code>, et toute page y renvoie jusqu'au bon code.</li>
         </ol>
         <p>Un membre dont l'adresse n'est pas confirmée peut se connecter, mais ne peut pas créer de token API.</p>
 

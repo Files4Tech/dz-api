@@ -10,8 +10,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 /**
  * An email address registered with the newsletter form of the home page.
  *
- * The address receives the newsletters only after a click on the link of the
- * confirmation email (double opt-in): nobody can subscribe the address of somebody else.
+ * The address receives the newsletters only after a click on the page opened by
+ * the link of the confirmation email (double opt-in): nobody can subscribe the address of somebody else.
  * The token is in the links of every email: it confirms the subscription and it
  * unsubscribes the address, without a password.
  *

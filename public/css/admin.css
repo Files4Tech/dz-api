@@ -14,68 +14,265 @@
     --dz-border: #e2e8f0;
 }
 
-/* Sidebar ------------------------------------------------------------------ */
-.sidebar,
-.main-sidebar {
-    background:
-        radial-gradient(400px 260px at 0% 0%, rgb(18 160 95 / .22), transparent),
-        var(--dz-ink);
+/* Theme --------------------------------------------------------------------
+ * The variables of EasyAdmin: assets/css/easyadmin-theme/variables-theme.css in the
+ * bundle. :root has the values of the light mode. EasyAdmin puts .ea-dark-scheme on
+ * <body> in dark mode.
+ */
+:root {
+    --ea-radius: .3rem;
+    --ea-primary: #087a47;
+    --ea-primary-foreground: #fff;
+    --dz-surface: #fff;
+
+    --body-bg: #f5f7fa;
+    --text-color: #0f172a;
+    --text-muted: var(--dz-muted);
+    --main-content-border-color: transparent;
+
+    --table-thead-color: #64748b;
+    --table-cell-border-color: #edf1f5;
+    --table-hover-cell-bg: #f5fbf8;
+    --table-selected-cell-bg: #e7f7ef;
+
+    --form-input-border-color: #d3dbe5;
+    --form-input-focus-border-color: #12a05f;
+    --form-focus-ring-color: rgb(18 160 95 / .2);
+    --button-default-outline-bg: #fff;
+    --content-search-bg: #fff;
+    --user-avatar-icon-bg: #d1fae4;
+    --user-avatar-icon-color: var(--dz-green-dark);
 }
 
-.sidebar .main-header,
-.sidebar .logo,
-.main-sidebar .logo {
-    color: #fff;
+.ea-dark-scheme {
+    --ea-primary: #34d399;
+    --ea-primary-foreground: #05281a;
+    --dz-surface: #172033;
+    --dz-border: #2a364b;
+    --dz-muted: #9aa8bc;
+    --dz-green-soft: rgb(52 211 153 / .12);
+
+    --body-bg: #0f1726;
+    --content-bg: var(--dz-surface);
+    --text-color: #e2e8f0;
+    --text-muted: var(--dz-muted);
+    --main-content-border-color: transparent;
+
+    --table-thead-color: #9aa8bc;
+    --table-cell-border-color: #243045;
+    --table-hover-cell-bg: #1c273c;
+    --table-selected-cell-bg: rgb(52 211 153 / .12);
+
+    --form-input-focus-border-color: #34d399;
+    --form-focus-ring-color: rgb(52 211 153 / .25);
+    --button-default-outline-bg: var(--dz-surface);
+    --content-search-bg: var(--dz-surface);
+    --user-avatar-icon-bg: rgb(52 211 153 / .18);
+    --user-avatar-icon-color: #34d399;
+}
+
+/* The sidebar is dark in both modes, as the header of the site. */
+:root,
+.ea-dark-scheme {
+    --sidebar-max-width: 244px;
+    --sidebar-bg: var(--dz-ink);
+    --sidebar-border-color: rgb(255 255 255 / .08);
+    --sidebar-logo-color: #fff;
+    --sidebar-menu-color: #cbd5e1;
+    --sidebar-menu-icon-color: #7c8ca3;
+    --sidebar-menu-header-color: #7c8ca3;
+    --sidebar-menu-hover-color: #fff;
+    --sidebar-item-hover-bg: rgb(255 255 255 / .06);
+    --sidebar-item-icon-tile-hover-bg: rgb(255 255 255 / .1);
+    --sidebar-menu-active-item-bg: linear-gradient(90deg, rgb(18 160 95 / .42), rgb(18 160 95 / .16));
+    --sidebar-menu-active-item-color: #fff;
+    --responsive-header-bg: var(--dz-ink);
+    --responsive-header-border-color: transparent;
+    --responsive-header-logo-color: #fff;
+}
+
+/* Sidebar ------------------------------------------------------------------ */
+@media (min-width: 992px) {
+    .wrapper {
+        background:
+            radial-gradient(420px 300px at 0 0, rgb(18 160 95 / .24), transparent),
+            var(--dz-ink);
+    }
+
+    [dir="rtl"] .wrapper {
+        background:
+            radial-gradient(420px 300px at 100% 0, rgb(18 160 95 / .24), transparent),
+            var(--dz-ink);
+    }
+
+    .ea-sidebar {
+        background: none;
+    }
 }
 
 .admin-brand {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
+    font-size: 18px;
     font-weight: 800;
     letter-spacing: -.02em;
     color: #fff;
+}
+
+.admin-brand img {
+    margin-inline-end: 4px;
 }
 
 .admin-brand span {
     color: #34d399;
 }
 
-.sidebar .menu-header,
-.main-sidebar .menu-header {
-    margin-top: 18px;
-    padding-inline: 14px;
+.ea-sidebar-group-label {
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    color: #64748b;
+    letter-spacing: .07em;
 }
 
-.sidebar .menu-item a,
-.main-sidebar .menu-item a {
-    margin: 2px 8px;
-    border-radius: 10px;
-    color: #cbd5e1;
-    transition: background-color .15s, color .15s;
+.ea-sidebar-item.is-active > .ea-sidebar-item-link .ea-sidebar-item-label {
+    font-weight: 600;
 }
 
-.sidebar .menu-item a:hover,
-.main-sidebar .menu-item a:hover {
-    background: rgb(255 255 255 / .06);
-    color: #fff;
-}
-
-.sidebar .menu-item.active > a,
-.main-sidebar .menu-item.active > a {
-    background: linear-gradient(90deg, rgb(18 160 95 / .35), rgb(18 160 95 / .12));
-    box-shadow: inset 3px 0 0 #34d399;
-    color: #fff;
-}
-
-.sidebar .menu-item .menu-icon,
-.main-sidebar .menu-item .menu-icon {
+.ea-sidebar-item.is-active:not(.is-expanded) > .ea-sidebar-item-link .ea-sidebar-item-icon {
     color: #34d399;
+}
+
+.ea-sidebar-badge.badge-danger {
+    background: var(--dz-red);
+    color: #fff;
+}
+
+.ea-sidebar-item-link:focus-visible {
+    border-radius: 8px;
+    outline: 2px solid #34d399;
+}
+
+#navigation-toggler,
+#navigation-toggler:hover {
+    background: rgb(255 255 255 / .08);
+    color: #fff;
+}
+
+/* Top bar and page title --------------------------------------------------- */
+.content-top .content-search .form-widget {
+    border: 1px solid var(--dz-border);
+}
+
+.content-header-title .title {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+@media (min-width: 992px) {
+    .content-header {
+        padding-block-start: 20px;
+    }
+}
+
+/* Lists, detail pages and forms -------------------------------------------- */
+.datagrid {
+    --bs-table-bg: transparent;
+}
+
+.datagrid thead a,
+.datagrid thead span:not(.icon) {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    .datagrid-scroll {
+        border: 1px solid var(--dz-border);
+        border-radius: 14px;
+        background: var(--dz-surface);
+        box-shadow: 0 1px 2px rgb(15 23 42 / .05);
+    }
+
+    .datagrid thead th {
+        background: rgb(100 116 139 / .07);
+        box-shadow: inset 0 -1px 0 var(--dz-border);
+    }
+
+    .datagrid thead a,
+    .datagrid thead span:not(.icon) {
+        padding: 12px 10px;
+    }
+
+    .datagrid td {
+        padding: 12px 10px;
+    }
+
+    .datagrid th:first-child {
+        padding-inline-start: 6px;
+    }
+
+    .datagrid td:first-child {
+        padding-inline-start: 16px;
+    }
+
+    /* The table of the backups: its headers are plain text, without a link or a span. */
+    .dz-card .datagrid th {
+        padding: 12px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--dz-muted);
+    }
+
+    .dz-card .datagrid th:first-child {
+        padding-inline-start: 16px;
+    }
+
+    .datagrid td:last-child {
+        padding-inline-end: 16px;
+    }
+}
+
+@media (max-width: 767px) {
+    table.datagrid:not(.datagrid-empty) tr {
+        overflow: hidden;
+        border-color: var(--dz-border);
+        border-radius: 14px;
+        background: var(--dz-surface);
+    }
+}
+
+/* One white card per fieldset. EasyAdmin also puts the fields of a page without
+   fieldsets in a fieldset without a header, which has no frame by default. */
+.form-fieldset,
+.form-fieldset.form-fieldset-no-header:not(.form-column > *),
+.form-column > .form-fieldset.form-fieldset-no-header {
+    padding: 0;
+    border: 1px solid var(--dz-border);
+    border-radius: 14px;
+    background: var(--dz-surface);
+    box-shadow: 0 1px 2px rgb(15 23 42 / .05);
+}
+
+.form-fieldset-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--dz-border);
+}
+
+.form-fieldset .form-fieldset-body.form-fieldset-body {
+    margin-inline: 0;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    box-shadow: none;
+}
+
+.form-fieldset .form-fieldset-body:not(.collapse) {
+    padding: 20px 20px 4px;
+}
+
+.ea-detail .field-group .field-label {
+    font-weight: 500;
+    color: var(--dz-muted);
 }
 
 /* Dashboard ---------------------------------------------------------------- */
@@ -191,7 +388,7 @@
 .dz-card {
     border: 1px solid var(--dz-border);
     border-radius: 18px;
-    background: var(--body-bg, #fff);
+    background: var(--dz-surface);
     box-shadow: 0 1px 2px rgb(15 23 42 / .05);
 }
 
@@ -216,7 +413,7 @@
     letter-spacing: -.02em;
 }
 
-.dz-stat span {
+.dz-stat div > span {
     font-size: 14px;
     color: var(--dz-muted);
 }
@@ -235,6 +432,10 @@
 .dz-blue { background: #eff6ff; color: #2563eb; }
 .dz-red { background: #fff1f2; color: var(--dz-red); }
 .dz-amber { background: #fffbeb; color: #d97706; }
+.ea-dark-scheme :is(.dz-green, .dz-badge-green, .dz-shortcuts i, .dz-card-head h2 i, .dz-card-head a, .dz-chart-data summary) { color: #34d399; }
+.ea-dark-scheme .dz-blue { background: rgb(96 165 250 / .15); color: #60a5fa; }
+.ea-dark-scheme .dz-red { background: rgb(251 113 133 / .15); color: #fb7185; }
+.ea-dark-scheme .dz-amber { background: rgb(251 191 36 / .15); color: #fbbf24; }
 
 a.dz-stat {
     color: inherit;
@@ -480,8 +681,6 @@ a.dz-stat {
 
 .ea-dark-scheme .dz-statistics,
 .ea-dark-scheme .dz-top-pages {
-    --dz-border: #333b47;
-    --dz-muted: #9aa5b4;
     --dz-track: #2b323d;
     --dz-series-0: #6b7685;
     --dz-series-1: #338ced;
@@ -803,4 +1002,55 @@ a.dz-stat {
     .dz-top-pages .dz-donut {
         grid-template-columns: 1fr;
     }
+}
+
+/* The avatar with its menu, then the email address with the link to the account page. */
+.dz-user-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dz-user-account {
+    color: inherit;
+}
+
+.dz-user-account:hover,
+.dz-user-account:focus-visible {
+    text-decoration: underline;
+}
+
+.dz-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    margin-inline-start: 8px;
+    padding: 0 10px;
+    border: 1px solid rgb(210 16 52 / .3);
+    border-radius: 8px;
+    background: rgb(210 16 52 / .07);
+    color: #b00d2b;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ea-dark-scheme .dz-logout {
+    border-color: rgb(251 113 133 / .35);
+    background: rgb(251 113 133 / .12);
+    color: #fda4af;
+}
+
+.dz-logout:hover,
+.dz-logout:focus-visible,
+.ea-dark-scheme .dz-logout:hover,
+.ea-dark-scheme .dz-logout:focus-visible {
+    border-color: var(--dz-red);
+    background: var(--dz-red);
+    color: #fff;
+}
+
+[dir="rtl"] .dz-logout i {
+    transform: scaleX(-1);
 }

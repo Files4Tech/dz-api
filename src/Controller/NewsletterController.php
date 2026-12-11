@@ -87,16 +87,29 @@ final class NewsletterController extends AbstractController
         return $redirect;
     }
 
-    #[Route('/confirm/{token}', name: 'app_newsletter_confirm', requirements: ['token' => self::TOKEN], methods: ['GET'])]
-    public function confirm(string $token): Response
+    /**
+     * The link of the confirmation email. The page asks for a click: the robots of the
+     * mailboxes open the links of the emails, and they must not subscribe anybody.
+     */
+    #[Route('/confirm/{token}', name: 'app_newsletter_confirm', requirements: ['token' => self::TOKEN], methods: ['GET', 'POST'])]
+    public function confirm(Request $request, string $token): Response
     {
         $subscriber = $this->subscriberRepository->findOneByToken($token);
-        if (null !== $subscriber) {
+        if (null === $subscriber) {
+            return $this->render('newsletter/confirm.html.twig', ['subscriber' => null], new Response(status: Response::HTTP_NOT_FOUND));
+        }
+
+        $form = $this->createFormBuilder()->getForm();
+        $form->handleRequest($request);
+        if ($form->isSubmitted() && $form->isValid()) {
             $subscriber->confirm($this->clock->now());
             $this->entityManager->flush();
         }
 
-        return $this->render('newsletter/confirm.html.twig', ['subscriber' => $subscriber], new Response(status: null === $subscriber ? Response::HTTP_NOT_FOUND : Response::HTTP_OK));
+        return $this->render('newsletter/confirm.html.twig', [
+            'subscriber' => $subscriber,
+            'form' => $form,
+        ]);
     }
 
     /**

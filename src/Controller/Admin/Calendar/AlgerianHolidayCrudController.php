@@ -47,6 +47,8 @@ final class AlgerianHolidayCrudController extends AbstractCrudController
 
     public function configureFields(string $pageName): iterable
     {
+        // The first fields are in a card too, as the fields after the next fieldset.
+        yield FormField::addFieldset();
         // The ICU pattern gives the names of the days and months in the locale of the back office.
         yield DateField::new('date', 'admin.holiday.date')->setFormat('EEEE d MMMM yyyy');
         yield TextField::new('nameFr', 'admin.holiday.name_fr');

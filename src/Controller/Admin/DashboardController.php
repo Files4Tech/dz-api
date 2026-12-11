@@ -127,6 +127,8 @@ final class DashboardController extends AbstractDashboardController
     public function configureUserMenu(UserInterface $user): UserMenu
     {
         return parent::configureUserMenu($user)
+            // The name is a link next to the menu: templates/bundles/EasyAdminBundle/layout.html.twig.
+            ->displayUserName(false)
             ->addMenuItems([
                 MenuItem::linkToRoute('admin.menu.my_account', 'fa fa-user', 'app_account'),
                 MenuItem::section('admin.menu.language'),

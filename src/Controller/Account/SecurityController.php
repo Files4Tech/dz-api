@@ -12,7 +12,9 @@ final class SecurityController extends AbstractController
     #[Route('/login', name: 'app_login', methods: ['GET'])]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
-        if (null !== $this->getUser()) {
+        // A member logged in by the "remember me" cookie comes here from a page that asks for
+        // the password again (IS_AUTHENTICATED_FULLY): the form must be shown.
+        if (null !== $this->getUser() && !$this->isGranted('IS_REMEMBERED')) {
             return $this->redirectToRoute($this->isGranted('ROLE_ADMIN') ? 'admin' : 'app_account');
         }
 

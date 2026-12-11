@@ -62,7 +62,7 @@
         <ol>
             <li>Formulaire en bas de l'accueil → POST <code>/{_locale}/newsletter</code> (limiteur <code>newsletter_form</code>).</li>
             <li>La réponse est la même pour une adresse nouvelle, en attente ou confirmée : le site ne révèle pas qui est inscrit.</li>
-            <li>E-mail avec <code>/{_locale}/newsletter/confirm/{token}</code> (double opt-in, gardé volontairement).</li>
+            <li>E-mail avec <code>/{_locale}/newsletter/confirm/{token}</code> (double opt-in, gardé volontairement). La page demande un clic sur un bouton : les robots des messageries ouvrent les liens, et ne doivent abonner personne. L'e-mail contient aussi le lien de désabonnement, pour une personne qui n'a rien demandé.</li>
             <li>Chaque e-mail contient <code>/{_locale}/newsletter/unsubscribe/{token}</code>. <code>/{_locale}/newsletter/unsubscribe</code> envoie ce lien à qui ne l'a plus.</li>
             <li>Abonnés non confirmés supprimés après 7 jours.</li>
         </ol>

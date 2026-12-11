@@ -18,14 +18,14 @@ final class DashboardControllerTest extends WebTestCase
     public function testDashboardShowsTheStatisticsAndTheLatestUsers(): void
     {
         $client = static::createClient();
-        $admin = UserFactory::new()->admin()->create(['firstName' => 'Nadia']);
+        $admin = UserFactory::new()->admin()->create(['firstName' => 'Mohammed']);
         UserFactory::createOne(['email' => 'nouveau@example.com']);
         $client->loginUser($admin);
 
         $client->request('GET', '/admin');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.dz-hero h1', 'Bonjour Nadia');
+        $this->assertSelectorTextContains('.dz-hero h1', 'Bonjour Mohammed');
         $this->assertSelectorTextContains('.dz-stats', '2');
         $this->assertSelectorTextContains('.dz-users', 'nouveau@example.com');
     }
@@ -50,6 +50,33 @@ final class DashboardControllerTest extends WebTestCase
         $this->assertSelectorTextContains('.dz-top-pages .dz-donut-total', '32');
         $this->assertSelectorTextContains('.dz-top-pages .dz-legend li', '/contact');
         $this->assertStringContainsString('Autres', $crawler->filter('.dz-top-pages .dz-legend li')->last()->text());
+    }
+
+    public function testTheEmailAddressOfTheNavbarOpensTheAccountPage(): void
+    {
+        $client = static::createClient();
+        $client->loginUser(UserFactory::new()->admin()->create(['email' => 'admin@example.com']));
+
+        $crawler = $client->request('GET', '/admin');
+
+        $link = $crawler->filter('.navbar-custom-menu .dz-user-account');
+        $this->assertSame('admin@example.com', $link->text());
+        $client->click($link->link());
+        $this->assertResponseIsSuccessful();
+        $this->assertRouteSame('app_account');
+    }
+
+    public function testTheNavbarHasALogoutButton(): void
+    {
+        $client = static::createClient();
+        $client->loginUser(UserFactory::new()->admin()->create());
+
+        $crawler = $client->request('GET', '/admin');
+        $client->click($crawler->filter('.navbar-custom-menu .dz-logout')->link());
+
+        $this->assertResponseRedirects();
+        $client->request('GET', '/admin');
+        $this->assertResponseRedirects();
     }
 
     public function testAdministratorCanOpenTheUserList(): void
@@ -106,16 +133,16 @@ final class DashboardControllerTest extends WebTestCase
     public function testBackOfficeKeepsTheChosenLanguage(): void
     {
         $client = static::createClient();
-        $client->loginUser(UserFactory::new()->admin()->create(['firstName' => 'Nadia']));
+        $client->loginUser(UserFactory::new()->admin()->create(['firstName' => 'Mohammed']));
 
         $client->request('GET', '/admin?_locale=ar');
-        $this->assertSelectorTextContains('.dz-hero h1', 'مرحبًا Nadia');
+        $this->assertSelectorTextContains('.dz-hero h1', 'مرحبًا Mohammed');
 
         $client->request('GET', '/admin');
-        $this->assertSelectorTextContains('.dz-hero h1', 'مرحبًا Nadia');
+        $this->assertSelectorTextContains('.dz-hero h1', 'مرحبًا Mohammed');
         $this->assertSelectorExists('html[dir="rtl"]');
 
         $client->request('GET', '/admin?_locale=en');
-        $this->assertSelectorTextContains('.dz-hero h1', 'Hello Nadia');
+        $this->assertSelectorTextContains('.dz-hero h1', 'Hello Mohammed');
     }
 }

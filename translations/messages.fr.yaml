@@ -112,6 +112,8 @@ auth:
 login:
     title: Connexion
     lead: Connectez-vous avec votre adresse e-mail et votre mot de passe.
+    confirm_title: Confirmez votre mot de passe
+    confirm_lead: Cette page est protégée. Saisissez votre mot de passe pour continuer.
     email: Adresse e-mail
     password: Mot de passe
     forgot: Mot de passe oublié ?
@@ -969,6 +971,10 @@ newsletter:
     invalid: "Saisissez une adresse e-mail valide."
     too_many_requests: "Trop de demandes depuis votre connexion. Réessayez dans une heure."
     back_home: "Retour à l'accueil"
+    confirm:
+        title: "Confirmez votre abonnement"
+        text: "Cliquez sur le bouton pour recevoir les nouveautés de DZ API à l'adresse %email%."
+        submit: "Confirmer mon abonnement"
     confirmed:
         title: "Abonnement confirmé"
         text: "L'adresse %email% recevra désormais les nouveautés de DZ API."
@@ -994,6 +1000,8 @@ newsletter:
             text: "Vous avez demandé à recevoir les nouveautés de DZ API. Cliquez sur le bouton pour confirmer votre adresse."
             button: "Confirmer mon abonnement"
             ignore: "Vous n'êtes pas à l'origine de cette demande ? Ignorez cet e-mail."
+            not_you: "Vous n'êtes pas à l'origine de cette demande ?"
+            not_you_text: "Ne cliquez pas sur le bouton ci-dessus : sans confirmation, vous ne recevrez pas la newsletter. Vous pouvez aussi refuser l'abonnement tout de suite :"
         unsubscribe_link:
             subject: "Votre lien de désabonnement DZ API"
             title: "Se désabonner"
