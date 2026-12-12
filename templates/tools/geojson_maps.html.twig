@@ -2,7 +2,7 @@
 
 {% import 'docs/_macros.html.twig' as docs %}
 
-{% block title %}{{ 'tools.geojson_maps.title'|trans }} | {{ 'tools.title'|trans }} | DZ API{% endblock %}
+{% block title %}{{ 'tools.geojson_maps.title'|trans }} | {{ 'tools.title'|trans }} | {{ brand }}{% endblock %}
 
 {% block meta_description %}{{ 'tools.geojson_maps.summary'|trans }}{% endblock %}
 
@@ -14,6 +14,7 @@
             <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
             <h1>{{ 'tools.geojson_maps.title'|trans }}</h1>
             <p>{{ 'tools.geojson_maps.lead'|trans }}</p>
+            {{ include('tools/_download_count.html.twig', {prefix: '/tools/geojson-maps/'}) }}
         </div>
     </section>
 

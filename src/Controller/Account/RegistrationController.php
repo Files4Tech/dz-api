@@ -6,6 +6,7 @@ use App\Entity\Account\User;
 use App\Form\Account\RegistrationFormType;
 use App\Repository\Account\UserRepository;
 use App\Service\Account\RegistrationMailer;
+use App\Service\Admin\AdminNotifier;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -33,6 +34,7 @@ final class RegistrationController extends AbstractController
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly RegistrationMailer $registrationMailer,
+        private readonly AdminNotifier $adminNotifier,
         private readonly RateLimiterFactoryInterface $registrationFormLimiter,
         private readonly ClockInterface $clock,
     ) {
@@ -70,6 +72,7 @@ final class RegistrationController extends AbstractController
             $this->entityManager->persist($user);
             $this->entityManager->flush();
             $this->registrationMailer->sendConfirmation($user, $request->getLocale());
+            $this->adminNotifier->notifyNewUser($user);
 
             $security->login($user, 'form_login', 'main');
 

@@ -19,6 +19,9 @@ contact:
         too_long: يجب ألا تتجاوز رسالتك {{ limit }} حرف.
 algerian_holiday:
     already_exists: هذا العيد موجود بالفعل في هذا التاريخ.
+changelog_version:
+    already_exists: "هذا الإصدار موجود بالفعل."
+    version_format: "يجب أن يتكون الإصدار من ثلاثة أرقام تفصل بينها نقاط، مثل 1.4.0."
 api_token:
     already_exists: "لديك بالفعل رمز لهذه الواجهة البرمجية."
 newsletter:

@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Account\User;
 use App\Entity\Contact\ContactMessage;
 use App\Form\Contact\ContactType;
+use App\Service\Admin\AdminNotifier;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -25,8 +26,11 @@ final class ContactController extends AbstractController
         private readonly TranslatorInterface $translator,
         private readonly RateLimiterFactoryInterface $contactFormLimiter,
         private readonly EntityManagerInterface $entityManager,
+        private readonly AdminNotifier $adminNotifier,
         #[Autowire(env: 'CONTACT_EMAIL')]
         private readonly string $contactEmail,
+        #[Autowire(env: 'MARQUE')]
+        private readonly string $brand,
     ) {
     }
 
@@ -55,6 +59,7 @@ final class ContactController extends AbstractController
                 $this->entityManager->persist($contactMessage);
                 $this->entityManager->flush();
                 $this->send($contactMessage);
+                $this->adminNotifier->notifyNewContactMessage($contactMessage);
 
                 return $this->redirectAfterSending();
             }
@@ -73,7 +78,7 @@ final class ContactController extends AbstractController
 
         // The team reads the messages in French, whatever the language of the visitor.
         $email = (new TemplatedEmail())
-            ->from(new Address($this->contactEmail, 'DZ API'))
+            ->from(new Address($this->contactEmail, $this->brand))
             ->to($this->contactEmail)
             ->replyTo(new Address((string) $contactMessage->getEmail(), (string) $contactMessage->getName()))
             ->subject(\sprintf('[Contact] %s : %s', $subjectLabel, $contactMessage->getName()))

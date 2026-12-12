@@ -7,6 +7,7 @@ use App\Factory\Account\UserFactory;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
 final class ContactControllerTest extends WebTestCase
@@ -53,6 +54,29 @@ final class ContactControllerTest extends WebTestCase
         $this->assertResponseRedirects('/en/contact');
         $this->client->followRedirect();
         $this->assertSelectorTextContains('.alert-success', 'your message has been sent');
+    }
+
+    public function testEachAdministratorIsToldAboutANewMessage(): void
+    {
+        UserFactory::new()->admin()->create(['email' => 'admin@example.com', 'locale' => 'fr']);
+        $this->client->request('GET', '/en/contact');
+
+        $this->client->submitForm('contact-submit', [
+            'contact[name]' => 'Yasmine Haddad',
+            'contact[email]' => 'yasmine@example.com',
+            'contact[subject]' => 'new_dataset',
+            'contact[message]' => 'Could you add the list of postal codes for each commune?',
+        ]);
+
+        // The message to the contact address, then one email to the administrator.
+        $this->assertEmailCount(2);
+        $email = $this->getMailerMessage(1);
+        $this->assertNotNull($email);
+        $this->assertEmailAddressContains($email, 'to', 'admin@example.com');
+        $this->assertEmailAddressContains($email, 'reply-to', 'yasmine@example.com');
+        $this->assertEmailSubjectContains($email, 'Nouveau message de contact : Yasmine Haddad');
+        $this->assertEmailHtmlBodyContains($email, 'postal codes for each commune');
+        $this->assertEmailHtmlBodyContains($email, static::getContainer()->get(UrlGeneratorInterface::class)->generate('admin_contact_message_detail', ['entityId' => $this->findMessages()[0]->getId()], UrlGeneratorInterface::ABSOLUTE_URL));
     }
 
     public function testInvalidMessageIsNotSent(): void

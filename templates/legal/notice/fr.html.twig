@@ -1,7 +1,7 @@
 {% import 'legal/_macros.html.twig' as l %}
 
 <h2>1. Éditeur du site</h2>
-<p>Le site DZ API est édité par :</p>
+<p>Le site {{ brand }} est édité par :</p>
 <ul>
     <li><strong>Éditeur :</strong> {{ l.field(legal.publisher_name) }}</li>
     <li><strong>Statut :</strong> {{ l.field(legal.publisher_status) }}</li>
@@ -42,7 +42,7 @@
     <li>
         <strong>Wilayas, daïras et communes :</strong> établies à partir du jeu de données
         <a href="https://github.com/othmanus/algeria-cities" rel="noopener">algeria-cities</a>,
-        puis vérifiées et complétées par l'équipe de DZ API.
+        puis vérifiées et complétées par l'équipe de {{ brand }}.
     </li>
     <li>
         <strong>Jours fériés :</strong> les fêtes à date fixe viennent des textes officiels algériens. Les autres
@@ -55,7 +55,7 @@
     <li>
         <strong>Cartes SVG :</strong> établies à partir des cartes de
         <a href="https://simplemaps.com/resources/svg-maps" rel="noopener">Simplemaps.com</a>,
-        puis corrigées par DZ API. La licence est indiquée sur <a href="{{ path('app_tools_svg_maps') }}">leur page</a>.
+        puis corrigées par {{ brand }}. La licence est indiquée sur <a href="{{ path('app_tools_svg_maps') }}">leur page</a>.
     </li>
 </ul>
 

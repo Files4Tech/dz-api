@@ -12,6 +12,18 @@
                 <p class="dz-hero-kicker">{{ 'admin.dashboard.kicker'|trans }}</p>
                 <h1>{{ 'admin.dashboard.hello'|trans({'%name%': app.user.firstName}) }}</h1>
                 <p>{{ 'admin.dashboard.today'|trans({'%date%': 'now'|date('d/m/Y')}) }}</p>
+                {# The same counters as the footer of the site (App\Service\Analytics\SiteCounters). #}
+                {% set visits = site_visits() %}
+                {% if visits %}
+                    {% set locale = app.request.locale %}
+                    <p class="dz-live-counters" aria-label="{{ 'footer.counters.label'|trans }}">
+                        <span><i class="fa fa-eye" aria-hidden="true"></i> {{ 'footer.counters.line_total'|trans({'%count%': visits.total, '%number%': visits.total|count_format(locale)}) }}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{{ 'footer.counters.line_today'|trans({'%number%': visits.today|count_format(locale)}) }}</span>
+                        <span aria-hidden="true">·</span>
+                        <span><span class="dz-online-dot" aria-hidden="true"></span> {{ 'footer.counters.line_online'|trans({'%number%': visits.online|count_format(locale)}) }}</span>
+                    </p>
+                {% endif %}
             </div>
             <div class="dz-hero-actions">
                 <a class="dz-btn dz-btn-light" href="{{ path('app_home') }}" target="_blank" rel="noopener">
@@ -123,13 +135,6 @@
                     <a href="{{ path('app_contact') }}" target="_blank" rel="noopener"><i class="fa fa-envelope"></i><span>{{ 'admin.dashboard.contact_page'|trans }}</span></a>
                     <a href="{{ path('app_home') }}" target="_blank" rel="noopener"><i class="fa fa-globe"></i><span>{{ 'admin.dashboard.public_site'|trans }}</span></a>
                 </div>
-
-                <header class="dz-card-head dz-card-head-inner">
-                    <h2><i class="fa fa-road"></i> {{ 'admin.dashboard.roadmap'|trans }}</h2>
-                </header>
-                <ul class="dz-roadmap">
-                    <li><i class="fa fa-key"></i> {{ 'admin.dashboard.roadmap_tokens'|trans }}</li>
-                </ul>
             </section>
         </div>
     </div>

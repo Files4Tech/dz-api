@@ -39,6 +39,15 @@ final class HomeControllerTest extends WebTestCase
         $this->assertSelectorExists('link[rel="canonical"][href$="/fr"]');
     }
 
+    public function testDataSectionLinksToTheMapTools(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/fr');
+
+        $this->assertSelectorExists('#donnees a[href="/fr/tools/geojson-maps"]');
+        $this->assertSelectorExists('#donnees a[href="/fr/tools/svg-maps"]');
+    }
+
     public function testLanguageSwitcherLinksToTheOtherLocales(): void
     {
         $client = static::createClient();

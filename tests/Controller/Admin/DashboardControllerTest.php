@@ -26,6 +26,8 @@ final class DashboardControllerTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('.dz-hero h1', 'Bonjour Mohammed');
+        $this->assertSelectorTextContains('.dz-hero .dz-live-counters', '0 visite');
+        $this->assertSelectorTextContains('.dz-hero .dz-live-counters', '0 en ligne');
         $this->assertSelectorTextContains('.dz-stats', '2');
         $this->assertSelectorTextContains('.dz-users', 'nouveau@example.com');
     }

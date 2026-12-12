@@ -5,9 +5,11 @@ namespace App\Controller;
 use App\Entity\Account\User;
 use App\Repository\Api\ApiServiceRepository;
 use App\Repository\Api\ApiTokenRepository;
+use App\Repository\Docs\ChangelogVersionRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Twig\Environment;
 
 #[Route('/docs')]
@@ -37,11 +39,14 @@ final class DocsController extends AbstractController
         ]);
     }
 
+    // Only the administrators see the changelog for now. They edit the versions in the back office.
     #[Route('/changelog', name: 'app_docs_changelog', methods: ['GET'], priority: 1)]
-    public function changelog(): Response
+    #[IsGranted('ROLE_ADMIN')]
+    public function changelog(ChangelogVersionRepository $versionRepository): Response
     {
         return $this->render('docs/changelog.html.twig', [
             'services' => $this->serviceRepository->findActive(),
+            'versions' => $versionRepository->findNewestFirst(),
         ]);
     }
 

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mise en production : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a class="active" href="mise-en-production.html">Mise en production</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Mise en production</h1>
+            <p class="subtitle">Ouvrir le site au public la première fois, puis envoyer chaque nouvelle version sur le serveur.</p>
+        </div>
+
+        <div class="toc">
+            <div class="group-title">Sur cette page</div>
+            <ul>
+                <li><a href="#principe">Principe</a></li>
+                <li><a href="#premiere">Première mise en production</a></li>
+                <li><a href="#mise-a-jour">Chaque nouvelle version</a></li>
+                <li><a href="#migrations">Changement de la base</a></li>
+                <li><a href="#verifier">Vérifier après l'envoi</a></li>
+                <li><a href="#retour">Revenir en arrière</a></li>
+            </ul>
+        </div>
+
+        <h2 id="principe">Principe</h2>
+        <ul>
+            <li>Le code est écrit sur le poste local, qui n'a pas PHP. Il est commité dans git, puis copié sur le serveur o2switch par <code>script/sync-local-to-remote.sh</code> (rsync).</li>
+            <li>Toutes les commandes <code>php</code> et <code>composer</code> s'exécutent sur le serveur, dans le dossier du projet (<code>~/dz-api</code>), par SSH ou le terminal de cPanel.</li>
+            <li>La synchronisation ne copie jamais <code>.env*</code>, <code>var/</code> et <code>files/</code>. Elle ne supprime aucun fichier du serveur, et elle ne remplace pas un fichier plus récent sur le serveur.</li>
+            <li>Un fichier supprimé en local doit donc être supprimé aussi sur le serveur, à la main.</li>
+        </ul>
+
+        <h2 id="premiere">Première mise en production</h2>
+        <p>À faire une seule fois, le jour où le site s'ouvre au public. La base de production part vide.</p>
+
+        <h3>1. Le fichier <code>.env.local</code> du serveur</h3>
+        <p>Vérifier d'abord <code>ls -la .env*</code> : un fichier <code>.env.local.php</code> fait ignorer tous les autres. Le supprimer, ou relancer <code>composer dump-env prod</code> après chaque changement.</p>
+<pre><code>APP_ENV=prod
+APP_DEBUG=0
+APP_SECRET=&lt;php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'&gt;
+APP_STORAGE_KEY=&lt;php -r "echo base64_encode(random_bytes(32)), PHP_EOL;"&gt;
+DEFAULT_URI=https://dz-api.clicease.com
+DATABASE_URL="mysql://&lt;user&gt;:&lt;mot de passe&gt;@127.0.0.1:3306/&lt;base&gt;?serverVersion=&lt;version&gt;-MariaDB&amp;charset=utf8mb4"
+MAILER_DSN=smtp://&lt;user&gt;:&lt;mot de passe&gt;@&lt;hôte&gt;:587
+ALERT_EMAIL=&lt;adresse&gt;
+API_IP_URL="https://api.ipinfo.io/lite/IP_VALUE?token=&lt;token&gt;"</code></pre>
+        <ul>
+            <li><code>chmod 600 .env.local</code> : le fichier n'est lisible que par le compte.</li>
+            <li>Garder une copie de <code>APP_STORAGE_KEY</code> hors du serveur : sans elle, les sauvegardes et les secrets 2FA sont illisibles.</li>
+            <li>Le <code>.env</code> du serveur doit contenir les variables sans secret, dont <code>MARQUE</code> et <code>CONTACT_EMAIL</code>. Il n'est pas synchronisé : ajouter chaque nouvelle variable à la main. Sans <code>MARQUE</code>, le site ne démarre pas.</li>
+        </ul>
+
+        <h3>2. Le code, les dépendances et la base</h3>
+<pre><code># Sur le poste local
+script/sync-local-to-remote.sh --dry-run
+script/sync-local-to-remote.sh
+
+# Sur le serveur
+mkdir -p files
+composer install --no-dev --optimize-autoloader
+php bin/console doctrine:migrations:migrate --no-interaction
+php bin/console cache:clear</code></pre>
+        <p>La base est créée dans cPanel (MySQL Databases) : l'utilisateur de la base ne peut pas la créer lui-même.</p>
+
+        <h3>3. Les données</h3>
+<pre><code>php bin/console app:api:sync-services
+php bin/console app:docs:sync-changelog
+php bin/console app:calendar:sync-holidays 2024 2030
+curl -fL -o var/communes.csv https://raw.githubusercontent.com/othmanus/algeria-cities/master/csv/algeria_cities.csv
+php bin/console app:territory:import-communes var/communes.csv</code></pre>
+        <div class="danger"><p>Ne jamais lancer <code>doctrine:fixtures:load</code> en production : la commande vide toute la base. Avec <code>--no-dev</code>, elle n'existe d'ailleurs pas.</p></div>
+
+        <h3>4. Le premier administrateur</h3>
+<pre><code>php bin/console app:account:create-admin &lt;adresse e-mail&gt;</code></pre>
+        <p>Se connecter, puis activer la double authentification depuis le bandeau.</p>
+
+        <h3>5. Les tâches cron (cPanel → Tâches Cron)</h3>
+<pre><code>0 3 * * * cd ~/dz-api &amp;&amp; php bin/console app:backup-database --no-interaction &gt;&gt; var/log/backup.log 2&gt;&amp;1
+30 3 * * * cd ~/dz-api &amp;&amp; php bin/console app:analytics:purge-traces</code></pre>
+
+        <h3>6. Avant d'ouvrir le site</h3>
+        <ul>
+            <li>Remplir le paramètre <code>app.legal</code> de <code>config/services.yaml</code> (éditeur, hébergeur, numéro ANPDP...). Les pages légales affichent « [à compléter] » pour chaque valeur vide.</li>
+            <li>Vérifier que le certificat HTTPS est valide : <code>public/.htaccess</code> redirige tout vers HTTPS.</li>
+            <li>Envoyer un message avec le formulaire de contact, et vérifier qu'il arrive.</li>
+        </ul>
+
+        <h3>7. Ouvrir le site</h3>
+        <p>La première ligne de <code>public/.htaccess</code> (<code>Require ip ...</code>) limite le site à quelques adresses IP. La supprimer en local, puis synchroniser : le site est alors public.</p>
+
+        <h2 id="mise-a-jour">Chaque nouvelle version</h2>
+        <ol>
+            <li><strong>En local</strong> : commiter, puis <code>git push</code>. Attendre que les tests GitHub (<code>.github/workflows/tests.yml</code>) soient verts.</li>
+            <li><strong>Sur le serveur</strong> : <code>php bin/console app:maintenance enable --reason="Mise à jour"</code>. Utile surtout quand la base change ; une petite correction de texte ou de CSS peut s'en passer.</li>
+            <li><strong>En local</strong> : <code>script/sync-local-to-remote.sh --dry-run</code> pour voir la liste des fichiers, puis <code>script/sync-local-to-remote.sh</code>.</li>
+            <li><strong>Sur le serveur</strong> :
+<pre><code>composer install --no-dev --optimize-autoloader   # si composer.lock a changé
+php bin/console doctrine:migrations:migrate --no-interaction
+php bin/console app:api:sync-services             # si un service API a été ajouté
+php bin/console app:docs:sync-changelog           # si ChangelogHistory a changé
+php bin/console cache:clear
+php bin/console app:maintenance disable</code></pre>
+            </li>
+            <li>Supprimer sur le serveur les fichiers supprimés en local (par exemple <code>rm public/manifest.webmanifest</code>).</li>
+            <li>Ajouter dans le <code>.env</code> ou le <code>.env.local</code> du serveur les nouvelles variables d'environnement.</li>
+            <li>Ajouter la version dans l'admin, rubrique <strong>Nouveautés</strong>, si les changements sont visibles.</li>
+        </ol>
+
+        <h2 id="migrations">Changement de la base</h2>
+        <p>Quand une entité change, une migration doit être créée, puis commitée. La migration est générée sur le serveur, car le poste local n'a pas PHP :</p>
+<pre><code># Sur le serveur, après la synchronisation
+php bin/console doctrine:migrations:diff
+php bin/console doctrine:migrations:migrate --no-interaction
+
+# Sur le poste local
+script/sync-remote-to-local.sh     # rapatrie le fichier de src/Migrations/
+git add src/Migrations &amp;&amp; git commit</code></pre>
+        <ul>
+            <li><code>doctrine:migrations:diff</code> fonctionne en production. <code>make:migration</code> fait la même chose, mais demande les dépendances de développement, absentes avec <code>--no-dev</code>.</li>
+            <li>Lire la migration avant de la lancer : une colonne renommée apparaît comme une suppression suivie d'un ajout, et ses données seraient perdues.</li>
+            <li>Une migration qui manque dans git casse la base de test et toute nouvelle installation.</li>
+            <li>Faire une sauvegarde avant une migration risquée : <code>php bin/console app:backup-database</code>.</li>
+        </ul>
+
+        <h2 id="verifier">Vérifier après l'envoi</h2>
+        <ul>
+            <li>Ouvrir l'accueil en <code>/fr</code>, <code>/en</code> et <code>/ar</code>, et une page de documentation.</li>
+            <li>Appeler une API avec un token : <code>curl -H "Authorization: Bearer &lt;token&gt;" https://dz-api.clicease.com/api/v1/wilayas/16</code>.</li>
+            <li>Ouvrir <code>/fr/status</code> et le tableau de bord de l'admin.</li>
+            <li>Lire les erreurs : <code>tail -n 50 var/log/prod.log</code>. Une erreur 500 envoie aussi un e-mail à <code>ALERT_EMAIL</code>.</li>
+            <li><code>php bin/console doctrine:migrations:status</code> : aucune migration en attente.</li>
+        </ul>
+
+        <h2 id="retour">Revenir en arrière</h2>
+        <ul>
+            <li><strong>Un fichier envoyé par erreur</strong> : la synchronisation copie chaque fichier remplacé dans <code>var/sync-backup/&lt;date&gt;/</code> sur le serveur. Le remettre à sa place, puis <code>php bin/console cache:clear</code>.</li>
+            <li><strong>Une migration qui pose problème</strong> : <code>php bin/console doctrine:migrations:migrate prev</code> annule la dernière migration, si sa méthode <code>down()</code> est correcte.</li>
+            <li><strong>Des données perdues</strong> : télécharger une sauvegarde dans <strong>Système → Sauvegardes</strong> (le fichier est déchiffré), puis <code>gunzip &lt; &lt;fichier&gt;.sql.gz | mariadb -u &lt;user&gt; -p &lt;base&gt;</code>.</li>
+            <li><strong>Le site reste en 503</strong> : <code>php bin/console app:maintenance disable</code>, ou supprimer <code>var/maintenance.flag</code>.</li>
+        </ul>
+    </main>
+</div>
+</body>
+</html>

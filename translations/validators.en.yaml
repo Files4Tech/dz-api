@@ -19,6 +19,9 @@ contact:
         too_long: Your message must not be longer than {{ limit }} characters.
 algerian_holiday:
     already_exists: This holiday already exists on this date.
+changelog_version:
+    already_exists: "This version already exists."
+    version_format: "The version must have three numbers separated by dots, for example 1.4.0."
 api_token:
     already_exists: "You already have a token for this API."
 newsletter:

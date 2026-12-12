@@ -1,7 +1,7 @@
 {% import 'legal/_macros.html.twig' as l %}
 
 <h2>1. Publisher</h2>
-<p>The DZ API site is published by:</p>
+<p>The {{ brand }} site is published by:</p>
 <ul>
     <li><strong>Publisher:</strong> {{ l.field(legal.publisher_name) }}</li>
     <li><strong>Legal status:</strong> {{ l.field(legal.publisher_status) }}</li>
@@ -41,7 +41,7 @@
     <li>
         <strong>Wilayas, dairas and communes:</strong> built from the
         <a href="https://github.com/othmanus/algeria-cities" rel="noopener">algeria-cities</a> dataset, then
-        checked and completed by the DZ API team.
+        checked and completed by the {{ brand }} team.
     </li>
     <li>
         <strong>Holidays:</strong> the holidays with a fixed date come from the official Algerian texts. The other
@@ -54,7 +54,7 @@
     <li>
         <strong>SVG maps:</strong> based on the maps of
         <a href="https://simplemaps.com/resources/svg-maps" rel="noopener">Simplemaps.com</a>,
-        then corrected by DZ API. The license is shown on <a href="{{ path('app_tools_svg_maps') }}">their page</a>.
+        then corrected by {{ brand }}. The license is shown on <a href="{{ path('app_tools_svg_maps') }}">their page</a>.
     </li>
 </ul>
 

@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ 'tools.svg_maps.title'|trans }} | {{ 'tools.title'|trans }} | DZ API{% endblock %}
+{% block title %}{{ 'tools.svg_maps.title'|trans }} | {{ 'tools.title'|trans }} | {{ brand }}{% endblock %}
 
 {% block meta_description %}{{ 'tools.svg_maps.summary'|trans }}{% endblock %}
 
@@ -12,6 +12,7 @@
             <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
             <h1>{{ 'tools.svg_maps.title'|trans }}</h1>
             <p>{{ 'tools.svg_maps.lead'|trans }}</p>
+            {{ include('tools/_download_count.html.twig', {prefix: '/tools/svg-maps/'}) }}
         </div>
     </section>
 

@@ -2,7 +2,7 @@
     <div class="container">
         <a class="brand" href="{{ path('app_home') }}" aria-label="{{ 'nav.home_label'|trans }}">
             <img src="{{ asset('images/logo.svg') }}" alt="" width="34" height="34">
-            DZ<span>API</span>
+            {% set brand_words = brand|split(' ', 2) %}{{ brand_words[0] }}<span>{{ brand_words[1]|default('') }}</span>
         </a>
 
         <button class="nav-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="{{ 'nav.open_menu'|trans }}">

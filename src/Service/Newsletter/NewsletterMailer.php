@@ -32,6 +32,8 @@ final readonly class NewsletterMailer
         private LoggerInterface $logger,
         #[Autowire(env: 'CONTACT_EMAIL')]
         private string $senderEmail,
+        #[Autowire(env: 'MARQUE')]
+        private string $brand,
     ) {
     }
 
@@ -107,7 +109,7 @@ final readonly class NewsletterMailer
         $locale = $subscriber->getLocale();
 
         return (new TemplatedEmail())
-            ->from(new Address($this->senderEmail, 'DZ API'))
+            ->from(new Address($this->senderEmail, $this->brand))
             ->to((string) $subscriber->getEmail())
             ->subject($translateSubject ? $this->translator->trans($subject, locale: $locale) : $subject)
             ->locale($locale)

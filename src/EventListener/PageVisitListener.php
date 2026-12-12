@@ -16,7 +16,8 @@ use Symfony\Component\HttpKernel\KernelEvents;
 
 /**
  * Records each visit of a page of the public site, and each download of a file of the
- * Tools pages, for the statistics of the back office.
+ * Tools pages, for the statistics of the back office and the public counters.
+ * The visits of a logged-in administrator are marked: they count only in the visitors online.
  *
  * App\Service\Analytics\TrafficRecorder saves the visit after the response is sent.
  */
@@ -56,7 +57,8 @@ final readonly class PageVisitListener
             ->setUserAgent($userAgent)
             ->setReferrer($this->getExternalReferrer($request))
             ->setMember($member instanceof User ? $member : null)
-            ->setDownload($download));
+            ->setDownload($download)
+            ->setAdmin($this->security->isGranted('ROLE_ADMIN')));
     }
 
     /**

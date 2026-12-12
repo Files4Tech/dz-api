@@ -2297,6 +2297,84 @@ a.docs-service:hover {
     color: var(--color-heading);
 }
 
+.footer-version {
+    margin-inline-start: 8px;
+    color: var(--color-muted);
+}
+
+a.footer-version:hover {
+    color: var(--color-heading);
+}
+
+/* Visit counters of the footer. */
+.visit-counters-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0 0;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-muted);
+}
+
+.visit-counters-line .icon {
+    vertical-align: -2px;
+}
+
+/* The green dot of "online", with a ring that grows and fades, as a live signal. */
+.online-dot {
+    position: relative;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green-500);
+}
+
+.online-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--green-500);
+    animation: online-pulse 2s ease-out infinite;
+}
+
+@keyframes online-pulse {
+    from {
+        opacity: .6;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(2.6);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .online-dot::after {
+        animation: none;
+    }
+}
+
+/* Number of downloads of a tool, under the title of its page. */
+.tool-download-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 6px 14px;
+    border: 1px solid var(--tint-green-border);
+    border-radius: 999px;
+    background: var(--tint-green);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--tint-green-text);
+}
+
 .error-page {
     max-width: 640px;
     text-align: center;
@@ -2758,8 +2836,18 @@ a.docs-service:hover {
 }
 
 .changelog h2 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
     margin-bottom: 10px;
     font-size: 18px;
+}
+
+.changelog h2 time {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--color-muted);
 }
 
 .status-summary {

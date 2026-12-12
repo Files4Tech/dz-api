@@ -24,7 +24,6 @@ final readonly class SitemapListener
         'app_home',
         'app_docs',
         'app_docs_authentication',
-        'app_docs_changelog',
         'app_tools',
         'app_tools_territory_data',
         'app_tools_geojson_maps',

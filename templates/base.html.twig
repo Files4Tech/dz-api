@@ -14,7 +14,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{% block title %}DZ API{% endblock %}</title>
+        <title>{% block title %}{{ brand }}{% endblock %}</title>
         <meta name="description" content="{% block meta_description %}{{ 'meta.description'|trans }}{% endblock %}">
         {% if block('meta_robots') is defined %}<meta name="robots" content="{{ block('meta_robots') }}">{% endif %}
         <meta name="theme-color" content="#070d18">
@@ -30,7 +30,7 @@
             {% endfor %}
         {% endif %}
 
-        <meta property="og:site_name" content="DZ API">
+        <meta property="og:site_name" content="{{ brand }}">
         <meta property="og:title" content="{{ block('title') }}">
         <meta property="og:description" content="{{ block('meta_description') }}">
         <meta property="og:type" content="website">

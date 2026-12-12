@@ -335,6 +335,58 @@
     color: #34d399;
 }
 
+/* The visit counters of the footer of the site, in a pill under the greeting. */
+.dz-hero .dz-live-counters {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 6px 14px;
+    border: 1px solid rgb(255 255 255 / .14);
+    border-radius: 999px;
+    background: rgb(255 255 255 / .08);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: #e2e8f0;
+}
+
+.dz-online-dot {
+    position: relative;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+}
+
+.dz-online-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #34d399;
+    animation: dz-online-pulse 2s ease-out infinite;
+}
+
+@keyframes dz-online-pulse {
+    from {
+        opacity: .6;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(2.6);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dz-online-dot::after {
+        animation: none;
+    }
+}
+
 .dz-hero-actions {
     display: flex;
     flex-wrap: wrap;
@@ -445,7 +497,6 @@ a.dz-stat {
 .dz-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr;
-    align-items: start;
     gap: 24px;
 }
 
@@ -462,10 +513,6 @@ a.dz-stat {
     gap: 12px;
     padding: 18px 22px;
     border-bottom: 1px solid var(--dz-border);
-}
-
-.dz-card-head-inner {
-    border-top: 1px solid var(--dz-border);
 }
 
 .dz-card-head h2 {
@@ -593,27 +640,6 @@ a.dz-stat {
     border-radius: 10px;
     background: var(--dz-green-soft);
     color: var(--dz-green);
-}
-
-.dz-roadmap {
-    display: grid;
-    gap: 12px;
-    margin: 0;
-    padding: 18px 22px 22px;
-    list-style: none;
-    color: var(--dz-muted);
-}
-
-.dz-roadmap li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.dz-roadmap i {
-    width: 20px;
-    text-align: center;
-    color: #94a3b8;
 }
 
 /* EasyAdmin sets dir="rtl" on <html> when the back office is in Arabic. */

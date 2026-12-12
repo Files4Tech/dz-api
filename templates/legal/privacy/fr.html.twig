@@ -1,7 +1,7 @@
 {% import 'legal/_macros.html.twig' as l %}
 
 <p>
-    Cette page explique quelles données personnelles DZ API collecte, pourquoi, combien de temps elles sont
+    Cette page explique quelles données personnelles {{ brand }} collecte, pourquoi, combien de temps elles sont
     conservées et comment exercer vos droits, conformément à la loi algérienne n° 18-07 du 10 juin 2018
     relative à la protection des personnes physiques dans le traitement des données à caractère personnel.
 </p>
@@ -76,7 +76,7 @@
     </table>
 </div>
 <p>
-    DZ API ne vend aucune donnée et ne l'utilise pas pour de la publicité. Le site n'utilise aucun outil de
+    {{ brand }} ne vend aucune donnée et ne l'utilise pas pour de la publicité. Le site n'utilise aucun outil de
     mesure d'audience externe : les statistiques sont calculées sur nos serveurs.
 </p>
 
@@ -89,7 +89,7 @@
 
 <h2>4. Qui reçoit les données</h2>
 <ul>
-    <li>L'équipe de DZ API. Seuls les administrateurs accèdent à l'espace d'administration.</li>
+    <li>L'équipe de {{ brand }}. Seuls les administrateurs accèdent à l'espace d'administration.</li>
     <li>L'hébergeur du site : {{ l.field(legal.host_name) }}.</li>
     <li>Le prestataire qui envoie les e-mails : {{ l.field(legal.email_provider) }}.</li>
     <li>Le service qui déduit le pays, la ville et le fournisseur d'accès d'une adresse IP : {{ l.field(legal.ip_location_provider) }}. Ce service ne reçoit que l'adresse IP.</li>
@@ -110,7 +110,7 @@
 <h2>6. Sécurité</h2>
 <p>
     Les échanges avec le site sont chiffrés (HTTPS). Les mots de passe et les tokens d'API sont enregistrés sous
-    une forme chiffrée irréversible : personne, même l'équipe de DZ API, ne peut les lire.
+    une forme chiffrée irréversible : personne, même l'équipe de {{ brand }}, ne peut les lire.
 </p>
 
 <h2>7. Vos droits</h2>

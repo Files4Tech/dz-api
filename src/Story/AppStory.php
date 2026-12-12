@@ -5,7 +5,9 @@ namespace App\Story;
 use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
+use App\Factory\Docs\ChangelogVersionFactory;
 use App\Service\Api\ApiServices;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Zenstruck\Foundry\Attribute\AsFixture;
 use Zenstruck\Foundry\Story;
 
@@ -33,15 +35,22 @@ final class AppStory extends Story
         ],
     ];
 
+    public function __construct(
+        #[Autowire(env: 'MARQUE')]
+        private readonly string $brand,
+    ) {
+    }
+
     public function build(): void
     {
         $services = ApiServiceFactory::createDefaults();
+        ChangelogVersionFactory::createHistory();
 
         $users = [
             'admin@example.com' => UserFactory::new()->admin()->create([
                 'email' => 'admin@example.com',
                 'firstName' => 'Admin',
-                'lastName' => 'DZ API',
+                'lastName' => $this->brand,
             ]),
             'user@example.com' => UserFactory::createOne([
                 'email' => 'user@example.com',

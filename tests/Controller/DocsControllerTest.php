@@ -5,6 +5,7 @@ namespace App\Tests\Controller;
 use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
+use App\Factory\Docs\ChangelogVersionFactory;
 use App\Service\Api\ApiServices;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -217,13 +218,48 @@ final class DocsControllerTest extends WebTestCase
         $this->assertSelectorTextContains('script[type="application/ld+json"]', 'WebAPI');
     }
 
-    public function testChangelogPage(): void
+    public function testAdministratorSeesTheChangelogNewestVersionFirst(): void
     {
         $client = static::createClient();
-        $client->request('GET', '/fr/docs/changelog');
+        ChangelogVersionFactory::createOne(['version' => '1.9.0', 'releasedAt' => new \DateTimeImmutable('2026-12-20')]);
+        ChangelogVersionFactory::createOne([
+            'version' => '1.10.0',
+            'releasedAt' => new \DateTimeImmutable('2026-12-21'),
+            'changesFr' => "API : premier changement.\n\nAPI : second changement.",
+            'changesAr' => '',
+        ]);
+        $client->loginUser(UserFactory::new()->admin()->create());
+
+        $client->request('GET', '/ar/docs/changelog');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorExists('.changelog time[datetime="2026-12-09"]');
+        $this->assertSelectorExists('.docs-sidebar a[aria-current="page"][href="/ar/docs/changelog"]');
+        $this->assertSelectorExists('.changelog > li:first-child[id="v1.10.0"] time[datetime="2026-12-21"]');
+        $this->assertSelectorExists('.changelog > li:last-child[id="v1.9.0"]');
+        // An empty Arabic text shows the French text, one change per line.
+        $this->assertSelectorCount(2, '.changelog > li:first-child ul li');
+        $this->assertSelectorTextContains('.changelog > li:first-child ul li', 'API : premier changement.');
+    }
+
+    public function testOnlyTheAdministratorsSeeTheChangelog(): void
+    {
+        $client = static::createClient();
+
+        $client->request('GET', '/fr/docs');
+        $this->assertSelectorNotExists('a[href="/fr/docs/changelog"]');
+        $client->request('GET', '/fr/docs/changelog');
+        $this->assertResponseRedirects('/fr/login');
+
+        $client->loginUser(UserFactory::createOne());
+        $client->request('GET', '/fr/docs');
+        $this->assertSelectorNotExists('a[href="/fr/docs/changelog"]');
+        $client->request('GET', '/fr/docs/changelog');
+        $this->assertResponseStatusCodeSame(403);
+
+        $client->loginUser(UserFactory::new()->admin()->create());
+        $client->request('GET', '/fr/docs');
+        $this->assertSelectorExists('.docs-sidebar a[href="/fr/docs/changelog"]');
+        $this->assertSelectorExists('footer a[href="/fr/docs/changelog"]');
     }
 
     public function testOpenApiFileDescribesTheApi(): void

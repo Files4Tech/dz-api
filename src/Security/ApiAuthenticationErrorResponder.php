@@ -3,6 +3,7 @@
 namespace App\Security;
 
 use App\Service\Api\ApiProblem;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -17,10 +18,10 @@ use Symfony\Component\Security\Http\EntryPoint\AuthenticationEntryPointInterface
  */
 final class ApiAuthenticationErrorResponder implements AuthenticationEntryPointInterface, AuthenticationFailureHandlerInterface
 {
-    private const REALM = 'DZ API';
-
     public function __construct(
         private readonly UrlGeneratorInterface $urlGenerator,
+        #[Autowire(env: 'MARQUE')]
+        private readonly string $realm,
     ) {
     }
 
@@ -28,7 +29,7 @@ final class ApiAuthenticationErrorResponder implements AuthenticationEntryPointI
     {
         return $this->unauthorized(
             \sprintf('An API token is required. Send it in the header "Authorization: Bearer <token>". Create a token in your account: %s', $this->accountUrl()),
-            \sprintf('Bearer realm="%s"', self::REALM),
+            \sprintf('Bearer realm="%s"', $this->realm),
         );
     }
 
@@ -36,7 +37,7 @@ final class ApiAuthenticationErrorResponder implements AuthenticationEntryPointI
     {
         return $this->unauthorized(
             \sprintf('The API token is invalid, suspended or revoked. Check it in your account: %s', $this->accountUrl()),
-            \sprintf('Bearer realm="%s", error="invalid_token"', self::REALM),
+            \sprintf('Bearer realm="%s", error="invalid_token"', $this->realm),
         );
     }
 

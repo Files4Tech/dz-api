@@ -20,6 +20,7 @@
             <li><a href="api.html">API publique</a></li>
             <li><a href="infrastructure.html">Infrastructure transverse</a></li>
             <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="mise-en-production.html">Mise en production</a></li>
             <li><a href="ecarts.html">Écarts constatés</a></li>
         </ul>
         <div class="group-title">Domaines</div>
@@ -91,6 +92,7 @@
             <li><code>/{_locale}/register</code> : prénom, nom, genre, e-mail, mot de passe (12 caractères minimum, <code>PasswordStrength</code>), champ piège <code>website</code>, limiteur <code>registration_form</code>.</li>
             <li>Le membre est connecté tout de suite. Une bannière lui demande de confirmer son adresse ; les boutons de token sont désactivés.</li>
             <li><code>RegistrationMailer</code> envoie un lien <code>/{_locale}/register/verify/{id}/{hash}</code> signé, valable 24 heures. Le hash de l'adresse fait partie du lien : il ne marche plus si l'adresse change.</li>
+            <li><code>Service/Admin/AdminNotifier</code> envoie un e-mail à chaque administrateur, dans la langue de son compte : nom, e-mail et date du nouvel inscrit, avec un lien vers sa fiche du back-office. Un e-mail qui ne part pas est écrit dans le journal, sans bloquer l'inscription.</li>
             <li><code>/{_locale}/register/resend</code> renvoie le lien.</li>
             <li>Un compte non confirmé après 7 jours est supprimé par <code>app:analytics:purge-traces</code>, avec un e-mail.</li>
         </ol>

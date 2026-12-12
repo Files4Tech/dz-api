@@ -1,5 +1,21 @@
 claude --resume 90591afe-b219-4feb-8091-c83e5f137211
 
+
+
+
+
+
+les visites (Les robots sont exclus), il faut enrégistrer les robot aussi en ajoutant dans la table un type de visite (exemple: humain ou bot,...)
+il faut ajouter des colonnes comme pays, navigateur utilisé, appareils,...
+
+
+
+
+
+
+
+
+
 05
 Codes postaux
 /api/v1/postal-codes

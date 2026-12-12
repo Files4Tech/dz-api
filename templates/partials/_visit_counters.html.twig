@@ -1,0 +1,12 @@
+{# The visit counters of the footer. App\Service\Analytics\SiteCounters gives the numbers, cached for 15 seconds. #}
+{% set visits = site_visits() %}
+{% if visits %}
+    {% set locale = app.request.locale %}
+    <p class="visit-counters-line" aria-label="{{ 'footer.counters.label'|trans }}">
+        <span>{{ include('icons/eye.svg') }} {{ 'footer.counters.line_total'|trans({'%count%': visits.total, '%number%': visits.total|count_format(locale)}) }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ 'footer.counters.line_today'|trans({'%number%': visits.today|count_format(locale)}) }}</span>
+        <span aria-hidden="true">·</span>
+        <span><span class="online-dot" aria-hidden="true"></span> {{ 'footer.counters.line_online'|trans({'%number%': visits.online|count_format(locale)}) }}</span>
+    </p>
+{% endif %}

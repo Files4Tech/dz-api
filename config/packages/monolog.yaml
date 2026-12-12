@@ -68,7 +68,7 @@ when@prod:
                 type: symfony_mailer
                 from_email: '%env(CONTACT_EMAIL)%'
                 to_email: '%env(ALERT_EMAIL)%'
-                subject: '[DZ API] Erreur : %%message%%'
+                subject: '[%env(MARQUE)%] Erreur : %%message%%'
                 level: debug
                 formatter: monolog.formatter.html
                 content_type: text/html

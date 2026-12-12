@@ -9,6 +9,9 @@ use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
+ * The visits of the administrators (PageVisit::$admin) are left out of every count, except
+ * countOnlineVisitorsSince().
+ *
  * @extends ServiceEntityRepository<PageVisit>
  */
 class PageVisitRepository extends ServiceEntityRepository
@@ -24,6 +27,7 @@ class PageVisitRepository extends ServiceEntityRepository
             ->select('COUNT(v.id)')
             ->where('v.visitedAt >= :since')
             ->andWhere('v.download = false')
+            ->andWhere('v.admin = false')
             ->setParameter('since', $since)
             ->getQuery()
             ->getSingleScalarResult();
@@ -35,9 +39,28 @@ class PageVisitRepository extends ServiceEntityRepository
             ->select('COUNT(DISTINCT v.ipAddress)')
             ->where('v.visitedAt >= :since')
             ->andWhere('v.download = false')
+            ->andWhere('v.admin = false')
             ->setParameter('since', $since)
             ->getQuery()
             ->getSingleScalarResult();
+    }
+
+    /**
+     * The visitors of the footer counter "online", the administrators included.
+     *
+     * A visitor is an IP address with a browser (User-Agent): the devices of a home or an office
+     * share one IP address, and each browser counts. In SQL, because DQL cannot count distinct
+     * pairs of columns.
+     */
+    public function countOnlineVisitorsSince(\DateTimeImmutable $since): int
+    {
+        return (int) $this->getEntityManager()->getConnection()->fetchOne(
+            "SELECT COUNT(DISTINCT ip_address, COALESCE(user_agent, ''))
+                FROM page_visit
+                WHERE visited_at >= :since AND download = 0",
+            ['since' => $since],
+            ['since' => Types::DATETIME_IMMUTABLE],
+        );
     }
 
     public function countBetween(\DateTimeImmutable $since, \DateTimeImmutable $until, bool $download = false): int
@@ -88,7 +111,7 @@ class PageVisitRepository extends ServiceEntityRepository
         $rows = $this->getEntityManager()->getConnection()->fetchAllAssociative(
             "SELECT DATE_FORMAT(visited_at, '$format') AS visit_date, COUNT(*) AS visits, COUNT(DISTINCT ip_address) AS visitors
                 FROM page_visit
-                WHERE visited_at >= :since AND visited_at <= :until AND download = 0
+                WHERE visited_at >= :since AND visited_at <= :until AND download = 0 AND admin = 0
                 GROUP BY visit_date",
             ['since' => $since, 'until' => $until],
             ['since' => Types::DATETIME_IMMUTABLE, 'until' => Types::DATETIME_IMMUTABLE],
@@ -110,7 +133,7 @@ class PageVisitRepository extends ServiceEntityRepository
         $rows = $this->getEntityManager()->getConnection()->fetchAllKeyValue(
             'SELECT HOUR(visited_at) AS visit_hour, COUNT(*) AS visits
                 FROM page_visit
-                WHERE visited_at >= :since AND visited_at <= :until AND download = 0
+                WHERE visited_at >= :since AND visited_at <= :until AND download = 0 AND admin = 0
                 GROUP BY visit_hour',
             ['since' => $since, 'until' => $until],
             ['since' => Types::DATETIME_IMMUTABLE, 'until' => Types::DATETIME_IMMUTABLE],
@@ -119,12 +142,55 @@ class PageVisitRepository extends ServiceEntityRepository
         return array_map(intval(...), $rows);
     }
 
+    /** All the page visits in the database, without the downloads. */
+    public function countPages(): int
+    {
+        return $this->count(['download' => false, 'admin' => false]);
+    }
+
+    /** The downloads of the files whose path starts with $prefix, for example "/tools/svg-maps/". */
+    public function countDownloadsUnder(string $prefix): int
+    {
+        return (int) $this->createQueryBuilder('v')
+            ->select('COUNT(v.id)')
+            ->where('v.download = true')
+            ->andWhere('v.admin = false')
+            ->andWhere('v.globalPage LIKE :prefix')
+            ->setParameter('prefix', addcslashes($prefix, '%_').'%')
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
+     * The visits before a date, grouped by page, for the counters that the purge keeps.
+     *
+     * @return list<array{globalPage: string, download: bool, visits: int}>
+     */
+    public function countByGlobalPageBefore(\DateTimeImmutable $before): array
+    {
+        $rows = $this->createQueryBuilder('v')
+            ->select('v.globalPage, v.download, COUNT(v.id) AS visits')
+            ->where('v.visitedAt < :before')
+            ->andWhere('v.admin = false')
+            ->setParameter('before', $before)
+            ->groupBy('v.globalPage, v.download')
+            ->getQuery()
+            ->getArrayResult();
+
+        return array_map(static fn (array $row): array => [
+            'globalPage' => (string) $row['globalPage'],
+            'download' => (bool) $row['download'],
+            'visits' => (int) $row['visits'],
+        ], $rows);
+    }
+
     private function createPeriodQueryBuilder(\DateTimeImmutable $since, \DateTimeImmutable $until, bool $download = false): QueryBuilder
     {
         return $this->createQueryBuilder('v')
             ->where('v.visitedAt >= :since')
             ->andWhere('v.visitedAt <= :until')
             ->andWhere('v.download = :download')
+            ->andWhere('v.admin = false')
             ->setParameter('since', $since)
             ->setParameter('until', $until)
             ->setParameter('download', $download);

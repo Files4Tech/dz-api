@@ -1,16 +1,10 @@
 {% extends 'docs/layout.html.twig' %}
 
-{% block title %}{{ 'docs.changelog.title'|trans }} | {{ 'docs.title'|trans }} | DZ API{% endblock %}
+{% block title %}{{ 'docs.changelog.title'|trans }} | {{ 'docs.title'|trans }} | {{ brand }}{% endblock %}
 
 {% block meta_description %}{{ 'docs.changelog.lead'|trans }}{% endblock %}
 
-{# Add each change that a developer can see, the newest first, with its text in translations/ (docs.changelog.entries). #}
-{% set entries = [
-    {date: '2026-12-11', changes: ['holiday_type', 'try_it', 'openapi', 'etag', 'status', 'territory_data', 'geojson_maps', 'svg_maps']},
-    {date: '2026-12-10', changes: ['dairas', 'wilaya_map']},
-    {date: '2026-12-09', changes: ['first_apis']},
-] %}
-
+{# The versions are edited in the back office (App\Controller\Admin\Docs\ChangelogVersionCrudController). #}
 {% block docs_content %}
     <header class="docs-head">
         <p class="section-kicker">{{ 'docs.title'|trans }}</p>
@@ -18,16 +12,23 @@
         <p class="docs-lead">{{ 'docs.changelog.lead'|trans }}</p>
     </header>
 
-    <ol class="changelog">
-        {% for entry in entries %}
-            <li>
-                <h2><time datetime="{{ entry.date }}">{{ entry.date|date('d/m/Y') }}</time></h2>
-                <ul>
-                    {% for change in entry.changes %}
-                        <li>{{ ('docs.changelog.entries.' ~ change)|trans }}</li>
-                    {% endfor %}
-                </ul>
-            </li>
-        {% endfor %}
-    </ol>
+    {% if versions is empty %}
+        <p>{{ 'docs.changelog.empty'|trans }}</p>
+    {% else %}
+        <ol class="changelog">
+            {% for version in versions %}
+                <li id="v{{ version.version }}">
+                    <h2>
+                        <span class="changelog-version">{{ 'docs.changelog.version'|trans({'%version%': version.version}) }}</span>
+                        <time datetime="{{ version.releasedAt|date('Y-m-d') }}">{{ version.releasedAt|date('d/m/Y') }}</time>
+                    </h2>
+                    <ul>
+                        {% for change in version.changes(app.request.locale) %}
+                            <li>{{ change }}</li>
+                        {% endfor %}
+                    </ul>
+                </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
 {% endblock %}

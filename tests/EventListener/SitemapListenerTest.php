@@ -27,5 +27,7 @@ final class SitemapListenerTest extends WebTestCase
         }
         $this->assertStringContainsString('hreflang="ar"', $content);
         $this->assertStringNotContainsString('/account', $content);
+        // Only the administrators see the changelog.
+        $this->assertStringNotContainsString('/docs/changelog', $content);
     }
 }

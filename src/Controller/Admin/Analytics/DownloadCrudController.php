@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Controller\Admin\Analytics;
+
+use App\Entity\Analytics\PageVisit;
+use Doctrine\ORM\QueryBuilder;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FilterCollection;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
+use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\SearchDto;
+use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\CountryField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Filter\TextFilter;
+
+/**
+ * The downloads of the files of the Tools pages: the PageVisit rows with download = true.
+ * PageVisitCrudController lists the other rows, the visits of the pages.
+ *
+ * @extends AbstractCrudController<PageVisit>
+ */
+final class DownloadCrudController extends AbstractCrudController
+{
+    public static function getEntityFqcn(): string
+    {
+        return PageVisit::class;
+    }
+
+    public function createIndexQueryBuilder(SearchDto $searchDto, EntityDto $entityDto, FieldCollection $fields, FilterCollection $filters): QueryBuilder
+    {
+        $queryBuilder = parent::createIndexQueryBuilder($searchDto, $entityDto, $fields, $filters);
+
+        return $queryBuilder->andWhere($queryBuilder->getRootAliases()[0].'.download = true');
+    }
+
+    public function configureCrud(Crud $crud): Crud
+    {
+        return $crud
+            ->setEntityLabelInSingular('admin.download.singular')
+            ->setEntityLabelInPlural('admin.download.plural')
+            ->setHelp(Crud::PAGE_INDEX, 'admin.download.index_help')
+            ->setSearchFields(['globalPage', 'ipAddress', 'referrer', 'city', 'member.email'])
+            ->setDefaultSort(['visitedAt' => 'DESC'])
+            ->setPaginatorPageSize(50);
+    }
+
+    public function configureActions(Actions $actions): Actions
+    {
+        return $actions
+            ->disable(Action::NEW, Action::EDIT)
+            ->add(Crud::PAGE_INDEX, Action::DETAIL);
+    }
+
+    public function configureFilters(Filters $filters): Filters
+    {
+        return $filters
+            ->add('visitedAt')
+            ->add(TextFilter::new('globalPage', 'admin.download.file'))
+            ->add('admin')
+            ->add('member')
+            ->add('locale')
+            ->add('country')
+            ->add('browser')
+            ->add('referrer');
+    }
+
+    public function configureFields(string $pageName): iterable
+    {
+        yield DateTimeField::new('visitedAt', 'admin.page_visit.visited_at')->setFormat('short', 'medium');
+        yield TextField::new('globalPage', 'admin.download.file');
+        yield TextField::new('locale', 'admin.page_visit.locale');
+        yield CountryField::new('country', 'admin.page_visit.country');
+        yield TextField::new('city', 'admin.page_visit.city')->hideOnIndex();
+        yield TextField::new('browser', 'admin.page_visit.browser');
+        yield TextField::new('operatingSystem', 'admin.page_visit.operating_system')->hideOnIndex();
+        yield AssociationField::new('member', 'admin.page_visit.member');
+        yield BooleanField::new('admin', 'admin.page_visit.admin')->renderAsSwitch(false)->setHelp('admin.page_visit.admin_help')->hideOnIndex();
+        yield TextField::new('referrer', 'admin.page_visit.referrer')->hideOnIndex();
+        yield TextField::new('ipAddress', 'admin.page_visit.ip_address')->onlyOnDetail();
+        yield TextareaField::new('userAgent', 'admin.page_visit.user_agent')->onlyOnDetail();
+    }
+}

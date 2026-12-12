@@ -79,6 +79,18 @@ final class PageVisitListenerTest extends WebTestCase
         $this->assertSame($member->getId(), $visits[0]->getMember()?->getId());
     }
 
+    public function testVisitsOfAnAdministratorAreMarked(): void
+    {
+        $this->client->request('GET', '/fr');
+        $this->client->loginUser(UserFactory::new()->admin()->create());
+        $this->client->request('GET', '/fr');
+
+        $visits = $this->findVisits();
+        $this->assertCount(2, $visits);
+        $this->assertFalse($visits[0]->isAdmin());
+        $this->assertTrue($visits[1]->isAdmin());
+    }
+
     public function testDownloadOfAFileIsRecorded(): void
     {
         $this->client->request('GET', '/fr/tools/geojson-maps/algeria-wilayas.geojson');

@@ -5,7 +5,7 @@ layout:
     skip_link: Skip to content
 
 nav:
-    home_label: DZ API, home
+    home_label: "%brand%, home"
     open_menu: Open the menu
     main_label: Main navigation
     api_reference: Documentation
@@ -27,20 +27,27 @@ footer:
     resources: Resources
     project: Project
     home: Home
-    rights: "© %year% DZ API. All rights reserved."
-    made_in: Made in Algeria
+    rights: "© %year% %brand%. All rights reserved."
+    made_in: Made in
+    # Text of the flag after made_in, for screen readers.
+    made_in_country: Algeria
     newsletter: "Newsletter"
     legal_label: "Legal information"
+    counters:
+        label: "Visit counter"
+        line_total: "{1} %number% visit|[0,Inf[ %number% visits"
+        line_today: "%number% today"
+        line_online: "%number% online"
 
 home:
-    title: "DZ API: documentation and public APIs about Algeria"
+    title: "%brand%: documentation and public APIs about Algeria"
     hero:
         badge: New
         eyebrow: "Open APIs for Algeria"
         title_before: ""
         title_highlight: Algeria
         title_after: "'s data, ready for your code."
-        lead: "DZ API brings together technical documentation and REST APIs about Algeria: wilayas, communes, public holidays and more. One token and one HTTP request are all it takes."
+        lead: "%brand% brings together technical documentation and REST APIs about Algeria: wilayas, communes, public holidays and more. One token and one HTTP request are all it takes."
         start: Get started
         note: JSON responses, with a detailed guide for each service.
         example_label: Example request and response
@@ -98,12 +105,12 @@ home:
             title: "Call the API"
             text: "Send the token in the Authorization header. The details are on the <a href=\"%url%\">Authentication</a> page."
     cta:
-        title: Ready to build with DZ API?
+        title: "Ready to build with %brand%?"
         text: "Read the guide of each API and integrate the data in your application."
 
 auth:
     aside:
-        title: Your DZ API space
+        title: "Your %brand% space"
         text: "Log in to manage your access to the APIs."
         tokens: Your API access tokens
         docs: The technical documentation
@@ -142,14 +149,14 @@ reset_password:
         second: Confirm the password
         submit: Save the password
     email:
-        subject: Reset your DZ API password
+        subject: "Reset your %brand% password"
         greeting: Hello %name%,
-        text: You asked to reset the password of your DZ API account. Click the button below to choose a new password.
+        text: "You asked to reset the password of your %brand% account. Click the button below to choose a new password."
         button: Choose a new password
         link: "If the button does not work, copy this link into your browser:"
         expires: The link expires in %expires%.
         ignore: "If you did not make this request, ignore this email: your password does not change."
-        signature: The DZ API team
+        signature: "The %brand% team"
 
 account:
     title: My account
@@ -169,7 +176,7 @@ account:
         deleted: "The token was deleted."
         active: "Active"
         revoked: "Revoked"
-        revoked_help: "The DZ API team revoked this token. Contact us to know more."
+        revoked_help: "The %brand% team revoked this token. Contact us to know more."
         generated_at: "generated on %date%"
         last_used_at: "last call on %date%"
         never_used: "never used"
@@ -212,12 +219,12 @@ account:
         taken_meanwhile: "Another account now uses this address. The change is cancelled."
         confirm_email:
             subject: "Confirm your new email address"
-            text: "You asked to use the address %email% for your DZ API account. Click the button to confirm the change."
+            text: "You asked to use the address %email% for your %brand% account. Click the button to confirm the change."
             button: "Confirm this address"
             ignore: "If you did not ask for this, ignore this email: your account keeps its current address."
         changed_email:
-            subject: "The address of your DZ API account changed"
-            text: "Your DZ API account now uses the address %email%. This address does not receive our emails anymore."
+            subject: "The address of your %brand% account changed"
+            text: "Your %brand% account now uses the address %email%. This address does not receive our emails anymore."
             not_you: "If you did not make this change, write to us at once."
             button: "Contact us"
     logins:
@@ -284,7 +291,7 @@ account:
         last_admin: "This account is the only administrator of the site. First give the administrator role to another account."
     deleted:
         title: "Your account is deleted"
-        text: "Your account and your tokens no longer exist. Thank you for using DZ API."
+        text: "Your account and your tokens no longer exist. Thank you for using %brand%."
         home: "Back to the home page"
 
 contact:
@@ -311,6 +318,7 @@ contact:
         reply: We reply to the email address that you enter in the form.
 
 tools:
+    download_count: "{1} %number% download|[0,Inf[ %number% downloads"
     title: "Tools"
     lead: "Besides the APIs: maps and files about Algeria, ready to use."
     open: "Open the tool"
@@ -354,7 +362,7 @@ tools:
         summary: "The boundaries of Algeria, its wilayas, daïras and communes in GeoJSON, for Leaflet, OpenLayers, QGIS…"
         lead: "The boundaries of Algeria to download in GeoJSON, for your interactive maps and your analyses (Leaflet, OpenLayers, QGIS). The names are in French, English and Arabic. The download is free, without an account or a token."
         download: "Download the GeoJSON"
-        credits: "Maps made by DZ API from the data of"
+        credits: "Maps made by %brand% from the data of"
         reuse: "Credit these sources if you reuse a file."
         country:
             title: "Outline of Algeria"
@@ -394,7 +402,7 @@ tools:
         lead: "Vector maps of Algeria, to open in a code editor or a drawing program (Inkscape, Illustrator, Figma). The download is free, without an account or a token."
         read_license: "Read the license"
         download: "Download the SVG"
-        credits: "Maps made by DZ API from the maps of"
+        credits: "Maps made by %brand% from the maps of"
         wilayas:
             title: "Map of the 58 wilayas"
             text: "One shape per wilaya (division of 2019). The id of each shape is \"DZ\" followed by the code of the wilaya, for example DZ16 for Algiers."
@@ -413,9 +421,9 @@ docs:
         start: "First steps"
         services: "Services"
     intro:
-        heading: "Using the DZ API APIs"
+        heading: "Using the %brand% APIs"
         title: Introduction
-        text: "The DZ API APIs are called over HTTP. They answer in JSON. Each service has its page, with examples in cURL, JavaScript, PHP and Python."
+        text: "The %brand% APIs are called over HTTP. They answer in JSON. Each service has its page, with examples in cURL, JavaScript, PHP and Python."
         base_url: Base URL
         method: Method
         format: Response format
@@ -453,18 +461,8 @@ docs:
     changelog:
         title: "Changelog"
         lead: "The changes of the APIs and of the site, the newest first."
-        entries:
-            holiday_type: "Public holidays API: the type field and the ?type= filter are removed."
-            try_it: "Documentation: each service has a form to call the API from the page."
-            openapi: "Documentation: the OpenAPI file can be downloaded, for Postman and the client generators."
-            etag: "API: the responses have an ETag header. With If-None-Match, the API answers 304 when the data did not change."
-            status: "Site: a page shows the status of each API."
-            territory_data: "Tools: wilayas, daïras and communes in CSV, JSON and SQL, and dropdown lists to copy."
-            geojson_maps: "Tools: six GeoJSON maps (country, wilayas, daïras and communes). They replace the single map of the wilayas."
-            svg_maps: "Tools: SVG maps of the wilayas, with or without the names, in French and in Arabic."
-            dairas: "API: new dairas service. The communes give their daira."
-            wilaya_map: "Tools: map of the wilayas in GeoJSON."
-            first_apis: "API: first services, the public holidays, the wilayas and the communes."
+        version: "Version %version%"
+        empty: "No version yet."
     services:
         title: "Services"
         soon: Coming soon
@@ -632,7 +630,7 @@ docs:
             text: "The API responds with the HTTP code 400 when the wilaya parameter is not a number, and with the code 404 when no daira has the code or the slug of the URL. An unknown wilaya, for example ?wilaya=99, gives an empty list."
         notes:
             title: "Good to know"
-            codes: "There is no official code for the dairas: DZ API gives the codes and the slugs. They do not change once given: you can save them in your data."
+            codes: "There is no official code for the dairas: %brand% gives the codes and the slugs. They do not change once given: you can save them in your data."
             division: "The API follows the division of 2019, in 58 wilayas. The dairas of the 11 wilayas created in 2026 are not in the API yet."
     communes:
         kicker: "Territory"
@@ -668,7 +666,7 @@ docs:
             text: "The API responds with the HTTP code 400 when the wilaya parameter is not a number or when the daira parameter does not have 4 digits, and with the code 404 when no commune has the code or the slug of the URL. An unknown wilaya or daira gives an empty list."
         notes:
             title: "Good to know"
-            codes: "These codes are not the official codes of the ONS: DZ API gives the codes and the slugs. They do not change once given: you can save them in your data."
+            codes: "These codes are not the official codes of the ONS: %brand% gives the codes and the slugs. They do not change once given: you can save them in your data."
             size: "The full list contains more than 1,500 communes. Filter by wilaya or by daira to receive a lighter response."
             division: "The API follows the division of 2019, in 58 wilayas. The 11 wilayas created in 2026 are not in the API yet."
 admin:
@@ -685,6 +683,7 @@ admin:
         view_site: View the site
         contact_form: Contact form
         docs: Documentation
+        changelog: "Changelog"
         api_section: API
         openapi: OpenAPI specification
         api_services: "API services"
@@ -697,6 +696,7 @@ admin:
         analytics_section: "Statistics"
         statistics: "Visit statistics"
         page_visits: "Visits"
+        downloads: "Downloads"
         contact_section: "Contact"
         contact_messages: "Messages"
         api_calls: "API calls"
@@ -711,7 +711,7 @@ admin:
     dashboard:
         kicker: Administration
         hello: Hello %name%
-        today: "This is the state of DZ API today, %date%."
+        today: "This is the state of %brand% today, %date%."
         manage_users: Manage users
         stats_label: Key figures
         users: Users
@@ -724,8 +724,6 @@ admin:
         shortcuts: Shortcuts
         contact_page: Contact page
         public_site: Public site
-        roadmap: Coming soon in this menu
-        roadmap_tokens: API tokens
         traffic: "Site traffic"
         visits_today: "Visits today"
         visits_30_days: "Visits in 30 days"
@@ -784,6 +782,34 @@ admin:
         verified_at: "Email confirmed on"
         pending_email: "New address waiting"
         two_factor: "Two-factor authentication"
+    changelog:
+        singular: "Version"
+        plural: "Changelog"
+        index_help: "The versions of the Changelog page of the documentation, which only the administrators see. The command app:docs:sync-changelog creates the past versions that are missing."
+        new_help: "Number the versions as https://semver.org says: the first number changes when an API breaks compatibility, the second for an addition, the third for a fix."
+        version: "Version"
+        version_help: "Three numbers separated by dots, for example 1.4.0."
+        released_at: "Release date"
+        changes_fr: "Changes (French)"
+        changes_en: "Changes (English)"
+        changes_ar: "Changes (Arabic)"
+        changes_help: "One change per line. An empty English or Arabic text shows the French text."
+        view_page: "View the page"
+    notification:
+        name: "Name"
+        email: "Email"
+        date: "Date"
+        subject: "Subject"
+        why: "You receive this email because you are an administrator of %brand%."
+        new_user:
+            subject: "New member: %email%"
+            text: "A new account was created on %brand%."
+            button: "View the account"
+        new_contact:
+            subject: "New contact message: %name%"
+            text: "A visitor sent a message with the contact form."
+            button: "Read the message in the back office"
+            reply: "Reply to this email to write to %name% directly."
     holiday:
         singular: Public holiday
         plural: Public holidays
@@ -833,6 +859,11 @@ admin:
         revoke: "Revoke"
         restore: "Restore"
         suspended_at: "Suspended by the member on"
+    download:
+        singular: "Download"
+        plural: "Downloads"
+        index_help: "Each download of a file of the Tools pages. The total of each file is in Visit statistics."
+        file: "File"
     page_visit:
         singular: "Visit"
         plural: "Visits"
@@ -849,7 +880,8 @@ admin:
         city: "City"
         fai: "Internet provider"
         user_agent: "User-Agent"
-        download: "Download"
+        admin: "Visit of an administrator"
+        admin_help: "Counted only in the visitors online of the footer, not in the statistics."
         member: "Member"
     wilaya:
         singular: "Wilaya"
@@ -973,17 +1005,17 @@ newsletter:
     back_home: "Back to the home page"
     confirm:
         title: "Confirm your subscription"
-        text: "Click the button to receive the news of DZ API at %email%."
+        text: "Click the button to receive the news of %brand% at %email%."
         submit: "Confirm my subscription"
     confirmed:
         title: "Subscription confirmed"
-        text: "The address %email% will now receive the news of DZ API."
+        text: "The address %email% will now receive the news of %brand%."
     invalid_link:
         title: "Invalid link"
         text: "This link is not valid, or no longer valid. Check that it is complete, or ask for a new link."
     unsubscribe:
         title: "Unsubscribe from the newsletter"
-        text: "The address %email% will no longer receive the emails of DZ API about new features."
+        text: "The address %email% will no longer receive the emails of %brand% about new features."
         submit: "Unsubscribe"
         done_title: "You are unsubscribed"
         done_text: "The address %email% will no longer receive the newsletter."
@@ -995,28 +1027,28 @@ newsletter:
         sent: "If this address is subscribed, an email with the link to unsubscribe was just sent to it."
     email:
         confirm:
-            subject: "Confirm your subscription to DZ API"
+            subject: "Confirm your subscription to %brand%"
             title: "Confirm your subscription"
-            text: "You asked to receive the news of DZ API. Click the button to confirm your address."
+            text: "You asked to receive the news of %brand%. Click the button to confirm your address."
             button: "Confirm my subscription"
             ignore: "You did not ask for this? Ignore this email."
             not_you: "You did not ask for this?"
             not_you_text: "Do not click the button above: without a confirmation, you will not receive the newsletter. You can also refuse the subscription now:"
         unsubscribe_link:
-            subject: "Your DZ API unsubscribe link"
+            subject: "Your %brand% unsubscribe link"
             title: "Unsubscribe"
-            text: "Click the button to stop receiving the newsletter of DZ API."
-        footer: "You receive this email because you subscribed to the news of DZ API."
+            text: "Click the button to stop receiving the newsletter of %brand%."
+        footer: "You receive this email because you subscribed to the news of %brand%."
         unsubscribe: "Unsubscribe"
 legal:
     todo: "[to complete]"
     updated_at: "Last update: %date%"
     notice:
         title: "Legal notice"
-        lead: "The publisher, the host and the terms of use of the DZ API site."
+        lead: "The publisher, the host and the terms of use of the %brand% site."
     privacy:
         title: "Privacy policy"
-        lead: "The personal data that DZ API collects, how long it is kept and your rights."
+        lead: "The personal data that %brand% collects, how long it is kept and your rights."
 error:
     home: "Back to the home page"
     not_found:
@@ -1048,7 +1080,7 @@ registration:
         text: "This confirmation link does not work anymore. It is valid for 24 hours. Log in, then click \"Send the link again\" in the banner at the top of the page."
     email:
         subject: "Confirm your email address"
-        text: "Thank you for registering on DZ API. Click the button to confirm your email address and activate your account."
+        text: "Thank you for registering on %brand%. Click the button to confirm your email address and activate your account."
         button: "Confirm my address"
         expires: "The link is valid for 24 hours."
         ignore: "If you did not create an account, ignore this email: the account will be deleted."
@@ -1058,14 +1090,14 @@ registration:
         resend: "Send the link again"
         sent: "A new link was just sent."
     deleted_email:
-        subject: "Your DZ API account was deleted"
+        subject: "Your %brand% account was deleted"
         text: "The account created with the address %email% was deleted, because the address was not confirmed within 7 days."
         again: "You can create a new account at any time."
         button: "Create an account"
         ignore: "If you did not create this account, you have nothing to do."
 status:
     title: "Service status"
-    lead: "The status of the DZ API APIs, checked when this page opens."
+    lead: "The status of the %brand% APIs, checked when this page opens."
     all_working: "All the APIs are working."
     problem: "At least one API has a problem."
     service: "Service"
@@ -1079,7 +1111,7 @@ status:
 
 two_factor:
     title: "Verification code"
-    lead: "Open your authenticator app and type the 6-digit code of DZ API."
+    lead: "Open your authenticator app and type the 6-digit code of %brand%."
     code: "6-digit code"
     submit: "Confirm"
     invalid_code: "This code is not valid. Type the code that the app shows now."

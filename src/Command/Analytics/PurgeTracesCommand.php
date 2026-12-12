@@ -7,6 +7,8 @@ use App\Entity\Analytics\ApiCall;
 use App\Entity\Analytics\PageVisit;
 use App\Entity\Contact\ContactMessage;
 use App\Repository\Account\UserRepository;
+use App\Repository\Analytics\ArchivedVisitCountRepository;
+use App\Repository\Analytics\PageVisitRepository;
 use App\Repository\Newsletter\NewsletterSubscriberRepository;
 use App\Service\Account\RegistrationMailer;
 use Doctrine\ORM\EntityManagerInterface;
@@ -45,6 +47,8 @@ final class PurgeTracesCommand
         private readonly UserRepository $userRepository,
         private readonly RegistrationMailer $registrationMailer,
         private readonly LoggerInterface $logger,
+        private readonly PageVisitRepository $pageVisitRepository,
+        private readonly ArchivedVisitCountRepository $archivedVisitCountRepository,
     ) {
     }
 
@@ -60,15 +64,19 @@ final class PurgeTracesCommand
 
         $before = $this->clock->now()->modify(\sprintf('-%d days', $days));
         $rows = [];
-        foreach (self::TRACES as $class => $field) {
-            $deleted = $this->entityManager->createQueryBuilder()
-                ->delete($class, 'trace')
-                ->where(\sprintf('trace.%s < :before', $field))
-                ->setParameter('before', $before)
-                ->getQuery()
-                ->execute();
-            $rows[] = [substr($class, strrpos($class, '\\') + 1), $deleted];
-        }
+        // In one transaction: the visits that the counters keep are the visits that are deleted.
+        $this->entityManager->wrapInTransaction(function () use ($before, &$rows): void {
+            $this->archivePageVisits($before);
+            foreach (self::TRACES as $class => $field) {
+                $deleted = $this->entityManager->createQueryBuilder()
+                    ->delete($class, 'trace')
+                    ->where(\sprintf('trace.%s < :before', $field))
+                    ->setParameter('before', $before)
+                    ->getQuery()
+                    ->execute();
+                $rows[] = [substr($class, strrpos($class, '\\') + 1), $deleted];
+            }
+        });
 
         // Without a click on the confirmation link within a week, the address gave no consent.
         $rows[] = ['NewsletterSubscriber (unconfirmed)', $this->subscriberRepository->deleteUnconfirmedBefore($this->clock->now()->modify('-7 days'))];
@@ -87,6 +95,18 @@ final class PurgeTracesCommand
         $io->success(\sprintf('The traces before %s are deleted.', $before->format('Y-m-d H:i')));
 
         return 0;
+    }
+
+    /**
+     * Keeps the number of visits of each page before they are deleted: the counters of the
+     * footer and of the Tools pages count since the start (App\Service\Analytics\SiteCounters).
+     */
+    private function archivePageVisits(\DateTimeImmutable $before): void
+    {
+        foreach ($this->pageVisitRepository->countByGlobalPageBefore($before) as $row) {
+            $this->archivedVisitCountRepository->add($row['globalPage'], $row['download'], $row['visits']);
+        }
+        $this->entityManager->flush();
     }
 
     /**

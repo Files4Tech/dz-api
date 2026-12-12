@@ -4,7 +4,7 @@
             <div>
                 <a class="brand" href="{{ path('app_home') }}">
                     <img src="{{ asset('images/logo.svg') }}" alt="" width="34" height="34">
-                    DZ<span>API</span>
+                    {% set brand_words = brand|split(' ', 2) %}{{ brand_words[0] }}<span>{{ brand_words[1]|default('') }}</span>
                 </a>
                 <p class="footer-about">{{ 'footer.about'|trans }}</p>
             </div>
@@ -20,7 +20,9 @@
                 <h4>{{ 'footer.resources'|trans }}</h4>
                 <ul>
                     <li><a href="{{ path('app_docs_authentication') }}">{{ 'docs.authentication.title'|trans }}</a></li>
-                    <li><a href="{{ path('app_docs_changelog') }}">{{ 'docs.changelog.title'|trans }}</a></li>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li><a href="{{ path('app_docs_changelog') }}">{{ 'docs.changelog.title'|trans }}</a></li>
+                    {% endif %}
                     <li><a href="{{ path('app_status') }}">{{ 'status.title'|trans }}</a></li>
                     <li><a href="{{ path('app_account') }}">{{ 'nav.account'|trans }}</a></li>
                 </ul>
@@ -35,12 +37,25 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <span>{{ 'footer.rights'|trans({'%year%': 'now'|date('Y')}) }}</span>
+            <span>
+                {{ 'footer.rights'|trans({'%year%': 'now'|date('Y')}) }}
+                {% set version = site_version() %}
+                {% if version %}
+                    {# Only the administrators can open the changelog (DocsController::changelog()). #}
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a class="footer-version" href="{{ path('app_docs_changelog') }}" dir="ltr">v{{ version }}</a>
+                    {% else %}
+                        <span class="footer-version" dir="ltr">v{{ version }}</span>
+                    {% endif %}
+                {% endif %}
+            </span>
             <nav class="footer-legal" aria-label="{{ 'footer.legal_label'|trans }}">
                 <a href="{{ path('app_legal_notice') }}">{{ 'legal.notice.title'|trans }}</a>
                 <a href="{{ path('app_privacy') }}">{{ 'legal.privacy.title'|trans }}</a>
             </nav>
-            <span>{{ 'footer.made_in'|trans }} <img class="flag" src="{{ asset('images/flags/dz.svg') }}" alt="" width="20" height="14"></span>
+            <span>{{ 'footer.made_in'|trans }} <img class="flag" src="{{ asset('images/flags/dz.svg') }}" alt="{{ 'footer.made_in_country'|trans }}" width="20" height="14"></span>
         </div>
+
+        {{ include('partials/_visit_counters.html.twig') }}
     </div>
 </footer>

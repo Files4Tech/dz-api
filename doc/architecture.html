@@ -20,6 +20,7 @@
             <li><a href="api.html">API publique</a></li>
             <li><a href="infrastructure.html">Infrastructure transverse</a></li>
             <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="mise-en-production.html">Mise en production</a></li>
             <li><a href="ecarts.html">Écarts constatés</a></li>
         </ul>
         <div class="group-title">Domaines</div>
@@ -72,7 +73,7 @@
             <tr><td><code>Security/</code></td><td>Authentification par token (<code>ApiTokenHandler</code>), voter <code>ApiServiceVoter</code>, réponses 401, redirection après connexion.</td></tr>
             <tr><td><code>Service/&lt;Domaine&gt;/</code></td><td>Classes de service : mailers, géolocalisation IP, identifiants du territoire, chiffrement, sauvegardes, maintenance...</td></tr>
             <tr><td><code>State/</code></td><td>Providers API Platform (lecture des données de l'API).</td></tr>
-            <tr><td><code>Twig/</code></td><td><code>NewsletterExtension</code>.</td></tr>
+            <tr><td><code>Twig/</code></td><td><code>NewsletterExtension</code>, <code>DocsExtension</code> (fonction <code>site_version()</code>), <code>AnalyticsExtension</code> (<code>site_visits()</code>, <code>tool_downloads()</code>, filtre <code>count_format</code>).</td></tr>
             <tr><td><code>Migrations/</code></td><td>Migrations Doctrine (namespace <code>App\Migrations</code>).</td></tr>
         </table>
 
@@ -113,10 +114,11 @@
         <table>
             <tr><th>Domaine</th><th>Entités</th></tr>
             <tr><td>Account</td><td><code>User</code>, <code>UserLogin</code>, <code>ResetPasswordRequest</code></td></tr>
-            <tr><td>Analytics</td><td><code>PageVisit</code>, <code>ApiCall</code></td></tr>
+            <tr><td>Analytics</td><td><code>PageVisit</code>, <code>ApiCall</code>, <code>ArchivedVisitCount</code></td></tr>
             <tr><td>Api</td><td><code>ApiService</code>, <code>ApiToken</code></td></tr>
             <tr><td>Calendar</td><td><code>AlgerianHoliday</code></td></tr>
             <tr><td>Contact</td><td><code>ContactMessage</code></td></tr>
+            <tr><td>Docs</td><td><code>ChangelogVersion</code></td></tr>
             <tr><td>Newsletter</td><td><code>Newsletter</code>, <code>NewsletterSubscriber</code></td></tr>
             <tr><td>Territory</td><td><code>AlgerianWilaya</code>, <code>AlgerianDaira</code>, <code>AlgerianCommune</code></td></tr>
         </table>

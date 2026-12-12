@@ -10,6 +10,7 @@ use App\Repository\Api\ApiTokenRepository;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
+use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
 final class RegistrationControllerTest extends WebTestCase
@@ -48,6 +49,28 @@ final class RegistrationControllerTest extends WebTestCase
         $this->client->loginUser(UserFactory::createOne());
         $this->client->request('GET', '/en');
         $this->assertSelectorNotExists('header a[href="/en/register"]');
+    }
+
+    public function testEachAdministratorIsToldAboutANewMember(): void
+    {
+        UserFactory::new()->admin()->create(['email' => 'admin-fr@example.com', 'firstName' => 'Karim', 'locale' => 'fr']);
+        UserFactory::new()->admin()->create(['email' => 'admin-ar@example.com', 'locale' => 'ar']);
+
+        $this->register('new@example.com');
+
+        // The confirmation email to the member, then one email to each administrator.
+        $this->assertEmailCount(3);
+        $toFrench = $this->getMailerMessage(1);
+        $this->assertNotNull($toFrench);
+        $this->assertEmailAddressContains($toFrench, 'To', 'admin-fr@example.com');
+        $this->assertEmailSubjectContains($toFrench, 'Nouvel inscrit : new@example.com');
+        $this->assertEmailHtmlBodyContains($toFrench, 'Bonjour Karim');
+        $user = $this->findUser('new@example.com');
+        $this->assertEmailHtmlBodyContains($toFrench, static::getContainer()->get(UrlGeneratorInterface::class)->generate('admin_user_detail', ['entityId' => $user?->getId()], UrlGeneratorInterface::ABSOLUTE_URL));
+        $toArabic = $this->getMailerMessage(2);
+        $this->assertNotNull($toArabic);
+        $this->assertEmailAddressContains($toArabic, 'To', 'admin-ar@example.com');
+        $this->assertEmailSubjectContains($toArabic, 'تسجيل جديد');
     }
 
     public function testNewMemberIsLoggedInWithTheServicesLockedUntilTheAddressIsConfirmed(): void

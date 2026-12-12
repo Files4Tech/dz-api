@@ -20,6 +20,7 @@
             <li><a href="api.html">API publique</a></li>
             <li><a class="active" href="infrastructure.html">Infrastructure transverse</a></li>
             <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="mise-en-production.html">Mise en production</a></li>
             <li><a href="ecarts.html">Écarts constatés</a></li>
         </ul>
         <div class="group-title">Domaines</div>
@@ -71,6 +72,7 @@
             <tr><td><code>PageVisitListener</code></td><td>terminate</td><td>Trace de chaque page vue et de chaque téléchargement d'outil.</td></tr>
             <tr><td><code>LoginListener</code></td><td>LoginSuccess, LoginFailure</td><td>Trace de chaque tentative de connexion par formulaire.</td></tr>
             <tr><td><code>TwoFactorCodeThrottleListener</code></td><td>scheb CHECK (TOTP et codes de secours), SUCCESS</td><td>5 codes faux en 15 minutes.</td></tr>
+            <tr><td><code>ChangelogVersionCacheListener</code></td><td>Doctrine postPersist, postUpdate, postRemove sur <code>ChangelogVersion</code></td><td>Vide le cache de la version du pied de page.</td></tr>
             <tr><td><code>TotpSecretEncryptionListener</code></td><td>Doctrine postLoad, prePersist, postPersist, preUpdate sur <code>User</code></td><td>Chiffrement du secret TOTP.</td></tr>
         </table>
 
@@ -107,7 +109,7 @@
 
         <h2 id="cache">Cache, verrous, sessions</h2>
         <ul>
-            <li>Cache applicatif par défaut (fichiers dans <code>var/cache</code>). Pool <code>cache.login_throttling</code>.</li>
+            <li>Cache applicatif par défaut (fichiers dans <code>var/cache</code>). Pools <code>cache.login_throttling</code>, <code>cache.site_version</code> et <code>cache.site_counters</code> (15 secondes). Les deux derniers sont en mémoire dans les tests.</li>
             <li>Doctrine en production : caches de requêtes et de résultats.</li>
             <li>Verrous : <code>LOCK_DSN=flock</code>.</li>
             <li>Sessions PHP natives ; <code>isolate_attributes: true</code>. L'objet <code>User</code> est sérialisé sans le secret TOTP.</li>

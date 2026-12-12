@@ -20,6 +20,7 @@
             <li><a href="api.html">API publique</a></li>
             <li><a href="infrastructure.html">Infrastructure transverse</a></li>
             <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="mise-en-production.html">Mise en production</a></li>
             <li><a href="ecarts.html">Écarts constatés</a></li>
         </ul>
         <div class="group-title">Domaines</div>
@@ -100,7 +101,8 @@
         <ul>
             <li><code>/{_locale}/status</code> (<code>Service/Api/ApiStatus</code>) : un service fonctionne si ses données sont lisibles et présentes. La page donne aussi le taux d'appels sans erreur 5xx et la durée moyenne sur 7 jours. Elle répond 503 en cas de problème, pour un service de surveillance.</li>
             <li>Formulaire « Essayer » des pages de documentation : macro <code>docs.try_it()</code> et <code>public/js/api-try.js</code>. Le token saisi n'est pas enregistré.</li>
-            <li><code>/{_locale}/docs/changelog</code> : nouveautés, écrites en dur dans <code>templates/docs/changelog.html.twig</code>.</li>
+            <li><code>/{_locale}/docs/changelog</code> : nouveautés, réservées aux administrateurs (<code>#[IsGranted('ROLE_ADMIN')]</code>). Le lien de la barre latérale et du pied de page n'apparaît que pour eux, et la page n'est pas dans le sitemap. Les versions sont en base : entité <code>Docs/ChangelogVersion</code>, triée par numéro de version (<code>version_compare()</code>), du plus récent au plus ancien.</li>
+            <li>Pied de page de toutes les pages : la version la plus haute (« v1.3.0 »), lien vers les nouveautés pour un administrateur, texte simple pour les autres. <code>Service/Docs/SiteVersion</code> la garde dans le pool <code>cache.site_version</code>, vidé par <code>ChangelogVersionCacheListener</code> à chaque ajout, modification ou suppression d'une version. Rien ne s'affiche sans version, ni si la base ne répond pas (pages d'erreur, table pas encore créée).</li>
         </ul>
 
         <h2 id="admin">Back-office</h2>
@@ -108,6 +110,7 @@
             <li><strong>Services API</strong> : activer, désactiver, ordonner ; pas de création (il faut du code).</li>
             <li><strong>Tokens API</strong> : lecture, filtres (membre, service, révoqué, suspendu, dernier appel), révoquer, rétablir. La suspension par le membre est visible mais pas modifiable.</li>
             <li><strong>OpenAPI</strong> : <code>/api/docs.jsonopenapi</code>.</li>
+            <li><strong>Nouveautés</strong> (section Site public) : une ligne par version, numérotée selon <a href="https://semver.org">semver</a> (MAJEUR.MINEUR.CORRECTIF, unique), avec sa date et ses changements en français, anglais et arabe, un changement par ligne. Un texte anglais ou arabe vide affiche le texte français. <code>app:docs:sync-changelog</code> crée les versions passées de <code>Service/Docs/ChangelogHistory</code> (1.0.0 à 1.3.0) qui manquent, sans modifier les autres. Les fixtures les créent aussi (<code>ChangelogVersionFactory::createHistory()</code>).</li>
         </ul>
     </main>
 </div>

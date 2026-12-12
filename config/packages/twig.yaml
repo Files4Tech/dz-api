@@ -2,6 +2,9 @@
 twig:
     file_name_pattern: '*.twig'
     form_themes: ['form/theme.html.twig']
+    globals:
+        # The name of the site, from the MARQUE environment variable.
+        brand: '%env(MARQUE)%'
 
 when@test:
     twig:

@@ -2,7 +2,7 @@
 
 {% import 'docs/_macros.html.twig' as docs %}
 
-{% block title %}{{ 'tools.territory_data.title'|trans }} | {{ 'tools.title'|trans }} | DZ API{% endblock %}
+{% block title %}{{ 'tools.territory_data.title'|trans }} | {{ 'tools.title'|trans }} | {{ brand }}{% endblock %}
 
 {% block meta_description %}{{ 'tools.territory_data.summary'|trans }}{% endblock %}
 
@@ -23,6 +23,7 @@
             <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
             <h1>{{ 'tools.territory_data.title'|trans }}</h1>
             <p>{{ 'tools.territory_data.lead'|trans }}</p>
+            {{ include('tools/_download_count.html.twig', {prefix: '/tools/territory-data/'}) }}
         </div>
     </section>
 

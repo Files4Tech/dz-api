@@ -20,6 +20,7 @@
             <li><a href="api.html">API publique</a></li>
             <li><a href="infrastructure.html">Infrastructure transverse</a></li>
             <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="mise-en-production.html">Mise en production</a></li>
             <li><a href="ecarts.html">Écarts constatés</a></li>
         </ul>
         <div class="group-title">Domaines</div>
@@ -76,6 +77,7 @@
             <tr><td><code>^/(fr|en|ar)/2fa</code></td><td><code>IS_AUTHENTICATED_2FA_IN_PROGRESS</code> : seulement pendant la saisie du code.</td></tr>
             <tr><td><code>^/admin</code></td><td><code>ROLE_ADMIN</code>.</td></tr>
             <tr><td><code>^/api/docs</code></td><td><code>ROLE_ADMIN</code> (spécification OpenAPI, réservée à l'administration).</td></tr>
+            <tr><td><code>/{_locale}/docs/changelog</code></td><td><code>#[IsGranted('ROLE_ADMIN')]</code> sur <code>DocsController::changelog()</code> : page Nouveautés, réservée aux administrateurs pour l'instant. Un visiteur est renvoyé vers la connexion, un membre reçoit une erreur 403.</td></tr>
             <tr><td><code>^/api/</code></td><td><code>IS_AUTHENTICATED</code>, puis <code>is_granted('API_SERVICE', '&lt;slug&gt;')</code> sur chaque opération.</td></tr>
             <tr><td>Espace membre</td><td><code>#[IsGranted]</code> sur les contrôleurs (<code>ROLE_USER</code>, <code>IS_AUTHENTICATED</code>, <code>IS_AUTHENTICATED_FULLY</code> pour la 2FA).</td></tr>
         </table>

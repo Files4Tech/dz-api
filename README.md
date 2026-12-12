@@ -113,6 +113,10 @@ In production, run them without the fixtures.
 # appears in the documentation, on the home page and in the account page.
 php bin/console app:api:sync-services
 
+# The past versions of the changelog page (/docs/changelog), which only the administrators see.
+# The next versions are added in the back office.
+php bin/console app:docs:sync-changelog
+
 # The public holidays with a fixed date, for a range of years.
 php bin/console app:calendar:sync-holidays 2024 2030
 

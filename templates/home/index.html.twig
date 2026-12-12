@@ -6,7 +6,7 @@
         <script type="application/ld+json">{{ {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
-            name: 'DZ API',
+            name: brand,
             description: 'meta.description'|trans,
             url: url('app_home'),
             inLanguage: app.request.locale,
@@ -143,6 +143,13 @@
                     <h3>{{ 'home.data.map.title'|trans }}</h3>
                     <p>{{ 'home.data.map.text'|trans }}</p>
                     <a class="card-link" href="{{ path('app_tools_geojson_maps') }}">{{ 'home.data.open_tool'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag">{{ 'nav.tools'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/layers.svg') }}</div>
+                    <h3>{{ 'tools.svg_maps.title'|trans }}</h3>
+                    <p>{{ 'tools.svg_maps.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_svg_maps') }}">{{ 'home.data.open_tool'|trans }} {{ include('icons/arrow-right.svg') }}</a>
                 </article>
             </div>
         </div>

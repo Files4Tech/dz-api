@@ -7,7 +7,7 @@
 
 {% set error_key = status_code == 404 ? 'not_found' : (status_code == 403 ? 'forbidden' : 'server') %}
 
-{% block title %}{{ ('error.' ~ error_key ~ '.title')|trans }} | DZ API{% endblock %}
+{% block title %}{{ ('error.' ~ error_key ~ '.title')|trans }} | {{ brand }}{% endblock %}
 
 {% block meta_robots %}noindex{% endblock %}
 

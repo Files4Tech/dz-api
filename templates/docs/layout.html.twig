@@ -7,11 +7,11 @@
         <script type="application/ld+json">{{ {
             '@context': 'https://schema.org',
             '@type': 'WebAPI',
-            name: 'DZ API: ' ~ ('docs.services.' ~ service.slug ~ '.title')|trans,
+            name: brand ~ ': ' ~ ('docs.services.' ~ service.slug ~ '.title')|trans,
             description: ('docs.services.' ~ service.slug ~ '.summary')|trans,
             documentation: url('app_docs_service', {slug: service.slug}),
             inLanguage: app.request.locale,
-            provider: {'@type': 'Organization', name: 'DZ API', url: url('app_home')},
+            provider: {'@type': 'Organization', name: brand, url: url('app_home')},
         }|json_encode|raw }}</script>
     {% endif %}
 {% endblock %}
@@ -37,11 +37,13 @@
                             {{ include('icons/shield.svg') }} {{ 'docs.authentication.title'|trans }}
                         </a>
                     </li>
-                    <li>
-                        <a href="{{ path('app_docs_changelog') }}"{% if app.current_route == 'app_docs_changelog' %} aria-current="page"{% endif %}>
-                            {{ include('icons/zap.svg') }} {{ 'docs.changelog.title'|trans }}
-                        </a>
-                    </li>
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <li>
+                            <a href="{{ path('app_docs_changelog') }}"{% if app.current_route == 'app_docs_changelog' %} aria-current="page"{% endif %}>
+                                {{ include('icons/zap.svg') }} {{ 'docs.changelog.title'|trans }}
+                            </a>
+                        </li>
+                    {% endif %}
                 </ul>
 
                 <p class="docs-sidebar-title">{{ 'docs.sidebar.services'|trans }}</p>

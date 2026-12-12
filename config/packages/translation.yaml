@@ -1,4 +1,7 @@
 # yaml-language-server: $schema=../schema.json
 translation:
     default_path: '%kernel.project_dir%/translations'
+    globals:
+        # The name of the site, from MARQUE: the messages write it %%brand%%.
+        '%%brand%%': '%env(MARQUE)%'
     providers:

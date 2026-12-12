@@ -1,7 +1,7 @@
 {% import 'legal/_macros.html.twig' as l %}
 
 <h2>1. ناشر الموقع</h2>
-<p>ينشر موقع DZ API:</p>
+<p>ينشر موقع {{ brand }}:</p>
 <ul>
     <li><strong>الناشر:</strong> {{ l.field(legal.publisher_name) }}</li>
     <li><strong>الصفة القانونية:</strong> {{ l.field(legal.publisher_status) }}</li>
@@ -38,7 +38,7 @@
 <ul>
     <li>
         <strong>الولايات والدوائر والبلديات:</strong> أُعدّت انطلاقًا من مجموعة البيانات
-        <a href="https://github.com/othmanus/algeria-cities" rel="noopener">algeria-cities</a>، ثم راجعها فريق DZ API وأكملها.
+        <a href="https://github.com/othmanus/algeria-cities" rel="noopener">algeria-cities</a>، ثم راجعها فريق {{ brand }} وأكملها.
     </li>
     <li>
         <strong>العطل الرسمية:</strong> الأعياد ذات التاريخ الثابت مأخوذة من النصوص الرسمية الجزائرية. وتُضاف التواريخ الأخرى عند إعلان السلطات عنها.
@@ -50,7 +50,7 @@
     <li>
         <strong>خرائط SVG:</strong> مُعدّة انطلاقًا من خرائط
         <a href="https://simplemaps.com/resources/svg-maps" rel="noopener">Simplemaps.com</a>,
-        ثم صحّحها فريق DZ API. الترخيص مذكور في <a href="{{ path('app_tools_svg_maps') }}">صفحتها</a>.
+        ثم صحّحها فريق {{ brand }}. الترخيص مذكور في <a href="{{ path('app_tools_svg_maps') }}">صفحتها</a>.
     </li>
 </ul>
 

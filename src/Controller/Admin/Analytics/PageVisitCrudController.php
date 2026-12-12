@@ -3,11 +3,16 @@
 namespace App\Controller\Admin\Analytics;
 
 use App\Entity\Analytics\PageVisit;
+use Doctrine\ORM\QueryBuilder;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
+use EasyCorp\Bundle\EasyAdminBundle\Collection\FilterCollection;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Filters;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
+use EasyCorp\Bundle\EasyAdminBundle\Dto\SearchDto;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\CountryField;
@@ -18,6 +23,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Filter\TextFilter;
 
 /**
  * The visits are read-only: App\EventListener\PageVisitListener records them.
+ * This list has the visits of the pages. DownloadCrudController lists the downloads of files.
  *
  * @extends AbstractCrudController<PageVisit>
  */
@@ -26,6 +32,13 @@ final class PageVisitCrudController extends AbstractCrudController
     public static function getEntityFqcn(): string
     {
         return PageVisit::class;
+    }
+
+    public function createIndexQueryBuilder(SearchDto $searchDto, EntityDto $entityDto, FieldCollection $fields, FilterCollection $filters): QueryBuilder
+    {
+        $queryBuilder = parent::createIndexQueryBuilder($searchDto, $entityDto, $fields, $filters);
+
+        return $queryBuilder->andWhere($queryBuilder->getRootAliases()[0].'.download = false');
     }
 
     public function configureCrud(Crud $crud): Crud
@@ -51,7 +64,7 @@ final class PageVisitCrudController extends AbstractCrudController
             ->add('visitedAt')
             ->add(TextFilter::new('globalPage', 'admin.page_visit.global_page'))
             ->add(TextFilter::new('page', 'admin.page_visit.page'))
-            ->add('download')
+            ->add('admin')
             ->add('member')
             ->add('locale')
             ->add('country')
@@ -67,7 +80,7 @@ final class PageVisitCrudController extends AbstractCrudController
         yield DateTimeField::new('visitedAt', 'admin.page_visit.visited_at')->setFormat('short', 'medium');
         yield TextField::new('globalPage', 'admin.page_visit.global_page');
         yield TextField::new('page', 'admin.page_visit.page');
-        yield BooleanField::new('download', 'admin.page_visit.download')->renderAsSwitch(false)->hideOnIndex();
+        yield BooleanField::new('admin', 'admin.page_visit.admin')->renderAsSwitch(false)->setHelp('admin.page_visit.admin_help')->hideOnIndex();
         yield TextField::new('locale', 'admin.page_visit.locale');
         yield CountryField::new('country', 'admin.page_visit.country');
         yield TextField::new('city', 'admin.page_visit.city')->hideOnIndex();

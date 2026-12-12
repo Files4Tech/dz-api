@@ -5,10 +5,12 @@ namespace App\Tests\Command\Analytics;
 use App\Entity\Account\User;
 use App\Entity\Account\UserLogin;
 use App\Entity\Analytics\ApiCall;
+use App\Entity\Analytics\ArchivedVisitCount;
 use App\Entity\Analytics\PageVisit;
 use App\Entity\Contact\ContactMessage;
 use App\Enum\Contact\ContactSubject;
 use App\Factory\Account\UserFactory;
+use App\Repository\Analytics\ArchivedVisitCountRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Console\Application;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -41,6 +43,29 @@ final class PurgeTracesCommandTest extends KernelTestCase
         foreach ([PageVisit::class, ApiCall::class, UserLogin::class] as $class) {
             $this->assertSame(1, $entityManager->getRepository($class)->count(), $class);
         }
+    }
+
+    public function testPurgeKeepsTheNumberOfDeletedVisitsOfEachPage(): void
+    {
+        self::mockTime('2026-12-09 12:00');
+        $command = new CommandTester((new Application(self::bootKernel()))->find('app:analytics:purge-traces'));
+        $entityManager = static::getContainer()->get(EntityManagerInterface::class);
+        $entityManager->persist((new ArchivedVisitCount('/contact', false))->add(5));
+        foreach (['2025-01-01', '2025-01-02', '2026-12-01'] as $date) {
+            $entityManager->persist((new PageVisit('/fr/contact', '127.0.0.1', new \DateTimeImmutable($date)))->setGlobalPage('/contact'));
+        }
+        $entityManager->persist((new PageVisit('/fr/tools/svg-maps/algeria-wilayas.svg', '127.0.0.1', new \DateTimeImmutable('2025-01-01')))
+            ->setGlobalPage('/tools/svg-maps/algeria-wilayas.svg')
+            ->setDownload(true));
+        $entityManager->flush();
+
+        $command->execute(['--days' => 30]);
+
+        $command->assertCommandIsSuccessful();
+        $archive = static::getContainer()->get(ArchivedVisitCountRepository::class);
+        $this->assertSame(7, $archive->sumPageVisits());
+        $this->assertSame(1, $archive->sumDownloadsUnder('/tools/svg-maps/'));
+        $this->assertSame(1, $entityManager->getRepository(PageVisit::class)->count());
     }
 
     public function testContactMessagesOlderThanThreeYearsAreDeleted(): void

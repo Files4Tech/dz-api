@@ -1,5 +1,5 @@
 api_platform:
-    title: DZ API
+    title: '%env(MARQUE)%'
     description: APIs publiques pour les développeurs algériens (jours fériés, wilayas, daïras, communes...).
     version: 1.0.0
     # The public documentation is in the /docs pages of the site, with a copy of the OpenAPI

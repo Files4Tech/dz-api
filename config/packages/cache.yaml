@@ -23,9 +23,20 @@ cache:
         # The failed logins (login_throttling in security.yaml).
         cache.login_throttling:
             adapter: cache.app
+        # The version of the footer (App\Service\Docs\SiteVersion). Without an adapter, a pool uses cache.app.
+        cache.site_version: null
+        # The public counters of visits and downloads (App\Service\Analytics\SiteCounters).
+        cache.site_counters:
+            default_lifetime: 15
 
 when@test:
     cache:
         pools:
             cache.rate_limiter_test:
+                adapter: cache.adapter.array
+            # The database is emptied between the tests, without the Doctrine events that clear
+            # this cache: an array pool does not keep the version of a previous test.
+            cache.site_version:
+                adapter: cache.adapter.array
+            cache.site_counters:
                 adapter: cache.adapter.array

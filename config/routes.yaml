@@ -24,6 +24,16 @@ app_root:
     defaults:
         _locale: fr
 
+# The manifest of the site, rendered by Twig to show the name of MARQUE.
+app_manifest:
+    path: /manifest.webmanifest
+    template: manifest.webmanifest.twig
+    methods: [GET]
+    defaults:
+        maxAge: 86400
+        headers:
+            Content-Type: application/manifest+json
+
 # The login form posts here. The firewall handles the request. See check_path
 # in config/packages/security.yaml for why this route is not a #[Route].
 app_login_check:

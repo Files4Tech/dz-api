@@ -83,6 +83,13 @@ class PageVisit extends BaseEntity implements Traceable
     #[ORM\Column]
     private bool $download = false;
 
+    /**
+     * True when a logged-in administrator opened the page. These visits count only in the
+     * visitors online of the footer, not in the other counters and statistics.
+     */
+    #[ORM\Column(options: ['default' => false])]
+    private bool $admin = false;
+
     public function __construct(string $page, string $ipAddress, \DateTimeImmutable $visitedAt)
     {
         parent::__construct();
@@ -252,6 +259,18 @@ class PageVisit extends BaseEntity implements Traceable
     public function setDownload(bool $download): static
     {
         $this->download = $download;
+
+        return $this;
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->admin;
+    }
+
+    public function setAdmin(bool $admin): static
+    {
+        $this->admin = $admin;
 
         return $this;
     }

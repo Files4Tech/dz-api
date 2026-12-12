@@ -8,7 +8,7 @@
     "packages": [
         {
             "name": "api-platform/doctrine-common",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/doctrine-common.git",
@@ -92,13 +92,13 @@
                 "rest"
             ],
             "support": {
-                "source": "https://github.com/api-platform/doctrine-common/tree/v5.0.13"
+                "source": "https://github.com/api-platform/doctrine-common/tree/v5.0.14"
             },
             "time": "2026-12-02T20:30:52+00:00"
         },
         {
             "name": "api-platform/doctrine-orm",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/doctrine-orm.git",
@@ -183,13 +183,13 @@
                 "rest"
             ],
             "support": {
-                "source": "https://github.com/api-platform/doctrine-orm/tree/v5.0.13"
+                "source": "https://github.com/api-platform/doctrine-orm/tree/v5.0.14"
             },
             "time": "2026-12-01T10:29:47+00:00"
         },
         {
             "name": "api-platform/documentation",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/documentation.git",
@@ -246,13 +246,13 @@
             ],
             "description": "API Platform documentation controller.",
             "support": {
-                "source": "https://github.com/api-platform/documentation/tree/v5.0.13"
+                "source": "https://github.com/api-platform/documentation/tree/v5.0.14"
             },
             "time": "2026-09-22T14:19:04+00:00"
         },
         {
             "name": "api-platform/http-cache",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/http-cache.git",
@@ -326,13 +326,13 @@
                 "rest"
             ],
             "support": {
-                "source": "https://github.com/api-platform/http-cache/tree/v5.0.13"
+                "source": "https://github.com/api-platform/http-cache/tree/v5.0.14"
             },
             "time": "2026-11-13T11:25:19+00:00"
         },
         {
             "name": "api-platform/hydra",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/hydra.git",
@@ -413,22 +413,22 @@
                 "rest"
             ],
             "support": {
-                "source": "https://github.com/api-platform/hydra/tree/v5.0.13"
+                "source": "https://github.com/api-platform/hydra/tree/v5.0.14"
             },
             "time": "2026-11-06T08:24:20+00:00"
         },
         {
             "name": "api-platform/json-schema",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/json-schema.git",
-                "reference": "3b8e2c9f172f60299c16928db1ac31b8dd131757"
+                "reference": "628b7140d8da132e67f3f175feb7c6c60f41248b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/json-schema/zipball/3b8e2c9f172f60299c16928db1ac31b8dd131757",
-                "reference": "3b8e2c9f172f60299c16928db1ac31b8dd131757",
+                "url": "https://api.github.com/repos/api-platform/json-schema/zipball/628b7140d8da132e67f3f175feb7c6c60f41248b",
+                "reference": "628b7140d8da132e67f3f175feb7c6c60f41248b",
                 "shasum": ""
             },
             "require": {
@@ -494,13 +494,13 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/json-schema/tree/v5.0.13"
+                "source": "https://github.com/api-platform/json-schema/tree/v5.0.14"
             },
-            "time": "2026-12-08T11:07:00+00:00"
+            "time": "2026-12-11T10:34:34+00:00"
         },
         {
             "name": "api-platform/jsonld",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/jsonld.git",
@@ -574,22 +574,22 @@
                 "rest"
             ],
             "support": {
-                "source": "https://github.com/api-platform/jsonld/tree/v5.0.13"
+                "source": "https://github.com/api-platform/jsonld/tree/v5.0.14"
             },
             "time": "2026-12-07T10:08:31+00:00"
         },
         {
             "name": "api-platform/metadata",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/metadata.git",
-                "reference": "81db0ebf4a3d5e3b3a432f0a18c555d497b73991"
+                "reference": "e753d0d62630e3fad459042597e3325eda2b99bd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/metadata/zipball/81db0ebf4a3d5e3b3a432f0a18c555d497b73991",
-                "reference": "81db0ebf4a3d5e3b3a432f0a18c555d497b73991",
+                "url": "https://api.github.com/repos/api-platform/metadata/zipball/e753d0d62630e3fad459042597e3325eda2b99bd",
+                "reference": "e753d0d62630e3fad459042597e3325eda2b99bd",
                 "shasum": ""
             },
             "require": {
@@ -672,13 +672,13 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/metadata/tree/v5.0.13"
+                "source": "https://github.com/api-platform/metadata/tree/v5.0.14"
             },
-            "time": "2026-12-07T07:37:14+00:00"
+            "time": "2026-12-11T10:35:46+00:00"
         },
         {
             "name": "api-platform/openapi",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/openapi.git",
@@ -763,13 +763,13 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/openapi/tree/v5.0.13"
+                "source": "https://github.com/api-platform/openapi/tree/v5.0.14"
             },
             "time": "2026-12-01T15:43:53+00:00"
         },
         {
             "name": "api-platform/serializer",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/serializer.git",
@@ -857,13 +857,13 @@
                 "serializer"
             ],
             "support": {
-                "source": "https://github.com/api-platform/serializer/tree/v5.0.13"
+                "source": "https://github.com/api-platform/serializer/tree/v5.0.14"
             },
             "time": "2026-12-04T18:14:35+00:00"
         },
         {
             "name": "api-platform/state",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/state.git",
@@ -956,22 +956,22 @@
                 "swagger"
             ],
             "support": {
-                "source": "https://github.com/api-platform/state/tree/v5.0.13"
+                "source": "https://github.com/api-platform/state/tree/v5.0.14"
             },
             "time": "2026-12-02T20:30:52+00:00"
         },
         {
             "name": "api-platform/symfony",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/symfony.git",
-                "reference": "8462ffb7300468b751add34317e7723f66503033"
+                "reference": "55eb5354bee7e0bdbe0c3791aefd99d9af7e77a4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/api-platform/symfony/zipball/8462ffb7300468b751add34317e7723f66503033",
-                "reference": "8462ffb7300468b751add34317e7723f66503033",
+                "url": "https://api.github.com/repos/api-platform/symfony/zipball/55eb5354bee7e0bdbe0c3791aefd99d9af7e77a4",
+                "reference": "55eb5354bee7e0bdbe0c3791aefd99d9af7e77a4",
                 "shasum": ""
             },
             "require": {
@@ -1093,13 +1093,13 @@
                 "symfony"
             ],
             "support": {
-                "source": "https://github.com/api-platform/symfony/tree/v5.0.13"
+                "source": "https://github.com/api-platform/symfony/tree/v5.0.14"
             },
-            "time": "2026-12-07T07:39:25+00:00"
+            "time": "2026-12-11T10:00:06+00:00"
         },
         {
             "name": "api-platform/validator",
-            "version": "v5.0.13",
+            "version": "v5.0.14",
             "source": {
                 "type": "git",
                 "url": "https://github.com/api-platform/validator.git",
@@ -1170,7 +1170,7 @@
                 "validator"
             ],
             "support": {
-                "source": "https://github.com/api-platform/validator/tree/v5.0.13"
+                "source": "https://github.com/api-platform/validator/tree/v5.0.14"
             },
             "time": "2026-12-07T07:48:50+00:00"
         },
@@ -9198,16 +9198,16 @@
         },
         {
             "name": "symfony/ux-twig-component",
-            "version": "v3.8.0",
+            "version": "v3.9.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/ux-twig-component.git",
-                "reference": "0b048c39484349759c0f5881e689ca5a78c459ae"
+                "reference": "5307c52d0d36c0f8386db73a28af578eed16601f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/ux-twig-component/zipball/0b048c39484349759c0f5881e689ca5a78c459ae",
-                "reference": "0b048c39484349759c0f5881e689ca5a78c459ae",
+                "url": "https://api.github.com/repos/symfony/ux-twig-component/zipball/5307c52d0d36c0f8386db73a28af578eed16601f",
+                "reference": "5307c52d0d36c0f8386db73a28af578eed16601f",
                 "shasum": ""
             },
             "require": {
@@ -9263,7 +9263,7 @@
                 "twig"
             ],
             "support": {
-                "source": "https://github.com/symfony/ux-twig-component/tree/v3.8.0"
+                "source": "https://github.com/symfony/ux-twig-component/tree/v3.9.0"
             },
             "funding": [
                 {
@@ -9283,7 +9283,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-20T06:32:46+00:00"
+            "time": "2026-11-27T17:01:02+00:00"
         },
         {
             "name": "symfony/validator",
