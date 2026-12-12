@@ -125,6 +125,24 @@ final class DocsControllerTest extends WebTestCase
 
         $client->request('GET', '/api/docs.jsonopenapi');
         $this->assertResponseRedirects('/fr/login');
+
+        $client->request('GET', '/api/docs', server: ['HTTP_ACCEPT' => 'text/html']);
+        $this->assertResponseRedirects('/fr/login');
+
+        $client->loginUser(UserFactory::createOne());
+        $client->request('GET', '/api/docs', server: ['HTTP_ACCEPT' => 'text/html']);
+        $this->assertResponseStatusCodeSame(403);
+    }
+
+    public function testAdministratorCanReadSwaggerUi(): void
+    {
+        $client = static::createClient();
+        $client->loginUser(UserFactory::new()->admin()->create());
+
+        $client->request('GET', '/api/docs', server: ['HTTP_ACCEPT' => 'text/html']);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorExists('#swagger-ui');
     }
 
     public function testVisitorSeesNoTokenBox(): void

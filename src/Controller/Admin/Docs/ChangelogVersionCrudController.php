@@ -53,8 +53,9 @@ final class ChangelogVersionCrudController extends AbstractCrudController
             ->setHelp('admin.changelog.changes_help')
             ->setNumOfRows(6)
             ->setMaxLength(120);
-        yield TextareaField::new('changesEn', 'admin.changelog.changes_en')->setNumOfRows(6)->hideOnIndex();
+        yield TextareaField::new('changesEn', 'admin.changelog.changes_en')->setRequired(false)->setNumOfRows(6)->hideOnIndex();
         yield TextareaField::new('changesAr', 'admin.changelog.changes_ar')
+            ->setRequired(false)
             ->setNumOfRows(6)
             ->setHtmlAttribute('dir', 'rtl')
             ->hideOnIndex();

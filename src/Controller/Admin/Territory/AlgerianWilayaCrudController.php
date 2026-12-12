@@ -14,6 +14,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\FormField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use SortDirection;
 
 /**
  * The wilayas come from the import command: the back office completes them.
@@ -62,7 +63,7 @@ final class AlgerianWilayaCrudController extends AbstractCrudController
                 return $queryBuilder
                     ->andWhere(\sprintf('%s.wilaya = :wilaya', $alias))
                     ->setParameter('wilaya', $wilaya instanceof AlgerianWilaya ? $wilaya->getId() : 0)
-                    ->orderBy(\sprintf('%s.nameFr', $alias), 'ASC');
+                    ->orderBy(\sprintf('%s.nameFr', $alias), SortDirection::Ascending);
             });
         yield IntegerField::new('dairaCount', 'admin.wilaya.daira_count')->hideOnForm();
         yield IntegerField::new('communeCount', 'admin.wilaya.commune_count')->hideOnForm();

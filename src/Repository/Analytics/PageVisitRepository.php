@@ -3,14 +3,17 @@
 namespace App\Repository\Analytics;
 
 use App\Entity\Analytics\PageVisit;
+use App\Enum\Analytics\VisitorType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * The visits of the administrators (PageVisit::$admin) are left out of every count, except
- * countOnlineVisitorsSince().
+ * countOnlineVisitorsSince(). The visits of the bots (PageVisit::$visitorType) are left out of
+ * every count.
  *
  * @extends ServiceEntityRepository<PageVisit>
  */
@@ -28,6 +31,8 @@ class PageVisitRepository extends ServiceEntityRepository
             ->where('v.visitedAt >= :since')
             ->andWhere('v.download = false')
             ->andWhere('v.admin = false')
+            ->andWhere('v.visitorType = :human')
+            ->setParameter('human', VisitorType::Human)
             ->setParameter('since', $since)
             ->getQuery()
             ->getSingleScalarResult();
@@ -40,6 +45,8 @@ class PageVisitRepository extends ServiceEntityRepository
             ->where('v.visitedAt >= :since')
             ->andWhere('v.download = false')
             ->andWhere('v.admin = false')
+            ->andWhere('v.visitorType = :human')
+            ->setParameter('human', VisitorType::Human)
             ->setParameter('since', $since)
             ->getQuery()
             ->getSingleScalarResult();
@@ -57,7 +64,7 @@ class PageVisitRepository extends ServiceEntityRepository
         return (int) $this->getEntityManager()->getConnection()->fetchOne(
             "SELECT COUNT(DISTINCT ip_address, COALESCE(user_agent, ''))
                 FROM page_visit
-                WHERE visited_at >= :since AND download = 0",
+                WHERE visited_at >= :since AND download = 0 AND visitor_type = 'human'",
             ['since' => $since],
             ['since' => Types::DATETIME_IMMUTABLE],
         );
@@ -91,8 +98,8 @@ class PageVisitRepository extends ServiceEntityRepository
         $rows = $this->createPeriodQueryBuilder($since, $until, $download)
             ->select('v.'.$field.' AS label', 'COUNT(v.id) AS visits')
             ->groupBy('v.'.$field)
-            ->orderBy('visits', 'DESC')
-            ->addOrderBy('label', 'ASC')
+            ->orderBy('visits', SortDirection::Descending)
+            ->addOrderBy('label', SortDirection::Ascending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getArrayResult();
@@ -111,7 +118,7 @@ class PageVisitRepository extends ServiceEntityRepository
         $rows = $this->getEntityManager()->getConnection()->fetchAllAssociative(
             "SELECT DATE_FORMAT(visited_at, '$format') AS visit_date, COUNT(*) AS visits, COUNT(DISTINCT ip_address) AS visitors
                 FROM page_visit
-                WHERE visited_at >= :since AND visited_at <= :until AND download = 0 AND admin = 0
+                WHERE visited_at >= :since AND visited_at <= :until AND download = 0 AND admin = 0 AND visitor_type = 'human'
                 GROUP BY visit_date",
             ['since' => $since, 'until' => $until],
             ['since' => Types::DATETIME_IMMUTABLE, 'until' => Types::DATETIME_IMMUTABLE],
@@ -131,10 +138,10 @@ class PageVisitRepository extends ServiceEntityRepository
     public function countByHour(\DateTimeImmutable $since, \DateTimeImmutable $until): array
     {
         $rows = $this->getEntityManager()->getConnection()->fetchAllKeyValue(
-            'SELECT HOUR(visited_at) AS visit_hour, COUNT(*) AS visits
+            "SELECT HOUR(visited_at) AS visit_hour, COUNT(*) AS visits
                 FROM page_visit
-                WHERE visited_at >= :since AND visited_at <= :until AND download = 0 AND admin = 0
-                GROUP BY visit_hour',
+                WHERE visited_at >= :since AND visited_at <= :until AND download = 0 AND admin = 0 AND visitor_type = 'human'
+                GROUP BY visit_hour",
             ['since' => $since, 'until' => $until],
             ['since' => Types::DATETIME_IMMUTABLE, 'until' => Types::DATETIME_IMMUTABLE],
         );
@@ -145,7 +152,7 @@ class PageVisitRepository extends ServiceEntityRepository
     /** All the page visits in the database, without the downloads. */
     public function countPages(): int
     {
-        return $this->count(['download' => false, 'admin' => false]);
+        return $this->count(['download' => false, 'admin' => false, 'visitorType' => VisitorType::Human]);
     }
 
     /** The downloads of the files whose path starts with $prefix, for example "/tools/svg-maps/". */
@@ -155,6 +162,8 @@ class PageVisitRepository extends ServiceEntityRepository
             ->select('COUNT(v.id)')
             ->where('v.download = true')
             ->andWhere('v.admin = false')
+            ->andWhere('v.visitorType = :human')
+            ->setParameter('human', VisitorType::Human)
             ->andWhere('v.globalPage LIKE :prefix')
             ->setParameter('prefix', addcslashes($prefix, '%_').'%')
             ->getQuery()
@@ -172,6 +181,8 @@ class PageVisitRepository extends ServiceEntityRepository
             ->select('v.globalPage, v.download, COUNT(v.id) AS visits')
             ->where('v.visitedAt < :before')
             ->andWhere('v.admin = false')
+            ->andWhere('v.visitorType = :human')
+            ->setParameter('human', VisitorType::Human)
             ->setParameter('before', $before)
             ->groupBy('v.globalPage, v.download')
             ->getQuery()
@@ -191,6 +202,8 @@ class PageVisitRepository extends ServiceEntityRepository
             ->andWhere('v.visitedAt <= :until')
             ->andWhere('v.download = :download')
             ->andWhere('v.admin = false')
+            ->andWhere('v.visitorType = :human')
+            ->setParameter('human', VisitorType::Human)
             ->setParameter('since', $since)
             ->setParameter('until', $until)
             ->setParameter('download', $download);

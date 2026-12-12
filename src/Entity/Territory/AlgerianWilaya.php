@@ -13,6 +13,7 @@ use App\State\Territory\AlgerianWilayaProvider;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use SortDirection;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\SerializedName;
@@ -107,12 +108,12 @@ class AlgerianWilaya extends BaseEntity
 
     /** @var Collection<int, AlgerianDaira> */
     #[ORM\OneToMany(targetEntity: AlgerianDaira::class, mappedBy: 'wilaya', fetch: 'EXTRA_LAZY')]
-    #[ORM\OrderBy(['nameFr' => 'ASC'])]
+    #[ORM\OrderBy(['nameFr' => SortDirection::Ascending])]
     private Collection $dairas;
 
     /** @var Collection<int, AlgerianCommune> */
     #[ORM\OneToMany(targetEntity: AlgerianCommune::class, mappedBy: 'wilaya', fetch: 'EXTRA_LAZY')]
-    #[ORM\OrderBy(['nameFr' => 'ASC'])]
+    #[ORM\OrderBy(['nameFr' => SortDirection::Ascending])]
     private Collection $communes;
 
     public function __construct()

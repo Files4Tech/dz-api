@@ -6,6 +6,7 @@ use App\Entity\Account\User;
 use App\Entity\Api\ApiToken;
 use App\Repository\Analytics\ApiCallRepository;
 use Psr\Clock\ClockInterface;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
 
 /**
@@ -18,6 +19,7 @@ final readonly class ApiUsage
 
     public function __construct(
         private ApiCallRepository $calls,
+        #[Target('api_token')]
         private RateLimiterFactoryInterface $apiTokenLimiter,
         private ClockInterface $clock,
     ) {

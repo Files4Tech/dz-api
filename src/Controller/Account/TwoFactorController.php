@@ -9,6 +9,7 @@ use Endroid\QrCode\QrCode;
 use Endroid\QrCode\Writer\SvgWriter;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Provider\Totp\TotpAuthenticatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -35,6 +36,7 @@ final class TwoFactorController extends AbstractController
     public function __construct(
         private readonly TotpAuthenticatorInterface $totpAuthenticator,
         private readonly EntityManagerInterface $entityManager,
+        #[Target('two_factor_code')]
         private readonly RateLimiterFactoryInterface $twoFactorCodeLimiter,
         private readonly BackupCodes $backupCodes,
     ) {

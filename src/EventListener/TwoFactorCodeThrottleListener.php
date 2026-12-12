@@ -7,6 +7,7 @@ use Scheb\TwoFactorBundle\Security\TwoFactor\Event\BackupCodeEvents;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Event\TwoFactorAuthenticationEvent;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Event\TwoFactorAuthenticationEvents;
 use Scheb\TwoFactorBundle\Security\TwoFactor\Event\TwoFactorCodeEvent;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\RateLimiter\RateLimit;
 use Symfony\Component\RateLimiter\RateLimiterFactoryInterface;
@@ -19,7 +20,7 @@ use Symfony\Component\Security\Core\Exception\TooManyLoginAttemptsAuthentication
  */
 final readonly class TwoFactorCodeThrottleListener
 {
-    public function __construct(private RateLimiterFactoryInterface $twoFactorCodeLimiter)
+    public function __construct(#[Target('two_factor_code')] private RateLimiterFactoryInterface $twoFactorCodeLimiter)
     {
     }
 

@@ -4,6 +4,8 @@ namespace App\Entity\Analytics;
 
 use App\Entity\Account\User;
 use App\Entity\BaseEntity;
+use App\Enum\Analytics\DeviceType;
+use App\Enum\Analytics\VisitorType;
 use App\Repository\Analytics\PageVisitRepository;
 use App\Service\Analytics\IpLocation;
 use App\Service\Analytics\Traceable;
@@ -43,6 +45,21 @@ class PageVisit extends BaseEntity implements Traceable
     #[ORM\Column(length: 45)]
     private string $ipAddress;
 
+    /**
+     * The visits of the bots count in no counter and no statistic.
+     * The default value is for the visits recorded before this column: the bots were left out.
+     */
+    #[ORM\Column(length: 20, options: ['default' => 'human'])]
+    private VisitorType $visitorType = VisitorType::Human;
+
+    /** For example "Googlebot". Null for a human. */
+    #[ORM\Column(length: 100, nullable: true)]
+    private ?string $botName = null;
+
+    /** Null for a bot, and for the visits recorded before this column. */
+    #[ORM\Column(length: 20, nullable: true)]
+    private ?DeviceType $device = null;
+
     #[ORM\Column(length: 50, nullable: true)]
     private ?string $browser = null;
 
@@ -56,7 +73,7 @@ class PageVisit extends BaseEntity implements Traceable
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $referrer = null;
 
-    /** ISO 3166-1 alpha-2 code, for example "DZ". Not filled yet: it needs a geolocation service. */
+    /** ISO 3166-1 alpha-2 code, for example "DZ". Null when App\Service\Analytics\IpLocator finds nothing. */
     #[ORM\Column(length: 2, nullable: true)]
     private ?string $country = null;
 
@@ -148,6 +165,42 @@ class PageVisit extends BaseEntity implements Traceable
     public function getIpAddress(): string
     {
         return $this->ipAddress;
+    }
+
+    public function getVisitorType(): VisitorType
+    {
+        return $this->visitorType;
+    }
+
+    public function setVisitorType(VisitorType $visitorType): static
+    {
+        $this->visitorType = $visitorType;
+
+        return $this;
+    }
+
+    public function getBotName(): ?string
+    {
+        return $this->botName;
+    }
+
+    public function setBotName(?string $botName): static
+    {
+        $this->botName = $botName;
+
+        return $this;
+    }
+
+    public function getDevice(): ?DeviceType
+    {
+        return $this->device;
+    }
+
+    public function setDevice(?DeviceType $device): static
+    {
+        $this->device = $device;
+
+        return $this;
     }
 
     public function getBrowser(): ?string

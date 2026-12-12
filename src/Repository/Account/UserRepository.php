@@ -5,6 +5,7 @@ namespace App\Repository\Account;
 use App\Entity\Account\User;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 use Symfony\Component\Security\Core\Exception\UnsupportedUserException;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\PasswordUpgraderInterface;
@@ -52,7 +53,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
         return $this->createQueryBuilder('u')
             ->where('u.roles LIKE :role')
             ->setParameter('role', '%"ROLE_ADMIN"%')
-            ->orderBy('u.id', 'ASC')
+            ->orderBy('u.id', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }
@@ -89,7 +90,7 @@ class UserRepository extends ServiceEntityRepository implements PasswordUpgrader
     public function findLatest(int $limit): array
     {
         return $this->createQueryBuilder('u')
-            ->orderBy('u.createdAt', 'DESC')
+            ->orderBy('u.createdAt', SortDirection::Descending)
             ->setMaxResults($limit)
             ->getQuery()
             ->getResult();

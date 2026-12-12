@@ -3,6 +3,8 @@
 namespace App\Tests\EventListener;
 
 use App\Entity\Analytics\PageVisit;
+use App\Enum\Analytics\DeviceType;
+use App\Enum\Analytics\VisitorType;
 use App\Factory\Account\UserFactory;
 use App\Factory\Api\ApiServiceFactory;
 use App\Repository\Analytics\PageVisitRepository;
@@ -35,6 +37,9 @@ final class PageVisitListenerTest extends WebTestCase
         $this->assertSame('/docs/holidays', $visits[0]->getGlobalPage());
         $this->assertSame('app_docs_service', $visits[0]->getRoute());
         $this->assertSame('en', $visits[0]->getLocale());
+        $this->assertSame(VisitorType::Human, $visits[0]->getVisitorType());
+        $this->assertNull($visits[0]->getBotName());
+        $this->assertSame(DeviceType::Desktop, $visits[0]->getDevice());
         $this->assertSame('Chrome', $visits[0]->getBrowser());
         $this->assertSame('Windows', $visits[0]->getOperatingSystem());
         $this->assertSame('www.google.com', $visits[0]->getReferrer());
@@ -91,6 +96,17 @@ final class PageVisitListenerTest extends WebTestCase
         $this->assertTrue($visits[1]->isAdmin());
     }
 
+    public function testVisitOfABotIsRecordedWithItsType(): void
+    {
+        $this->client->request('GET', '/fr', server: ['HTTP_USER_AGENT' => 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)']);
+
+        $visits = $this->findVisits();
+        $this->assertCount(1, $visits);
+        $this->assertSame(VisitorType::SearchEngine, $visits[0]->getVisitorType());
+        $this->assertSame('Googlebot', $visits[0]->getBotName());
+        $this->assertNull($visits[0]->getDevice());
+    }
+
     public function testDownloadOfAFileIsRecorded(): void
     {
         $this->client->request('GET', '/fr/tools/geojson-maps/algeria-wilayas.geojson');
@@ -103,10 +119,9 @@ final class PageVisitListenerTest extends WebTestCase
 
     public function testOtherRequestsAreNotRecorded(): void
     {
-        // A page that does not exist, the API, a bot and the back office.
+        // A page that does not exist, the API and the back office.
         $this->client->request('GET', '/fr/unknown-page');
         $this->client->request('GET', '/api/v1/algerian-holidays/2027');
-        $this->client->request('GET', '/fr', server: ['HTTP_USER_AGENT' => 'Googlebot/2.1']);
         $this->client->loginUser(UserFactory::new()->admin()->create());
         $this->client->request('GET', '/admin');
 

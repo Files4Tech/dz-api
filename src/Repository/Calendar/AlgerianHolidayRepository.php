@@ -5,6 +5,7 @@ namespace App\Repository\Calendar;
 use App\Entity\Calendar\AlgerianHoliday;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<AlgerianHoliday>
@@ -24,8 +25,8 @@ class AlgerianHolidayRepository extends ServiceEntityRepository
         return $this->createQueryBuilder('h')
             ->where('h.year = :year')
             ->setParameter('year', $year)
-            ->orderBy('h.date', 'ASC')
-            ->addOrderBy('h.code', 'ASC')
+            ->orderBy('h.date', SortDirection::Ascending)
+            ->addOrderBy('h.code', SortDirection::Ascending)
             ->getQuery()
             ->getResult();
     }

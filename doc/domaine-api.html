@@ -109,7 +109,7 @@
         <ul>
             <li><strong>Services API</strong> : activer, désactiver, ordonner ; pas de création (il faut du code).</li>
             <li><strong>Tokens API</strong> : lecture, filtres (membre, service, révoqué, suspendu, dernier appel), révoquer, rétablir. La suspension par le membre est visible mais pas modifiable.</li>
-            <li><strong>OpenAPI</strong> : <code>/api/docs.jsonopenapi</code>.</li>
+            <li><strong>OpenAPI</strong> : Swagger UI à <code>/api/docs</code>, spécification à <code>/api/docs.jsonopenapi</code>. Réservés aux administrateurs. Les fichiers CSS et JS de Swagger UI sont copiés dans <code>public/bundles/</code> par <code>assets:install</code> (lancé par <code>composer install</code>).</li>
             <li><strong>Nouveautés</strong> (section Site public) : une ligne par version, numérotée selon <a href="https://semver.org">semver</a> (MAJEUR.MINEUR.CORRECTIF, unique), avec sa date et ses changements en français, anglais et arabe, un changement par ligne. Un texte anglais ou arabe vide affiche le texte français. <code>app:docs:sync-changelog</code> crée les versions passées de <code>Service/Docs/ChangelogHistory</code> (1.0.0 à 1.3.0) qui manquent, sans modifier les autres. Les fixtures les créent aussi (<code>ChangelogVersionFactory::createHistory()</code>).</li>
         </ul>
     </main>

@@ -22,7 +22,7 @@ final readonly class PersonalData
     /** Name in the export => entity, field of the member, exported fields. */
     private const TRACES = [
         'logins' => [UserLogin::class, 'user', ['loggedInAt', 'successful', 'ipAddress', 'userAgent', 'country', 'city', 'fai']],
-        'page_visits' => [PageVisit::class, 'member', ['visitedAt', 'page', 'download', 'ipAddress', 'browser', 'operatingSystem', 'userAgent', 'referrer', 'country', 'city', 'fai']],
+        'page_visits' => [PageVisit::class, 'member', ['visitedAt', 'page', 'download', 'ipAddress', 'device', 'browser', 'operatingSystem', 'userAgent', 'referrer', 'country', 'city', 'fai']],
         'api_calls' => [ApiCall::class, 'member', ['calledAt', 'service', 'method', 'path', 'statusCode', 'duration', 'ipAddress', 'userAgent', 'country', 'city', 'fai']],
         'contact_messages' => [ContactMessage::class, 'member', ['createdAt', 'name', 'email', 'subject', 'message', 'locale']],
     ];

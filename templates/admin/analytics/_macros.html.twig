@@ -48,7 +48,7 @@
                 <li>
                     <i class="dz-swatch dz-series-{{ slice.slot }}"></i>
                     {% if filter and slice.label is not null %}
-                        <a href="{{ path('admin_page_visit_index', {filters: {(filter): {comparison: '=', value: slice.label}}}) }}" title="{{ slice.label }}"><code dir="ltr">{{ slice.label }}</code></a>
+                        <a href="{{ path('admin_page_visit_index', {filters: {(filter): {comparison: '=', value: slice.label}, visitorType: {comparison: '=', value: 'human'}}}) }}" title="{{ slice.label }}"><code dir="ltr">{{ slice.label }}</code></a>
                     {% else %}
                         <span>{{ slice.label ?? 'admin.statistics.others'|trans }}</span>
                     {% endif %}
@@ -71,7 +71,7 @@
                 <li>
                     <div>
                         {% if filter and row.label is not null %}
-                            <a href="{{ path('admin_page_visit_index', {filters: {(filter): {comparison: '=', value: row.label}}}) }}" title="{{ 'admin.statistics.history'|trans }}"><code dir="ltr">{{ row.label }}</code></a>
+                            <a href="{{ path('admin_page_visit_index', {filters: {(filter): {comparison: '=', value: row.label}, visitorType: {comparison: '=', value: 'human'}}}) }}" title="{{ 'admin.statistics.history'|trans }}"><code dir="ltr">{{ row.label }}</code></a>
                         {% elseif code and row.label is not null %}
                             <code dir="ltr" title="{{ row.label }}">{{ row.label }}</code>
                         {% else %}

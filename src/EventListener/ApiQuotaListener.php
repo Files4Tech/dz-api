@@ -5,6 +5,7 @@ namespace App\EventListener;
 use App\Entity\Api\ApiToken;
 use App\Security\ApiTokenHandler;
 use App\Service\Api\ApiProblem;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\EventDispatcher\Attribute\AsEventListener;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Event\RequestEvent;
@@ -23,6 +24,7 @@ final readonly class ApiQuotaListener
     private const REQUEST_ATTRIBUTE = '_api_quota';
 
     public function __construct(
+        #[Target('api_token')]
         private RateLimiterFactoryInterface $apiTokenLimiter,
     ) {
     }

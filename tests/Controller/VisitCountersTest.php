@@ -4,6 +4,7 @@ namespace App\Tests\Controller;
 
 use App\Entity\Analytics\ArchivedVisitCount;
 use App\Entity\Analytics\PageVisit;
+use App\Enum\Analytics\VisitorType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Clock\Test\ClockSensitiveTrait;
@@ -33,6 +34,8 @@ final class VisitCountersTest extends WebTestCase
         $entityManager->persist(new PageVisit('/en', '10.0.0.3', new \DateTimeImmutable('2026-12-12 14:58')));
         $entityManager->persist((new PageVisit('/fr/tools/svg-maps/algeria-wilayas.svg', '10.0.0.4', new \DateTimeImmutable('2026-12-12 14:59')))->setDownload(true));
         $entityManager->persist((new PageVisit('/fr/contact', '10.0.0.5', new \DateTimeImmutable('2026-12-12 14:59')))->setAdmin(true));
+        // The bots count nowhere.
+        $entityManager->persist((new PageVisit('/fr/contact', '10.0.0.6', new \DateTimeImmutable('2026-12-12 14:59')))->setVisitorType(VisitorType::Bot));
         $entityManager->flush();
 
         $client->request('GET', '/fr');

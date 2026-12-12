@@ -10,6 +10,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,6 +25,7 @@ final class ContactController extends AbstractController
     public function __construct(
         private readonly MailerInterface $mailer,
         private readonly TranslatorInterface $translator,
+        #[Target('contact_form')]
         private readonly RateLimiterFactoryInterface $contactFormLimiter,
         private readonly EntityManagerInterface $entityManager,
         private readonly AdminNotifier $adminNotifier,

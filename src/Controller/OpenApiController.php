@@ -12,7 +12,7 @@ use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 /**
  * The OpenAPI file that the developers download, for Postman, Insomnia, Bruno or a client
- * generator. /api/docs.jsonopenapi stays for the administrators (security.yaml).
+ * generator. Swagger UI (/api/docs) and /api/docs.jsonopenapi stay for the administrators (security.yaml).
  */
 final class OpenApiController extends AbstractController
 {

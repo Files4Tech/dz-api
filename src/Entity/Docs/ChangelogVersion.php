@@ -38,13 +38,13 @@ class ChangelogVersion extends BaseEntity
     #[Assert\NotBlank]
     private ?string $changesFr = null;
 
+    /** Empty: the page shows the French text. */
     #[ORM\Column(type: Types::TEXT)]
-    #[Assert\NotBlank]
-    private ?string $changesEn = null;
+    private string $changesEn = '';
 
+    /** Empty: the page shows the French text. */
     #[ORM\Column(type: Types::TEXT)]
-    #[Assert\NotBlank]
-    private ?string $changesAr = null;
+    private string $changesAr = '';
 
     public function __toString(): string
     {
@@ -92,26 +92,26 @@ class ChangelogVersion extends BaseEntity
         return $this;
     }
 
-    public function getChangesEn(): ?string
+    public function getChangesEn(): string
     {
         return $this->changesEn;
     }
 
     public function setChangesEn(?string $changesEn): static
     {
-        $this->changesEn = $changesEn;
+        $this->changesEn = (string) $changesEn;
 
         return $this;
     }
 
-    public function getChangesAr(): ?string
+    public function getChangesAr(): string
     {
         return $this->changesAr;
     }
 
     public function setChangesAr(?string $changesAr): static
     {
-        $this->changesAr = $changesAr;
+        $this->changesAr = (string) $changesAr;
 
         return $this;
     }
@@ -129,7 +129,7 @@ class ChangelogVersion extends BaseEntity
             'ar' => $this->changesAr,
             default => null,
         };
-        if (null === $text || '' === trim($text)) {
+        if ('' === trim((string) $text)) {
             $text = $this->changesFr;
         }
 

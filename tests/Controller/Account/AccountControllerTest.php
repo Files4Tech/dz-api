@@ -70,7 +70,7 @@ final class AccountControllerTest extends WebTestCase
         $newToken = $this->client->getCrawler()->filter('.token-value')->text();
         $this->assertNull($this->tokenRepository()->findOneByPlainToken('dzapi_old'));
         $this->assertNotNull($this->tokenRepository()->findOneByPlainToken($newToken));
-        $this->assertSame(1, $this->tokenRepository()->count(['user' => $this->user]));
+        $this->assertSame(1, $this->tokenRepository()->count(['user' => $this->user->getId()]));
     }
 
     public function testMemberDeletesAToken(): void
@@ -80,7 +80,7 @@ final class AccountControllerTest extends WebTestCase
         $this->submitTokenForm('/fr/account/tokens/wilayas/delete');
 
         $this->assertSelectorTextContains('.alert-success', 'Le token a été supprimé.');
-        $this->assertSame(0, $this->tokenRepository()->count(['user' => $this->user]));
+        $this->assertSame(0, $this->tokenRepository()->count(['user' => $this->user->getId()]));
     }
 
     public function testAccountShowsTheUsageOfTheApi(): void
@@ -173,7 +173,7 @@ final class AccountControllerTest extends WebTestCase
         $this->submitTokenForm('/fr/account/tokens/holidays');
 
         $this->assertSelectorExists('.alert-error');
-        $this->assertSame(0, $this->tokenRepository()->count(['user' => $user]));
+        $this->assertSame(0, $this->tokenRepository()->count(['user' => $user->getId()]));
     }
 
     public function testFormWithoutCsrfTokenIsRefused(): void
@@ -181,7 +181,7 @@ final class AccountControllerTest extends WebTestCase
         $this->client->request('POST', '/fr/account/tokens/holidays', ['_token' => 'invalid']);
 
         $this->assertResponseStatusCodeSame(403);
-        $this->assertSame(0, $this->tokenRepository()->count(['user' => $this->user]));
+        $this->assertSame(0, $this->tokenRepository()->count(['user' => $this->user->getId()]));
     }
 
     private function submitTokenForm(string $action): void
@@ -210,6 +210,10 @@ final class AccountControllerTest extends WebTestCase
         $entityManager->flush();
     }
 
+    /**
+     * Give it the id of a user, not the user: after a request, Foundry makes the user a lazy
+     * object, and Doctrine then reads an empty id.
+     */
     private function tokenRepository(): ApiTokenRepository
     {
         return static::getContainer()->get(ApiTokenRepository::class);

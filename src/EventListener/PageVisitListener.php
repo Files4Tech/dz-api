@@ -18,6 +18,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
  * Records each visit of a page of the public site, and each download of a file of the
  * Tools pages, for the statistics of the back office and the public counters.
  * The visits of a logged-in administrator are marked: they count only in the visitors online.
+ * The visits of the bots are recorded with their type, and count nowhere.
  *
  * App\Service\Analytics\TrafficRecorder saves the visit after the response is sent.
  */
@@ -52,6 +53,9 @@ final readonly class PageVisitListener
             ->setGlobalPage(mb_substr($this->getGlobalPage($request), 0, 255))
             ->setRoute('app_root' === $route ? 'app_home' : $route)
             ->setLocale($request->getLocale())
+            ->setVisitorType($this->userAgentParser->getVisitorType($userAgent))
+            ->setBotName($this->userAgentParser->getBotName($userAgent))
+            ->setDevice($this->userAgentParser->getDevice($userAgent))
             ->setBrowser($this->userAgentParser->getBrowser($userAgent))
             ->setOperatingSystem($this->userAgentParser->getOperatingSystem($userAgent))
             ->setUserAgent($userAgent)
@@ -76,8 +80,7 @@ final readonly class PageVisitListener
         return $request->isMethod('GET')
             && $response->isSuccessful()
             && !preg_match(self::IGNORED_PATHS, $request->getPathInfo())
-            && null !== $request->getClientIp()
-            && !$this->userAgentParser->isBot($request->headers->get('User-Agent'));
+            && null !== $request->getClientIp();
     }
 
     private function isPage(Response $response): bool

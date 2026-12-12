@@ -14,6 +14,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use SortDirection;
 
 /**
  * @extends AbstractCrudController<AlgerianCommune>
@@ -77,8 +78,8 @@ final class AlgerianCommuneCrudController extends AbstractCrudController
                 $queryBuilder
                     ->join(\sprintf('%s.wilaya', $alias), 'w')
                     ->addSelect('w')
-                    ->orderBy('w.code', 'ASC')
-                    ->addOrderBy(\sprintf('%s.nameFr', $alias), 'ASC');
+                    ->orderBy('w.code', SortDirection::Ascending)
+                    ->addOrderBy(\sprintf('%s.nameFr', $alias), SortDirection::Ascending);
                 if (null !== $wilaya) {
                     $queryBuilder->andWhere('w = :wilaya')->setParameter('wilaya', $wilaya->getId());
                 }

@@ -10,6 +10,7 @@ use App\Service\Newsletter\NewsletterMailer;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -33,6 +34,7 @@ final class NewsletterController extends AbstractController
         private readonly NewsletterSubscriberRepository $subscriberRepository,
         private readonly NewsletterMailer $newsletterMailer,
         private readonly EntityManagerInterface $entityManager,
+        #[Target('newsletter_form')]
         private readonly RateLimiterFactoryInterface $newsletterFormLimiter,
         private readonly ClockInterface $clock,
         private readonly TranslatorInterface $translator,

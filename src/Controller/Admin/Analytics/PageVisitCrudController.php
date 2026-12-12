@@ -3,6 +3,8 @@
 namespace App\Controller\Admin\Analytics;
 
 use App\Entity\Analytics\PageVisit;
+use App\Enum\Analytics\DeviceType;
+use App\Enum\Analytics\VisitorType;
 use Doctrine\ORM\QueryBuilder;
 use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
 use EasyCorp\Bundle\EasyAdminBundle\Collection\FilterCollection;
@@ -15,10 +17,12 @@ use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
 use EasyCorp\Bundle\EasyAdminBundle\Dto\SearchDto;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\BooleanField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\CountryField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Filter\ChoiceFilter;
 use EasyCorp\Bundle\EasyAdminBundle\Filter\TextFilter;
 
 /**
@@ -62,6 +66,9 @@ final class PageVisitCrudController extends AbstractCrudController
     {
         return $filters
             ->add('visitedAt')
+            ->add(ChoiceFilter::new('visitorType', 'admin.page_visit.visitor_type')->setChoices(VisitorType::cases()))
+            ->add('botName')
+            ->add(ChoiceFilter::new('device', 'admin.page_visit.device')->setChoices(DeviceType::cases()))
             ->add(TextFilter::new('globalPage', 'admin.page_visit.global_page'))
             ->add(TextFilter::new('page', 'admin.page_visit.page'))
             ->add('admin')
@@ -81,10 +88,15 @@ final class PageVisitCrudController extends AbstractCrudController
         yield TextField::new('globalPage', 'admin.page_visit.global_page');
         yield TextField::new('page', 'admin.page_visit.page');
         yield BooleanField::new('admin', 'admin.page_visit.admin')->renderAsSwitch(false)->setHelp('admin.page_visit.admin_help')->hideOnIndex();
+        yield ChoiceField::new('visitorType', 'admin.page_visit.visitor_type')
+            ->renderAsBadges(['Human' => 'success', 'SearchEngine' => 'info', 'AiBot' => 'warning', 'Bot' => 'secondary'])
+            ->setHelp('admin.page_visit.visitor_type_help');
+        yield TextField::new('botName', 'admin.page_visit.bot_name');
         yield TextField::new('locale', 'admin.page_visit.locale');
         yield CountryField::new('country', 'admin.page_visit.country');
         yield TextField::new('city', 'admin.page_visit.city')->hideOnIndex();
         yield TextField::new('fai', 'admin.page_visit.fai')->hideOnIndex();
+        yield ChoiceField::new('device', 'admin.page_visit.device');
         yield TextField::new('browser', 'admin.page_visit.browser');
         yield TextField::new('operatingSystem', 'admin.page_visit.operating_system');
         yield AssociationField::new('member', 'admin.page_visit.member');

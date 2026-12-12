@@ -128,7 +128,7 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::section('admin.menu.api_section');
         yield MenuItem::linkTo(ApiServiceCrudController::class, 'admin.menu.api_services', 'fa fa-plug');
         yield MenuItem::linkTo(ApiTokenCrudController::class, 'admin.menu.api_tokens', 'fa fa-key');
-        yield MenuItem::linkToUrl('admin.menu.openapi', 'fa fa-file-code', '/api/docs.jsonopenapi');
+        yield MenuItem::linkToUrl('admin.menu.openapi', 'fa fa-file-code', '/api/docs');
 
         yield MenuItem::section('admin.menu.system_section');
         yield MenuItem::linkTo(DatabaseBackupController::class, 'admin.menu.backups', 'fa fa-database')->setAction('index');

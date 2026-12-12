@@ -3,9 +3,8 @@ api_platform:
     description: APIs publiques pour les développeurs algériens (jours fériés, wilayas, daïras, communes...).
     version: 1.0.0
     # The public documentation is in the /docs pages of the site, with a copy of the OpenAPI
-    # specification to download (App\Controller\OpenApiController). /api/docs.jsonopenapi is
-    # for ROLE_ADMIN only (see access_control in security.yaml).
-    enable_swagger_ui: false
+    # specification to download (App\Controller\OpenApiController). Swagger UI (/api/docs) and
+    # /api/docs.jsonopenapi are for ROLE_ADMIN only (see access_control in security.yaml).
     enable_re_doc: false
     enable_scalar: false
     enable_entrypoint: false

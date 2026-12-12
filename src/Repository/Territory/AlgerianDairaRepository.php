@@ -5,6 +5,7 @@ namespace App\Repository\Territory;
 use App\Entity\Territory\AlgerianDaira;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use SortDirection;
 
 /**
  * @extends ServiceEntityRepository<AlgerianDaira>
@@ -29,7 +30,7 @@ class AlgerianDairaRepository extends ServiceEntityRepository
             ->join('d.wilaya', 'w')
             ->leftJoin('d.communes', 'c')
             ->where('d.code IS NOT NULL')
-            ->orderBy('d.code', 'ASC');
+            ->orderBy('d.code', SortDirection::Ascending);
 
         if (null !== $wilayaCode) {
             $queryBuilder->andWhere('w.code = :wilaya')->setParameter('wilaya', $wilayaCode);
