@@ -1,0 +1,28 @@
+{#
+    The page of the errors 500 and 503. It does not extend base.html.twig: the header and the
+    footer read the session and the database, which can be the cause of the error.
+#}
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}" dir="{{ app.request.locale == 'ar' ? 'rtl' : 'ltr' }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="robots" content="noindex">
+        <title>{{ ('error.' ~ error_key ~ '.title')|trans }} | {{ brand }}</title>
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
+        <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    </head>
+    <body class="page-error">
+        <main class="section">
+            <div class="container error-page">
+                <img src="{{ asset('images/logo.svg') }}" alt="{{ brand }}" width="56" height="56">
+                <p class="error-code" dir="ltr">{{ status_code }}</p>
+                <h1>{{ ('error.' ~ error_key ~ '.title')|trans }}</h1>
+                <p>{{ ('error.' ~ error_key ~ '.text')|trans }}</p>
+                <div class="error-actions">
+                    <a class="btn btn-primary" href="{{ path('app_home', {_locale: app.request.locale}) }}">{{ 'error.home'|trans }}</a>
+                </div>
+            </div>
+        </main>
+    </body>
+</html>

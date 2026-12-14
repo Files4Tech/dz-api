@@ -29,6 +29,10 @@ final class AppStory extends Story
             ApiServices::WILAYAS => 'dzapi_dev_admin_wilayas',
             ApiServices::DAIRAS => 'dzapi_dev_admin_dairas',
             ApiServices::COMMUNES => 'dzapi_dev_admin_communes',
+            ApiServices::LOCATE => 'dzapi_dev_admin_locate',
+            ApiServices::POSTAL_CODES => 'dzapi_dev_admin_postal_codes',
+            ApiServices::EXCHANGE_RATES => 'dzapi_dev_admin_exchange_rates',
+            ApiServices::SCHOOL_HOLIDAYS => 'dzapi_dev_admin_school_holidays',
         ],
         'user@example.com' => [
             ApiServices::HOLIDAYS => 'dzapi_dev_user_holidays',

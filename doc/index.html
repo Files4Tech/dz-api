@@ -29,6 +29,7 @@
             <li><a href="domaine-api.html">Api (services et tokens)</a></li>
             <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
             <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-finance.html">Finance (taux de change)</a></li>
             <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
             <li><a href="domaine-newsletter.html">Newsletter</a></li>
             <li><a href="domaine-contact.html">Contact</a></li>
@@ -72,7 +73,7 @@
             <div class="card">
                 <h4>Stack technique</h4>
                 <ul>
-                    <li>Symfony 8.2, PHP 8.5 ou plus</li>
+                    <li>Symfony 8.2, PHP 8.4 ou plus (8.5 sur le serveur)</li>
                     <li>Doctrine ORM 3 et migrations, MariaDB</li>
                     <li>API Platform 5 (JSON, lecture seule)</li>
                     <li>EasyAdmin 5 (back-office)</li>
@@ -109,7 +110,7 @@
 
         <h2>Organisation du code</h2>
         <p>Le code suit les dossiers de Symfony. Dans chaque dossier, un sous-dossier par domaine :
-            <code>Account</code>, <code>Analytics</code>, <code>Api</code>, <code>Calendar</code>, <code>Contact</code>,
+            <code>Account</code>, <code>Analytics</code>, <code>Api</code>, <code>Calendar</code>, <code>Contact</code>, <code>Finance</code>,
             <code>Newsletter</code>, <code>Territory</code>, <code>Tools</code>. Les classes de service sont dans
             <code>src/Service/&lt;Domaine&gt;/</code>. Voir <a href="architecture.html">Architecture</a>.</p>
 
@@ -117,21 +118,22 @@
             <a class="card card-link" href="domaine-account.html"><h3>Account</h3><p>Membres, inscription, connexion, 2FA, mot de passe, e-mail.</p></a>
             <a class="card card-link" href="domaine-api.html"><h3>Api</h3><p>Services API, tokens des membres, quota, erreurs.</p></a>
             <a class="card card-link" href="domaine-analytics.html"><h3>Analytics</h3><p>Visites, appels API, connexions, géolocalisation IP, purge.</p></a>
-            <a class="card card-link" href="domaine-calendar.html"><h3>Calendar</h3><p>Jours fériés algériens et leur API.</p></a>
-            <a class="card card-link" href="domaine-territory.html"><h3>Territory</h3><p>Wilayas, daïras, communes, codes et slugs.</p></a>
+            <a class="card card-link" href="domaine-calendar.html"><h3>Calendar</h3><p>Jours fériés, vacances scolaires et leurs API.</p></a>
+            <a class="card card-link" href="domaine-finance.html"><h3>Finance</h3><p>Taux de change officiels du dinar.</p></a>
+            <a class="card card-link" href="domaine-territory.html"><h3>Territory</h3><p>Wilayas, daïras, communes, codes postaux et position GPS.</p></a>
             <a class="card card-link" href="domaine-newsletter.html"><h3>Newsletter</h3><p>Abonnés en double opt-in, envoi depuis le back-office.</p></a>
             <a class="card card-link" href="domaine-contact.html"><h3>Contact</h3><p>Formulaire de contact et messages.</p></a>
-            <a class="card card-link" href="domaine-tools.html"><h3>Tools</h3><p>Cartes GeoJSON et SVG à télécharger.</p></a>
+            <a class="card card-link" href="domaine-tools.html"><h3>Tools</h3><p>Cartes, données et code à télécharger pour les développeurs.</p></a>
         </div>
 
         <h2>Chiffres</h2>
         <table>
             <tr><th>Élément</th><th>Nombre</th></tr>
-            <tr><td>Entités Doctrine</td><td>17 (dont <code>BaseEntity</code>, abstraite)</td></tr>
-            <tr><td>API publiques (services)</td><td>4 : holidays, wilayas, dairas, communes</td></tr>
-            <tr><td>Commandes <code>app:*</code></td><td>9</td></tr>
-            <tr><td>Contrôleurs CRUD EasyAdmin</td><td>15, plus le tableau de bord, les sauvegardes et cette documentation</td></tr>
-            <tr><td>Migrations</td><td>18 dans <code>src/Migrations/</code> (namespace <code>App\Migrations</code>)</td></tr>
+            <tr><td>Entités Doctrine</td><td>20 (dont <code>BaseEntity</code>, abstraite)</td></tr>
+            <tr><td>API publiques (services)</td><td>8 : holidays, wilayas, dairas, communes, locate, postal-codes, exchange-rates, school-holidays</td></tr>
+            <tr><td>Commandes <code>app:*</code></td><td>14</td></tr>
+            <tr><td>Contrôleurs CRUD EasyAdmin</td><td>18, plus le tableau de bord, les sauvegardes et cette documentation</td></tr>
+            <tr><td>Migrations</td><td>23 dans <code>src/Migrations/</code> (namespace <code>App\Migrations</code>)</td></tr>
         </table>
     </main>
 </div>

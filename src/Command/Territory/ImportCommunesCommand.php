@@ -8,11 +8,14 @@ use App\Entity\Territory\AlgerianWilaya;
 use App\Repository\Territory\AlgerianCommuneRepository;
 use App\Repository\Territory\AlgerianDairaRepository;
 use App\Repository\Territory\AlgerianWilayaRepository;
+use App\Service\Territory\Division2026;
 use App\Service\Territory\TerritoryIdentifiers;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\Argument;
 use Symfony\Component\Console\Attribute\AsCommand;
+use Symfony\Component\Console\Attribute\Option;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\String\Slugger\SluggerInterface;
 
 #[AsCommand(
     name: 'app:territory:import-communes',
@@ -22,7 +25,8 @@ final class ImportCommunesCommand
 {
     /**
      * Columns of the CSV file. Each column accepts several names, so that the file of
-     * https://github.com/othmanus/algeria-cities can be imported without changes.
+     * https://github.com/othmanus/algeria-cities can be imported without changes. That file
+     * follows the division of 2019: Division2026 gives the new wilaya of its rows.
      */
     private const COLUMNS = [
         'wilaya_code' => ['wilaya_code'],
@@ -37,18 +41,32 @@ final class ImportCommunesCommand
     /** English names that differ from the French names. The other names are the same in both languages. */
     private const ENGLISH_WILAYA_NAMES = ['16' => 'Algiers'];
 
+    /** The names that the file abbreviates. */
+    private const FULL_COMMUNE_NAMES = ['B. B. Arreridj' => 'Bordj Bou Arreridj'];
+
+    /** The communes that are a chef-lieu and have another name than their wilaya. */
+    private const CHEFS_LIEUX = [
+        '16' => 'Alger Centre',
+        '53' => 'Ain Salah',
+        '54' => 'Ain Guezzam',
+        '57' => "El-M'ghaier",
+        '58' => 'El Meniaa',
+    ];
+
     public function __construct(
         private readonly EntityManagerInterface $entityManager,
         private readonly AlgerianWilayaRepository $wilayaRepository,
         private readonly AlgerianCommuneRepository $communeRepository,
         private readonly AlgerianDairaRepository $dairaRepository,
         private readonly TerritoryIdentifiers $identifiers,
+        private readonly SluggerInterface $slugger,
     ) {
     }
 
     public function __invoke(
         SymfonyStyle $io,
         #[Argument('Path of the CSV file (UTF-8, with a header line)')] string $file,
+        #[Option('Shows what the import would create, without saving it')] bool $dryRun = false,
     ): int {
         $handle = is_readable($file) ? fopen($file, 'r') : false;
         if (false === $handle) {
@@ -77,6 +95,7 @@ final class ImportCommunesCommand
         $createdDairas = 0;
         $createdCommunes = 0;
         $linkedCommunes = 0;
+        $createdNames = [];
         $line = 1;
 
         while (false !== ($row = fgetcsv($handle, escape: ''))) {
@@ -93,31 +112,50 @@ final class ImportCommunesCommand
                 continue;
             }
 
-            $wilaya = $wilayas[$code] ??= $this->createWilaya($code, $value('wilaya_name_fr'), $value('wilaya_name_ar'));
+            [$dairaFr, $dairaAr] = [$value('daira_name_fr'), $value('daira_name_ar')];
+            [$wilayaFr, $wilayaAr] = [$value('wilaya_name_fr'), $value('wilaya_name_ar')];
+            $newCode = Division2026::findWilayaCode($code, $dairaFr, $value('commune_name_fr'));
+            if (null !== $newCode) {
+                if (($wilayas[$code] ?? null)?->getCommunes()->exists(static fn (int $key, AlgerianCommune $commune): bool => $commune->getNameFr() === $value('commune_name_fr'))) {
+                    $io->error('The database still has the 58 wilayas of 2019. Run app:territory:apply-2026-division first, then this command again.');
 
-            $daira = $wilaya->getDairas()->findFirst(static fn (int $key, AlgerianDaira $daira): bool => $daira->getNameFr() === $value('daira_name_fr'));
+                    return 1;
+                }
+                if (Division2026::isInNewDaira($code, $dairaFr, $value('commune_name_fr'))) {
+                    [$dairaFr, $dairaAr] = [Division2026::NEW_DAIRA['nameFr'], Division2026::NEW_DAIRA['nameAr']];
+                }
+                $code = $newCode;
+                [$wilayaFr, $wilayaAr] = [Division2026::WILAYAS[(int) $code]['nameFr'], Division2026::WILAYAS[(int) $code]['nameAr']];
+            }
+
+            $wilaya = $wilayas[$code] ??= $this->createWilaya($code, $wilayaFr, $wilayaAr);
+
+            $daira = $wilaya->getDairas()->findFirst(static fn (int $key, AlgerianDaira $daira): bool => $daira->getNameFr() === $dairaFr);
             if (null === $daira) {
                 $daira = (new AlgerianDaira())
-                    ->setNameFr($value('daira_name_fr'))
-                    ->setNameEn($value('daira_name_fr'))
-                    ->setNameAr($value('daira_name_ar'));
+                    ->setNameFr($dairaFr)
+                    ->setNameEn($dairaFr)
+                    ->setNameAr($dairaAr);
                 $wilaya->addDaira($daira);
                 $this->entityManager->persist($daira);
                 ++$createdDairas;
+                $createdNames[] = \sprintf('daïra %s (%s)', $dairaFr, $code);
             }
 
             // The names of the existing communes are not updated, and a commune that has
             // a daïra keeps it: the corrections made in the back office stay.
-            $commune = $wilaya->getCommunes()->findFirst(static fn (int $key, AlgerianCommune $commune): bool => $commune->getNameFr() === $value('commune_name_fr'));
+            $communeFr = self::FULL_COMMUNE_NAMES[$value('commune_name_fr')] ?? $value('commune_name_fr');
+            $commune = $wilaya->getCommunes()->findFirst(static fn (int $key, AlgerianCommune $commune): bool => \in_array($commune->getNameFr(), [$communeFr, $value('commune_name_fr')], true));
             if (null === $commune) {
                 $commune = (new AlgerianCommune())
-                    ->setNameFr($value('commune_name_fr'))
-                    ->setNameEn($value('commune_name_fr'))
+                    ->setNameFr($communeFr)
+                    ->setNameEn($communeFr)
                     ->setNameAr($value('commune_name_ar'));
                 $wilaya->addCommune($commune);
                 $daira->addCommune($commune);
                 $this->entityManager->persist($commune);
                 ++$createdCommunes;
+                $createdNames[] = \sprintf('commune %s (%s)', $communeFr, $code);
             } elseif (null === $commune->getDaira()) {
                 $daira->addCommune($commune);
                 ++$linkedCommunes;
@@ -140,6 +178,15 @@ final class ImportCommunesCommand
             }
         }
 
+        if ($dryRun) {
+            // A name that was corrected in the back office is not the name of the file: the import would create a duplicate.
+            if ([] !== $createdNames) {
+                $io->listing(\array_slice($createdNames, 0, 50));
+            }
+            $io->warning(\sprintf('Nothing is saved: this is a test. The import would create %d daïras and %d communes.', $createdDairas, $createdCommunes));
+
+            return 0;
+        }
         $this->entityManager->flush();
 
         $io->success(\sprintf(
@@ -176,11 +223,18 @@ final class ImportCommunesCommand
 
     /**
      * The chef-lieu has the name of the wilaya in most cases, for example the commune of Oran.
+     * The slugs are compared, because the accents can differ: "Setif" in the wilaya "Sétif".
      */
     private function findChefLieu(AlgerianWilaya $wilaya): ?AlgerianCommune
     {
-        $name = mb_strtolower((string) $wilaya->getNameFr());
+        $code = (string) $wilaya->getCode();
+        $slug = $this->slug(Division2026::WILAYAS[(int) $code]['chefLieu'] ?? self::CHEFS_LIEUX[$code] ?? (string) $wilaya->getNameFr());
 
-        return $wilaya->getCommunes()->findFirst(static fn (int $key, AlgerianCommune $commune): bool => mb_strtolower((string) $commune->getNameFr()) === $name);
+        return $wilaya->getCommunes()->findFirst(fn (int $key, AlgerianCommune $commune): bool => $this->slug((string) $commune->getNameFr()) === $slug);
+    }
+
+    private function slug(string $name): string
+    {
+        return $this->slugger->slug($name)->lower()->toString();
     }
 }

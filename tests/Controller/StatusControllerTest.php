@@ -24,7 +24,7 @@ final class StatusControllerTest extends WebTestCase
 
         $this->assertResponseStatusCodeSame(503);
         $this->assertSelectorTextContains('.status-summary.is-down', 'Au moins une API a un problème.');
-        $this->assertSelectorCount(4, '.token-status.is-revoked');
+        $this->assertSelectorCount(8, '.token-status.is-revoked');
     }
 
     public function testAServiceWithDataWorks(): void

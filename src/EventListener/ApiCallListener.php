@@ -22,6 +22,9 @@ final readonly class ApiCallListener
     // Same paths as the "api" firewall of security.yaml.
     private const PATH = '#^/api/(?!docs)#';
 
+    // The query string is a GPS position, which can tell where a person is: it is not recorded.
+    private const PRIVATE_QUERY_PATH = '#^/api/v\d+/locate#';
+
     public function __construct(
         private TrafficRecorder $recorder,
         private ClockInterface $clock,
@@ -42,7 +45,7 @@ final readonly class ApiCallListener
 
         $this->recorder->record((new ApiCall(
             $request->getMethod(),
-            $request->getRequestUri(),
+            preg_match(self::PRIVATE_QUERY_PATH, $request->getPathInfo()) ? $request->getPathInfo() : $request->getRequestUri(),
             $event->getResponse()->getStatusCode(),
             $request->getClientIp(),
             $this->clock->now(),

@@ -40,4 +40,23 @@ class AlgerianCommuneRepository extends ServiceEntityRepository
 
         return $queryBuilder->getQuery()->getResult();
     }
+
+    /**
+     * Finds a commune with its slug, with or without the number of the wilaya at its end:
+     * "sidi-ali" finds "sidi-ali-27" in the wilaya 27.
+     */
+    public function findOneInWilaya(string $wilayaCode, string $slug): ?AlgerianCommune
+    {
+        return $this->createQueryBuilder('c')
+            ->addSelect('w', 'd')
+            ->join('c.wilaya', 'w')
+            ->leftJoin('c.daira', 'd')
+            ->where('w.code = :wilaya')
+            ->andWhere('c.slug IN (:slugs)')
+            ->andWhere('c.code IS NOT NULL')
+            ->setParameter('wilaya', $wilayaCode)
+            ->setParameter('slugs', [$slug, $slug.'-'.$wilayaCode])
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

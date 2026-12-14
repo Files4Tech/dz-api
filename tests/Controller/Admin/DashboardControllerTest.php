@@ -132,6 +132,21 @@ final class DashboardControllerTest extends WebTestCase
         }
     }
 
+    public function testTheMenuOpensTheTokensOfTheAdministrator(): void
+    {
+        $client = static::createClient();
+        $client->loginUser(UserFactory::new()->admin()->create());
+
+        $crawler = $client->request('GET', '/admin');
+        $link = $crawler->selectLink('Mes tokens')->link();
+        $this->assertStringEndsWith('#tokens', $link->getUri());
+
+        $client->click($link);
+        $this->assertResponseIsSuccessful();
+        $this->assertRouteSame('app_account');
+        $this->assertSelectorExists('#tokens');
+    }
+
     public function testBackOfficeKeepsTheChosenLanguage(): void
     {
         $client = static::createClient();

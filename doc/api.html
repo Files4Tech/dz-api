@@ -29,6 +29,7 @@
             <li><a href="domaine-api.html">Api (services et tokens)</a></li>
             <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
             <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-finance.html">Finance (taux de change)</a></li>
             <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
             <li><a href="domaine-newsletter.html">Newsletter</a></li>
             <li><a href="domaine-contact.html">Contact</a></li>
@@ -75,7 +76,7 @@
             <tr><th>Service</th><th>Méthode et URL</th><th>Description</th></tr>
             <tr><td rowspan="2"><code>holidays</code></td><td><code>GET /api/v1/algerian-holidays</code></td><td>Jours fériés de l'année en cours.</td></tr>
             <tr><td><code>GET /api/v1/algerian-holidays/{year}</code></td><td>Jours fériés d'une année (4 chiffres).</td></tr>
-            <tr><td rowspan="2"><code>wilayas</code></td><td><code>GET /api/v1/wilayas</code></td><td>Les 58 wilayas, triées par code.</td></tr>
+            <tr><td rowspan="2"><code>wilayas</code></td><td><code>GET /api/v1/wilayas</code></td><td>Les 69 wilayas, triées par code.</td></tr>
             <tr><td><code>GET /api/v1/wilayas/{code}</code></td><td>Une wilaya ; zéros à gauche ignorés (<code>/1</code>, <code>/01</code>, <code>/001</code>).</td></tr>
             <tr><td rowspan="5"><code>dairas</code></td><td><code>GET /api/v1/dairas</code></td><td>Toutes les daïras. Filtre <code>?wilaya=25</code>.</td></tr>
             <tr><td><code>GET /api/v1/dairas/{code}</code></td><td>Une daïra (code sur 4 chiffres).</td></tr>
@@ -85,6 +86,13 @@
             <tr><td rowspan="3"><code>communes</code></td><td><code>GET /api/v1/communes</code></td><td>Toutes les communes. Filtres <code>?wilaya=16</code>, <code>?daira=1601</code>.</td></tr>
             <tr><td><code>GET /api/v1/communes/{code}</code></td><td>Une commune.</td></tr>
             <tr><td><code>GET /api/v1/communes/slug/{slug}</code></td><td>Une commune par son slug.</td></tr>
+            <tr><td><code>locate</code></td><td><code>GET /api/v1/locate?lat=35.6971&amp;lon=-0.6337</code></td><td>La commune d'une position GPS, avec les champs du service <code>communes</code>. 404 hors d'Algérie.</td></tr>
+            <tr><td rowspan="2"><code>school-holidays</code></td><td><code>GET /api/v1/school-holidays</code></td><td>Vacances de l'année scolaire en cours.</td></tr>
+            <tr><td><code>GET /api/v1/school-holidays/{schoolYear}</code></td><td>Vacances d'une année scolaire (<code>2026-2027</code>).</td></tr>
+            <tr><td rowspan="2"><code>exchange-rates</code></td><td><code>GET /api/v1/exchange-rates</code></td><td>Derniers taux officiels du dinar. <code>?currency=EUR</code> : tous les taux d'une devise.</td></tr>
+            <tr><td><code>GET /api/v1/exchange-rates/{date}</code></td><td>Taux d'un jour (<code>AAAA-MM-JJ</code>) ; 404 sans cotation ce jour-là.</td></tr>
+            <tr><td rowspan="2"><code>postal-codes</code></td><td><code>GET /api/v1/postal-codes</code></td><td>Tous les codes postaux. Filtres <code>?wilaya=59</code>, <code>?commune=5901</code>.</td></tr>
+            <tr><td><code>GET /api/v1/postal-codes/{code}</code></td><td>Un code postal (5 chiffres), avec ses lieux et ses communes.</td></tr>
         </table>
         <p>Les URL d'exemple de chaque service sont dans <code>ApiServices::EXAMPLE_PATHS</code> (page « Mon compte »).</p>
 
@@ -108,6 +116,10 @@ X-RateLimit-Remaining: 999</code></pre>
             <tr><td><code>Territory\AlgerianDairaCollectionProvider</code></td><td>Filtre <code>wilaya</code> : pas un nombre → 400 ; 3 chiffres ou plus → liste vide.</td></tr>
             <tr><td><code>Territory\AlgerianCommuneCollectionProvider</code></td><td>Filtres <code>wilaya</code> et <code>daira</code> (<code>\d{4}</code>, sinon 400).</td></tr>
             <tr><td><code>Territory\AlgerianDairaCommunesProvider</code></td><td>Communes d'une daïra ; daïra inconnue → 404.</td></tr>
+            <tr><td><code>Territory\LocatedCommuneProvider</code></td><td>Commune d'une position GPS ; <code>lat</code> ou <code>lon</code> absent ou invalide → 400.</td></tr>
+            <tr><td><code>Territory\AlgerianPostalCodeCollectionProvider</code></td><td>Filtres <code>wilaya</code> et <code>commune</code> (<code>\d{4}</code>, sinon 400).</td></tr>
+            <tr><td><code>Calendar\AlgerianSchoolHolidayProvider</code></td><td>Année scolaire de l'URL ou année en cours.</td></tr>
+            <tr><td><code>Finance\AlgerianExchangeRateProvider</code></td><td>Dernier jour, jour de l'URL ou devise.</td></tr>
             <tr><td><code>EntityProvider</code>, <code>EntityProcessor</code></td><td>Exemples non utilisés, gardés comme modèle.</td></tr>
         </table>
 

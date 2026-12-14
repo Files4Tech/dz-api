@@ -845,6 +845,73 @@ pre {
     }
 }
 
+/* Cards that move by groups (public/js/cards-slider.js adds .is-active). */
+.cards-slider {
+    --visible-cards: 3;
+}
+
+.cards-slider.is-active .cards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--visible-cards) - 1) * 20px) / var(--visible-cards));
+    /* Room for the hover effect of the cards, which the scroll area would cut. */
+    padding-block: 6px 28px;
+    overflow: auto hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.cards-slider.is-active .card {
+    scroll-snap-align: start;
+}
+
+.cards-slider-controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.cards-slider-controls[hidden] {
+    display: none;
+}
+
+.cards-slider-controls button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-card);
+    font-size: 18px;
+    color: var(--color-heading);
+    cursor: pointer;
+    transition: border-color .2s, color .2s;
+}
+
+.cards-slider-controls button:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+}
+
+.cards-slider-controls span:not([hidden]) {
+    display: grid;
+}
+
+@media (max-width: 960px) {
+    .cards-slider {
+        --visible-cards: 2;
+    }
+}
+
+@media (max-width: 620px) {
+    .cards-slider {
+        --visible-cards: 1;
+    }
+}
+
 /* Steps */
 .steps {
     display: grid;
@@ -2145,6 +2212,307 @@ a.docs-service:hover {
     margin-top: 0;
 }
 
+/* Demos of the tools for the developers */
+.tool-cards {
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+}
+
+.tool-map {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 32px;
+    align-items: start;
+}
+
+.tool-map-view {
+    max-width: 720px;
+}
+
+.tool-map algeria-map,
+.tool-map algeria-communes-map,
+.home-map algeria-map {
+    --map-stroke: var(--color-bg);
+    --map-focus: var(--color-heading);
+}
+
+.tool-map-selected {
+    min-height: 1.6em;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--color-accent);
+}
+
+.tool-map [aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background: var(--tint-green);
+    color: var(--tint-green-text);
+}
+
+.tool-form,
+.tool-finder {
+    padding: 20px;
+}
+
+.tool-form pre {
+    overflow: auto;
+    margin: 20px 0 0;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--ink-900);
+    font-size: 13px;
+    color: var(--ink-200);
+}
+
+territory-select {
+    display: grid;
+    gap: 14px;
+}
+
+territory-select label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+territory-select input,
+.tool-search input,
+territory-select select,
+.tool-finder textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--color-field-border);
+    border-radius: 10px;
+    background: var(--color-card);
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--color-heading);
+}
+
+territory-select ul,
+.tool-search ul {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 10px;
+    list-style: none;
+}
+
+territory-select ul button,
+.tool-search ul button {
+    width: 100%;
+    padding: 10px 14px;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: start;
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+territory-select ul button:hover,
+territory-select ul button:focus-visible,
+.tool-search ul button:hover,
+.tool-search ul button:focus-visible {
+    background: var(--tint-green);
+}
+
+.tool-finder .docs-table-wrap {
+    max-height: 380px;
+    margin-top: 16px;
+    overflow: auto;
+}
+
+.tool-files {
+    margin: 8px 0 16px;
+}
+
+@media (max-width: 860px) {
+    .tool-map {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+[data-map-values-note] {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
+[data-map-values-note]:empty {
+    display: none;
+}
+
+.tool-map-selected small {
+    display: block;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--color-muted);
+}
+
+.tool-search {
+    display: grid;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+.tool-search label {
+    font-weight: 600;
+}
+
+/* The small map of the home page */
+.home-map {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 420px);
+    gap: 56px;
+    align-items: center;
+}
+
+.home-map-credits {
+    margin: 12px 0 0;
+    font-size: 12px;
+    text-align: center;
+    color: var(--color-muted);
+}
+
+@media (max-width: 860px) {
+    .home-map {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+    }
+}
+
+/* Calendar of the public holidays */
+.tool-api {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-bottom: 28px;
+    padding: 16px 20px;
+    border: 1px solid var(--tint-green-border);
+    border-radius: var(--radius);
+    background: var(--tint-green);
+}
+
+.tool-api p {
+    flex: 1 1 320px;
+    margin: 0;
+}
+
+.calendar-years {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.calendar-empty {
+    margin-bottom: 28px;
+    color: var(--color-muted);
+}
+
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+    gap: 20px;
+}
+
+.calendar-month {
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-card);
+}
+
+.calendar-month h2 {
+    margin-bottom: 12px;
+    font-size: 18px;
+}
+
+.calendar-month table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+.calendar-month th {
+    padding: 0 0 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-faint);
+}
+
+.calendar-month abbr {
+    text-decoration: none;
+}
+
+.calendar-month td {
+    padding: 2px 0;
+}
+
+.calendar-month td span {
+    display: inline-grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+}
+
+.calendar-month .is-weekend {
+    color: var(--color-faint);
+}
+
+.calendar-month .is-today span {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+.calendar-month .is-holiday span {
+    background: var(--green-700);
+    font-weight: 700;
+    color: #fff;
+}
+
+.calendar-holidays {
+    display: grid;
+    gap: 6px;
+    margin: 14px 0 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--color-border);
+    list-style: none;
+    font-size: 14px;
+}
+
+.calendar-holidays li {
+    display: flex;
+    gap: 10px;
+}
+
+.calendar-holidays time {
+    flex: none;
+    min-width: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-accent);
+}
+
+.calendar-holidays small {
+    color: var(--color-muted);
+}
+
+.calendar-notes {
+    max-width: 860px;
+    margin-top: 28px;
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
 /* The cURL example of the third step of the home page. */
 .steps .steps-code {
     display: block;
@@ -2548,21 +2916,12 @@ a.footer-version:hover {
     margin: 4px 0 0;
 }
 
+/* A small button on its own line, under the value. */
 .details-action {
-    display: block;
-    margin-top: 4px;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--color-accent);
-    cursor: pointer;
-}
-
-.details-action:hover {
-    text-decoration: underline;
+    display: flex;
+    width: fit-content;
+    margin-block-start: 8px;
+    margin-inline-start: auto;
 }
 
 .details-pending dd span {

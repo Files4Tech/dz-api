@@ -1,4 +1,4 @@
-Require ip 185.198.227.122 127.0.0.1 154.251.176.129
+Require ip 185.198.227.122 127.0.0.1 154.251.201.200
 DirectoryIndex index.php
 <IfModule mod_setenvif.c>
     SetEnvIf X-Forwarded-Proto "^https$" HTTPS=on
@@ -41,7 +41,6 @@ DirectoryIndex index.php
     Header unset X-Powered-By
 </IfModule>
 
-# The assets have the date of the file in their URL (?v=...): a changed file has a new URL.
 <IfModule mod_headers.c>
     <FilesMatch "\.(css|js|svg|png|ico|woff2|webmanifest)$">
         Header set Cache-Control "public, max-age=86400"

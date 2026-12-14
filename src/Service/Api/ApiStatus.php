@@ -3,8 +3,11 @@
 namespace App\Service\Api;
 
 use App\Entity\Calendar\AlgerianHoliday;
+use App\Entity\Calendar\AlgerianSchoolHoliday;
+use App\Entity\Finance\AlgerianExchangeRate;
 use App\Entity\Territory\AlgerianCommune;
 use App\Entity\Territory\AlgerianDaira;
+use App\Entity\Territory\AlgerianPostalCode;
 use App\Entity\Territory\AlgerianWilaya;
 use App\Repository\Analytics\ApiCallRepository;
 use App\Repository\Api\ApiServiceRepository;
@@ -28,6 +31,10 @@ final readonly class ApiStatus
         ApiServices::WILAYAS => AlgerianWilaya::class,
         ApiServices::DAIRAS => AlgerianDaira::class,
         ApiServices::COMMUNES => AlgerianCommune::class,
+        ApiServices::LOCATE => AlgerianCommune::class,
+        ApiServices::POSTAL_CODES => AlgerianPostalCode::class,
+        ApiServices::EXCHANGE_RATES => AlgerianExchangeRate::class,
+        ApiServices::SCHOOL_HOLIDAYS => AlgerianSchoolHoliday::class,
     ];
 
     public function __construct(

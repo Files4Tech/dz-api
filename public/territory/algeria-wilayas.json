@@ -56,5 +56,16 @@
   {"code": "55", "name_fr": "Touggourt", "name_en": "Touggourt", "name_ar": "تقرت"},
   {"code": "56", "name_fr": "Djanet", "name_en": "Djanet", "name_ar": "جانت"},
   {"code": "57", "name_fr": "El Meghaier", "name_en": "El Meghaier", "name_ar": "المغير"},
-  {"code": "58", "name_fr": "El Menia", "name_en": "El Menia", "name_ar": "المنيعة"}
+  {"code": "58", "name_fr": "El Menia", "name_en": "El Menia", "name_ar": "المنيعة"},
+  {"code": "59", "name_fr": "Aflou", "name_en": "Aflou", "name_ar": "أفلو"},
+  {"code": "60", "name_fr": "Barika", "name_en": "Barika", "name_ar": "بريكة"},
+  {"code": "61", "name_fr": "El Kantara", "name_en": "El Kantara", "name_ar": "القنطرة"},
+  {"code": "62", "name_fr": "Bir El Ater", "name_en": "Bir El Ater", "name_ar": "بئر العاتر"},
+  {"code": "63", "name_fr": "El Aricha", "name_en": "El Aricha", "name_ar": "العريشة"},
+  {"code": "64", "name_fr": "Ksar Chellala", "name_en": "Ksar Chellala", "name_ar": "قصر الشلالة"},
+  {"code": "65", "name_fr": "Aïn Oussera", "name_en": "Aïn Oussera", "name_ar": "عين وسارة"},
+  {"code": "66", "name_fr": "Messaad", "name_en": "Messaad", "name_ar": "مسعد"},
+  {"code": "67", "name_fr": "Ksar El Boukhari", "name_en": "Ksar El Boukhari", "name_ar": "قصر البخاري"},
+  {"code": "68", "name_fr": "Bou Saâda", "name_en": "Bou Saâda", "name_ar": "بوسعادة"},
+  {"code": "69", "name_fr": "El Abiodh Sidi Cheikh", "name_en": "El Abiodh Sidi Cheikh", "name_ar": "الأبيض سيدي الشيخ"}
 ]

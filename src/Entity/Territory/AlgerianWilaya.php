@@ -20,7 +20,7 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 use Symfony\Component\Validator\Constraints as Assert;
 
 /**
- * A wilaya of the division of 2019 (58 wilayas). The API returns the wilaya only, with
+ * A wilaya of the division of 2026 (69 wilayas). The API returns the wilaya only, with
  * the number of its daïras and communes: the daïras and the communes will have their own APIs.
  *
  * The documentation of the API is templates/docs/services/wilayas.html.twig:
@@ -34,7 +34,7 @@ use Symfony\Component\Validator\Constraints as Assert;
     operations: [
         new GetCollection(
             uriTemplate: '/wilayas',
-            description: 'The 58 wilayas of Algeria, sorted by code.',
+            description: 'The 69 wilayas of Algeria, sorted by code.',
             paginationEnabled: false,
             order: ['code' => 'ASC'],
             normalizationContext: ['groups' => [self::LIST]],

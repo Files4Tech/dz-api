@@ -30,4 +30,18 @@ class AlgerianHolidayRepository extends ServiceEntityRepository
             ->getQuery()
             ->getResult();
     }
+
+    /**
+     * The years that have at least one holiday, the oldest first.
+     *
+     * @return list<int>
+     */
+    public function findYears(): array
+    {
+        return array_map(intval(...), $this->createQueryBuilder('h')
+            ->select('DISTINCT h.year')
+            ->orderBy('h.year', SortDirection::Ascending)
+            ->getQuery()
+            ->getSingleColumnResult());
+    }
 }

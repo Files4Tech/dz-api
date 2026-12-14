@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block title %}{{ 'tools.interactive_map.title'|trans }} | {{ 'tools.title'|trans }} | {{ brand }}{% endblock %}
+
+{% block meta_description %}{{ 'tools.interactive_map.summary'|trans }}{% endblock %}
+
+{% block body_class %}page-tools{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {# The example runs the same file as the one to download. #}
+    <script src="{{ asset('js/tools/algeria-map.js') }}" defer></script>
+    <script src="{{ asset('js/tools-demo.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
+            <h1>{{ 'tools.interactive_map.title'|trans }}</h1>
+            <p>{{ 'tools.interactive_map.lead'|trans }}</p>
+            {{ include('tools/_download_count.html.twig', {prefix: '/tools/interactive-map/'}) }}
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container tool-map" data-map-demo>
+            <div class="tool-map-view">
+                <algeria-map lang="{{ app.request.locale }}" value="16"></algeria-map>
+                <noscript><p>{{ 'tools.no_script'|trans }}</p></noscript>
+            </div>
+            <aside>
+                <h2>{{ 'tools.interactive_map.demo.title'|trans }}</h2>
+                <p>{{ 'tools.interactive_map.demo.text'|trans }}</p>
+                <p class="tool-map-selected" role="status" data-map-selected></p>
+                <div class="tool-downloads">
+                    <button type="button" class="btn btn-outline" aria-pressed="false" data-map-north>{{ 'tools.interactive_map.demo.north'|trans }}</button>
+                    <button type="button" class="btn btn-outline" aria-pressed="false" data-map-values>{{ 'tools.interactive_map.demo.values'|trans }}</button>
+                    <p role="status" data-map-values-note data-text="{{ 'tools.interactive_map.demo.values_note'|trans }}"></p>
+                    <a class="btn btn-primary" href="{{ path('app_tools_interactive_map_download') }}" download>
+                        {{ 'tools.download'|trans }} <span dir="ltr">algeria-map.js (38 KB)</span>
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container tool-docs">
+            <h2>{{ 'tools.usage'|trans }}</h2>
+            <p>{{ 'tools.interactive_map.usage'|trans }}</p>
+            {{ docs.code_tabs('usage', {
+                HTML: '<script src="/js/algeria-map.js" defer></script>' ~ "\n\n" ~ '<algeria-map id="map" lang="' ~ app.request.locale ~ '" value="16"></algeria-map>',
+                JavaScript: "const map = document.getElementById('map');\n\n// The wilaya that the visitor chooses.\nmap.addEventListener('wilaya-select', (event) => {\n    console.log(event.detail.code, event.detail.name);\n});\n\n// One number per wilaya: the highest number has the strongest color.\nmap.values = { 16: 120, 31: 80, 25: 60 };",
+                CSS: "algeria-map {\n    max-width: 700px;\n    --map-color: #dbeafe;\n    --map-hover: #3b82f6;\n    --map-selected: #1e3a8a;\n    --map-value-color: #f59e0b;\n    --map-stroke: #ffffff;\n}",
+            }) }}
+
+            <h2>{{ 'tools.interactive_map.options.title'|trans }}</h2>
+            {{ docs.fields([
+                {name: 'lang', type: 'fr | en | ar', description: 'tools.interactive_map.options.lang'|trans},
+                {name: 'value', type: 'string', description: 'tools.interactive_map.options.value'|trans},
+                {name: 'view', type: 'north', description: 'tools.interactive_map.options.view'|trans},
+                {name: 'values', type: 'object', description: 'tools.interactive_map.options.values'|trans},
+                {name: 'wilaya-select', type: 'event', description: 'tools.interactive_map.options.event'|trans},
+            ]) }}
+
+            <h2>{{ 'tools.good_to_know'|trans }}</h2>
+            <ul>
+                <li>{{ 'tools.interactive_map.notes.keyboard'|trans }}</li>
+                <li>{{ 'tools.interactive_map.notes.frameworks'|trans }}</li>
+                <li>{{ 'tools.geojson_maps.notes.division'|trans }}</li>
+                <li>
+                    {{ 'tools.interactive_map.notes.credits'|trans }}
+                    <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>,
+                    <a href="https://data.humdata.org/dataset/cod-ab-dza" rel="noopener">UNHCR / HDX</a>
+                    (<a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL 1.0</a>).
+                </li>
+            </ul>
+        </div>
+    </section>
+{% endblock %}

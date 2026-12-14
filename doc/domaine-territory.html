@@ -29,6 +29,7 @@
             <li><a href="domaine-api.html">Api (services et tokens)</a></li>
             <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
             <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-finance.html">Finance (taux de change)</a></li>
             <li><a class="active" href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
             <li><a href="domaine-newsletter.html">Newsletter</a></li>
             <li><a href="domaine-contact.html">Contact</a></li>
@@ -42,7 +43,7 @@
     <main>
         <div class="page-header">
             <h1>Domaine Territory (wilayas, daïras, communes)</h1>
-            <p class="subtitle">Découpage administratif : 58 wilayas, daïras, communes ; import CSV, codes et slugs stables, trois API.</p>
+            <p class="subtitle">Découpage administratif : 69 wilayas, daïras, communes ; import CSV, codes et slugs stables, cinq API.</p>
         </div>
 
         <div class="toc">
@@ -51,6 +52,8 @@
                 <li><a href="#entites">Entités</a></li>
                 <li><a href="#codes">Codes et slugs</a></li>
                 <li><a href="#import">Import</a></li>
+                <li><a href="#gps">Position GPS</a></li>
+                <li><a href="#postal">Codes postaux</a></li>
                 <li><a href="#api">API</a></li>
                 <li><a href="#admin">Back-office</a></li>
             </ul>
@@ -80,7 +83,33 @@
             (ou <code>_ascii</code>), <code>daira_name_fr</code>/<code>daira_name_ar</code>, <code>commune_name_fr</code>/<code>commune_name_ar</code>.
             La commande crée ce qui manque, relie les communes sans daïra, donne codes et slugs, et signale les communes restées sans daïra.
             Elle peut être relancée.</p>
-        <p>Le découpage suit 2019 (58 wilayas). Les 11 wilayas créées en 2026 ne sont pas encore dans les données.</p>
+        <h3>Passage de 58 à 69 wilayas</h3>
+        <p>La loi n° 26-06 du 4 avril 2026 crée 11 wilayas (59 à 69). La liste des daïras et des communes qui changent de wilaya est dans
+            <code>App\Service\Territory\Division2026</code>.</p>
+        <ul>
+            <li><code>app:territory:apply-2026-division</code> déplace les données d'une base à 58 wilayas. Option <code>--dry-run</code> : montre les changements sans les enregistrer. Elle peut être relancée.</li>
+            <li>Les 108 communes déplacées et leurs daïras reçoivent un nouveau code (<code>59xx</code> à <code>69xx</code>). C'est une exception à la règle des codes, faite avant l'ouverture publique du site.</li>
+            <li>La superficie et la population des 10 wilayas divisées deviennent vides : les anciens chiffres ne sont plus justes.</li>
+            <li>La daïra de Sebdou est la seule qui est divisée : El Aricha et El Gor forment la daïra El Aricha (wilaya 63).</li>
+            <li>Le CSV d'algeria-cities suit toujours 2019. <code>app:territory:import-communes</code> le convertit, et refuse une base qui a encore 58 wilayas.</li>
+        </ul>
+
+        <h2 id="gps">Position GPS</h2>
+        <ul>
+            <li><code>App\Service\Territory\CommuneLocator</code> cherche la commune d'une position dans <code>resources/territory/communes-limits.tsv</code> (3,5 Mo, une commune par ligne). Il lit tout le fichier à chaque appel, mais décode seulement les limites des communes proches. Il n'y a ni cache ni table en base.</li>
+            <li>Les limites sont celles du jeu de données <a href="https://data.humdata.org/dataset/cod-ab-dza">cod-ab-dza</a> (OpenStreetMap, ODbL 1.0), sans simplification, arrondies à 5 décimales. Elles sont plus précises que les cartes GeoJSON de la page Outils.</li>
+            <li>Le lien avec la base est le code de la wilaya et le slug de la commune. <code>app:territory:check-limits</code> vérifie que les 1541 communes du fichier sont en base : à lancer après un changement de slug ou de wilaya.</li>
+            <li>La position n'est pas enregistrée : <code>ApiCallListener</code> retire les paramètres de l'URL pour ce service. Les journaux d'accès d'Apache, gérés par l'hébergeur, contiennent toujours l'URL complète.</li>
+        </ul>
+
+        <h2 id="postal">Codes postaux</h2>
+        <ul>
+            <li>Entité <code>AlgerianPostalCode</code> : <code>code</code> (5, unique), <code>places</code> (liste JSON des lieux), <code>communes</code> (ManyToMany, vide quand la commune n'est pas sûre).</li>
+            <li>Données : <code>resources/territory/postal-codes.tsv</code>, tiré de <a href="https://www.geonames.org">GeoNames</a>. La mention « Source : GeoNames » de la page de documentation est à garder : c'est la condition d'utilisation de ces données.</li>
+            <li><code>app:territory:import-postal-codes</code> crée les codes qui manquent. Elle ne change pas les codes existants : les corrections de l'administration restent.</li>
+            <li>1873 codes sur 3162 ont une commune. Le lien vient du nom du lieu (nom de la commune, orthographe proche, bureau d'une ville) ou de la position de plusieurs lieux. Il peut être corrigé dans l'administration.</li>
+            <li>Les 2 premiers chiffres suivent les 48 wilayas d'avant 2019. La wilaya d'aujourd'hui est celle de la commune.</li>
+        </ul>
 
         <h2 id="api">API</h2>
         <p>Services <code>wilayas</code>, <code>dairas</code>, <code>communes</code> : voir <a href="api.html#endpoints">API publique</a>.
@@ -88,7 +117,7 @@
 
         <h2 id="admin">Back-office</h2>
         <ul>
-            <li>Wilayas, Daïras, Communes. À la création, le code est caché et donné automatiquement (<code>persistEntity</code>).</li>
+            <li>Wilayas, Daïras, Communes, Codes postaux. À la création, le code est caché et donné automatiquement (<code>persistEntity</code>).</li>
             <li>Le slug est modifiable avec un avertissement ; le code ne l'est pas.</li>
             <li>Daïra : la wilaya n'est plus modifiable après création. Commune : le choix de la daïra est limité à la wilaya de la commune.</li>
         </ul>

@@ -39,6 +39,16 @@ final class HomeControllerTest extends WebTestCase
         $this->assertSelectorExists('link[rel="canonical"][href$="/fr"]');
     }
 
+    public function testMapOpensTheMapOfTheCommunes(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/en');
+
+        $this->assertSelectorExists('#carte algeria-map[lang="en"][data-home-map="/en/tools/communes-map"]');
+        $this->assertSelectorExists('#carte a[href="/en/tools/communes-map"]');
+        $this->assertSelectorExists('script[src*="algeria-map.js"]');
+    }
+
     public function testDataSectionLinksToTheMapTools(): void
     {
         $client = static::createClient();
@@ -46,6 +56,18 @@ final class HomeControllerTest extends WebTestCase
 
         $this->assertSelectorExists('#donnees a[href="/fr/tools/geojson-maps"]');
         $this->assertSelectorExists('#donnees a[href="/fr/tools/svg-maps"]');
+    }
+
+    public function testDatasetsAreInASliderThatCanBeStopped(): void
+    {
+        $client = static::createClient();
+        $client->request('GET', '/en');
+
+        $this->assertSelectorExists('script[src*="cards-slider.js"]');
+        $this->assertSelectorExists('#donnees [data-cards-slider] .cards .card');
+        $this->assertSelectorExists('#donnees [data-slider-previous][aria-label="Previous datasets"]');
+        $this->assertSelectorExists('#donnees [data-slider-toggle][data-pause-label][data-play-label]');
+        $this->assertSelectorExists('#donnees [data-slider-next][aria-label="Next datasets"]');
     }
 
     public function testLanguageSwitcherLinksToTheOtherLocales(): void

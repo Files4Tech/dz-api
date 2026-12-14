@@ -29,6 +29,7 @@
             <li><a href="domaine-api.html">Api (services et tokens)</a></li>
             <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
             <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-finance.html">Finance (taux de change)</a></li>
             <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
             <li><a href="domaine-newsletter.html">Newsletter</a></li>
             <li><a href="domaine-contact.html">Contact</a></li>
@@ -66,7 +67,7 @@
         </ul>
 
         <h2 id="premiere">Première mise en production</h2>
-        <p>À faire une seule fois, le jour où le site s'ouvre au public. La base de production part vide.</p>
+        <p>À faire une seule fois, le jour où le site s'ouvre au public. La base de production est la base actuelle, ou une nouvelle base : voir <a href="#donnees">Les données</a>.</p>
 
         <h3>1. Le fichier <code>.env.local</code> du serveur</h3>
         <p>Vérifier d'abord <code>ls -la .env*</code> : un fichier <code>.env.local.php</code> fait ignorer tous les autres. Le supprimer, ou relancer <code>composer dump-env prod</code> après chaque changement.</p>
@@ -86,6 +87,7 @@ API_IP_URL="https://api.ipinfo.io/lite/IP_VALUE?token=&lt;token&gt;"</code></pre
         </ul>
 
         <h3>2. Le code, les dépendances et la base</h3>
+        <p>L'extension PHP <code>zip</code> doit être active (<code>php -m | grep zip</code>) : elle crée les archives de la page Outils « Données pour frameworks ».</p>
 <pre><code># Sur le poste local
 script/sync-local-to-remote.sh --dry-run
 script/sync-local-to-remote.sh
@@ -97,12 +99,36 @@ php bin/console doctrine:migrations:migrate --no-interaction
 php bin/console cache:clear</code></pre>
         <p>La base est créée dans cPanel (MySQL Databases) : l'utilisateur de la base ne peut pas la créer lui-même.</p>
 
-        <h3>3. Les données</h3>
+        <h3 id="donnees">3. Les données</h3>
+        <p>Les données se recopient depuis la base actuelle. Les commandes d'import seules ne suffisent pas : les corrections faites dans l'administration (noms, superficie, population, dates des fêtes mobiles, codes postaux) et l'historique des taux de change n'existent que dans la base.</p>
+        <p><strong>Cas 1 : la base actuelle devient la base de production.</strong> Rien à recopier. Supprimer les comptes et les messages de test dans l'administration.</p>
+        <p><strong>Cas 2 : une nouvelle base.</strong> Après les migrations, copier les tables de données. Les comptes, les tokens, les visites et les messages ne sont pas copiés.</p>
+<pre><code># Depuis la base actuelle
+mariadb-dump --no-create-info --complete-insert --no-tablespaces -u &lt;user&gt; -p &lt;base actuelle&gt; \
+    algerian_wilaya algerian_daira algerian_commune \
+    algerian_postal_code algerian_postal_code_algerian_commune \
+    algerian_holiday algerian_school_holiday algerian_exchange_rate changelog_version api_service &gt; var/donnees.sql
+
+# Vers la nouvelle base, dont ces tables sont vides
+mariadb -u &lt;user&gt; -p &lt;nouvelle base&gt; &lt; var/donnees.sql</code></pre>
+        <p>Dans les deux cas, lancer ensuite ces commandes. Elles ajoutent ce qui manque et ne changent pas les données existantes :</p>
+<pre><code>php bin/console app:api:sync-services
+php bin/console app:docs:sync-changelog
+php bin/console app:calendar:sync-school-holidays
+php bin/console app:finance:fetch-exchange-rates
+php bin/console app:territory:check-limits</code></pre>
+        <p>Vérifier le nombre de lignes : 69 wilayas, 549 daïras, 1541 communes, 3162 codes postaux.</p>
+<pre><code>php bin/console dbal:run-sql "SELECT (SELECT COUNT(*) FROM algerian_wilaya) AS wilayas, (SELECT COUNT(*) FROM algerian_daira) AS dairas, (SELECT COUNT(*) FROM algerian_commune) AS communes, (SELECT COUNT(*) FROM algerian_postal_code) AS codes_postaux, (SELECT COUNT(*) FROM algerian_holiday) AS jours_feries, (SELECT COUNT(*) FROM algerian_school_holiday) AS vacances, (SELECT COUNT(*) FROM algerian_exchange_rate) AS taux, (SELECT COUNT(*) FROM changelog_version) AS versions"</code></pre>
+
+        <h4>Sans la base actuelle</h4>
+        <p>Ces commandes recréent les données de départ, sans les corrections de l'administration :</p>
 <pre><code>php bin/console app:api:sync-services
 php bin/console app:docs:sync-changelog
 php bin/console app:calendar:sync-holidays 2024 2030
+php bin/console app:calendar:sync-school-holidays
 curl -fL -o var/communes.csv https://raw.githubusercontent.com/othmanus/algeria-cities/master/csv/algeria_cities.csv
-php bin/console app:territory:import-communes var/communes.csv</code></pre>
+php bin/console app:territory:import-communes var/communes.csv
+php bin/console app:territory:import-postal-codes</code></pre>
         <div class="danger"><p>Ne jamais lancer <code>doctrine:fixtures:load</code> en production : la commande vide toute la base. Avec <code>--no-dev</code>, elle n'existe d'ailleurs pas.</p></div>
 
         <h3>4. Le premier administrateur</h3>
@@ -110,8 +136,9 @@ php bin/console app:territory:import-communes var/communes.csv</code></pre>
         <p>Se connecter, puis activer la double authentification depuis le bandeau.</p>
 
         <h3>5. Les tâches cron (cPanel → Tâches Cron)</h3>
-<pre><code>0 3 * * * cd ~/dz-api &amp;&amp; php bin/console app:backup-database --no-interaction &gt;&gt; var/log/backup.log 2&gt;&amp;1
-30 3 * * * cd ~/dz-api &amp;&amp; php bin/console app:analytics:purge-traces</code></pre>
+<pre><code>0 3 * * * cd ~/dz-api &amp;&amp; /usr/local/bin/php bin/console app:backup-database --no-interaction &gt;&gt; var/log/backup.log 2&gt;&amp;1
+30 3 * * * cd ~/dz-api &amp;&amp; /usr/local/bin/php bin/console app:analytics:purge-traces --no-interaction &gt;&gt; var/log/purge.log 2&gt;&amp;1
+0 12,18 * * * cd ~/dz-api &amp;&amp; /usr/local/bin/php bin/console app:finance:fetch-exchange-rates --no-interaction &gt;&gt; var/log/exchange-rates.log 2&gt;&amp;1</code></pre>
 
         <h3>6. Avant d'ouvrir le site</h3>
         <ul>
@@ -125,6 +152,7 @@ php bin/console app:territory:import-communes var/communes.csv</code></pre>
 
         <h2 id="mise-a-jour">Chaque nouvelle version</h2>
         <ol>
+            <li><strong>En local</strong> : si les changements sont visibles, ajouter la version dans <code>App\Service\Docs\ChangelogHistory</code>, dans les trois langues. Une version ajoutée seulement dans l'administration manquerait dans une nouvelle installation. Mettre aussi à jour la documentation technique (<code>doc/</code>).</li>
             <li><strong>En local</strong> : commiter, puis <code>git push</code>. Attendre que les tests GitHub (<code>.github/workflows/tests.yml</code>) soient verts.</li>
             <li><strong>Sur le serveur</strong> : <code>php bin/console app:maintenance enable --reason="Mise à jour"</code>. Utile surtout quand la base change ; une petite correction de texte ou de CSS peut s'en passer.</li>
             <li><strong>En local</strong> : <code>script/sync-local-to-remote.sh --dry-run</code> pour voir la liste des fichiers, puis <code>script/sync-local-to-remote.sh</code>.</li>
@@ -138,7 +166,6 @@ php bin/console app:maintenance disable</code></pre>
             </li>
             <li>Supprimer sur le serveur les fichiers supprimés en local (par exemple <code>rm public/manifest.webmanifest</code>).</li>
             <li>Ajouter dans le <code>.env</code> ou le <code>.env.local</code> du serveur les nouvelles variables d'environnement.</li>
-            <li>Ajouter la version dans l'admin, rubrique <strong>Nouveautés</strong>, si les changements sont visibles.</li>
         </ol>
 
         <h2 id="migrations">Changement de la base</h2>

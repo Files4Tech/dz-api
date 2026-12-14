@@ -626,40 +626,6 @@
   },
   "dairas": [
    {
-    "id": 20,
-    "name": {
-     "fr": "Aflou",
-     "en": "Aflou",
-     "ar": "أفلو"
-    },
-    "communes": [
-     {
-      "id": 52,
-      "name": {
-       "fr": "Aflou",
-       "en": "Aflou",
-       "ar": "أفلو"
-      }
-     },
-     {
-      "id": 70,
-      "name": {
-       "fr": "Sebgag",
-       "en": "Sebgag",
-       "ar": "سبقاق"
-      }
-     },
-     {
-      "id": 71,
-      "name": {
-       "fr": "Sidi Bouzid",
-       "en": "Sidi Bouzid",
-       "ar": "سيدي بوزيد"
-      }
-     }
-    ]
-   },
-   {
     "id": 21,
     "name": {
      "fr": "Ain Madhi",
@@ -705,92 +671,6 @@
        "fr": "Tadjrouna",
        "en": "Tadjrouna",
        "ar": "تاجرونة"
-      }
-     }
-    ]
-   },
-   {
-    "id": 22,
-    "name": {
-     "fr": "Brida",
-     "en": "Brida",
-     "ar": "بريدة"
-    },
-    "communes": [
-     {
-      "id": 56,
-      "name": {
-       "fr": "Brida",
-       "en": "Brida",
-       "ar": "بريدة"
-      }
-     },
-     {
-      "id": 62,
-      "name": {
-       "fr": "Hadj Mechri",
-       "en": "Hadj Mechri",
-       "ar": "الحاج مشري"
-      }
-     },
-     {
-      "id": 75,
-      "name": {
-       "fr": "Taouiala",
-       "en": "Taouiala",
-       "ar": "تاويالة"
-      }
-     }
-    ]
-   },
-   {
-    "id": 23,
-    "name": {
-     "fr": "El Ghicha",
-     "en": "El Ghicha",
-     "ar": "الغيشة"
-    },
-    "communes": [
-     {
-      "id": 59,
-      "name": {
-       "fr": "El Ghicha",
-       "en": "El Ghicha",
-       "ar": "الغيشة"
-      }
-     }
-    ]
-   },
-   {
-    "id": 24,
-    "name": {
-     "fr": "Gueltat Sidi Saad",
-     "en": "Gueltat Sidi Saad",
-     "ar": "قتلة سيدي سعيد"
-    },
-    "communes": [
-     {
-      "id": 54,
-      "name": {
-       "fr": "Ain Sidi Ali",
-       "en": "Ain Sidi Ali",
-       "ar": "عين سيدي علي"
-      }
-     },
-     {
-      "id": 58,
-      "name": {
-       "fr": "El Beidha",
-       "en": "El Beidha",
-       "ar": "البيضاء"
-      }
-     },
-     {
-      "id": 61,
-      "name": {
-       "fr": "Gueltat Sidi Saad",
-       "en": "Gueltat Sidi Saad",
-       "ar": "قلتة سيدي سعد"
       }
      }
     ]
@@ -861,32 +741,6 @@
        "fr": "Laghouat",
        "en": "Laghouat",
        "ar": "الأغواط"
-      }
-     }
-    ]
-   },
-   {
-    "id": 28,
-    "name": {
-     "fr": "Oued Morra",
-     "en": "Oued Morra",
-     "ar": "وادي مرة"
-    },
-    "communes": [
-     {
-      "id": 68,
-      "name": {
-       "fr": "Oued M'zi",
-       "en": "Oued M'zi",
-       "ar": "وادي مزي"
-      }
-     },
-     {
-      "id": 69,
-      "name": {
-       "fr": "Oued Morra",
-       "en": "Oued Morra",
-       "ar": "وادي مرة"
       }
      }
     ]
@@ -1384,40 +1238,6 @@
     ]
    },
    {
-    "id": 45,
-    "name": {
-     "fr": "Barika",
-     "en": "Barika",
-     "ar": "بريكة"
-    },
-    "communes": [
-     {
-      "id": 110,
-      "name": {
-       "fr": "Barika",
-       "en": "Barika",
-       "ar": "بريكة"
-      }
-     },
-     {
-      "id": 113,
-      "name": {
-       "fr": "Bitam",
-       "en": "Bitam",
-       "ar": "بيطام"
-      }
-     },
-     {
-      "id": 137,
-      "name": {
-       "fr": "M Doukal",
-       "en": "M Doukal",
-       "ar": "إمدوكل"
-      }
-     }
-    ]
-   },
-   {
     "id": 46,
     "name": {
      "fr": "Batna",
@@ -1499,40 +1319,6 @@
        "fr": "Chemora",
        "en": "Chemora",
        "ar": "الشمرة"
-      }
-     }
-    ]
-   },
-   {
-    "id": 49,
-    "name": {
-     "fr": "Djezzar",
-     "en": "Djezzar",
-     "ar": "الجزار"
-    },
-    "communes": [
-     {
-      "id": 109,
-      "name": {
-       "fr": "Azil Abedelkader",
-       "en": "Azil Abedelkader",
-       "ar": "عزيل عبد القادر"
-      }
-     },
-     {
-      "id": 121,
-      "name": {
-       "fr": "Djezzar",
-       "en": "Djezzar",
-       "ar": "الجزار"
-      }
-     },
-     {
-      "id": 145,
-      "name": {
-       "fr": "Ouled Ammar",
-       "en": "Ouled Ammar",
-       "ar": "أولاد عمار"
       }
      }
     ]
@@ -1803,32 +1589,6 @@
        "fr": "Talkhamt",
        "en": "Talkhamt",
        "ar": "تالخمت"
-      }
-     }
-    ]
-   },
-   {
-    "id": 57,
-    "name": {
-     "fr": "Seggana",
-     "en": "Seggana",
-     "ar": "سقانة"
-    },
-    "communes": [
-     {
-      "id": 154,
-      "name": {
-       "fr": "Seggana",
-       "en": "Seggana",
-       "ar": "سقانة"
-      }
-     },
-     {
-      "id": 163,
-      "name": {
-       "fr": "Tilatou",
-       "en": "Tilatou",
-       "ar": "تيلاطو"
       }
      }
     ]
@@ -2635,76 +2395,6 @@
        "fr": "El Hadjab",
        "en": "El Hadjab",
        "ar": "الحاجب"
-      }
-     }
-    ]
-   },
-   {
-    "id": 83,
-    "name": {
-     "fr": "Djemorah",
-     "en": "Djemorah",
-     "ar": "جمورة"
-    },
-    "communes": [
-     {
-      "id": 223,
-      "name": {
-       "fr": "Branis",
-       "en": "Branis",
-       "ar": "برانيس"
-      }
-     },
-     {
-      "id": 225,
-      "name": {
-       "fr": "Djemorah",
-       "en": "Djemorah",
-       "ar": "جمورة"
-      }
-     }
-    ]
-   },
-   {
-    "id": 84,
-    "name": {
-     "fr": "El Kantara",
-     "en": "El Kantara",
-     "ar": "القنطرة"
-    },
-    "communes": [
-     {
-      "id": 219,
-      "name": {
-       "fr": "Ain Zaatout",
-       "en": "Ain Zaatout",
-       "ar": "عين زعطوط"
-      }
-     },
-     {
-      "id": 230,
-      "name": {
-       "fr": "El Kantara",
-       "en": "El Kantara",
-       "ar": "القنطرة"
-      }
-     }
-    ]
-   },
-   {
-    "id": 85,
-    "name": {
-     "fr": "El Outaya",
-     "en": "El Outaya",
-     "ar": "الوطاية"
-    },
-    "communes": [
-     {
-      "id": 231,
-      "name": {
-       "fr": "El Outaya",
-       "en": "El Outaya",
-       "ar": "الوطاية"
       }
      }
     ]
@@ -3996,32 +3686,6 @@
   },
   "dairas": [
    {
-    "id": 124,
-    "name": {
-     "fr": "Bir El Ater",
-     "en": "Bir El Ater",
-     "ar": "بئر العاتر"
-    },
-    "communes": [
-     {
-      "id": 337,
-      "name": {
-       "fr": "Bir-El-Ater",
-       "en": "Bir-El-Ater",
-       "ar": "بئر العاتر"
-      }
-     },
-     {
-      "id": 346,
-      "name": {
-       "fr": "El Ogla El Malha",
-       "en": "El Ogla El Malha",
-       "ar": "العقلة المالحة"
-      }
-     }
-    ]
-   },
-   {
     "id": 125,
     "name": {
      "fr": "Bir Mokadem",
@@ -4231,32 +3895,6 @@
        "fr": "Morsott",
        "en": "Morsott",
        "ar": "مرسط"
-      }
-     }
-    ]
-   },
-   {
-    "id": 132,
-    "name": {
-     "fr": "Negrine",
-     "en": "Negrine",
-     "ar": "نقرين"
-    },
-    "communes": [
-     {
-      "id": 349,
-      "name": {
-       "fr": "Ferkane",
-       "en": "Ferkane",
-       "ar": "فركان"
-      }
-     },
-     {
-      "id": 353,
-      "name": {
-       "fr": "Negrine",
-       "en": "Negrine",
-       "ar": "نقرين"
       }
      }
     ]
@@ -4904,53 +4542,11 @@
     },
     "communes": [
      {
-      "id": 383,
-      "name": {
-       "fr": "El Aricha",
-       "en": "El Aricha",
-       "ar": "العريشة"
-      }
-     },
-     {
-      "id": 385,
-      "name": {
-       "fr": "El Gor",
-       "en": "El Gor",
-       "ar": "القور"
-      }
-     },
-     {
       "id": 402,
       "name": {
        "fr": "Sebdou",
        "en": "Sebdou",
        "ar": "سبدو"
-      }
-     }
-    ]
-   },
-   {
-    "id": 154,
-    "name": {
-     "fr": "Sidi Djillali",
-     "en": "Sidi Djillali",
-     "ar": "سيدي الجيلالي"
-    },
-    "communes": [
-     {
-      "id": 379,
-      "name": {
-       "fr": "Bouihi",
-       "en": "Bouihi",
-       "ar": "البويهي"
-      }
-     },
-     {
-      "id": 404,
-      "name": {
-       "fr": "Sidi Djillali",
-       "en": "Sidi Djillali",
-       "ar": "سيدي الجيلالي"
       }
      }
     ]
@@ -5123,74 +4719,6 @@
        "fr": "Takhemaret",
        "en": "Takhemaret",
        "ar": "تخمرت"
-      }
-     }
-    ]
-   },
-   {
-    "id": 160,
-    "name": {
-     "fr": "Hamadia",
-     "en": "Hamadia",
-     "ar": "حمادية"
-    },
-    "communes": [
-     {
-      "id": 418,
-      "name": {
-       "fr": "Bougara",
-       "en": "Bougara",
-       "ar": "بوقرة"
-      }
-     },
-     {
-      "id": 426,
-      "name": {
-       "fr": "Hamadia",
-       "en": "Hamadia",
-       "ar": "حمادية"
-      }
-     },
-     {
-      "id": 439,
-      "name": {
-       "fr": "Rechaiga",
-       "en": "Rechaiga",
-       "ar": "الرشايقة"
-      }
-     }
-    ]
-   },
-   {
-    "id": 161,
-    "name": {
-     "fr": "Ksar Chellala",
-     "en": "Ksar Chellala",
-     "ar": "قصر الشلالة"
-    },
-    "communes": [
-     {
-      "id": 427,
-      "name": {
-       "fr": "Ksar Chellala",
-       "en": "Ksar Chellala",
-       "ar": "قصر الشلالة"
-      }
-     },
-     {
-      "id": 442,
-      "name": {
-       "fr": "Serghine",
-       "en": "Serghine",
-       "ar": "سرغين"
-      }
-     },
-     {
-      "id": 454,
-      "name": {
-       "fr": "Zmalet El Emir Abdelkade",
-       "en": "Zmalet El Emir Abdelkade",
-       "ar": "زمالة الأمير عبد القادر"
       }
      }
     ]
@@ -6864,58 +6392,6 @@
     ]
    },
    {
-    "id": 205,
-    "name": {
-     "fr": "Ain Oussera",
-     "en": "Ain Oussera",
-     "ar": "عين وسارة"
-    },
-    "communes": [
-     {
-      "id": 583,
-      "name": {
-       "fr": "Ain Oussera",
-       "en": "Ain Oussera",
-       "ar": "عين وسارة"
-      }
-     },
-     {
-      "id": 598,
-      "name": {
-       "fr": "Guernini",
-       "en": "Guernini",
-       "ar": "قرنيني"
-      }
-     }
-    ]
-   },
-   {
-    "id": 206,
-    "name": {
-     "fr": "Birine",
-     "en": "Birine",
-     "ar": "بيرين"
-    },
-    "communes": [
-     {
-      "id": 585,
-      "name": {
-       "fr": "Benhar",
-       "en": "Benhar",
-       "ar": "بنهار"
-      }
-     },
-     {
-      "id": 587,
-      "name": {
-       "fr": "Birine",
-       "en": "Birine",
-       "ar": "بيرين"
-      }
-     }
-    ]
-   },
-   {
     "id": 207,
     "name": {
      "fr": "Charef",
@@ -7036,74 +6512,6 @@
     ]
    },
    {
-    "id": 211,
-    "name": {
-     "fr": "Faidh El Botma",
-     "en": "Faidh El Botma",
-     "ar": "فيض البطمة"
-    },
-    "communes": [
-     {
-      "id": 584,
-      "name": {
-       "fr": "Amourah",
-       "en": "Amourah",
-       "ar": "عمورة"
-      }
-     },
-     {
-      "id": 597,
-      "name": {
-       "fr": "Faidh El Botma",
-       "en": "Faidh El Botma",
-       "ar": "فيض البطمة"
-      }
-     },
-     {
-      "id": 607,
-      "name": {
-       "fr": "Oum Laadham",
-       "en": "Oum Laadham",
-       "ar": "أم العظام"
-      }
-     }
-    ]
-   },
-   {
-    "id": 212,
-    "name": {
-     "fr": "Had Sahary",
-     "en": "Had Sahary",
-     "ar": "حد الصحاري"
-    },
-    "communes": [
-     {
-      "id": 581,
-      "name": {
-       "fr": "Ain Fekka",
-       "en": "Ain Fekka",
-       "ar": "عين فقه"
-      }
-     },
-     {
-      "id": 588,
-      "name": {
-       "fr": "Bouira Lahdab",
-       "en": "Bouira Lahdab",
-       "ar": "بويرة الأحداب"
-      }
-     },
-     {
-      "id": 600,
-      "name": {
-       "fr": "Had Sahary",
-       "en": "Had Sahary",
-       "ar": "حد الصحاري"
-      }
-     }
-    ]
-   },
-   {
     "id": 213,
     "name": {
      "fr": "Hassi Bahbah",
@@ -7141,90 +6549,6 @@
        "fr": "Zaafrane",
        "en": "Zaafrane",
        "ar": "زعفران"
-      }
-     }
-    ]
-   },
-   {
-    "id": 214,
-    "name": {
-     "fr": "Messaad",
-     "en": "Messaad",
-     "ar": "مسعد"
-    },
-    "communes": [
-     {
-      "id": 591,
-      "name": {
-       "fr": "Deldoul",
-       "en": "Deldoul",
-       "ar": "دلدول"
-      }
-     },
-     {
-      "id": 599,
-      "name": {
-       "fr": "Guettara",
-       "en": "Guettara",
-       "ar": "قطارة"
-      }
-     },
-     {
-      "id": 605,
-      "name": {
-       "fr": "Messaad",
-       "en": "Messaad",
-       "ar": "مسعد"
-      }
-     },
-     {
-      "id": 608,
-      "name": {
-       "fr": "Sed Rahal",
-       "en": "Sed Rahal",
-       "ar": "سد الرحال"
-      }
-     },
-     {
-      "id": 609,
-      "name": {
-       "fr": "Selmana",
-       "en": "Selmana",
-       "ar": "سلمانة"
-      }
-     }
-    ]
-   },
-   {
-    "id": 215,
-    "name": {
-     "fr": "Sidi Laadjel",
-     "en": "Sidi Laadjel",
-     "ar": "سيدي لعجال"
-    },
-    "communes": [
-     {
-      "id": 596,
-      "name": {
-       "fr": "El Khemis",
-       "en": "El Khemis",
-       "ar": "الخميس"
-      }
-     },
-     {
-      "id": 603,
-      "name": {
-       "fr": "Hassi Fedoul",
-       "en": "Hassi Fedoul",
-       "ar": "حاسي فدول"
-      }
-     },
-     {
-      "id": 611,
-      "name": {
-       "fr": "Sidi Laadjel",
-       "en": "Sidi Laadjel",
-       "ar": "سيدي لعجال"
       }
      }
     ]
@@ -10206,90 +9530,6 @@
   },
   "dairas": [
    {
-    "id": 303,
-    "name": {
-     "fr": "Ain Boucif",
-     "en": "Ain Boucif",
-     "ar": "عين بوسيف"
-    },
-    "communes": [
-     {
-      "id": 867,
-      "name": {
-       "fr": "Ain Boucif",
-       "en": "Ain Boucif",
-       "ar": "عين بوسيف"
-      }
-     },
-     {
-      "id": 893,
-      "name": {
-       "fr": "El Ouinet",
-       "en": "El Ouinet",
-       "ar": "العوينات"
-      }
-     },
-     {
-      "id": 895,
-      "name": {
-       "fr": "Kef Lakhdar",
-       "en": "Kef Lakhdar",
-       "ar": "الكاف الاخضر"
-      }
-     },
-     {
-      "id": 910,
-      "name": {
-       "fr": "Ouled Emaaraf",
-       "en": "Ouled Emaaraf",
-       "ar": "أولاد امعرف"
-      }
-     },
-     {
-      "id": 919,
-      "name": {
-       "fr": "Sidi Demed",
-       "en": "Sidi Demed",
-       "ar": "سيدي دامد"
-      }
-     }
-    ]
-   },
-   {
-    "id": 304,
-    "name": {
-     "fr": "Aziz",
-     "en": "Aziz",
-     "ar": "عزيز"
-    },
-    "communes": [
-     {
-      "id": 870,
-      "name": {
-       "fr": "Aziz",
-       "en": "Aziz",
-       "ar": "عزيز"
-      }
-     },
-     {
-      "id": 885,
-      "name": {
-       "fr": "Derrag",
-       "en": "Derrag",
-       "ar": "دراق"
-      }
-     },
-     {
-      "id": 912,
-      "name": {
-       "fr": "Oum El Djellil",
-       "en": "Oum El Djellil",
-       "ar": "أم الجليل"
-      }
-     }
-    ]
-   },
-   {
     "id": 305,
     "name": {
      "fr": "Beni Slimane",
@@ -10353,82 +9593,6 @@
        "fr": "Rebaia",
        "en": "Rebaia",
        "ar": "الربعية"
-      }
-     }
-    ]
-   },
-   {
-    "id": 307,
-    "name": {
-     "fr": "Chahbounia",
-     "en": "Chahbounia",
-     "ar": "الشهبونية"
-    },
-    "communes": [
-     {
-      "id": 877,
-      "name": {
-       "fr": "Bouaiche",
-       "en": "Bouaiche",
-       "ar": "بوعيش"
-      }
-     },
-     {
-      "id": 880,
-      "name": {
-       "fr": "Boughzoul",
-       "en": "Boughzoul",
-       "ar": "بوغزول"
-      }
-     },
-     {
-      "id": 882,
-      "name": {
-       "fr": "Chabounia",
-       "en": "Chabounia",
-       "ar": "الشهبونية"
-      }
-     }
-    ]
-   },
-   {
-    "id": 308,
-    "name": {
-     "fr": "Chellalat El Adhaoura",
-     "en": "Chellalat El Adhaoura",
-     "ar": "شلالة العذاورة"
-    },
-    "communes": [
-     {
-      "id": 868,
-      "name": {
-       "fr": "Ain Ouksir",
-       "en": "Ain Ouksir",
-       "ar": "عين اقصير"
-      }
-     },
-     {
-      "id": 883,
-      "name": {
-       "fr": "Chelalet El Adhaoura",
-       "en": "Chelalet El Adhaoura",
-       "ar": "شلالة العذاورة"
-      }
-     },
-     {
-      "id": 884,
-      "name": {
-       "fr": "Cheniguel",
-       "en": "Cheniguel",
-       "ar": "شنيقل"
-      }
-     },
-     {
-      "id": 926,
-      "name": {
-       "fr": "Tafraout",
-       "en": "Tafraout",
-       "ar": "تفراوت"
       }
      }
     ]
@@ -10536,40 +9700,6 @@
     ]
    },
    {
-    "id": 312,
-    "name": {
-     "fr": "Ksar El Boukhari",
-     "en": "Ksar El Boukhari",
-     "ar": "قصر البخاري"
-    },
-    "communes": [
-     {
-      "id": 897,
-      "name": {
-       "fr": "Ksar El Boukhari",
-       "en": "Ksar El Boukhari",
-       "ar": "قصر البخاري"
-      }
-     },
-     {
-      "id": 898,
-      "name": {
-       "fr": "M'fatha",
-       "en": "M'fatha",
-       "ar": "مفاتحة"
-      }
-     },
-     {
-      "id": 915,
-      "name": {
-       "fr": "Saneg",
-       "en": "Saneg",
-       "ar": "السانق"
-      }
-     }
-    ]
-   },
-   {
     "id": 313,
     "name": {
      "fr": "Medea",
@@ -10633,40 +9763,6 @@
        "fr": "Oued Harbil",
        "en": "Oued Harbil",
        "ar": "وادي حربيل"
-      }
-     }
-    ]
-   },
-   {
-    "id": 315,
-    "name": {
-     "fr": "Ouled Antar",
-     "en": "Ouled Antar",
-     "ar": "أولاد عنتر"
-    },
-    "communes": [
-     {
-      "id": 876,
-      "name": {
-       "fr": "Boghar",
-       "en": "Boghar",
-       "ar": "بوغار"
-      }
-     },
-     {
-      "id": 906,
-      "name": {
-       "fr": "Ouled Antar",
-       "en": "Ouled Antar",
-       "ar": "أولاد عنتر"
-      }
-     },
-     {
-      "id": 911,
-      "name": {
-       "fr": "Ouled Hellal",
-       "en": "Ouled Hellal",
-       "ar": "أولاد هلال"
       }
      }
     ]
@@ -11310,132 +10406,6 @@
     ]
    },
    {
-    "id": 333,
-    "name": {
-     "fr": "Ain El Melh",
-     "en": "Ain El Melh",
-     "ar": "عين الملح"
-    },
-    "communes": [
-     {
-      "id": 964,
-      "name": {
-       "fr": "Ain El Melh",
-       "en": "Ain El Melh",
-       "ar": "عين الملح"
-      }
-     },
-     {
-      "id": 965,
-      "name": {
-       "fr": "Ain Fares",
-       "en": "Ain Fares",
-       "ar": "عين فارس"
-      }
-     },
-     {
-      "id": 967,
-      "name": {
-       "fr": "Ain Rich",
-       "en": "Ain Rich",
-       "ar": "عين الريش"
-      }
-     },
-     {
-      "id": 973,
-      "name": {
-       "fr": "Bir Foda",
-       "en": "Bir Foda",
-       "ar": "بئر فضة"
-      }
-     },
-     {
-      "id": 1004,
-      "name": {
-       "fr": "Sidi M'hamed",
-       "en": "Sidi M'hamed",
-       "ar": "سيدي امحمد"
-      }
-     }
-    ]
-   },
-   {
-    "id": 334,
-    "name": {
-     "fr": "Ben Srour",
-     "en": "Ben Srour",
-     "ar": "بن سرور"
-    },
-    "communes": [
-     {
-      "id": 969,
-      "name": {
-       "fr": "Ben Srour",
-       "en": "Ben Srour",
-       "ar": "بن سرور"
-      }
-     },
-     {
-      "id": 992,
-      "name": {
-       "fr": "Mohamed Boudiaf",
-       "en": "Mohamed Boudiaf",
-       "ar": "محمد بوضياف"
-      }
-     },
-     {
-      "id": 999,
-      "name": {
-       "fr": "Ouled Slimane",
-       "en": "Ouled Slimane",
-       "ar": "أولاد سليمان"
-      }
-     },
-     {
-      "id": 1009,
-      "name": {
-       "fr": "Zarzour",
-       "en": "Zarzour",
-       "ar": "زرزور"
-      }
-     }
-    ]
-   },
-   {
-    "id": 335,
-    "name": {
-     "fr": "Bousaada",
-     "en": "Bousaada",
-     "ar": "بوسعادة"
-    },
-    "communes": [
-     {
-      "id": 974,
-      "name": {
-       "fr": "Bou Saada",
-       "en": "Bou Saada",
-       "ar": "بوسعادة"
-      }
-     },
-     {
-      "id": 979,
-      "name": {
-       "fr": "El Hamel",
-       "en": "El Hamel",
-       "ar": "الهامل"
-      }
-     },
-     {
-      "id": 1000,
-      "name": {
-       "fr": "Oulteme",
-       "en": "Oulteme",
-       "ar": "ولتام"
-      }
-     }
-    ]
-   },
-   {
     "id": 336,
     "name": {
      "fr": "Chellal",
@@ -11478,32 +10448,6 @@
     ]
    },
    {
-    "id": 337,
-    "name": {
-     "fr": "Djebel Messaad",
-     "en": "Djebel Messaad",
-     "ar": "جبل مساعد"
-    },
-    "communes": [
-     {
-      "id": 978,
-      "name": {
-       "fr": "Djebel Messaad",
-       "en": "Djebel Messaad",
-       "ar": "جبل مساعد"
-      }
-     },
-     {
-      "id": 1005,
-      "name": {
-       "fr": "Slim",
-       "en": "Slim",
-       "ar": "سليم"
-      }
-     }
-    ]
-   },
-   {
     "id": 338,
     "name": {
      "fr": "Hammam Dalaa",
@@ -11541,40 +10485,6 @@
        "fr": "Tarmount",
        "en": "Tarmount",
        "ar": "تارمونت"
-      }
-     }
-    ]
-   },
-   {
-    "id": 339,
-    "name": {
-     "fr": "Khoubana",
-     "en": "Khoubana",
-     "ar": "خبانة"
-    },
-    "communes": [
-     {
-      "id": 980,
-      "name": {
-       "fr": "El Houamed",
-       "en": "El Houamed",
-       "ar": "الحوامد"
-      }
-     },
-     {
-      "id": 983,
-      "name": {
-       "fr": "Khoubana",
-       "en": "Khoubana",
-       "ar": "خبانة"
-      }
-     },
-     {
-      "id": 984,
-      "name": {
-       "fr": "M'cif",
-       "en": "M'cif",
-       "ar": "مسيف"
       }
      }
     ]
@@ -11648,32 +10558,6 @@
     ]
    },
    {
-    "id": 342,
-    "name": {
-     "fr": "Medjedel",
-     "en": "Medjedel",
-     "ar": "امجدل"
-    },
-    "communes": [
-     {
-      "id": 990,
-      "name": {
-       "fr": "Medjedel",
-       "en": "Medjedel",
-       "ar": "امجدل"
-      }
-     },
-     {
-      "id": 991,
-      "name": {
-       "fr": "Menaa",
-       "en": "Menaa",
-       "ar": "مناعة"
-      }
-     }
-    ]
-   },
-   {
     "id": 343,
     "name": {
      "fr": "Ouled Derradj",
@@ -11724,32 +10608,6 @@
     ]
    },
    {
-    "id": 344,
-    "name": {
-     "fr": "Ouled Sidi Brahim",
-     "en": "Ouled Sidi Brahim",
-     "ar": "أولاد سيدي ابراهيم"
-    },
-    "communes": [
-     {
-      "id": 971,
-      "name": {
-       "fr": "Benzouh",
-       "en": "Benzouh",
-       "ar": "بن زوه"
-      }
-     },
-     {
-      "id": 998,
-      "name": {
-       "fr": "Ouled Sidi Brahim",
-       "en": "Ouled Sidi Brahim",
-       "ar": "أولاد سيدي ابراهيم"
-      }
-     }
-    ]
-   },
-   {
     "id": 345,
     "name": {
      "fr": "Sidi Aissa",
@@ -11779,32 +10637,6 @@
        "fr": "Sidi Aissa",
        "en": "Sidi Aissa",
        "ar": "سيدي عيسى"
-      }
-     }
-    ]
-   },
-   {
-    "id": 346,
-    "name": {
-     "fr": "Sidi Ameur",
-     "en": "Sidi Ameur",
-     "ar": "سيدي عامر"
-    },
-    "communes": [
-     {
-      "id": 1002,
-      "name": {
-       "fr": "Sidi Ameur",
-       "en": "Sidi Ameur",
-       "ar": "سيدي عامر"
-      }
-     },
-     {
-      "id": 1007,
-      "name": {
-       "fr": "Tamsa",
-       "en": "Tamsa",
-       "ar": "تامسة"
       }
      }
     ]
@@ -12882,24 +11714,6 @@
     ]
    },
    {
-    "id": 379,
-    "name": {
-     "fr": "Boussemghoun",
-     "en": "Boussemghoun",
-     "ar": "بوسمغون"
-    },
-    "communes": [
-     {
-      "id": 1095,
-      "name": {
-       "fr": "Boussemghoun",
-       "en": "Boussemghoun",
-       "ar": "بوسمغون"
-      }
-     }
-    ]
-   },
-   {
     "id": 380,
     "name": {
      "fr": "Brezina",
@@ -12934,32 +11748,6 @@
     ]
    },
    {
-    "id": 381,
-    "name": {
-     "fr": "Chellala",
-     "en": "Chellala",
-     "ar": "شلالة"
-    },
-    "communes": [
-     {
-      "id": 1098,
-      "name": {
-       "fr": "Chellala",
-       "en": "Chellala",
-       "ar": "شلالة"
-      }
-     },
-     {
-      "id": 1102,
-      "name": {
-       "fr": "El Mehara",
-       "en": "El Mehara",
-       "ar": "المحرة"
-      }
-     }
-    ]
-   },
-   {
     "id": 382,
     "name": {
      "fr": "El Bayadh",
@@ -12973,48 +11761,6 @@
        "fr": "El Bayadh",
        "en": "El Bayadh",
        "ar": "البيض"
-      }
-     }
-    ]
-   },
-   {
-    "id": 383,
-    "name": {
-     "fr": "Labiodh Sidi Cheikh",
-     "en": "Labiodh Sidi Cheikh",
-     "ar": "الأبيض سيدي الشيخ"
-    },
-    "communes": [
-     {
-      "id": 1091,
-      "name": {
-       "fr": "Ain El Orak",
-       "en": "Ain El Orak",
-       "ar": "عين العراك"
-      }
-     },
-     {
-      "id": 1092,
-      "name": {
-       "fr": "Arbaouat",
-       "en": "Arbaouat",
-       "ar": "اربوات"
-      }
-     },
-     {
-      "id": 1100,
-      "name": {
-       "fr": "El Bnoud",
-       "en": "El Bnoud",
-       "ar": "البنود"
-      }
-     },
-     {
-      "id": 1106,
-      "name": {
-       "fr": "Labiodh Sidi Cheikh",
-       "en": "Labiodh Sidi Cheikh",
-       "ar": "الأبيض سيدي الشيخ"
       }
      }
     ]
@@ -18381,6 +17127,1380 @@
        "fr": "Hassi Fehal",
        "en": "Hassi Fehal",
        "ar": "حاسي الفحل"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "59",
+  "name": {
+   "fr": "Aflou",
+   "en": "Aflou",
+   "ar": "أفلو"
+  },
+  "dairas": [
+   {
+    "id": 20,
+    "name": {
+     "fr": "Aflou",
+     "en": "Aflou",
+     "ar": "أفلو"
+    },
+    "communes": [
+     {
+      "id": 52,
+      "name": {
+       "fr": "Aflou",
+       "en": "Aflou",
+       "ar": "أفلو"
+      }
+     },
+     {
+      "id": 70,
+      "name": {
+       "fr": "Sebgag",
+       "en": "Sebgag",
+       "ar": "سبقاق"
+      }
+     },
+     {
+      "id": 71,
+      "name": {
+       "fr": "Sidi Bouzid",
+       "en": "Sidi Bouzid",
+       "ar": "سيدي بوزيد"
+      }
+     }
+    ]
+   },
+   {
+    "id": 22,
+    "name": {
+     "fr": "Brida",
+     "en": "Brida",
+     "ar": "بريدة"
+    },
+    "communes": [
+     {
+      "id": 56,
+      "name": {
+       "fr": "Brida",
+       "en": "Brida",
+       "ar": "بريدة"
+      }
+     },
+     {
+      "id": 62,
+      "name": {
+       "fr": "Hadj Mechri",
+       "en": "Hadj Mechri",
+       "ar": "الحاج مشري"
+      }
+     },
+     {
+      "id": 75,
+      "name": {
+       "fr": "Taouiala",
+       "en": "Taouiala",
+       "ar": "تاويالة"
+      }
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": {
+     "fr": "El Ghicha",
+     "en": "El Ghicha",
+     "ar": "الغيشة"
+    },
+    "communes": [
+     {
+      "id": 59,
+      "name": {
+       "fr": "El Ghicha",
+       "en": "El Ghicha",
+       "ar": "الغيشة"
+      }
+     }
+    ]
+   },
+   {
+    "id": 24,
+    "name": {
+     "fr": "Gueltat Sidi Saad",
+     "en": "Gueltat Sidi Saad",
+     "ar": "قتلة سيدي سعيد"
+    },
+    "communes": [
+     {
+      "id": 54,
+      "name": {
+       "fr": "Ain Sidi Ali",
+       "en": "Ain Sidi Ali",
+       "ar": "عين سيدي علي"
+      }
+     },
+     {
+      "id": 58,
+      "name": {
+       "fr": "El Beidha",
+       "en": "El Beidha",
+       "ar": "البيضاء"
+      }
+     },
+     {
+      "id": 61,
+      "name": {
+       "fr": "Gueltat Sidi Saad",
+       "en": "Gueltat Sidi Saad",
+       "ar": "قلتة سيدي سعد"
+      }
+     }
+    ]
+   },
+   {
+    "id": 28,
+    "name": {
+     "fr": "Oued Morra",
+     "en": "Oued Morra",
+     "ar": "وادي مرة"
+    },
+    "communes": [
+     {
+      "id": 68,
+      "name": {
+       "fr": "Oued M'zi",
+       "en": "Oued M'zi",
+       "ar": "وادي مزي"
+      }
+     },
+     {
+      "id": 69,
+      "name": {
+       "fr": "Oued Morra",
+       "en": "Oued Morra",
+       "ar": "وادي مرة"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "60",
+  "name": {
+   "fr": "Barika",
+   "en": "Barika",
+   "ar": "بريكة"
+  },
+  "dairas": [
+   {
+    "id": 45,
+    "name": {
+     "fr": "Barika",
+     "en": "Barika",
+     "ar": "بريكة"
+    },
+    "communes": [
+     {
+      "id": 110,
+      "name": {
+       "fr": "Barika",
+       "en": "Barika",
+       "ar": "بريكة"
+      }
+     },
+     {
+      "id": 113,
+      "name": {
+       "fr": "Bitam",
+       "en": "Bitam",
+       "ar": "بيطام"
+      }
+     },
+     {
+      "id": 137,
+      "name": {
+       "fr": "M Doukal",
+       "en": "M Doukal",
+       "ar": "إمدوكل"
+      }
+     }
+    ]
+   },
+   {
+    "id": 49,
+    "name": {
+     "fr": "Djezzar",
+     "en": "Djezzar",
+     "ar": "الجزار"
+    },
+    "communes": [
+     {
+      "id": 109,
+      "name": {
+       "fr": "Azil Abedelkader",
+       "en": "Azil Abedelkader",
+       "ar": "عزيل عبد القادر"
+      }
+     },
+     {
+      "id": 121,
+      "name": {
+       "fr": "Djezzar",
+       "en": "Djezzar",
+       "ar": "الجزار"
+      }
+     },
+     {
+      "id": 145,
+      "name": {
+       "fr": "Ouled Ammar",
+       "en": "Ouled Ammar",
+       "ar": "أولاد عمار"
+      }
+     }
+    ]
+   },
+   {
+    "id": 57,
+    "name": {
+     "fr": "Seggana",
+     "en": "Seggana",
+     "ar": "سقانة"
+    },
+    "communes": [
+     {
+      "id": 154,
+      "name": {
+       "fr": "Seggana",
+       "en": "Seggana",
+       "ar": "سقانة"
+      }
+     },
+     {
+      "id": 163,
+      "name": {
+       "fr": "Tilatou",
+       "en": "Tilatou",
+       "ar": "تيلاطو"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "61",
+  "name": {
+   "fr": "El Kantara",
+   "en": "El Kantara",
+   "ar": "القنطرة"
+  },
+  "dairas": [
+   {
+    "id": 83,
+    "name": {
+     "fr": "Djemorah",
+     "en": "Djemorah",
+     "ar": "جمورة"
+    },
+    "communes": [
+     {
+      "id": 223,
+      "name": {
+       "fr": "Branis",
+       "en": "Branis",
+       "ar": "برانيس"
+      }
+     },
+     {
+      "id": 225,
+      "name": {
+       "fr": "Djemorah",
+       "en": "Djemorah",
+       "ar": "جمورة"
+      }
+     }
+    ]
+   },
+   {
+    "id": 84,
+    "name": {
+     "fr": "El Kantara",
+     "en": "El Kantara",
+     "ar": "القنطرة"
+    },
+    "communes": [
+     {
+      "id": 219,
+      "name": {
+       "fr": "Ain Zaatout",
+       "en": "Ain Zaatout",
+       "ar": "عين زعطوط"
+      }
+     },
+     {
+      "id": 230,
+      "name": {
+       "fr": "El Kantara",
+       "en": "El Kantara",
+       "ar": "القنطرة"
+      }
+     }
+    ]
+   },
+   {
+    "id": 85,
+    "name": {
+     "fr": "El Outaya",
+     "en": "El Outaya",
+     "ar": "الوطاية"
+    },
+    "communes": [
+     {
+      "id": 231,
+      "name": {
+       "fr": "El Outaya",
+       "en": "El Outaya",
+       "ar": "الوطاية"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "62",
+  "name": {
+   "fr": "Bir El Ater",
+   "en": "Bir El Ater",
+   "ar": "بئر العاتر"
+  },
+  "dairas": [
+   {
+    "id": 124,
+    "name": {
+     "fr": "Bir El Ater",
+     "en": "Bir El Ater",
+     "ar": "بئر العاتر"
+    },
+    "communes": [
+     {
+      "id": 337,
+      "name": {
+       "fr": "Bir-El-Ater",
+       "en": "Bir-El-Ater",
+       "ar": "بئر العاتر"
+      }
+     },
+     {
+      "id": 346,
+      "name": {
+       "fr": "El Ogla El Malha",
+       "en": "El Ogla El Malha",
+       "ar": "العقلة المالحة"
+      }
+     }
+    ]
+   },
+   {
+    "id": 132,
+    "name": {
+     "fr": "Negrine",
+     "en": "Negrine",
+     "ar": "نقرين"
+    },
+    "communes": [
+     {
+      "id": 349,
+      "name": {
+       "fr": "Ferkane",
+       "en": "Ferkane",
+       "ar": "فركان"
+      }
+     },
+     {
+      "id": 353,
+      "name": {
+       "fr": "Negrine",
+       "en": "Negrine",
+       "ar": "نقرين"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "63",
+  "name": {
+   "fr": "El Aricha",
+   "en": "El Aricha",
+   "ar": "العريشة"
+  },
+  "dairas": [
+   {
+    "id": 549,
+    "name": {
+     "fr": "El Aricha",
+     "en": "El Aricha",
+     "ar": "العريشة"
+    },
+    "communes": [
+     {
+      "id": 383,
+      "name": {
+       "fr": "El Aricha",
+       "en": "El Aricha",
+       "ar": "العريشة"
+      }
+     },
+     {
+      "id": 385,
+      "name": {
+       "fr": "El Gor",
+       "en": "El Gor",
+       "ar": "القور"
+      }
+     }
+    ]
+   },
+   {
+    "id": 154,
+    "name": {
+     "fr": "Sidi Djillali",
+     "en": "Sidi Djillali",
+     "ar": "سيدي الجيلالي"
+    },
+    "communes": [
+     {
+      "id": 379,
+      "name": {
+       "fr": "Bouihi",
+       "en": "Bouihi",
+       "ar": "البويهي"
+      }
+     },
+     {
+      "id": 404,
+      "name": {
+       "fr": "Sidi Djillali",
+       "en": "Sidi Djillali",
+       "ar": "سيدي الجيلالي"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "64",
+  "name": {
+   "fr": "Ksar Chellala",
+   "en": "Ksar Chellala",
+   "ar": "قصر الشلالة"
+  },
+  "dairas": [
+   {
+    "id": 160,
+    "name": {
+     "fr": "Hamadia",
+     "en": "Hamadia",
+     "ar": "حمادية"
+    },
+    "communes": [
+     {
+      "id": 418,
+      "name": {
+       "fr": "Bougara",
+       "en": "Bougara",
+       "ar": "بوقرة"
+      }
+     },
+     {
+      "id": 426,
+      "name": {
+       "fr": "Hamadia",
+       "en": "Hamadia",
+       "ar": "حمادية"
+      }
+     },
+     {
+      "id": 439,
+      "name": {
+       "fr": "Rechaiga",
+       "en": "Rechaiga",
+       "ar": "الرشايقة"
+      }
+     }
+    ]
+   },
+   {
+    "id": 161,
+    "name": {
+     "fr": "Ksar Chellala",
+     "en": "Ksar Chellala",
+     "ar": "قصر الشلالة"
+    },
+    "communes": [
+     {
+      "id": 427,
+      "name": {
+       "fr": "Ksar Chellala",
+       "en": "Ksar Chellala",
+       "ar": "قصر الشلالة"
+      }
+     },
+     {
+      "id": 442,
+      "name": {
+       "fr": "Serghine",
+       "en": "Serghine",
+       "ar": "سرغين"
+      }
+     },
+     {
+      "id": 454,
+      "name": {
+       "fr": "Zmalet El Emir Abdelkade",
+       "en": "Zmalet El Emir Abdelkade",
+       "ar": "زمالة الأمير عبد القادر"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "65",
+  "name": {
+   "fr": "Aïn Oussera",
+   "en": "Aïn Oussera",
+   "ar": "عين وسارة"
+  },
+  "dairas": [
+   {
+    "id": 205,
+    "name": {
+     "fr": "Ain Oussera",
+     "en": "Ain Oussera",
+     "ar": "عين وسارة"
+    },
+    "communes": [
+     {
+      "id": 583,
+      "name": {
+       "fr": "Ain Oussera",
+       "en": "Ain Oussera",
+       "ar": "عين وسارة"
+      }
+     },
+     {
+      "id": 598,
+      "name": {
+       "fr": "Guernini",
+       "en": "Guernini",
+       "ar": "قرنيني"
+      }
+     }
+    ]
+   },
+   {
+    "id": 206,
+    "name": {
+     "fr": "Birine",
+     "en": "Birine",
+     "ar": "بيرين"
+    },
+    "communes": [
+     {
+      "id": 585,
+      "name": {
+       "fr": "Benhar",
+       "en": "Benhar",
+       "ar": "بنهار"
+      }
+     },
+     {
+      "id": 587,
+      "name": {
+       "fr": "Birine",
+       "en": "Birine",
+       "ar": "بيرين"
+      }
+     }
+    ]
+   },
+   {
+    "id": 212,
+    "name": {
+     "fr": "Had Sahary",
+     "en": "Had Sahary",
+     "ar": "حد الصحاري"
+    },
+    "communes": [
+     {
+      "id": 581,
+      "name": {
+       "fr": "Ain Fekka",
+       "en": "Ain Fekka",
+       "ar": "عين فقه"
+      }
+     },
+     {
+      "id": 588,
+      "name": {
+       "fr": "Bouira Lahdab",
+       "en": "Bouira Lahdab",
+       "ar": "بويرة الأحداب"
+      }
+     },
+     {
+      "id": 600,
+      "name": {
+       "fr": "Had Sahary",
+       "en": "Had Sahary",
+       "ar": "حد الصحاري"
+      }
+     }
+    ]
+   },
+   {
+    "id": 215,
+    "name": {
+     "fr": "Sidi Laadjel",
+     "en": "Sidi Laadjel",
+     "ar": "سيدي لعجال"
+    },
+    "communes": [
+     {
+      "id": 596,
+      "name": {
+       "fr": "El Khemis",
+       "en": "El Khemis",
+       "ar": "الخميس"
+      }
+     },
+     {
+      "id": 603,
+      "name": {
+       "fr": "Hassi Fedoul",
+       "en": "Hassi Fedoul",
+       "ar": "حاسي فدول"
+      }
+     },
+     {
+      "id": 611,
+      "name": {
+       "fr": "Sidi Laadjel",
+       "en": "Sidi Laadjel",
+       "ar": "سيدي لعجال"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "66",
+  "name": {
+   "fr": "Messaad",
+   "en": "Messaad",
+   "ar": "مسعد"
+  },
+  "dairas": [
+   {
+    "id": 211,
+    "name": {
+     "fr": "Faidh El Botma",
+     "en": "Faidh El Botma",
+     "ar": "فيض البطمة"
+    },
+    "communes": [
+     {
+      "id": 584,
+      "name": {
+       "fr": "Amourah",
+       "en": "Amourah",
+       "ar": "عمورة"
+      }
+     },
+     {
+      "id": 597,
+      "name": {
+       "fr": "Faidh El Botma",
+       "en": "Faidh El Botma",
+       "ar": "فيض البطمة"
+      }
+     },
+     {
+      "id": 607,
+      "name": {
+       "fr": "Oum Laadham",
+       "en": "Oum Laadham",
+       "ar": "أم العظام"
+      }
+     }
+    ]
+   },
+   {
+    "id": 214,
+    "name": {
+     "fr": "Messaad",
+     "en": "Messaad",
+     "ar": "مسعد"
+    },
+    "communes": [
+     {
+      "id": 591,
+      "name": {
+       "fr": "Deldoul",
+       "en": "Deldoul",
+       "ar": "دلدول"
+      }
+     },
+     {
+      "id": 599,
+      "name": {
+       "fr": "Guettara",
+       "en": "Guettara",
+       "ar": "قطارة"
+      }
+     },
+     {
+      "id": 605,
+      "name": {
+       "fr": "Messaad",
+       "en": "Messaad",
+       "ar": "مسعد"
+      }
+     },
+     {
+      "id": 608,
+      "name": {
+       "fr": "Sed Rahal",
+       "en": "Sed Rahal",
+       "ar": "سد الرحال"
+      }
+     },
+     {
+      "id": 609,
+      "name": {
+       "fr": "Selmana",
+       "en": "Selmana",
+       "ar": "سلمانة"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "67",
+  "name": {
+   "fr": "Ksar El Boukhari",
+   "en": "Ksar El Boukhari",
+   "ar": "قصر البخاري"
+  },
+  "dairas": [
+   {
+    "id": 303,
+    "name": {
+     "fr": "Ain Boucif",
+     "en": "Ain Boucif",
+     "ar": "عين بوسيف"
+    },
+    "communes": [
+     {
+      "id": 867,
+      "name": {
+       "fr": "Ain Boucif",
+       "en": "Ain Boucif",
+       "ar": "عين بوسيف"
+      }
+     },
+     {
+      "id": 893,
+      "name": {
+       "fr": "El Ouinet",
+       "en": "El Ouinet",
+       "ar": "العوينات"
+      }
+     },
+     {
+      "id": 895,
+      "name": {
+       "fr": "Kef Lakhdar",
+       "en": "Kef Lakhdar",
+       "ar": "الكاف الاخضر"
+      }
+     },
+     {
+      "id": 910,
+      "name": {
+       "fr": "Ouled Emaaraf",
+       "en": "Ouled Emaaraf",
+       "ar": "أولاد امعرف"
+      }
+     },
+     {
+      "id": 919,
+      "name": {
+       "fr": "Sidi Demed",
+       "en": "Sidi Demed",
+       "ar": "سيدي دامد"
+      }
+     }
+    ]
+   },
+   {
+    "id": 304,
+    "name": {
+     "fr": "Aziz",
+     "en": "Aziz",
+     "ar": "عزيز"
+    },
+    "communes": [
+     {
+      "id": 870,
+      "name": {
+       "fr": "Aziz",
+       "en": "Aziz",
+       "ar": "عزيز"
+      }
+     },
+     {
+      "id": 885,
+      "name": {
+       "fr": "Derrag",
+       "en": "Derrag",
+       "ar": "دراق"
+      }
+     },
+     {
+      "id": 912,
+      "name": {
+       "fr": "Oum El Djellil",
+       "en": "Oum El Djellil",
+       "ar": "أم الجليل"
+      }
+     }
+    ]
+   },
+   {
+    "id": 307,
+    "name": {
+     "fr": "Chahbounia",
+     "en": "Chahbounia",
+     "ar": "الشهبونية"
+    },
+    "communes": [
+     {
+      "id": 877,
+      "name": {
+       "fr": "Bouaiche",
+       "en": "Bouaiche",
+       "ar": "بوعيش"
+      }
+     },
+     {
+      "id": 880,
+      "name": {
+       "fr": "Boughzoul",
+       "en": "Boughzoul",
+       "ar": "بوغزول"
+      }
+     },
+     {
+      "id": 882,
+      "name": {
+       "fr": "Chabounia",
+       "en": "Chabounia",
+       "ar": "الشهبونية"
+      }
+     }
+    ]
+   },
+   {
+    "id": 308,
+    "name": {
+     "fr": "Chellalat El Adhaoura",
+     "en": "Chellalat El Adhaoura",
+     "ar": "شلالة العذاورة"
+    },
+    "communes": [
+     {
+      "id": 868,
+      "name": {
+       "fr": "Ain Ouksir",
+       "en": "Ain Ouksir",
+       "ar": "عين اقصير"
+      }
+     },
+     {
+      "id": 883,
+      "name": {
+       "fr": "Chelalet El Adhaoura",
+       "en": "Chelalet El Adhaoura",
+       "ar": "شلالة العذاورة"
+      }
+     },
+     {
+      "id": 884,
+      "name": {
+       "fr": "Cheniguel",
+       "en": "Cheniguel",
+       "ar": "شنيقل"
+      }
+     },
+     {
+      "id": 926,
+      "name": {
+       "fr": "Tafraout",
+       "en": "Tafraout",
+       "ar": "تفراوت"
+      }
+     }
+    ]
+   },
+   {
+    "id": 312,
+    "name": {
+     "fr": "Ksar El Boukhari",
+     "en": "Ksar El Boukhari",
+     "ar": "قصر البخاري"
+    },
+    "communes": [
+     {
+      "id": 897,
+      "name": {
+       "fr": "Ksar El Boukhari",
+       "en": "Ksar El Boukhari",
+       "ar": "قصر البخاري"
+      }
+     },
+     {
+      "id": 898,
+      "name": {
+       "fr": "M'fatha",
+       "en": "M'fatha",
+       "ar": "مفاتحة"
+      }
+     },
+     {
+      "id": 915,
+      "name": {
+       "fr": "Saneg",
+       "en": "Saneg",
+       "ar": "السانق"
+      }
+     }
+    ]
+   },
+   {
+    "id": 315,
+    "name": {
+     "fr": "Ouled Antar",
+     "en": "Ouled Antar",
+     "ar": "أولاد عنتر"
+    },
+    "communes": [
+     {
+      "id": 876,
+      "name": {
+       "fr": "Boghar",
+       "en": "Boghar",
+       "ar": "بوغار"
+      }
+     },
+     {
+      "id": 906,
+      "name": {
+       "fr": "Ouled Antar",
+       "en": "Ouled Antar",
+       "ar": "أولاد عنتر"
+      }
+     },
+     {
+      "id": 911,
+      "name": {
+       "fr": "Ouled Hellal",
+       "en": "Ouled Hellal",
+       "ar": "أولاد هلال"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "68",
+  "name": {
+   "fr": "Bou Saâda",
+   "en": "Bou Saâda",
+   "ar": "بوسعادة"
+  },
+  "dairas": [
+   {
+    "id": 333,
+    "name": {
+     "fr": "Ain El Melh",
+     "en": "Ain El Melh",
+     "ar": "عين الملح"
+    },
+    "communes": [
+     {
+      "id": 964,
+      "name": {
+       "fr": "Ain El Melh",
+       "en": "Ain El Melh",
+       "ar": "عين الملح"
+      }
+     },
+     {
+      "id": 965,
+      "name": {
+       "fr": "Ain Fares",
+       "en": "Ain Fares",
+       "ar": "عين فارس"
+      }
+     },
+     {
+      "id": 967,
+      "name": {
+       "fr": "Ain Rich",
+       "en": "Ain Rich",
+       "ar": "عين الريش"
+      }
+     },
+     {
+      "id": 973,
+      "name": {
+       "fr": "Bir Foda",
+       "en": "Bir Foda",
+       "ar": "بئر فضة"
+      }
+     },
+     {
+      "id": 1004,
+      "name": {
+       "fr": "Sidi M'hamed",
+       "en": "Sidi M'hamed",
+       "ar": "سيدي امحمد"
+      }
+     }
+    ]
+   },
+   {
+    "id": 334,
+    "name": {
+     "fr": "Ben Srour",
+     "en": "Ben Srour",
+     "ar": "بن سرور"
+    },
+    "communes": [
+     {
+      "id": 969,
+      "name": {
+       "fr": "Ben Srour",
+       "en": "Ben Srour",
+       "ar": "بن سرور"
+      }
+     },
+     {
+      "id": 992,
+      "name": {
+       "fr": "Mohamed Boudiaf",
+       "en": "Mohamed Boudiaf",
+       "ar": "محمد بوضياف"
+      }
+     },
+     {
+      "id": 999,
+      "name": {
+       "fr": "Ouled Slimane",
+       "en": "Ouled Slimane",
+       "ar": "أولاد سليمان"
+      }
+     },
+     {
+      "id": 1009,
+      "name": {
+       "fr": "Zarzour",
+       "en": "Zarzour",
+       "ar": "زرزور"
+      }
+     }
+    ]
+   },
+   {
+    "id": 335,
+    "name": {
+     "fr": "Bousaada",
+     "en": "Bousaada",
+     "ar": "بوسعادة"
+    },
+    "communes": [
+     {
+      "id": 974,
+      "name": {
+       "fr": "Bou Saada",
+       "en": "Bou Saada",
+       "ar": "بوسعادة"
+      }
+     },
+     {
+      "id": 979,
+      "name": {
+       "fr": "El Hamel",
+       "en": "El Hamel",
+       "ar": "الهامل"
+      }
+     },
+     {
+      "id": 1000,
+      "name": {
+       "fr": "Oulteme",
+       "en": "Oulteme",
+       "ar": "ولتام"
+      }
+     }
+    ]
+   },
+   {
+    "id": 337,
+    "name": {
+     "fr": "Djebel Messaad",
+     "en": "Djebel Messaad",
+     "ar": "جبل مساعد"
+    },
+    "communes": [
+     {
+      "id": 978,
+      "name": {
+       "fr": "Djebel Messaad",
+       "en": "Djebel Messaad",
+       "ar": "جبل مساعد"
+      }
+     },
+     {
+      "id": 1005,
+      "name": {
+       "fr": "Slim",
+       "en": "Slim",
+       "ar": "سليم"
+      }
+     }
+    ]
+   },
+   {
+    "id": 339,
+    "name": {
+     "fr": "Khoubana",
+     "en": "Khoubana",
+     "ar": "خبانة"
+    },
+    "communes": [
+     {
+      "id": 980,
+      "name": {
+       "fr": "El Houamed",
+       "en": "El Houamed",
+       "ar": "الحوامد"
+      }
+     },
+     {
+      "id": 983,
+      "name": {
+       "fr": "Khoubana",
+       "en": "Khoubana",
+       "ar": "خبانة"
+      }
+     },
+     {
+      "id": 984,
+      "name": {
+       "fr": "M'cif",
+       "en": "M'cif",
+       "ar": "مسيف"
+      }
+     }
+    ]
+   },
+   {
+    "id": 342,
+    "name": {
+     "fr": "Medjedel",
+     "en": "Medjedel",
+     "ar": "امجدل"
+    },
+    "communes": [
+     {
+      "id": 990,
+      "name": {
+       "fr": "Medjedel",
+       "en": "Medjedel",
+       "ar": "امجدل"
+      }
+     },
+     {
+      "id": 991,
+      "name": {
+       "fr": "Menaa",
+       "en": "Menaa",
+       "ar": "مناعة"
+      }
+     }
+    ]
+   },
+   {
+    "id": 344,
+    "name": {
+     "fr": "Ouled Sidi Brahim",
+     "en": "Ouled Sidi Brahim",
+     "ar": "أولاد سيدي ابراهيم"
+    },
+    "communes": [
+     {
+      "id": 971,
+      "name": {
+       "fr": "Benzouh",
+       "en": "Benzouh",
+       "ar": "بن زوه"
+      }
+     },
+     {
+      "id": 998,
+      "name": {
+       "fr": "Ouled Sidi Brahim",
+       "en": "Ouled Sidi Brahim",
+       "ar": "أولاد سيدي ابراهيم"
+      }
+     }
+    ]
+   },
+   {
+    "id": 346,
+    "name": {
+     "fr": "Sidi Ameur",
+     "en": "Sidi Ameur",
+     "ar": "سيدي عامر"
+    },
+    "communes": [
+     {
+      "id": 1002,
+      "name": {
+       "fr": "Sidi Ameur",
+       "en": "Sidi Ameur",
+       "ar": "سيدي عامر"
+      }
+     },
+     {
+      "id": 1007,
+      "name": {
+       "fr": "Tamsa",
+       "en": "Tamsa",
+       "ar": "تامسة"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "code": "69",
+  "name": {
+   "fr": "El Abiodh Sidi Cheikh",
+   "en": "El Abiodh Sidi Cheikh",
+   "ar": "الأبيض سيدي الشيخ"
+  },
+  "dairas": [
+   {
+    "id": 379,
+    "name": {
+     "fr": "Boussemghoun",
+     "en": "Boussemghoun",
+     "ar": "بوسمغون"
+    },
+    "communes": [
+     {
+      "id": 1095,
+      "name": {
+       "fr": "Boussemghoun",
+       "en": "Boussemghoun",
+       "ar": "بوسمغون"
+      }
+     }
+    ]
+   },
+   {
+    "id": 381,
+    "name": {
+     "fr": "Chellala",
+     "en": "Chellala",
+     "ar": "شلالة"
+    },
+    "communes": [
+     {
+      "id": 1098,
+      "name": {
+       "fr": "Chellala",
+       "en": "Chellala",
+       "ar": "شلالة"
+      }
+     },
+     {
+      "id": 1102,
+      "name": {
+       "fr": "El Mehara",
+       "en": "El Mehara",
+       "ar": "المحرة"
+      }
+     }
+    ]
+   },
+   {
+    "id": 383,
+    "name": {
+     "fr": "Labiodh Sidi Cheikh",
+     "en": "Labiodh Sidi Cheikh",
+     "ar": "الأبيض سيدي الشيخ"
+    },
+    "communes": [
+     {
+      "id": 1091,
+      "name": {
+       "fr": "Ain El Orak",
+       "en": "Ain El Orak",
+       "ar": "عين العراك"
+      }
+     },
+     {
+      "id": 1092,
+      "name": {
+       "fr": "Arbaouat",
+       "en": "Arbaouat",
+       "ar": "اربوات"
+      }
+     },
+     {
+      "id": 1100,
+      "name": {
+       "fr": "El Bnoud",
+       "en": "El Bnoud",
+       "ar": "البنود"
+      }
+     },
+     {
+      "id": 1106,
+      "name": {
+       "fr": "Labiodh Sidi Cheikh",
+       "en": "Labiodh Sidi Cheikh",
+       "ar": "الأبيض سيدي الشيخ"
       }
      }
     ]

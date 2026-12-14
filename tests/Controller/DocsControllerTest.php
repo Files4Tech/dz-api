@@ -74,6 +74,52 @@ final class DocsControllerTest extends WebTestCase
         $this->assertSelectorExists('.docs-sidebar a[aria-current="page"][href="/ar/docs/communes"]');
     }
 
+    public function testLocatePageDocumentsTheEndpoint(): void
+    {
+        $client = static::createClient();
+        ApiServiceFactory::createDefaults();
+        $client->request('GET', '/fr/docs/locate');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorTextContains('#endpoints', '/api/v1/locate?lat={lat}&lon={lon}');
+        $this->assertSelectorCount(2, '#try fieldset input');
+        $this->assertSelectorExists('.docs-sidebar a[aria-current="page"][href="/fr/docs/locate"]');
+    }
+
+    public function testPostalCodesPageDocumentsTheEndpoints(): void
+    {
+        $client = static::createClient();
+        ApiServiceFactory::createDefaults();
+        $client->request('GET', '/en/docs/postal-codes');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorCount(4, '#endpoints .endpoint');
+        $this->assertSelectorExists('#notes a[href="https://www.geonames.org"]');
+        $this->assertSelectorExists('.docs-sidebar a[aria-current="page"][href="/en/docs/postal-codes"]');
+    }
+
+    public function testExchangeRatesPageDocumentsTheEndpoints(): void
+    {
+        $client = static::createClient();
+        ApiServiceFactory::createDefaults();
+        $client->request('GET', '/ar/docs/exchange-rates');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorCount(3, '#endpoints .endpoint');
+        $this->assertSelectorExists('.docs-sidebar a[aria-current="page"][href="/ar/docs/exchange-rates"]');
+    }
+
+    public function testSchoolHolidaysPageDocumentsTheEndpoints(): void
+    {
+        $client = static::createClient();
+        ApiServiceFactory::createDefaults();
+        $client->request('GET', '/ar/docs/school-holidays');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorCount(2, '#endpoints .endpoint');
+        $this->assertSelectorExists('.docs-sidebar a[aria-current="page"][href="/ar/docs/school-holidays"]');
+    }
+
     public function testAuthenticationPageExplainsTheTokens(): void
     {
         $client = static::createClient();

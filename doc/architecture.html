@@ -29,6 +29,7 @@
             <li><a href="domaine-api.html">Api (services et tokens)</a></li>
             <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
             <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-finance.html">Finance (taux de change)</a></li>
             <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
             <li><a href="domaine-newsletter.html">Newsletter</a></li>
             <li><a href="domaine-contact.html">Contact</a></li>
@@ -116,11 +117,12 @@
             <tr><td>Account</td><td><code>User</code>, <code>UserLogin</code>, <code>ResetPasswordRequest</code></td></tr>
             <tr><td>Analytics</td><td><code>PageVisit</code>, <code>ApiCall</code>, <code>ArchivedVisitCount</code></td></tr>
             <tr><td>Api</td><td><code>ApiService</code>, <code>ApiToken</code></td></tr>
-            <tr><td>Calendar</td><td><code>AlgerianHoliday</code></td></tr>
+            <tr><td>Calendar</td><td><code>AlgerianHoliday</code>, <code>AlgerianSchoolHoliday</code></td></tr>
             <tr><td>Contact</td><td><code>ContactMessage</code></td></tr>
             <tr><td>Docs</td><td><code>ChangelogVersion</code></td></tr>
+            <tr><td>Finance</td><td><code>AlgerianExchangeRate</code></td></tr>
             <tr><td>Newsletter</td><td><code>Newsletter</code>, <code>NewsletterSubscriber</code></td></tr>
-            <tr><td>Territory</td><td><code>AlgerianWilaya</code>, <code>AlgerianDaira</code>, <code>AlgerianCommune</code></td></tr>
+            <tr><td>Territory</td><td><code>AlgerianWilaya</code>, <code>AlgerianDaira</code>, <code>AlgerianCommune</code>, <code>AlgerianPostalCode</code></td></tr>
         </table>
         <p>Stratégie de nommage <code>underscore</code> : <code>firstName</code> devient la colonne <code>first_name</code>.
             La table des utilisateurs s'appelle <code>`user`</code> (mot réservé, entre guillemets).</p>
@@ -141,15 +143,19 @@
             <li><code>templates/base.html.twig</code> : en-tête, pied de page, sélecteur de langue, <code>dir="rtl"</code> en arabe, bannière de confirmation d'e-mail (<code>partials/_verify_banner.html.twig</code>), bandeau de la 2FA (<code>partials/_two_factor_banner.html.twig</code>).</li>
             <li><code>templates/bundles/EasyAdminBundle/layout.html.twig</code> : étend la mise en page d'EasyAdmin pour afficher le bandeau de la 2FA.</li>
             <li><code>templates/docs/</code> : documentation publique, une page Twig par API (<code>docs/services/{slug}.html.twig</code>), macros des onglets de code (<code>_macros.html.twig</code>), encadré du token (<code>_token_status.html.twig</code>).</li>
+            <li><code>templates/legal/</code> : mentions légales (<code>/{_locale}/legal-notice</code>) et politique de confidentialité (<code>/{_locale}/privacy</code>), un texte par langue. Les valeurs viennent du paramètre <code>app.legal</code>.</li>
             <li><code>templates/admin/</code> : tableau de bord et page des sauvegardes (étendent <code>@EasyAdmin/page/content.html.twig</code>).</li>
             <li><code>templates/security/two_factor.html.twig</code> : formulaire du code, déclaré dans <code>config/packages/scheb_2fa.yaml</code>.</li>
-            <li><code>public/css/app.css</code> (site), <code>public/css/admin.css</code> (back-office), <code>public/js/app.js</code> (menus, onglets de code, copie, confirmations <code>data-confirm</code>).</li>
+            <li><code>public/css/app.css</code> (site), <code>public/css/admin.css</code> (back-office), <code>public/js/app.js</code> (menus, onglets de code, copie, confirmations <code>data-confirm</code>), <code>public/js/cards-slider.js</code> (accueil : défilement des jeux de données toutes les 5 secondes, par 3, 2 ou 1 selon l'écran ; arrêté au survol, au clavier et si le système demande moins d'animations).</li>
+            <li><code>public/js/tools/</code> : fichiers JavaScript proposés dans Outils, exécutés aussi par les exemples des pages. <code>public/js/tools-demo.js</code> pilote ces exemples.</li>
+            <li><code>resources/territory/</code> : limites des communes pour l'API de position et codes postaux. Voir <a href="domaine-territory.html#gps">Territory</a>.</li>
+            <li><code>resources/tools/</code>, à la racine du projet : code à télécharger que le site n'exécute pas (PHP, Python, React, Vue, Alpine.js, archives pour frameworks). Il est hors de <code>public/</code> pour que le serveur n'exécute pas les fichiers PHP. Voir <a href="domaine-tools.html">Tools</a>.</li>
             <li><code>public/lib/sweetalert2/</code> : SweetAlert2 11.26.26 (licence MIT), chargé par la page Mon compte pour les confirmations. Garder les fichiers séparés <code>sweetalert2.min.js</code> et <code>sweetalert2.min.css</code> : la version <code>all</code> ajoute une balise <code>&lt;style&gt;</code>, que la CSP bloque. Une page qui utilise <code>data-confirm</code> doit charger ces deux fichiers, sinon la fenêtre du navigateur s'affiche.</li>
         </ul>
 
         <h2 id="tests">Tests</h2>
         <ul>
-            <li><code>php bin/phpunit</code>. Base <code>&lt;base&gt;_test</code> (suffixe ajouté par <code>dbname_suffix</code>), URL dans <code>.env.test.local</code>.</li>
+            <li><code>rm -rf var/cache/test</code>, puis <code>php bin/phpunit</code>. Sans la première commande, les tests des pages d'erreur, qui tournent sans debug, lisent les anciens textes et templates. Base <code>&lt;base&gt;_test</code> (suffixe ajouté par <code>dbname_suffix</code>), URL dans <code>.env.test.local</code>.</li>
             <li><code>WebTestCase</code> pour les pages et l'API, <code>KernelTestCase</code> pour les services et les commandes, <code>ResetDatabase</code> de Foundry.</li>
             <li><code>UserFactory::new()-&gt;withTwoFactor()</code> donne un utilisateur avec un secret TOTP connu (<code>UserFactory::TOTP_SECRET</code>) ; les tests calculent le code avec <code>OTPHP\TOTP</code>.</li>
             <li>Les limites de débit sont désactivées en test, sauf <code>api_token</code> et <code>two_factor_code</code> (cache en mémoire).</li>

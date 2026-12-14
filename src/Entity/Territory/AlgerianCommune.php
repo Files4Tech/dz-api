@@ -15,6 +15,7 @@ use App\Service\Api\ApiServices;
 use App\Service\Territory\TerritoryUnit;
 use App\State\Territory\AlgerianCommuneCollectionProvider;
 use App\State\Territory\AlgerianDairaCommunesProvider;
+use App\State\Territory\LocatedCommuneProvider;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -76,6 +77,18 @@ use Symfony\Component\Validator\Constraints as Assert;
             paginationEnabled: false,
             provider: AlgerianDairaCommunesProvider::class,
             security: "is_granted('API_SERVICE', '".ApiServices::DAIRAS."')",
+            securityMessage: 'This API token does not give access to this API.',
+        ),
+        new Get(
+            uriTemplate: '/locate',
+            uriVariables: [],
+            description: 'The commune that contains a GPS position (WGS 84). Required query parameters: lat (latitude) and lon (longitude), in decimal degrees.',
+            provider: LocatedCommuneProvider::class,
+            openapi: new Operation(parameters: [
+                new Parameter('lat', 'query', 'Latitude in decimal degrees, for example 36.7538.', true, schema: ['type' => 'number']),
+                new Parameter('lon', 'query', 'Longitude in decimal degrees, for example 3.0588.', true, schema: ['type' => 'number']),
+            ]),
+            security: "is_granted('API_SERVICE', '".ApiServices::LOCATE."')",
             securityMessage: 'This API token does not give access to this API.',
         ),
     ],

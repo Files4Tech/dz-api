@@ -28,7 +28,7 @@ final class ApiErrorTest extends WebTestCase
 
     public function testUnknownEndpointIsNotFound(): void
     {
-        $this->client->request('GET', '/api/v1/postal-codes');
+        $this->client->request('GET', '/api/v1/unknown');
 
         $this->assertError(404, 'Not Found', 'This resource does not exist.');
         $this->assertStringContainsString('/en/docs', $this->getError()['detail']);

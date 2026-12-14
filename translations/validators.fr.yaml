@@ -19,6 +19,10 @@ contact:
         too_long: Votre message ne doit pas dépasser {{ limit }} caractères.
 algerian_holiday:
     already_exists: Cette fête existe déjà à cette date.
+algerian_school_holiday:
+    already_exists: "Ces vacances existent déjà pour cette année scolaire."
+    school_year_format: "L'année scolaire doit avoir la forme 2026-2027."
+    back_to_school_after: "La reprise doit être après le dernier jour de classe."
 changelog_version:
     already_exists: "Cette version existe déjà."
     version_format: "La version doit avoir trois nombres séparés par des points, par exemple 1.4.0."

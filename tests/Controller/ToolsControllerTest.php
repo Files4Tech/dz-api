@@ -25,6 +25,86 @@ final class ToolsControllerTest extends WebTestCase
         $this->assertSelectorExists('header a[aria-current="page"][href="/fr/tools"]');
     }
 
+    #[DataProvider('provideCodePages')]
+    public function testEveryFileOfTheCodePagesCanBeDownloaded(string $page, int $count): void
+    {
+        $links = $this->client->request('GET', '/ar/tools/'.$page)->filter('main a[download]')->extract(['href']);
+
+        $this->assertResponseIsSuccessful();
+        $this->assertCount($count, $links);
+        foreach ($links as $link) {
+            $this->client->request('GET', $link);
+            $this->assertResponseIsSuccessful();
+            $this->assertStringContainsString('attachment; filename='.basename($link), (string) $this->client->getResponse()->headers->get('Content-Disposition'));
+        }
+    }
+
+    /**
+     * @return iterable<string, array{string, int}>
+     */
+    public static function provideCodePages(): iterable
+    {
+        yield 'map of the communes' => ['communes-map', 2];
+        yield 'interactive map' => ['interactive-map', 1];
+        yield 'data for frameworks' => ['framework-data', 4];
+        // The three components, the version without a library and the data.
+        yield 'form components' => ['form-components', 5];
+        yield 'wilaya finder' => ['wilaya-finder', 4];
+    }
+
+    public function testMapOfTheCommunesHasTheSameCommunesAsTheTerritoryFiles(): void
+    {
+        $directory = \dirname(__DIR__, 2).'/public/territory/';
+        $map = json_decode((string) file_get_contents($directory.'algeria-communes-map.json'), true, flags: \JSON_THROW_ON_ERROR);
+        $communes = json_decode((string) file_get_contents($directory.'algeria-communes.json'), true, flags: \JSON_THROW_ON_ERROR);
+
+        $this->assertSame(array_column($communes, 'id'), array_column($map['communes'], 'id'));
+        $this->assertSame(array_column($communes, 'daira_id'), array_column($map['communes'], 'daira'));
+        $this->assertCount(69, $map['wilayas']);
+    }
+
+    #[DataProvider('provideFrameworks')]
+    public function testFrameworkArchiveHasTheCodeAndTheData(string $framework, string $dataDirectory): void
+    {
+        $this->client->request('GET', '/fr/tools/framework-data/algeria-'.$framework.'.zip');
+        $this->assertResponseIsSuccessful();
+
+        $file = (string) tempnam(sys_get_temp_dir(), 'dzapi-test');
+        file_put_contents($file, $this->client->getInternalResponse()->getContent());
+        $zip = new \ZipArchive();
+        $this->assertTrue($zip->open($file));
+        $this->assertNotFalse($zip->locateName('algeria-'.$framework.'/README.md'));
+        $communes = json_decode((string) $zip->getFromName('algeria-'.$framework.'/'.$dataDirectory.'/algeria-communes.json'), true, flags: \JSON_THROW_ON_ERROR);
+        $this->assertCount(1541, $communes);
+        for ($i = 0; $i < $zip->numFiles; ++$i) {
+            if (str_ends_with((string) $zip->getNameIndex($i), '.php')) {
+                // Throws a ParseError when the syntax is not valid.
+                token_get_all((string) $zip->getFromIndex($i), \TOKEN_PARSE);
+            }
+        }
+        $zip->close();
+        unlink($file);
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function provideFrameworks(): iterable
+    {
+        yield 'Laravel' => ['laravel', 'database/data'];
+        yield 'Symfony' => ['symfony', 'src/DataFixtures/data'];
+        yield 'Django' => ['django', 'algeria/data'];
+        yield 'Prisma' => ['prisma', 'prisma/data'];
+    }
+
+    public function testUnknownCodeFilesAreNotFound(): void
+    {
+        foreach (['communes-map/unknown.js', 'framework-data/algeria-rails.zip', 'form-components/unknown.js', 'wilaya-finder/unknown.php'] as $path) {
+            $this->client->request('GET', '/fr/tools/'.$path);
+            $this->assertResponseStatusCodeSame(404);
+        }
+    }
+
     public function testEveryFileOfTheTerritoryPageCanBeDownloaded(): void
     {
         $links = $this->client->request('GET', '/fr/tools/territory-data')->filter('.tool-downloads a[download]')->extract(['href']);
@@ -42,7 +122,7 @@ final class ToolsControllerTest extends WebTestCase
         $crawler = $this->client->request('GET', '/ar/tools/territory-data');
 
         $this->assertResponseIsSuccessful();
-        $this->assertCount(59, $crawler->filter('.tool-demo #wilaya option'));
+        $this->assertCount(70, $crawler->filter('.tool-demo #wilaya option'));
         $this->assertSelectorTextContains('.tool-demo #wilaya', '16 - الجزائر');
         // The code to copy is shown as text.
         $this->assertSelectorTextContains('#lists-html_fr', '<select id="wilaya" name="wilaya">');
@@ -89,10 +169,10 @@ final class ToolsControllerTest extends WebTestCase
     public static function provideGeojsonMaps(): iterable
     {
         yield 'country' => ['algeria-country', 1];
-        yield 'wilayas' => ['algeria-wilayas', 58];
-        yield 'light wilayas' => ['algeria-wilayas-light', 58];
-        yield 'centers of the wilayas' => ['algeria-wilayas-centers', 58];
-        yield 'dairas' => ['algeria-dairas', 548];
+        yield 'wilayas' => ['algeria-wilayas', 69];
+        yield 'light wilayas' => ['algeria-wilayas-light', 69];
+        yield 'centers of the wilayas' => ['algeria-wilayas-centers', 69];
+        yield 'dairas' => ['algeria-dairas', 549];
         yield 'communes' => ['algeria-communes', 1541];
     }
 
@@ -110,8 +190,8 @@ final class ToolsControllerTest extends WebTestCase
 
         $this->client->request('GET', '/fr/tools/svg-maps');
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.svg-map h2', 'Carte des 58 wilayas');
-        $this->assertSelectorExists('a[href="https://simplemaps.com/resources/svg-license"]');
+        $this->assertSelectorTextContains('.svg-map h2', 'Carte des 69 wilayas');
+        $this->assertSelectorExists('a[href="https://opendatacommons.org/licenses/odbl/1-0/"]');
 
         $this->client->request('GET', '/fr/tools/svg-maps/algeria-wilayas.svg');
         $this->assertResponseIsSuccessful();

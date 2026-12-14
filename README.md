@@ -10,7 +10,7 @@ This file explains how to set up a development environment for the first time.
 
 ## 1. Requirements
 
-- PHP 8.5 or later, with the `ctype`, `iconv`, `intl` and `pdo_mysql` extensions.
+- PHP 8.4 or later, with the `ctype`, `iconv`, `intl` and `pdo_mysql` extensions.
 - Composer 2.
 - MariaDB (or MySQL 8). You need two databases: one for the site and one for
   the tests.
@@ -108,7 +108,7 @@ Run these commands after the fixtures, because the fixtures empty the database.
 In production, run them without the fixtures.
 
 ```bash
-# The API services (holidays, wilayas, dairas, communes), which the API tokens belong to.
+# The API services (holidays, wilayas, dairas, communes, locate, postal-codes, exchange-rates, school-holidays), which the API tokens belong to.
 # Run it again after a new service is added to App\Service\Api\ApiServices: the service then
 # appears in the documentation, on the home page and in the account page.
 php bin/console app:api:sync-services
@@ -126,6 +126,15 @@ php bin/console app:calendar:sync-holidays 2024 2030
 mkdir -p var
 curl -fL -o var/communes.csv https://raw.githubusercontent.com/othmanus/algeria-cities/master/csv/algeria_cities.csv
 php bin/console app:territory:import-communes var/communes.csv
+
+# The postal codes, after the communes.
+php bin/console app:territory:import-postal-codes
+
+# The school holidays of each school year.
+php bin/console app:calendar:sync-school-holidays
+
+# The exchange rates of the last 5 days.
+php bin/console app:finance:fetch-exchange-rates
 ```
 
 Some French names of the CSV file have no accents (`Setif` instead of `Sétif`).
@@ -167,6 +176,7 @@ curl -H "Authorization: Bearer dzapi_dev_admin_wilayas" http://127.0.0.1:8000/ap
 ## 7. Run the tests
 
 ```bash
+rm -rf var/cache/test
 php bin/phpunit
 ```
 
@@ -212,6 +222,9 @@ Some files must be handled by hand:
 # Saves the database in files/dump (compressed, encrypted with APP_STORAGE_KEY) and
 # deletes the backups older than 15 days. The back office lists them in System > Backups.
 0 3 * * * cd ~/dz-api && php bin/console app:backup-database --no-interaction >> var/log/backup.log 2>&1
+
+# Saves the official exchange rates of the Bank of Algeria.
+0 12,18 * * * cd ~/dz-api && php bin/console app:finance:fetch-exchange-rates --no-interaction >> var/log/exchange-rates.log 2>&1
 ```
 
 ## 10. Operations

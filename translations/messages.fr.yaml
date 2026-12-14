@@ -58,6 +58,10 @@ home:
         communes: communes
         rest: réponses simples à lire
         languages: "langues : français, anglais, arabe"
+    map:
+        title: "Explorez l'Algérie, commune par commune"
+        text: "Survolez la carte pour reconnaître une wilaya, puis cliquez pour voir ses communes."
+        link: "Explorer les communes"
     features:
         kicker: Fonctionnalités
         title: Tout ce qu'il faut pour intégrer des données algériennes
@@ -92,6 +96,11 @@ home:
             text: "Les limites du pays, des wilayas, des daïras et des communes, à télécharger librement."
         open_tool: "Voir l'outil"
         locked: "Confirmez votre e-mail"
+        slider:
+            previous: "Jeux de données précédents"
+            next: "Jeux de données suivants"
+            pause: "Arrêter le défilement"
+            play: "Reprendre le défilement"
     start:
         kicker: Démarrer
         title: Votre première requête en trois étapes
@@ -320,14 +329,14 @@ contact:
 tools:
     download_count: "[0,1] %number% téléchargement|]1,Inf[ %number% téléchargements"
     title: "Outils"
-    lead: "En plus des API : des cartes et des fichiers sur l'Algérie, prêts à l'emploi."
+    lead: "En plus des API : des cartes, des fichiers, du code à copier et un calendrier des jours fériés en Algérie, prêts à l'emploi."
     open: "Ouvrir l'outil"
     territory_data:
         title: "Wilayas, daïras et communes"
-        summary: "Les 58 wilayas, 548 daïras et 1541 communes en CSV, JSON et SQL, et des listes déroulantes prêtes à copier."
+        summary: "Les 69 wilayas, 549 daïras et 1541 communes à télécharger en CSV, JSON et SQL, et deux listes déroulantes (wilaya et commune) à copier."
         lead: "Le découpage de l'Algérie à télécharger pour remplir votre base de données, et deux listes déroulantes wilaya et commune à copier dans vos formulaires. Tout est libre, sans compte ni token."
-        wilayas: "58 wilayas"
-        dairas: "548 daïras"
+        wilayas: "69 wilayas"
+        dairas: "549 daïras"
         communes: "1541 communes"
         all: "Tout en un seul fichier"
         csv:
@@ -354,12 +363,12 @@ tools:
             names: "Nom en français, en anglais et en arabe. Le fichier JSON unique les groupe dans un objet name."
         notes:
             title: "Bon à savoir"
-            division: "Les données suivent le découpage de 2019, en 58 wilayas. Les 11 wilayas créées en 2026 n'y sont pas encore."
+            division: "Les données suivent le découpage de 2026, en 69 wilayas (loi n° 26-06 du 4 avril 2026)."
             api: "Pour des données toujours à jour, utilisez plutôt <a href=\"%url%\">les API</a>."
             source: "Les noms viennent de"
     geojson_maps:
         title: "Cartes GeoJSON"
-        summary: "Les limites de l'Algérie, de ses wilayas, daïras et communes en GeoJSON, pour Leaflet, OpenLayers, QGIS…"
+        summary: "Les limites de l'Algérie, de ses wilayas, daïras et communes à télécharger en GeoJSON, pour Leaflet, OpenLayers ou QGIS."
         lead: "Les limites de l'Algérie à télécharger en GeoJSON, pour vos cartes interactives et vos analyses (Leaflet, OpenLayers, QGIS). Les noms sont en français, en anglais et en arabe. Le téléchargement est libre, sans compte ni token."
         download: "Télécharger le GeoJSON"
         credits: "Cartes établies par %brand% à partir des données de"
@@ -368,16 +377,16 @@ tools:
             title: "Contour de l'Algérie"
             text: "La frontière du pays dans un seul objet, pour un fond de carte ou pour centrer une carte."
         wilayas:
-            title: "Carte des 58 wilayas"
-            text: "Les limites précises de chaque wilaya (découpage de 2019), pour les analyses et les zooms rapprochés."
+            title: "Carte des 69 wilayas"
+            text: "Les limites précises de chaque wilaya (découpage de 2026), pour les analyses et les zooms rapprochés."
         wilayas_light:
-            title: "Carte des 58 wilayas, version légère"
+            title: "Carte des 69 wilayas, version légère"
             text: "Les mêmes wilayas avec des limites simplifiées : le fichier se charge vite dans une page web ou sur mobile."
         centers:
-            title: "Centres des 58 wilayas"
+            title: "Centres des 69 wilayas"
             text: "Un point à l'intérieur de chaque wilaya, pour placer un marqueur, un nom ou un chiffre. Ce point n'est pas la position du chef-lieu."
         dairas:
-            title: "Carte des 548 daïras"
+            title: "Carte des 549 daïras"
             text: "Les limites de chaque daïra, avec son nom et le code de sa wilaya."
         communes:
             title: "Carte des 1541 communes"
@@ -394,24 +403,155 @@ tools:
             text: "Téléchargez le fichier, placez-le sur votre site, puis chargez-le dans une bibliothèque de cartes."
         notes:
             title: "Bon à savoir"
-            division: "Les cartes suivent le découpage de 2019, en 58 wilayas, comme l'API. Les 11 wilayas créées en 2026 n'y sont pas encore."
+            division: "Les cartes suivent le découpage de 2026, en 69 wilayas, comme l'API."
             accuracy: "Les coordonnées sont en longitude et latitude (WGS 84). Les limites n'ont pas de valeur officielle."
     svg_maps:
         title: "Cartes SVG"
-        summary: "Des cartes vectorielles de l'Algérie à télécharger, pour vos sites, applications et documents."
+        summary: "La carte des 69 wilayas à télécharger en SVG, sans les noms ou avec les noms en français ou en arabe."
         lead: "Des cartes vectorielles de l'Algérie, à ouvrir dans un éditeur de code ou un logiciel de dessin (Inkscape, Illustrator, Figma). Le téléchargement est libre, sans compte ni token."
-        read_license: "Lire la licence"
         download: "Télécharger le SVG"
-        credits: "Cartes établies par %brand% à partir des cartes de"
+        credits: "Cartes établies par %brand% à partir des données de"
         wilayas:
-            title: "Carte des 58 wilayas"
-            text: "Une forme par wilaya (découpage de 2019). L'id de chaque forme est « DZ » suivi du code de la wilaya, par exemple DZ16 pour Alger."
+            title: "Carte des 69 wilayas"
+            text: "Une forme par wilaya (découpage de 2026). L'id de chaque forme est « DZ » suivi du code de la wilaya, par exemple DZ16 pour Alger."
         names_fr:
-            title: "Carte des 58 wilayas avec les noms en français"
+            title: "Carte des 69 wilayas avec les noms en français"
             text: "Les noms des wilayas en français, avec un agrandissement du nord pour les lire facilement. Les noms sont du texte : vous pouvez changer leur police, leur taille et leur couleur."
         names_ar:
-            title: "Carte des 58 wilayas avec les noms en arabe"
+            title: "Carte des 69 wilayas avec les noms en arabe"
             text: "Les noms des wilayas en arabe, avec un agrandissement du nord pour les lire facilement. Les noms sont du texte : vous pouvez changer leur police, leur taille et leur couleur."
+    holidays_calendar:
+        title: "Calendrier des jours fériés"
+        title_year: "Jours fériés %year% en Algérie"
+        summary: "Les jours fériés en Algérie, année par année, sur un calendrier de 12 mois."
+        lead: "Les 12 mois de l'année avec les jours fériés en Algérie. Le week-end est le vendredi et le samedi."
+        years: "Choisir une année"
+        empty: "Aucun jour férié n'est enregistré pour %year%."
+        day_number: "jour %day%"
+        moon: "La date de certaines fêtes, comme l'Aïd el-Fitr, dépend de l'observation de la lune. Elle est ajoutée quand le gouvernement l'annonce : le calendrier d'une année future peut donc être incomplet."
+        api:
+            title: "Ces dates existent aussi en API."
+            text: "Récupérez les jours fériés de chaque année en JSON dans votre site ou votre application."
+            link: "Voir la documentation de l'API"
+        months:
+            1: "Janvier"
+            2: "Février"
+            3: "Mars"
+            4: "Avril"
+            5: "Mai"
+            6: "Juin"
+            7: "Juillet"
+            8: "Août"
+            9: "Septembre"
+            10: "Octobre"
+            11: "Novembre"
+            12: "Décembre"
+        weekdays:
+            0: "Dimanche"
+            1: "Lundi"
+            2: "Mardi"
+            3: "Mercredi"
+            4: "Jeudi"
+            5: "Vendredi"
+            6: "Samedi"
+        weekdays_short:
+            0: "Dim"
+            1: "Lun"
+            2: "Mar"
+            3: "Mer"
+            4: "Jeu"
+            5: "Ven"
+            6: "Sam"
+    download: "Télécharger"
+    usage: "Utilisation"
+    good_to_know: "Bon à savoir"
+    no_script: "Cet exemple a besoin de JavaScript."
+    communes_map:
+        title: "Carte des communes"
+        summary: "Les 1541 communes sur une carte, avec un zoom par wilaya et une recherche. Survolez une commune pour voir son nom, sa daïra et sa wilaya."
+        lead: "Les 1541 communes d'Algérie sur une carte. Survolez une commune pour voir son nom, sa daïra et sa wilaya. La carte s'intègre aussi à votre site, sans bibliothèque."
+        usage: "Placez les deux fichiers sur votre site, chargez le fichier JavaScript, puis écrivez la balise algeria-communes-map dans votre page."
+        api:
+            title: "Ces données existent aussi en API."
+            text: "Récupérez les communes, avec leur daïra et leur wilaya, en JSON dans votre site ou votre application."
+            link: "Voir la documentation de l'API"
+        demo:
+            title: "Explorez la carte"
+            text: "Cliquez sur une wilaya pour l'agrandir, puis sur une commune pour la choisir. Une fois agrandie, la carte se déplace en la faisant glisser."
+            search: "Rechercher une commune"
+        notes:
+            weight: "Le fichier de données pèse 546 Ko, et environ 175 Ko une fois compressé par le serveur. Pour une carte plus légère, utilisez la carte interactive des wilayas."
+            keyboard: "Les communes se choisissent à la souris ou au doigt. Pour un accès au clavier, ajoutez une recherche comme celle de cette page, avec la méthode showCommune(id)."
+            accuracy: "Les limites sont simplifiées et n'ont pas de valeur officielle."
+    interactive_map:
+        title: "Carte interactive des wilayas"
+        summary: "Une carte cliquable des 69 wilayas à intégrer dans votre site : un seul fichier JavaScript, sans bibliothèque."
+        lead: "Une carte cliquable des 69 wilayas, en un seul fichier JavaScript de 38 Ko, sans bibliothèque ni appel à un serveur. Elle peut aussi montrer vos statistiques : ventes, clients ou population par wilaya."
+        usage: "Placez le fichier sur votre site, chargez-le, puis écrivez la balise algeria-map dans votre page."
+        demo:
+            title: "Essayez la carte"
+            text: "Cliquez sur une wilaya pour obtenir son code et son nom."
+            north: "Agrandir le nord"
+            values: "Exemple : commandes par wilaya"
+            values_note: "Plus une wilaya a de commandes, plus elle est foncée. Survolez-la pour voir le nombre. Ces chiffres sont inventés."
+        options:
+            title: "Options"
+            lang: "Attribut : langue des noms. Par défaut, le français."
+            value: "Attribut : code de la wilaya sélectionnée, par exemple \"16\"."
+            view: "Attribut : avec la valeur north, la carte agrandit le nord du pays."
+            values: "Propriété JavaScript : vos statistiques, un nombre par code de wilaya. La wilaya qui a le plus grand nombre est la plus foncée."
+            event: "Événement envoyé quand le visiteur choisit une wilaya. event.detail contient code et name."
+        notes:
+            keyboard: "La carte s'utilise aussi au clavier : Tab pour entrer dans la carte, les flèches pour changer de wilaya, Entrée pour choisir."
+            frameworks: "C'est un composant web standard : il fonctionne dans une page HTML, et aussi avec React, Vue ou Angular."
+            credits: "Gardez la mention des sources écrite dans le fichier. Limites issues des données de"
+    framework_data:
+        title: "Données pour frameworks"
+        summary: "Les wilayas, daïras et communes pour Laravel, Symfony, Django et Prisma : les modèles, les données et le code qui remplit les tables."
+        lead: "Les 69 wilayas, 549 daïras et 1541 communes dans votre projet en quelques commandes. Chaque archive contient les modèles, le code qui remplit les tables et les données."
+        laravel: "Migration, modèles Eloquent avec leurs relations, et seeder."
+        symfony: "Entités Doctrine et fixtures. La migration se crée avec make:migration."
+        django: "Application avec ses modèles et la commande load_algeria. La migration se crée avec makemigrations."
+        prisma: "Modèles Prisma et fonction de seed en TypeScript."
+        install:
+            title: "Installation"
+            text: "Ce mode d'emploi, en anglais, est aussi dans l'archive (README.md)."
+        notes:
+            code: "Le code d'une wilaya est un texte : \"01\", et non 1."
+            other: "Pour un autre framework, utilisez les <a href=\"%url%\">fichiers CSV, JSON et SQL</a>."
+    form_components:
+        title: "Composants de formulaire"
+        summary: "Trois listes liées (wilaya, daïra et commune) avec une recherche, pour vos formulaires React, Vue, Alpine.js ou sans bibliothèque."
+        lead: "Trois listes liées pour les adresses (wilaya, daïra et commune) et une recherche qui remplit les trois d'un coup. En français, en anglais et en arabe (de droite à gauche)."
+        no_library: "sans bibliothèque"
+        demo:
+            title: "Essayez"
+            text: "Cherchez une commune, par exemple « Bab El Oued », ou choisissez dans les listes. Cet exemple utilise la version sans bibliothèque. Les autres versions font la même chose."
+        steps:
+            data: "Téléchargez les données et placez-les sur votre site :"
+            component: "Téléchargez la version de votre choix, ou copiez son code ci-dessous :"
+            form: "Placez le composant dans votre formulaire. Il envoie les champs wilaya (code), daira (id) et commune (id)."
+        notes:
+            style: "Les composants n'ont pas de style : le CSS de votre site s'applique."
+            ids: "Les id des daïras et des communes sont ceux des fichiers de ce site. Ils sont les mêmes dans les données pour frameworks, mais n'existent pas dans l'API."
+    wilaya_finder:
+        title: "Reconnaître une wilaya"
+        summary: "Une fonction JavaScript, PHP ou Python qui donne le code d'une wilaya à partir de son nom en français, en anglais ou en arabe, même avec une petite faute."
+        lead: "« Algiers », « wilaya d'Alger » ou « الجزائر » donnent le code 16. Utile pour nettoyer un fichier Excel ou importer une liste de clients. En JavaScript, PHP et Python, sans bibliothèque."
+        usage: "Copiez la version de votre langage dans votre projet. La fonction renvoie le code de la wilaya, ou null (None en Python) si elle ne la reconnaît pas."
+        names_only: "les noms seulement"
+        demo:
+            title: "Essayez avec vos données"
+            label: "Une wilaya par ligne"
+            help: "Collez par exemple une colonne d'Excel, 500 lignes au maximum. Le texte reste dans votre navigateur."
+            text: "Texte"
+            code: "Code"
+            wilaya: "Wilaya"
+            unknown: "Non reconnue"
+        notes:
+            matching: "Les majuscules, les accents, les tirets, l'article (El, ال) et les variantes des lettres arabes (أ, إ, ة, ى) ne comptent pas."
+            typing: "Une faute de frappe est acceptée à partir de 5 lettres, et deux à partir de 8. Si deux wilayas sont aussi proches l'une que l'autre, la fonction ne choisit pas."
+            limits: "La fonction reconnaît les 69 wilayas du découpage de 2026, pas les communes. Vérifiez le résultat avant de modifier des données importantes."
 
 docs:
     title: Documentation
@@ -471,13 +611,25 @@ docs:
             summary: "Les jours fériés en Algérie, année par année."
         wilayas:
             title: "Wilayas"
-            summary: "Les 58 wilayas d'Algérie, avec leurs noms, leur chef-lieu, leur superficie, leur population et leur nombre de daïras et de communes."
+            summary: "Les 69 wilayas d'Algérie, avec leurs noms, leur chef-lieu, leur superficie, leur population et leur nombre de daïras et de communes."
         dairas:
             title: "Daïras"
             summary: "Les daïras d'Algérie, avec leurs noms, leur wilaya et la liste de leurs communes."
         communes:
             title: "Communes"
             summary: "Les 1 541 communes d'Algérie, avec leurs noms, leur daïra et leur wilaya."
+        locate:
+            title: "Position GPS"
+            summary: "La commune, la daïra et la wilaya d'une position GPS en Algérie."
+        postal-codes:
+            title: "Codes postaux"
+            summary: "Les codes postaux d'Algérie, avec leurs bureaux de poste, leurs quartiers, leurs villages et leur commune."
+        exchange-rates:
+            title: "Taux de change"
+            summary: "Les taux de change officiels du dinar algérien, publiés par la Banque d'Algérie."
+        school-holidays:
+            title: "Vacances scolaires"
+            summary: "Les vacances scolaires en Algérie, par année scolaire, en français, en anglais et en arabe."
     authentication:
         title: "Authentification"
         lead: "Chaque appel à l'API doit envoyer un token. Un token donne accès à une seule API et permet 1 000 appels par jour."
@@ -561,7 +713,7 @@ docs:
         endpoints:
             title: "Points d'accès"
             item: "Une wilaya, à partir de son code :"
-            list: "Les 58 wilayas, triées par code :"
+            list: "Les 69 wilayas, triées par code :"
         parameters:
             title: "Paramètres"
             code: "Dans l'URL. Code de la wilaya. Les zéros à gauche sont ignorés : 5, 05 et 005 donnent Batna, 16 et 016 donnent Alger."
@@ -586,7 +738,7 @@ docs:
             text: "L'API répond avec le code HTTP 404 quand le code n'est pas un nombre, ou ne correspond à aucune wilaya, par exemple /api/v1/wilayas/99 ou /api/v1/wilayas/116."
         notes:
             title: "Bon à savoir"
-            division: "L'API suit le découpage de 2019, en 58 wilayas. La loi n° 26-06 du 4 avril 2026 crée 11 nouvelles wilayas (59 à 69). Elles ne sont pas encore dans l'API."
+            division: "L'API suit le découpage de 2026, en 69 wilayas. La loi n° 26-06 du 4 avril 2026 a créé 11 wilayas, de 59 à 69."
             statistics: "La superficie et la population viennent de sources officielles. Elles sont ajoutées progressivement : un champ vaut null tant que la donnée manque."
             list: "Les listes des daïras et des communes ne sont pas dans cette API : elles auront leurs propres API."
     token:
@@ -631,7 +783,136 @@ docs:
         notes:
             title: "Bon à savoir"
             codes: "Il n'existe pas de code officiel pour les daïras : %brand% donne les codes et les slugs. Ils ne changent pas une fois donnés : vous pouvez les enregistrer dans vos données."
-            division: "L'API suit le découpage de 2019, en 58 wilayas. Les daïras des 11 wilayas créées en 2026 ne sont pas encore dans l'API."
+            division: "L'API suit le découpage de 2026, en 69 wilayas (loi n° 26-06 du 4 avril 2026)."
+    locate:
+        lead: "Envoyez une latitude et une longitude : l'API répond avec la commune où se trouve cette position, sa daïra et sa wilaya."
+        endpoints:
+            title: "Point d'accès"
+            item: "La commune d'une position GPS :"
+        parameters:
+            title: "Paramètres"
+            lat: "Paramètre de requête obligatoire. Latitude en degrés décimaux (WGS 84), avec un point, par exemple 35.6971."
+            lon: "Paramètre de requête obligatoire. Longitude en degrés décimaux (WGS 84), avec un point, par exemple -0.6337. Elle est négative à l'ouest du méridien de Greenwich, par exemple à Oran et à Tlemcen."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande la commune d'une position dans la ville d'Oran."
+        response:
+            title: "Réponse"
+            text: "La réponse est un objet JSON : la commune, avec les mêmes champs que dans l'API des communes."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 400 quand lat ou lon manque ou n'est pas un nombre valide, et avec le code 404 quand la position n'est dans aucune commune d'Algérie : en mer ou dans un autre pays, par exemple."
+        notes:
+            title: "Bon à savoir"
+            accuracy: "Les limites des communes viennent d'OpenStreetMap et n'ont pas de valeur officielle. Près d'une limite, l'API peut donner la commune voisine."
+            order: "Vérifiez l'ordre des valeurs : la latitude (lat) est entre 18 et 38 en Algérie, la longitude (lon) entre -9 et 12."
+            privacy: "%brand% n'enregistre pas la position dans l'historique des appels de l'API. Si la position est celle d'une personne, demandez son accord avant de l'envoyer."
+            source: "Source des limites :"
+    postal_codes:
+        lead: "Les codes postaux d'Algérie : les bureaux de poste, les quartiers et les villages de chaque code, avec sa commune et sa wilaya d'aujourd'hui."
+        endpoints:
+            title: "Points d'accès"
+            item: "Un code postal :"
+            commune: "Les codes postaux d'une commune, à partir du code de la commune :"
+            wilaya: "Les codes postaux des communes d'une wilaya :"
+            list: "Tous les codes postaux, triés par code :"
+        parameters:
+            title: "Paramètres"
+            code: "Dans l'URL. Code postal sur 5 chiffres, par exemple 03001."
+            commune: "Paramètre de requête, par exemple ?commune=5901. Code de la commune sur 4 chiffres (voir l'API des communes)."
+            wilaya: "Paramètre de requête, par exemple ?wilaya=59. Code de la wilaya. Les zéros à gauche sont ignorés."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande le code postal 03001, celui d'Aflou."
+        response:
+            title: "Réponse"
+            text: "Un code postal seul est un objet JSON. Les listes sont des tableaux d'objets avec les mêmes champs."
+        fields:
+            title: "Champs"
+            code: "Code postal sur 5 chiffres. C'est un texte : gardez le zéro à gauche."
+            communes: "Les communes du code postal : leur code, leur nom et leur wilaya. La liste est vide quand la commune n'est pas connue."
+            places: "Les lieux qui utilisent ce code : bureaux de poste, quartiers et villages. Leurs noms sont en français, sans accents."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 400 quand le paramètre wilaya n'est pas un nombre ou quand le paramètre commune n'a pas 4 chiffres, et avec le code 404 quand le code postal n'existe pas. Une commune ou une wilaya inconnue donne une liste vide."
+        notes:
+            title: "Bon à savoir"
+            wilaya: "Les 2 premiers chiffres d'un code postal ne donnent pas toujours la wilaya : le code d'Aflou commence par 03, mais Aflou est dans la wilaya 59. Utilisez la wilaya de la commune."
+            several: "Une commune peut avoir plusieurs codes postaux, et un code postal peut servir à plusieurs communes."
+            known: "La commune est connue pour environ 6 codes sur 10. Les filtres wilaya et commune ne renvoient que ces codes."
+            official: "Cette liste n'est pas la liste officielle d'Algérie Poste. Vérifiez le code avant un envoi important."
+            source: "Source :"
+    school_holidays:
+        kicker: "Calendrier"
+        lead: "Les vacances d'automne, d'hiver et de printemps annoncées par le ministère de l'Éducation nationale. Les dates sont les mêmes dans toutes les wilayas."
+        endpoints:
+            title: "Points d'accès"
+            current: "Les vacances de l'année scolaire en cours :"
+            year: "Les vacances d'une année scolaire :"
+        parameters:
+            title: "Paramètres"
+            school_year: "Dans l'URL. Année scolaire, par exemple 2026-2027. Sans année, l'API donne l'année scolaire en cours, qui change le 1er septembre."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande les vacances de l'année scolaire 2026-2027."
+        response:
+            title: "Réponse"
+            text: "La réponse est un tableau JSON, avec un objet par période de vacances, dans l'ordre des dates. L'exemple montre une période."
+        fields:
+            title: "Champs"
+            school_year: "Année scolaire."
+            code: "Identifiant des vacances, le même chaque année : autumn, winter, spring ou summer."
+            name: "Nom en français (fr), en anglais (en) et en arabe (ar)."
+            last_school_day: "Dernier jour de classe. Les vacances commencent le soir."
+            start_date: "Premier jour sans classe, au format AAAA-MM-JJ."
+            end_date: "Dernier jour sans classe."
+            back_to_school_day: "Jour de la reprise, le matin."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 404 quand l'année de l'URL n'a pas la forme 2026-2027. Une année scolaire sans données donne une liste vide."
+        notes:
+            title: "Bon à savoir"
+            years: "Les données commencent à l'année scolaire 2025-2026. Une nouvelle année est ajoutée quand le ministère annonce ses dates."
+            summer: "Le ministère ne fixe pas de date pour les vacances d'été des élèves : elles commencent après les examens du troisième trimestre. Elles ne sont donc pas dans la réponse."
+            changes: "Le ministère peut modifier une date en cours d'année. Appelez l'API régulièrement au lieu de copier les dates."
+            holidays: "Les jours fériés qui tombent pendant l'année scolaire sont dans l'API des jours fériés."
+            source: "Source :"
+            source_name: "ministère de l'Éducation nationale"
+    exchange_rates:
+        kicker: "Finance"
+        lead: "Le prix des principales monnaies étrangères en dinars, chaque jour de cotation. Ce sont les taux officiels de la Banque d'Algérie, pas ceux du marché parallèle."
+        endpoints:
+            title: "Points d'accès"
+            latest: "Les derniers taux, pour toutes les devises :"
+            day: "Les taux d'un jour :"
+            currency: "Tous les taux d'une devise, du plus récent au plus ancien :"
+        parameters:
+            title: "Paramètres"
+            date: "Dans l'URL. Jour des taux, au format AAAA-MM-JJ, par exemple 2026-12-10."
+            currency: "Paramètre de requête, par exemple ?currency=EUR. Code de la devise sur 3 lettres (ISO 4217)."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande les derniers taux."
+        response:
+            title: "Réponse"
+            text: "La réponse est un tableau JSON, avec un objet par devise et par jour. L'exemple montre trois devises."
+        fields:
+            title: "Champs"
+            date: "Jour de la cotation, au format AAAA-MM-JJ."
+            currency: "Code de la devise sur 3 lettres (ISO 4217). XDR désigne les droits de tirage spéciaux (DTS) du FMI."
+            unit: "Nombre d'unités de la devise : 1, ou 100 pour le yen (JPY)."
+            rate: "Prix en dinars, pour le nombre d'unités du champ unit."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 400 quand le paramètre currency n'a pas 3 lettres, et avec le code 404 quand il n'y a pas de taux pour le jour demandé. Une devise inconnue donne une liste vide."
+        notes:
+            title: "Bon à savoir"
+            days: "La Banque d'Algérie ne publie pas de taux tous les jours, par exemple pendant les week-ends et les jours fériés. Vérifiez le champ date : les derniers taux peuvent avoir plusieurs jours."
+            convert: "Pour convertir un montant en dinars, divisez-le par unit, puis multipliez-le par rate."
+            history: "L'historique commence en décembre 2026."
+            information: "Ces taux sont donnés à titre d'information. Votre banque peut appliquer un autre taux."
+            source: "Source :"
+            source_name: "Banque d'Algérie"
     communes:
         kicker: "Territoire"
         lead: "Les communes d'Algérie : noms en français, en anglais et en arabe, daïra et wilaya. Vous pouvez demander toutes les communes, celles d'une wilaya ou celles d'une daïra."
@@ -668,7 +949,7 @@ docs:
             title: "Bon à savoir"
             codes: "Ces codes ne sont pas les codes officiels de l'ONS : %brand% donne les codes et les slugs. Ils ne changent pas une fois donnés : vous pouvez les enregistrer dans vos données."
             size: "La liste complète contient plus de 1 500 communes. Filtrez par wilaya ou par daïra pour recevoir une réponse plus légère."
-            division: "L'API suit le découpage de 2019, en 58 wilayas. Les 11 wilayas créées en 2026 ne sont pas encore dans l'API."
+            division: "L'API suit le découpage de 2026, en 69 wilayas (loi n° 26-06 du 4 avril 2026)."
 admin:
     common:
         created_at: Créé le
@@ -679,6 +960,7 @@ admin:
         users: Utilisateurs
         calendar_section: Calendrier
         holidays: Jours fériés
+        school_holidays: "Vacances scolaires"
         site_section: Site public
         view_site: Voir le site
         contact_form: Formulaire de contact
@@ -688,11 +970,15 @@ admin:
         openapi: Spécification OpenAPI
         api_services: "Services API"
         api_tokens: "Tokens API"
+        my_tokens: "Mes tokens"
         my_account: Mon compte
         language: Langue
+        finance_section: "Finance"
+        exchange_rates: "Taux de change"
         territory_section: "Territoire"
         wilayas: "Wilayas"
         communes: "Communes"
+        postal_codes: "Codes postaux"
         analytics_section: "Statistiques"
         statistics: "Statistiques des visites"
         page_visits: "Visites"
@@ -913,6 +1199,32 @@ admin:
         population_year: "Année de la population"
         population_year_help: "Année du recensement ou de l'estimation, par exemple 2008."
         daira_count: "Daïras"
+    postal_code:
+        singular: "Code postal"
+        plural: "Codes postaux"
+        code: "Code"
+        communes: "Communes"
+        communes_help: "Laissez vide si la commune n'est pas sûre."
+        places: "Lieux"
+    school_holiday:
+        singular: "Vacances scolaires"
+        plural: "Vacances scolaires"
+        index_help: "La commande app:calendar:sync-school-holidays crée les vacances connues. Corrigez ici une date quand le ministère la modifie."
+        school_year: "Année scolaire"
+        school_year_help: "Par exemple 2026-2027."
+        type: "Vacances"
+        last_school_day: "Dernier jour de classe"
+        last_school_day_help: "Les vacances commencent le soir de ce jour."
+        back_to_school_day: "Reprise"
+        back_to_school_day_help: "Les élèves reprennent le matin de ce jour."
+    exchange_rate:
+        singular: "Taux de change"
+        plural: "Taux de change"
+        date: "Date"
+        currency: "Devise"
+        unit: "Unité"
+        rate: "Taux en dinars"
+        index_help: "La commande app:finance:fetch-exchange-rates enregistre les taux de la Banque d'Algérie chaque jour."
     commune:
         singular: "Commune"
         plural: "Communes"
@@ -1064,15 +1376,30 @@ legal:
         lead: "Les données personnelles collectées par %brand%, leur durée de conservation et vos droits."
 error:
     home: "Retour à l'accueil"
+    bad_request:
+        title: "Demande incorrecte"
+        text: "Le site n'a pas compris cette demande. Vérifiez l'adresse ou le formulaire, puis réessayez."
+    unauthorized:
+        title: "Connexion nécessaire"
+        text: "Connectez-vous pour ouvrir cette page."
+    forbidden:
+        title: "Accès refusé"
+        text: "Vous n'avez pas le droit d'ouvrir cette page. Si vous veniez d'envoyer un formulaire, la page a peut-être expiré : revenez en arrière, rechargez-la, puis réessayez."
     not_found:
         title: "Page introuvable"
         text: "Cette page n'existe pas ou a été déplacée. Vérifiez l'adresse, ou repartez de l'accueil."
-    forbidden:
-        title: "Accès refusé"
-        text: "Vous n'avez pas le droit d'ouvrir cette page. Connectez-vous avec un compte qui a ce droit."
+    method_not_allowed:
+        title: "Action impossible"
+        text: "Cette adresse ne s'ouvre pas de cette façon. Repartez de la page précédente ou de l'accueil."
+    too_many_requests:
+        title: "Trop de demandes"
+        text: "Vous avez envoyé trop de demandes en peu de temps. Attendez quelques minutes, puis réessayez."
     server:
         title: "Une erreur est survenue"
         text: "Le site a rencontré un problème. L'équipe est prévenue. Réessayez dans quelques minutes."
+    unavailable:
+        title: "Site indisponible"
+        text: "Le site est indisponible pour le moment. Revenez dans quelques minutes."
 
 registration:
     title: "Créer un compte"

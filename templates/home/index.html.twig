@@ -15,6 +15,13 @@
 
 {% block body_class %}page-home{% endblock %}
 
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/tools/algeria-map.js') }}" defer></script>
+    <script src="{{ asset('js/tools-demo.js') }}" defer></script>
+    <script src="{{ asset('js/cards-slider.js') }}" defer></script>
+{% endblock %}
+
 {% block body %}
     <section class="hero">
         <div class="container">
@@ -62,10 +69,26 @@
     <section class="stats" aria-label="{{ 'home.stats.label'|trans }}">
         <div class="container">
             <div class="stats-grid">
-                <div class="stat"><strong>58</strong><span>{{ 'home.stats.wilayas'|trans }}</span></div>
+                <div class="stat"><strong>69</strong><span>{{ 'home.stats.wilayas'|trans }}</span></div>
                 <div class="stat"><strong>{{ 'home.stats.communes_value'|trans }}</strong><span>{{ 'home.stats.communes'|trans }}</span></div>
                 <div class="stat"><strong>JSON</strong><span>{{ 'home.stats.rest'|trans }}</span></div>
                 <div class="stat"><strong>3</strong><span>{{ 'home.stats.languages'|trans }}</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="carte">
+        <div class="container home-map">
+            <div>
+                <span class="section-kicker">{{ 'nav.tools'|trans }}</span>
+                <h2>{{ 'home.map.title'|trans }}</h2>
+                <p>{{ 'home.map.text'|trans }}</p>
+                <a class="btn btn-primary" href="{{ path('app_tools_communes_map') }}">{{ 'home.map.link'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+            </div>
+            {# A click on a wilaya opens the tool on this wilaya (public/js/tools-demo.js). #}
+            <div>
+                <algeria-map lang="{{ app.request.locale }}" data-home-map="{{ path('app_tools_communes_map') }}"></algeria-map>
+                <p class="home-map-credits">© <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>, UNHCR / HDX</p>
             </div>
         </div>
     </section>
@@ -114,7 +137,7 @@
     </section>
 
     <section class="section section-alt" id="donnees">
-        <div class="container">
+        <div class="container cards-slider" data-cards-slider>
             <div class="section-head">
                 <span class="section-kicker">{{ 'home.data.kicker'|trans }}</span>
                 <h2>{{ 'home.data.title'|trans }}</h2>
@@ -151,6 +174,15 @@
                     <p>{{ 'tools.svg_maps.summary'|trans }}</p>
                     <a class="card-link" href="{{ path('app_tools_svg_maps') }}">{{ 'home.data.open_tool'|trans }} {{ include('icons/arrow-right.svg') }}</a>
                 </article>
+            </div>
+            {# public/js/cards-slider.js shows the buttons. #}
+            <div class="cards-slider-controls" hidden>
+                <button type="button" data-slider-previous aria-label="{{ 'home.data.slider.previous'|trans }}">{{ include('icons/arrow-left.svg') }}</button>
+                <button type="button" data-slider-toggle aria-label="{{ 'home.data.slider.pause'|trans }}" data-pause-label="{{ 'home.data.slider.pause'|trans }}" data-play-label="{{ 'home.data.slider.play'|trans }}">
+                    <span data-icon-pause>{{ include('icons/pause.svg') }}</span>
+                    <span data-icon-play hidden>{{ include('icons/play.svg') }}</span>
+                </button>
+                <button type="button" data-slider-next aria-label="{{ 'home.data.slider.next'|trans }}">{{ include('icons/arrow-right.svg') }}</button>
             </div>
         </div>
     </section>

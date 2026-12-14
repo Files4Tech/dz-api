@@ -19,6 +19,10 @@ contact:
         too_long: يجب ألا تتجاوز رسالتك {{ limit }} حرف.
 algerian_holiday:
     already_exists: هذا العيد موجود بالفعل في هذا التاريخ.
+algerian_school_holiday:
+    already_exists: "هذه العطلة موجودة بالفعل لهذه السنة الدراسية."
+    school_year_format: "يجب أن تكون السنة الدراسية بصيغة 2026-2027."
+    back_to_school_after: "يجب أن يكون استئناف الدراسة بعد آخر يوم دراسة."
 changelog_version:
     already_exists: "هذا الإصدار موجود بالفعل."
     version_format: "يجب أن يتكون الإصدار من ثلاثة أرقام تفصل بينها نقاط، مثل 1.4.0."

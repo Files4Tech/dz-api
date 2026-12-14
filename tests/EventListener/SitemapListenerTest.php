@@ -22,7 +22,7 @@ final class SitemapListenerTest extends WebTestCase
         $client->request('GET', '/sitemap.pages.xml');
         $this->assertResponseIsSuccessful();
         $content = (string) $client->getResponse()->getContent();
-        foreach (['/fr/contact', '/en/docs/dairas', '/ar/tools/svg-maps'] as $path) {
+        foreach (['/fr/contact', '/en/docs/dairas', '/ar/tools/svg-maps', '/fr/tools/holidays-calendar', '/en/tools/interactive-map'] as $path) {
             $this->assertStringContainsString('<loc>http://localhost'.$path.'</loc>', $content);
         }
         $this->assertStringContainsString('hreflang="ar"', $content);

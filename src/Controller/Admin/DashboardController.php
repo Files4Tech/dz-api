@@ -12,12 +12,15 @@ use App\Controller\Admin\Api\ApiServiceCrudController;
 use App\Controller\Admin\Backup\DatabaseBackupController;
 use App\Controller\Admin\Api\ApiTokenCrudController;
 use App\Controller\Admin\Calendar\AlgerianHolidayCrudController;
+use App\Controller\Admin\Calendar\AlgerianSchoolHolidayCrudController;
 use App\Controller\Admin\Contact\ContactMessageCrudController;
 use App\Controller\Admin\Docs\ChangelogVersionCrudController;
+use App\Controller\Admin\Finance\AlgerianExchangeRateCrudController;
 use App\Controller\Admin\Newsletter\NewsletterCrudController;
 use App\Controller\Admin\Newsletter\NewsletterSubscriberCrudController;
 use App\Controller\Admin\Territory\AlgerianCommuneCrudController;
 use App\Controller\Admin\Territory\AlgerianDairaCrudController;
+use App\Controller\Admin\Territory\AlgerianPostalCodeCrudController;
 use App\Controller\Admin\Territory\AlgerianWilayaCrudController;
 use App\Repository\Account\UserRepository;
 use App\Repository\Analytics\ApiCallRepository;
@@ -113,11 +116,16 @@ final class DashboardController extends AbstractDashboardController
 
         yield MenuItem::section('admin.menu.calendar_section');
         yield MenuItem::linkTo(AlgerianHolidayCrudController::class, 'admin.menu.holidays', 'fa fa-calendar-days');
+        yield MenuItem::linkTo(AlgerianSchoolHolidayCrudController::class, 'admin.menu.school_holidays', 'fa fa-graduation-cap');
+
+        yield MenuItem::section('admin.menu.finance_section');
+        yield MenuItem::linkTo(AlgerianExchangeRateCrudController::class, 'admin.menu.exchange_rates', 'fa fa-money-bill-transfer');
 
         yield MenuItem::section('admin.menu.territory_section');
         yield MenuItem::linkTo(AlgerianWilayaCrudController::class, 'admin.menu.wilayas', 'fa fa-map');
         yield MenuItem::linkTo(AlgerianDairaCrudController::class, 'admin.menu.dairas', 'fa fa-draw-polygon');
         yield MenuItem::linkTo(AlgerianCommuneCrudController::class, 'admin.menu.communes', 'fa fa-location-dot');
+        yield MenuItem::linkTo(AlgerianPostalCodeCrudController::class, 'admin.menu.postal_codes', 'fa fa-envelopes-bulk');
 
         yield MenuItem::section('admin.menu.site_section');
         yield MenuItem::linkToRoute('admin.menu.view_site', 'fa fa-globe', 'app_home');
@@ -128,6 +136,9 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::section('admin.menu.api_section');
         yield MenuItem::linkTo(ApiServiceCrudController::class, 'admin.menu.api_services', 'fa fa-plug');
         yield MenuItem::linkTo(ApiTokenCrudController::class, 'admin.menu.api_tokens', 'fa fa-key');
+        // The administrators manage their own tokens on the account page, like the members.
+        // linkToRoute() would lose the fragment: EasyAdmin puts the route in the query string of /admin.
+        yield MenuItem::linkToUrl('admin.menu.my_tokens', 'fa fa-user-lock', $this->generateUrl('app_account', ['_fragment' => 'tokens']));
         yield MenuItem::linkToUrl('admin.menu.openapi', 'fa fa-file-code', '/api/docs');
 
         yield MenuItem::section('admin.menu.system_section');

@@ -52,8 +52,7 @@ final class ImportCommunesCommandTest extends KernelTestCase
         $algiers = $wilayas->findOneBy(['code' => '16']);
         $this->assertInstanceOf(AlgerianWilaya::class, $algiers);
         $this->assertSame(['fr' => 'Alger', 'en' => 'Algiers', 'ar' => 'الجزائر'], $algiers->getNames());
-        // No commune has the name of the wilaya: the administrator chooses the chef-lieu.
-        $this->assertNull($algiers->getChefLieu());
+        $this->assertSame('Alger Centre', $algiers->getChefLieu()?->getNameFr());
 
         $oran = $wilayas->findOneBy(['code' => '31']);
         $this->assertSame('وهران', $oran?->getNameAr());
@@ -77,6 +76,46 @@ final class ImportCommunesCommandTest extends KernelTestCase
 
         $this->assertSame(0, $communes->count(['daira' => null]));
         $this->assertSame('Es Senia', $communes->findOneBy(['nameFr' => 'Es Senia'])?->getDaira()?->getNameFr());
+    }
+
+    public function testChefLieuIsFoundWhenTheAccentsDiffer(): void
+    {
+        $command = new CommandTester((new Application(self::bootKernel()))->find('app:territory:import-communes'));
+        $file = (string) tempnam(sys_get_temp_dir(), 'communes');
+        file_put_contents($file, "wilaya_code,wilaya_name_fr,wilaya_name_ar,daira_name_fr,daira_name_ar,commune_name_fr,commune_name_ar\n22,Sidi Bel Abbès,سيدي بلعباس,Sidi Bel Abbes,سيدي بلعباس,Sidi Bel-Abbes,سيدي بلعباس\n");
+
+        $command->execute(['file' => $file]);
+
+        $command->assertCommandIsSuccessful();
+        $this->assertSame('Sidi Bel-Abbes', static::getContainer()->get(AlgerianWilayaRepository::class)->findOneBy(['code' => '22'])?->getChefLieu()?->getNameFr());
+        unlink($file);
+    }
+
+    public function testAbbreviatedNameIsCompletedAndCreatesNoDuplicate(): void
+    {
+        $command = new CommandTester((new Application(self::bootKernel()))->find('app:territory:import-communes'));
+        $file = (string) tempnam(sys_get_temp_dir(), 'communes');
+        file_put_contents($file, "wilaya_code,wilaya_name_fr,wilaya_name_ar,daira_name_fr,daira_name_ar,commune_name_fr,commune_name_ar\n34,Bordj Bou Arreridj,برج بوعريريج,Bordj Bou Arreridj,برج بوعريريج,B. B. Arreridj,برج بوعريرج\n");
+
+        $command->execute(['file' => $file]);
+        $command->execute(['file' => $file]);
+
+        $communes = static::getContainer()->get(AlgerianCommuneRepository::class)->findAll();
+        $this->assertCount(1, $communes);
+        $this->assertSame('Bordj Bou Arreridj', $communes[0]->getNameFr());
+        $this->assertSame('bordj-bou-arreridj', $communes[0]->getSlug());
+        unlink($file);
+    }
+
+    public function testDryRunShowsTheNewCommunesAndSavesNothing(): void
+    {
+        $command = new CommandTester((new Application(self::bootKernel()))->find('app:territory:import-communes'));
+
+        $command->execute(['file' => \dirname(__DIR__, 2).'/fixtures/communes.csv', '--dry-run' => true]);
+
+        $command->assertCommandIsSuccessful();
+        $this->assertStringContainsString('commune Es Senia (31)', $command->getDisplay());
+        $this->assertSame(0, static::getContainer()->get(AlgerianCommuneRepository::class)->count());
     }
 
     public function testCommandRefusesAFileWithoutTheExpectedColumns(): void

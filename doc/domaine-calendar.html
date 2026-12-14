@@ -29,6 +29,7 @@
             <li><a href="domaine-api.html">Api (services et tokens)</a></li>
             <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
             <li><a class="active" href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-finance.html">Finance (taux de change)</a></li>
             <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
             <li><a href="domaine-newsletter.html">Newsletter</a></li>
             <li><a href="domaine-contact.html">Contact</a></li>
@@ -42,7 +43,7 @@
     <main>
         <div class="page-header">
             <h1>Domaine Calendar (jours fériés)</h1>
-            <p class="subtitle">Jours fériés algériens : données légales, saisie des dates annoncées, API holidays.</p>
+            <p class="subtitle">Jours fériés et vacances scolaires : données, saisie des dates annoncées, API holidays et school-holidays.</p>
         </div>
 
         <div class="toc">
@@ -51,6 +52,7 @@
                 <li><a href="#entite">Entité</a></li>
                 <li><a href="#donnees">Données</a></li>
                 <li><a href="#api">API</a></li>
+                <li><a href="#vacances">Vacances scolaires</a></li>
             </ul>
         </div>
         <h2 id="entite">Entité <code>AlgerianHoliday</code></h2>
@@ -67,6 +69,17 @@
         <h2 id="api">API</h2>
         <p><code>GET /api/v1/algerian-holidays[/{year}]</code>, service <code>holidays</code>,
             provider <code>AlgerianHolidayProvider</code>. Documentation publique : <code>templates/docs/services/holidays.html.twig</code>.</p>
+        <p>Le calendrier public <code>/{_locale}/tools/holidays-calendar/{year}</code> affiche les mêmes données et renvoie vers cette documentation. Voir <a href="domaine-tools.html">Tools</a>.</p>
+
+        <h2 id="vacances">Vacances scolaires</h2>
+        <ul>
+            <li>Entité <code>AlgerianSchoolHoliday</code> : <code>schoolYear</code> (ex. <code>2026-2027</code>), <code>type</code> (enum <code>SchoolHolidayType</code>, qui donne aussi les noms dans les trois langues), <code>lastSchoolDay</code>, <code>backToSchoolDay</code>. L'API calcule <code>startDate</code> et <code>endDate</code>, le premier et le dernier jour sans classe.</li>
+            <li><code>App\Service\Calendar\AlgerianSchoolHolidays</code> : dates des communiqués du ministère de l'Éducation nationale, depuis 2025-2026. <code>app:calendar:sync-school-holidays</code> crée celles qui manquent et ne change pas les autres.</li>
+            <li><strong>Chaque année</strong>, entre août et octobre, le ministère annonce les dates : les ajouter dans cette classe, puis relancer la commande. Sans cela, l'API donne une liste vide à partir du 1er septembre.</li>
+            <li>Si le ministère modifie une date : la corriger dans le back-office (Calendrier → Vacances scolaires) et dans la classe.</li>
+            <li>Le ministère ne donne pas de date d'été pour les élèves. Le type <code>summer</code> existe pour le jour où il en donnera une.</li>
+            <li>API : <code>GET /api/v1/school-holidays[/{schoolYear}]</code>, service <code>school-holidays</code>, provider <code>AlgerianSchoolHolidayProvider</code>. Sans année, l'année scolaire en cours, qui change le 1er septembre.</li>
+        </ul>
     </main>
 </div>
 </body>

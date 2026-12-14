@@ -18,15 +18,10 @@ id,wilaya_code,name_fr,name_en,name_ar
 17,02,Taougrit,Taougrit,تاوقريت
 18,02,Tenes,Tenes,تنس
 19,02,Zeboudja,Zeboudja,الزبوجة
-20,03,Aflou,Aflou,أفلو
 21,03,Ain Madhi,Ain Madhi,عين ماضي
-22,03,Brida,Brida,بريدة
-23,03,El Ghicha,El Ghicha,الغيشة
-24,03,Gueltat Sidi Saad,Gueltat Sidi Saad,قتلة سيدي سعيد
 25,03,Hassi R'mel,Hassi R'mel,حاسي الرمل
 26,03,Ksar El Hirane,Ksar El Hirane,قصر الحيران
 27,03,Laghouat,Laghouat,الأغواط
-28,03,Oued Morra,Oued Morra,وادي مرة
 29,03,Sidi Makhlouf,Sidi Makhlouf,سيدي مخلوف
 30,04,Ain Babouche,Ain Babouche,عين ببوش
 31,04,Ain Beida,Ain Beida,عين البيضاء
@@ -43,11 +38,9 @@ id,wilaya_code,name_fr,name_en,name_ar
 42,05,Ain Djasser,Ain Djasser,عين جاسر
 43,05,Ain Touta,Ain Touta,عين التوتة
 44,05,Arris,Arris,أريس
-45,05,Barika,Barika,بريكة
 46,05,Batna,Batna,باتنة
 47,05,Bouzina,Bouzina,بوزينة
 48,05,Chemora,Chemora,الشمرة
-49,05,Djezzar,Djezzar,الجزار
 50,05,El Madher,El Madher,المعذر
 51,05,Ichemoul,Ichemoul,إشمول
 52,05,Menaa,Menaa,منعة
@@ -55,7 +48,6 @@ id,wilaya_code,name_fr,name_en,name_ar
 54,05,N'gaous,N'gaous,نقاوس
 55,05,Ouled Si Slimane,Ouled Si Slimane,أولاد سي سليمان
 56,05,Ras El Aioun,Ras El Aioun,رأس العيون
-57,05,Seggana,Seggana,سقانة
 58,05,Seriana,Seriana,سريانة
 59,05,Tazoult,Tazoult,تازولت
 60,05,Theniet El Abed,Theniet El Abed,ثنية العابد
@@ -81,9 +73,6 @@ id,wilaya_code,name_fr,name_en,name_ar
 80,06,Tichy,Tichy,تيشي
 81,06,Timezrit,Timezrit,تيمزريت
 82,07,Biskra,Biskra,بسكرة
-83,07,Djemorah,Djemorah,جمورة
-84,07,El Kantara,El Kantara,القنطرة
-85,07,El Outaya,El Outaya,الوطاية
 86,07,Foughala,Foughala,فوغالة
 87,07,Mechouneche,Mechouneche,مشونش
 88,07,Ourlal,Ourlal,أورلال
@@ -122,7 +111,6 @@ id,wilaya_code,name_fr,name_en,name_ar
 121,11,Silet,Silet,سيلت
 122,11,Tamanrasset,Tamanrasset,تمنراست
 123,11,Tazrouk,Tazrouk,تاظروك
-124,12,Bir El Ater,Bir El Ater,بئر العاتر
 125,12,Bir Mokadem,Bir Mokadem,بئر مقدم
 126,12,Cheria,Cheria,الشريعة
 127,12,El Aouinet,El Aouinet,العوينات
@@ -130,7 +118,6 @@ id,wilaya_code,name_fr,name_en,name_ar
 129,12,El Malabiod,El Malabiod,الماء الابيض
 130,12,El Ogla,El Ogla,العقلة
 131,12,Morsott,Morsott,مرسط
-132,12,Negrine,Negrine,نقرين
 133,12,Ouenza,Ouenza,الونزة
 134,12,Oum Ali,Oum Ali,أم علي
 135,12,Tebessa,Tebessa,تبسة
@@ -152,14 +139,11 @@ id,wilaya_code,name_fr,name_en,name_ar
 151,13,Remchi,Remchi,الرمشي
 152,13,Sabra,Sabra,صبرة
 153,13,Sebdou,Sebdou,سبدو
-154,13,Sidi Djillali,Sidi Djillali,سيدي الجيلالي
 155,13,Tlemcen,Tlemcen,تلمسان
 156,14,Ain Deheb,Ain Deheb,عين الذهب
 157,14,Ain Kermes,Ain Kermes,عين كرمس
 158,14,Dahmouni,Dahmouni,دحموني
 159,14,Frenda,Frenda,فرندة
-160,14,Hamadia,Hamadia,حمادية
-161,14,Ksar Chellala,Ksar Chellala,قصر الشلالة
 162,14,Mahdia,Mahdia,مهدية
 163,14,Mechraa Sfa,Mechraa Sfa,مشرع الصفا
 164,14,Medroussa,Medroussa,مدروسة
@@ -203,17 +187,11 @@ id,wilaya_code,name_fr,name_en,name_ar
 202,16,Sidi M'hamed,Sidi M'hamed,سيدي امحمد
 203,16,Zeralda,Zeralda,زرالدة
 204,17,Ain El Ibel,Ain El Ibel,عين الإبل
-205,17,Ain Oussera,Ain Oussera,عين وسارة
-206,17,Birine,Birine,بيرين
 207,17,Charef,Charef,الشارف
 208,17,Dar Chioukh,Dar Chioukh,دار الشيوخ
 209,17,Djelfa,Djelfa,الجلفة
 210,17,El Idrissia,El Idrissia,الادريسية
-211,17,Faidh El Botma,Faidh El Botma,فيض البطمة
-212,17,Had Sahary,Had Sahary,حد الصحاري
 213,17,Hassi Bahbah,Hassi Bahbah,حاسي بحبح
-214,17,Messaad,Messaad,مسعد
-215,17,Sidi Laadjel,Sidi Laadjel,سيدي لعجال
 216,18,Chekfa,Chekfa,الشقفة
 217,18,Djimla,Djimla,جيملة
 218,18,El Ancer,El Ancer,العنصر
@@ -301,19 +279,13 @@ id,wilaya_code,name_fr,name_en,name_ar
 300,25,Hamma Bouziane,Hamma Bouziane,حامة بوزيان
 301,25,Ibn Ziad,Ibn Ziad,ابن زياد
 302,25,Zighoud Youcef,Zighoud Youcef,زيغود يوسف
-303,26,Ain Boucif,Ain Boucif,عين بوسيف
-304,26,Aziz,Aziz,عزيز
 305,26,Beni Slimane,Beni Slimane,بني سليمان
 306,26,Berrouaghia,Berrouaghia,البرواقية
-307,26,Chahbounia,Chahbounia,الشهبونية
-308,26,Chellalat El Adhaoura,Chellalat El Adhaoura,شلالة العذاورة
 309,26,El Azizia,El Azizia,العزيزية
 310,26,El Omaria,El Omaria,العمارية
 311,26,Guelb El Kebir,Guelb El Kebir,القلب الكبير
-312,26,Ksar El Boukhari,Ksar El Boukhari,قصر البخاري
 313,26,Medea,Medea,المدية
 314,26,Ouamri,Ouamri,عوامري
-315,26,Ouled Antar,Ouled Antar,أولاد عنتر
 316,26,Ouzera,Ouzera,وزرة
 317,26,Seghouane,Seghouane,سغوان
 318,26,Si Mahdjoub,Si Mahdjoub,سي المحجوب
@@ -331,20 +303,12 @@ id,wilaya_code,name_fr,name_en,name_ar
 330,27,Sidi Ali,Sidi Ali,سيدي علي
 331,27,Sidi Lakhdar,Sidi Lakhdar,سيدي لخضر
 332,28,Ain El Hadjel,Ain El Hadjel,عين الحجل
-333,28,Ain El Melh,Ain El Melh,عين الملح
-334,28,Ben Srour,Ben Srour,بن سرور
-335,28,Bousaada,Bousaada,بوسعادة
 336,28,Chellal,Chellal,شلال
-337,28,Djebel Messaad,Djebel Messaad,جبل مساعد
 338,28,Hammam Dalaa,Hammam Dalaa,حمام الضلعة
-339,28,Khoubana,Khoubana,خبانة
 340,28,M'sila,M'sila,المسيلة
 341,28,Magra,Magra,مقرة
-342,28,Medjedel,Medjedel,امجدل
 343,28,Ouled Derradj,Ouled Derradj,أولاد دراج
-344,28,Ouled Sidi Brahim,Ouled Sidi Brahim,أولاد سيدي ابراهيم
 345,28,Sidi Aissa,Sidi Aissa,سيدي عيسى
-346,28,Sidi Ameur,Sidi Ameur,سيدي عامر
 347,29,Ain Fares,Ain Fares,عين فارس
 348,29,Ain Fekan,Ain Fekan,عين فكان
 349,29,Aouf,Aouf,عوف
@@ -377,11 +341,8 @@ id,wilaya_code,name_fr,name_en,name_ar
 376,31,Oued Tlelat,Oued Tlelat,وادي تليلات
 377,32,Boualem,Boualem,بوعلام
 378,32,Bougtoub,Bougtoub,بوقطب
-379,32,Boussemghoun,Boussemghoun,بوسمغون
 380,32,Brezina,Brezina,بريزينة
-381,32,Chellala,Chellala,شلالة
 382,32,El Bayadh,El Bayadh,البيض
-383,32,Labiodh Sidi Cheikh,Labiodh Sidi Cheikh,الأبيض سيدي الشيخ
 384,32,Rogassa,Rogassa,رقاصة
 385,33,Illizi,Illizi,إيليزي
 386,33,In Amenas,In Amenas,إن أمناس
@@ -547,3 +508,43 @@ id,wilaya_code,name_fr,name_en,name_ar
 546,57,El Meghaier,El Meghaier,المغير
 547,58,El Menia,El Menia,المنيعة
 548,58,Mansourah,Mansourah,المنصورة
+20,59,Aflou,Aflou,أفلو
+22,59,Brida,Brida,بريدة
+23,59,El Ghicha,El Ghicha,الغيشة
+24,59,Gueltat Sidi Saad,Gueltat Sidi Saad,قتلة سيدي سعيد
+28,59,Oued Morra,Oued Morra,وادي مرة
+45,60,Barika,Barika,بريكة
+49,60,Djezzar,Djezzar,الجزار
+57,60,Seggana,Seggana,سقانة
+83,61,Djemorah,Djemorah,جمورة
+84,61,El Kantara,El Kantara,القنطرة
+85,61,El Outaya,El Outaya,الوطاية
+124,62,Bir El Ater,Bir El Ater,بئر العاتر
+132,62,Negrine,Negrine,نقرين
+549,63,El Aricha,El Aricha,العريشة
+154,63,Sidi Djillali,Sidi Djillali,سيدي الجيلالي
+160,64,Hamadia,Hamadia,حمادية
+161,64,Ksar Chellala,Ksar Chellala,قصر الشلالة
+205,65,Ain Oussera,Ain Oussera,عين وسارة
+206,65,Birine,Birine,بيرين
+212,65,Had Sahary,Had Sahary,حد الصحاري
+215,65,Sidi Laadjel,Sidi Laadjel,سيدي لعجال
+211,66,Faidh El Botma,Faidh El Botma,فيض البطمة
+214,66,Messaad,Messaad,مسعد
+303,67,Ain Boucif,Ain Boucif,عين بوسيف
+304,67,Aziz,Aziz,عزيز
+307,67,Chahbounia,Chahbounia,الشهبونية
+308,67,Chellalat El Adhaoura,Chellalat El Adhaoura,شلالة العذاورة
+312,67,Ksar El Boukhari,Ksar El Boukhari,قصر البخاري
+315,67,Ouled Antar,Ouled Antar,أولاد عنتر
+333,68,Ain El Melh,Ain El Melh,عين الملح
+334,68,Ben Srour,Ben Srour,بن سرور
+335,68,Bousaada,Bousaada,بوسعادة
+337,68,Djebel Messaad,Djebel Messaad,جبل مساعد
+339,68,Khoubana,Khoubana,خبانة
+342,68,Medjedel,Medjedel,امجدل
+344,68,Ouled Sidi Brahim,Ouled Sidi Brahim,أولاد سيدي ابراهيم
+346,68,Sidi Ameur,Sidi Ameur,سيدي عامر
+379,69,Boussemghoun,Boussemghoun,بوسمغون
+381,69,Chellala,Chellala,شلالة
+383,69,Labiodh Sidi Cheikh,Labiodh Sidi Cheikh,الأبيض سيدي الشيخ

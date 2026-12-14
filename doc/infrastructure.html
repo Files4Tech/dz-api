@@ -29,6 +29,7 @@
             <li><a href="domaine-api.html">Api (services et tokens)</a></li>
             <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
             <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-finance.html">Finance (taux de change)</a></li>
             <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
             <li><a href="domaine-newsletter.html">Newsletter</a></li>
             <li><a href="domaine-contact.html">Contact</a></li>
@@ -103,6 +104,10 @@
         <h2 id="logs">Logs et alertes</h2>
         <ul>
             <li>Production (<code>config/packages/monolog.yaml</code>) : <code>fingers_crossed</code> au niveau <code>error</code>, fichier JSON journalier <code>var/log/prod-AAAA-MM-JJ.log</code> gardé 14 jours ; dépréciations dans <code>var/log/deprecation.log</code> (7 jours).</li>
+            <li><strong>Pages d'erreur</strong>, en production (<code>APP_DEBUG=0</code>) :
+                <code>templates/bundles/TwigBundle/Exception/error.html.twig</code> pour les erreurs 4xx, avec un texte pour 400, 401, 403, 404, 405 et 429 ;
+                <code>templates/error/server.html.twig</code> pour 500 et 503, sans menu ni pied de page, car ils lisent la base de données.
+                En développement, Symfony affiche le détail de l'exception : ouvrir <code>/_error/404</code> pour voir la page du site.</li>
             <li><strong>Alerte e-mail</strong> : handler <code>alert</code> (<code>fingers_crossed</code>, niveau <code>critical</code>, donc les erreurs 500) → <code>alert_deduplicated</code> (la même erreur une fois par heure au plus) → <code>alert_mailer</code> (<code>symfony_mailer</code>, HTML, de <code>CONTACT_EMAIL</code> à <code>ALERT_EMAIL</code>). L'e-mail contient les 50 dernières lignes de log de la requête. Les 404 et 405 ne déclenchent rien.</li>
             <li>Développement : <code>var/log/dev.log</code> et le profiler (<code>/_profiler</code>).</li>
         </ul>
@@ -132,8 +137,8 @@
         <h2 id="admin">Back-office</h2>
         <ul>
             <li><code>DashboardController</code> (<code>#[AdminDashboard(routePath: '/admin')]</code>) : statistiques (visites, visiteurs, appels API, membres), derniers membres, pages les plus vues.</li>
-            <li>Menu : Membres, Statistiques, Contact, Newsletter, Calendrier, Territoire, Site, API, Système (Sauvegardes, Documentation technique).</li>
-            <li>Pages hors CRUD avec <code>#[AdminRoute]</code> : <code>/admin/backups</code>, <code>/admin/documentation/{path}</code>.</li>
+            <li>Menu : Utilisateurs, Statistiques, Contact, Newsletter, Calendrier, Finance, Territoire, Site public, API, Système (Sauvegardes, Documentation technique).</li>
+            <li>Pages hors CRUD avec <code>#[AdminRoute]</code> : <code>/admin/statistics</code>, <code>/admin/backups</code>, <code>/admin/documentation/{path}</code>.</li>
             <li>Style : <code>public/css/admin.css</code>. Langue : menu utilisateur (Français, English, العربية).</li>
         </ul>
     </main>

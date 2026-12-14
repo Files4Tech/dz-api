@@ -5,9 +5,9 @@ namespace App\Service\Docs;
 use App\Entity\Docs\ChangelogVersion;
 
 /**
- * The versions of the site before the changelog moved to the database. The command
- * app:docs:sync-changelog and the fixtures create them. The administrators add the next
- * versions in the back office, not here.
+ * The versions of the site. Add each new version here: app:docs:sync-changelog creates the
+ * missing ones in the database, so that a new installation has them all. The administrators can
+ * then correct them in the back office, and the command does not change them again.
  */
 final class ChangelogHistory
 {
@@ -121,6 +121,105 @@ final class ChangelogHistory
                 'أسفل الصفحة: عدد الزيارات منذ الإطلاق، وزيارات اليوم، وعدد الزوار المتصلين الآن.',
                 'أسفل الصفحة: رقم إصدار الموقع.',
                 'الأدوات: تعرض كل أداة عدد مرات تنزيل ملفاتها.',
+            ],
+        ],
+        '1.4.0' => [
+            'date' => '2026-12-13',
+            'fr' => [
+                'API : les données suivent le découpage de 2026, en 69 wilayas. Les 108 communes des 11 nouvelles wilayas et leurs daïras ont un nouveau code.',
+                "API : nouveau service « Position GPS », qui donne la commune, la daïra et la wilaya d'une position.",
+                'Outils : calendrier des jours fériés, carte interactive des wilayas et carte des 1541 communes.',
+                "Outils : données du territoire pour Laravel, Symfony, Django et Prisma, composants de formulaire et reconnaissance du nom d'une wilaya.",
+                'Outils : les fichiers et les cartes suivent aussi les 69 wilayas. Les cartes SVG sont redessinées.',
+            ],
+            'en' => [
+                'API: the data follow the division of 2026, in 69 wilayas. The 108 communes of the 11 new wilayas and their dairas have a new code.',
+                'API: new GPS position service, which gives the commune, the daira and the wilaya of a position.',
+                'Tools: calendar of the public holidays, interactive map of the wilayas and map of the 1,541 communes.',
+                'Tools: territory data for Laravel, Symfony, Django and Prisma, form components and recognition of the name of a wilaya.',
+                'Tools: the files and the maps also follow the 69 wilayas. The SVG maps are redrawn.',
+            ],
+            'ar' => [
+                'الواجهة البرمجية: تتبع البيانات تقسيم 2026، إلى 69 ولاية. لبلديات الولايات الـ11 الجديدة، وعددها 108، ولدوائرها رموز جديدة.',
+                'الواجهة البرمجية: خدمة جديدة «موقع GPS»، تعطي بلدية موقع ما ودائرته وولايته.',
+                'الأدوات: تقويم العطل الرسمية، وخريطة تفاعلية للولايات، وخريطة البلديات الـ1541.',
+                'الأدوات: بيانات الإقليم لـ Laravel و Symfony و Django و Prisma، ومكوّنات الاستمارات، والتعرف على اسم الولاية.',
+                'الأدوات: تتبع الملفات والخرائط أيضًا الولايات الـ69. أُعيد رسم خرائط SVG.',
+            ],
+        ],
+        '1.5.0' => [
+            'date' => '2026-12-14',
+            'fr' => [
+                'API : nouveau service des codes postaux, avec leurs bureaux de poste, leurs quartiers, leurs villages et leur commune.',
+                "API : nouveau service des taux de change officiels du dinar, publiés par la Banque d'Algérie.",
+            ],
+            'en' => [
+                'API: new postal codes service, with their post offices, districts, villages and commune.',
+                'API: new service of the official exchange rates of the dinar, published by the Bank of Algeria.',
+            ],
+            'ar' => [
+                'الواجهة البرمجية: خدمة جديدة للرموز البريدية، مع مكاتب البريد والأحياء والقرى والبلدية.',
+                'الواجهة البرمجية: خدمة جديدة لأسعار الصرف الرسمية للدينار، التي ينشرها بنك الجزائر.',
+            ],
+        ],
+        '1.6.0' => [
+            'date' => '2026-12-14',
+            'fr' => [
+                'API : nouveau service des vacances scolaires, par année scolaire, à partir de 2025-2026.',
+            ],
+            'en' => [
+                'API: new school holidays service, by school year, from 2025-2026.',
+            ],
+            'ar' => [
+                'الواجهة البرمجية: خدمة جديدة للعطل المدرسية، حسب السنة الدراسية، ابتداءً من 2025-2026.',
+            ],
+        ],
+        '1.6.1' => [
+            'date' => '2026-12-14',
+            'fr' => [
+                'Site : chaque erreur a sa page, avec une explication et des liens pour continuer.',
+            ],
+            'en' => [
+                'Site: each error has its page, with an explanation and links to continue.',
+            ],
+            'ar' => [
+                'الموقع: لكل خطأ صفحته، مع شرح وروابط للمتابعة.',
+            ],
+        ],
+        '1.6.2' => [
+            'date' => '2026-12-14',
+            'fr' => [
+                "Site : sur la page d'accueil, les jeux de données défilent trois par trois. Des boutons permettent d'avancer, de reculer ou d'arrêter le défilement.",
+            ],
+            'en' => [
+                'Site: on the home page, the datasets scroll three by three. Buttons move forward, move back or stop the scrolling.',
+            ],
+            'ar' => [
+                'الموقع: في الصفحة الرئيسية، تتوالى مجموعات البيانات ثلاثًا ثلاثًا. تتيح أزرار التقدم أو الرجوع أو إيقاف التمرير.',
+            ],
+        ],
+        '1.6.3' => [
+            'date' => '2026-12-14',
+            'fr' => [
+                "Administration : le menu a un lien « Mes tokens », vers les tokens de l'administrateur connecté.",
+            ],
+            'en' => [
+                'Administration: the menu has a "My tokens" link, to the tokens of the signed-in administrator.',
+            ],
+            'ar' => [
+                'الإدارة: تحتوي القائمة على رابط «رموزي» نحو رموز المدير المتصل.',
+            ],
+        ],
+        '1.6.4' => [
+            'date' => '2026-12-14',
+            'fr' => [
+                "Compte : les actions de l'adresse e-mail et de la double authentification sont des boutons.",
+            ],
+            'en' => [
+                'Account: the actions of the email address and of the two-factor authentication are buttons.',
+            ],
+            'ar' => [
+                'الحساب: أصبحت إجراءات البريد الإلكتروني والمصادقة الثنائية أزرارًا.',
             ],
         ],
     ];
