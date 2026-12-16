@@ -604,7 +604,6 @@ docs:
         version: "الإصدار %version%"
         empty: "لا يوجد إصدار حاليًا."
     services:
-        title: "الخدمات"
         soon: قريبًا
         holidays:
             title: العطل الرسمية
@@ -987,6 +986,7 @@ admin:
         contact_messages: "الرسائل"
         api_calls: "استدعاءات الواجهة البرمجية"
         user_logins: "عمليات تسجيل الدخول"
+        sent_emails: "الرسائل المرسلة"
         newsletter_section: "النشرة الإخبارية"
         newsletters: "النشرات"
         newsletter_subscribers: "المشتركون"
@@ -1145,6 +1145,23 @@ admin:
         revoke: "إلغاء"
         restore: "استعادة"
         suspended_at: "علّقه العضو في"
+    sent_email:
+        singular: "رسالة مرسلة"
+        plural: "الرسائل المرسلة"
+        index_help: "نسخة من كل رسالة يرسلها الموقع كما أُرسلت، مع النتيجة لكل مستلم. النشرة الإخبارية رسالة واحدة مع جميع مشتركيها. لا تُنسخ تنبيهات الأخطاء."
+        sent_at: "التاريخ"
+        subject: "الموضوع"
+        recipients: "المستلمون"
+        failed: "فشل"
+        template: "القالب"
+        from: "المرسل"
+        reply_to: "الرد إلى"
+        content: "المحتوى"
+        html_body: "معاينة"
+        text_body: "النسخة النصية"
+        statuses:
+            sent: "أُرسلت"
+            failed: "رفضها الخادم"
     download:
         singular: "تنزيل"
         plural: "التنزيلات"

@@ -38,7 +38,10 @@
                         <div class="token-new" role="status">
                             <p><strong>{{ 'account.tokens.new_title'|trans({'%service%': ('docs.services.' ~ flash.service ~ '.title')|trans}) }}</strong></p>
                             <p>{{ 'account.tokens.new_help'|trans }}</p>
-                            <code class="token-value" dir="ltr">{{ flash.token }}</code>
+                            <div class="token-value-row">
+                                <code class="token-value" id="new-token-value-{{ flash.service }}" dir="ltr">{{ flash.token }}</code>
+                                <button type="button" class="btn btn-outline btn-sm" data-copy-target="new-token-value-{{ flash.service }}" data-copied-label="{{ 'docs.component.copied'|trans }}" hidden>{{ 'docs.component.copy'|trans }}</button>
+                            </div>
                             {% if flash.example ?? null %}
                                 <p class="token-example-help">{{ 'account.tokens.example_help'|trans }}</p>
                                 {{ docs.code_tabs('new-token-' ~ flash.service, {
@@ -273,9 +276,14 @@
                                     </div>
                                     <p class="token-meta">
                                         {{ login.device ?: 'account.logins.unknown_device'|trans }}
-                                        {% if login.place %} · {{ login.place }}{% endif %}
-                                        {% if login.ip %} · <code dir="ltr">{{ login.ip }}</code>{% endif %}
+                                        {% if login.city %} · {{ login.city }}{% endif %}
                                     </p>
+                                    {% if login.country or login.ip %}
+                                        <p class="token-meta login-ip">
+                                            {%- if login.country %}<twig:ea:Flag countryCode="{{ login.country }}" countryName="{{ login.countryName }}" :height="12" :bordered="false" radius="none" />{% endif -%}
+                                            {%- if login.ip %}<code dir="ltr">{{ login.ip }}</code>{% endif -%}
+                                        </p>
+                                    {% endif %}
                                 </li>
                             {% endfor %}
                         </ul>

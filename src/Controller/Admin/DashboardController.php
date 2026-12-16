@@ -7,6 +7,7 @@ use App\Controller\Admin\Account\UserLoginCrudController;
 use App\Controller\Admin\Analytics\ApiCallCrudController;
 use App\Controller\Admin\Analytics\DownloadCrudController;
 use App\Controller\Admin\Analytics\PageVisitCrudController;
+use App\Controller\Admin\Analytics\SentEmailCrudController;
 use App\Controller\Admin\Analytics\VisitStatisticsController;
 use App\Controller\Admin\Api\ApiServiceCrudController;
 use App\Controller\Admin\Backup\DatabaseBackupController;
@@ -25,6 +26,7 @@ use App\Controller\Admin\Territory\AlgerianWilayaCrudController;
 use App\Repository\Account\UserRepository;
 use App\Repository\Analytics\ApiCallRepository;
 use App\Repository\Analytics\PageVisitRepository;
+use App\Repository\Analytics\SentEmailRepository;
 use App\Repository\Contact\ContactMessageRepository;
 use App\Service\Analytics\VisitStatistics;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
@@ -48,6 +50,7 @@ final class DashboardController extends AbstractDashboardController
         private readonly ContactMessageRepository $contactMessageRepository,
         private readonly PageVisitRepository $pageVisitRepository,
         private readonly ApiCallRepository $apiCallRepository,
+        private readonly SentEmailRepository $sentEmailRepository,
         private readonly VisitStatistics $visitStatistics,
         #[Autowire(env: 'MARQUE')]
         private readonly string $brand,
@@ -104,6 +107,10 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkTo(DownloadCrudController::class, 'admin.menu.downloads', 'fa fa-download');
         yield MenuItem::linkTo(ApiCallCrudController::class, 'admin.menu.api_calls', 'fa fa-satellite-dish');
         yield MenuItem::linkTo(UserLoginCrudController::class, 'admin.menu.user_logins', 'fa fa-right-to-bracket');
+        // The badge counts the emails that the mail server refused in the last 7 days.
+        $failedEmailCount = $this->sentEmailRepository->countFailedSince(new \DateTimeImmutable('-7 days'));
+        yield MenuItem::linkTo(SentEmailCrudController::class, 'admin.menu.sent_emails', 'fa fa-envelope-open-text')
+            ->setBadge($failedEmailCount > 0 ? $failedEmailCount : null, 'danger');
 
         yield MenuItem::section('admin.menu.contact_section');
         $unreadMessageCount = $this->contactMessageRepository->countUnread();

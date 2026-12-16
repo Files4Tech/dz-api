@@ -197,6 +197,27 @@ final class SecurityControllerTest extends WebTestCase
         $this->assertResponseStatusCodeSame(403);
     }
 
+    public function testMemberWhoLogsInAfterAVisitOfTheAdminGoesToTheAccountPage(): void
+    {
+        // The firewall remembers /admin as the page to open after the login.
+        $this->createUser('user@example.com');
+        $this->client->request('GET', '/admin');
+
+        $this->logIn('/fr/login', 'user@example.com', self::PASSWORD);
+
+        $this->assertResponseRedirects('/fr/account');
+    }
+
+    public function testAdministratorWhoLogsInAfterAVisitOfAnAdminPageGoesBackToThisPage(): void
+    {
+        $this->createUser('admin@example.com', ['ROLE_ADMIN']);
+        $this->client->request('GET', '/admin/statistics');
+
+        $this->logIn('/fr/login', 'admin@example.com', self::PASSWORD);
+
+        $this->assertResponseRedirects('http://localhost/admin/statistics');
+    }
+
     public function testLoggedInUserIsRedirectedFromTheLoginPage(): void
     {
         $this->client->loginUser($this->createUser('user@example.com'));

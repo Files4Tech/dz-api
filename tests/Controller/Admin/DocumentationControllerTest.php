@@ -24,6 +24,12 @@ final class DocumentationControllerTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertResponseHeaderSame('Content-Type', 'text/css; charset=UTF-8');
 
+        // The URL of the site comes from DEFAULT_URI, http://localhost in .env.
+        $client->request('GET', '/admin/documentation/api.html');
+        $content = (string) $client->getResponse()->getContent();
+        $this->assertStringContainsString('http://localhost/api/v1/wilayas/16', $content);
+        $this->assertStringNotContainsString('%DEFAULT_URI%', $content);
+
         $client->request('GET', '/admin/documentation/missing.html');
         $this->assertResponseStatusCodeSame(404);
     }

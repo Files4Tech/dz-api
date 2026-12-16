@@ -27,6 +27,23 @@ document.addEventListener('click', (event) => {
     });
 });
 
+// Copy buttons of a single value, such as a new API token. The clipboard needs HTTPS.
+if (navigator.clipboard) {
+    document.querySelectorAll('[data-copy-target]').forEach((button) => { button.hidden = false; });
+}
+
+document.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-copy-target]');
+    if (!button || !navigator.clipboard) {
+        return;
+    }
+    navigator.clipboard.writeText(document.getElementById(button.dataset.copyTarget).textContent).then(() => {
+        const label = button.textContent;
+        button.textContent = button.dataset.copiedLabel;
+        setTimeout(() => { button.textContent = label; }, 1500);
+    });
+});
+
 // Code examples of the documentation: tabs and copy button.
 document.addEventListener('click', (event) => {
     const tab = event.target.closest('[data-code-tabs] [role="tab"]');

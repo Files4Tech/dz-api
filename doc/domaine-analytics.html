@@ -54,6 +54,7 @@
                 <li><a href="#ip">Géolocalisation</a></li>
                 <li><a href="#stats">Statistiques</a></li>
                 <li><a href="#compteurs">Compteurs publics</a></li>
+                <li><a href="#emails">E-mails envoyés</a></li>
                 <li><a href="#purge">Purge</a></li>
             </ul>
         </div>
@@ -98,9 +99,21 @@
             <li>Format des nombres : espace fine insécable en français et en arabe, virgule en anglais, chiffres occidentaux partout (filtre <code>count_format</code>).</li>
         </ul>
 
+        <h2 id="emails">E-mails envoyés</h2>
+        <ul>
+            <li><code>Service/Analytics/SentEmailRecorder</code> écoute <code>SentMessageEvent</code> et <code>FailedMessageEvent</code> de Symfony Mailer. Il garde une copie de chaque <code>TemplatedEmail</code>, telle qu'elle est partie : objet, expéditeur, « Répondre à », modèle Twig, HTML, texte, destinataires (À, Cc, Cci).</li>
+            <li>Entités <code>SentEmail</code> et <code>SentEmailRecipient</code> (statut <code>EmailStatus</code> : envoyé ou refusé, avec le message du serveur). <code>SentEmail::$failed</code> est vrai si un destinataire a été refusé.</li>
+            <li>Les lignes sont écrites en SQL (DBAL), hors de l'unit of work : un <code>flush()</code> enregistrerait aussi les entités que la requête n'a pas fini de modifier. Une erreur est journalisée et ne change pas l'envoi.</li>
+            <li>Les alertes de Monolog (<code>Email</code> simple) ne sont pas copiées : une erreur de la copie ne peut donc pas envoyer une alerte copiée à son tour.</li>
+            <li>Newsletter : <code>NewsletterMailer::sendNewsletter()</code> passe par <code>SentEmailRecorder::recordAsOne()</code>. L'envoi est une seule copie, avec un destinataire par abonné ; elle garde le corps du premier e-mail (donc le lien de désabonnement du premier abonné).</li>
+            <li>Back-office : Statistiques → <strong>E-mails envoyés</strong> (<code>SentEmailCrudController</code>, lecture seule). Recherche par objet, expéditeur, modèle ou destinataire ; filtres date, échec, objet, modèle. Le HTML s'affiche dans un <code>iframe sandbox</code>, qui n'exécute aucun script. Le badge du menu compte les e-mails refusés depuis 7 jours.</li>
+            <li>Conservation sans durée fixe : la purge ne les supprime pas. <code>PersonalData::delete()</code> supprime les copies envoyées à l'adresse confirmée du compte.</li>
+            <li>Décision du projet : les membres ne sont pas informés de ces copies. Elles ne sont ni dans la politique de confidentialité, ni dans la copie des données. Les nouveautés, qui les citent, sont réservées aux administrateurs.</li>
+        </ul>
+
         <h2 id="purge">Purge</h2>
         <p><code>app:analytics:purge-traces</code> (cron quotidien) applique les durées de la politique de confidentialité :
-            13 mois pour les traces (<code>--days=395</code>), 7 jours pour les abonnés et les comptes non confirmés, 3 ans pour les messages de contact.</p>
+            13 mois pour les traces (<code>--days=395</code>), 7 jours pour les abonnés et les comptes non confirmés, 3 ans pour les messages de contact. Les e-mails envoyés ne sont pas purgés.</p>
         <p>Avant de supprimer les visites, la commande ajoute leur nombre, par page globale et par type (page ou téléchargement), sans les visites des administrateurs, à <code>ArchivedVisitCount</code>, dans la même transaction. Les compteurs publics ne baissent donc jamais.</p>
     </main>
 </div>

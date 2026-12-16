@@ -48,7 +48,9 @@ final class ResetPasswordControllerTest extends WebTestCase
         $this->assertEmailCount(1);
         $email = $this->getMailerMessage();
         $this->assertNotNull($email);
-        $this->assertEmailAddressContains($email, 'from', 'contact@dzapi.dz');
+        // The same sender as the other emails of the site.
+        $this->assertEmailAddressContains($email, 'from', 'contact@example.com');
+        $this->assertSame('DZ API', $email->getFrom()[0]->getName());
         $this->assertEmailAddressContains($email, 'to', 'me@example.com');
         $this->assertEmailSubjectContains($email, 'Réinitialisation');
         $this->assertEmailHtmlBodyContains($email, 'Bonjour Amine');

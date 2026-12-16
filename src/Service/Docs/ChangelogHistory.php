@@ -222,6 +222,81 @@ final class ChangelogHistory
                 'الحساب: أصبحت إجراءات البريد الإلكتروني والمصادقة الثنائية أزرارًا.',
             ],
         ],
+        '1.7.0' => [
+            'date' => '2026-12-15',
+            'fr' => [
+                "Administration : nouvelle page « E-mails envoyés ». Elle garde une copie de chaque e-mail du site, avec le résultat de l'envoi pour chaque destinataire. Une newsletter est un seul e-mail, avec tous ses abonnés.",
+            ],
+            'en' => [
+                'Administration: new "Sent emails" page. It keeps a copy of each email of the site, with the result of the sending for each recipient. A newsletter is one email, with all its subscribers.',
+            ],
+            'ar' => [
+                'الإدارة: صفحة جديدة «الرسائل المرسلة». تحتفظ بنسخة من كل رسالة يرسلها الموقع، مع نتيجة الإرسال لكل مستلم. النشرة الإخبارية رسالة واحدة مع جميع مشتركيها.',
+            ],
+        ],
+        '1.7.1' => [
+            'date' => '2026-12-15',
+            'fr' => [
+                "Site : nouveau logo, le croissant vert et l'étoile rouge du drapeau de l'Algérie, sur un fond vert très sombre. L'icône de l'onglet, les icônes de l'application et les images de partage changent aussi.",
+            ],
+            'en' => [
+                'Site: new logo, the green crescent and the red star of the flag of Algeria, on a very dark green background. The icon of the tab, the icons of the app and the share images change too.',
+            ],
+            'ar' => [
+                'الموقع: شعار جديد، الهلال الأخضر والنجمة الحمراء من علم الجزائر، على خلفية خضراء داكنة جدًا. تتغير أيضًا أيقونة التبويب وأيقونات التطبيق وصور المشاركة.',
+            ],
+        ],
+        '1.7.2' => [
+            'date' => '2026-12-15',
+            'fr' => [
+                "Compte : un bouton « Copier » à côté du nouveau token.",
+                "Connexion : un membre qui avait ouvert une page de l'administration avant de se connecter arrive sur son compte, et non plus sur « Access Denied ».",
+            ],
+            'en' => [
+                'Account: a "Copy" button next to the new token.',
+                'Login: a member who opened a page of the administration before the login goes to the account page, and no longer to "Access Denied".',
+            ],
+            'ar' => [
+                'الحساب: زر «نسخ» بجانب الرمز الجديد.',
+                'تسجيل الدخول: العضو الذي فتح صفحة من الإدارة قبل تسجيل الدخول يصل إلى حسابه، وليس إلى «Access Denied».',
+            ],
+        ],
+        '1.7.3' => [
+            'date' => '2026-12-15',
+            'fr' => [
+                "Compte : dans l'historique des connexions, le drapeau du pays remplace son nom, devant l'adresse IP.",
+            ],
+            'en' => [
+                'Account: in the login history, the flag of the country replaces its name, before the IP address.',
+            ],
+            'ar' => [
+                'الحساب: في سجل تسجيلات الدخول، يحل علم البلد محل اسمه، أمام عنوان IP.',
+            ],
+        ],
+        '1.7.4' => [
+            'date' => '2026-12-16',
+            'fr' => [
+                "Compte : l'e-mail de mot de passe oublié part de la même adresse que les autres e-mails du site.",
+            ],
+            'en' => [
+                'Account: the email of the forgotten password comes from the same address as the other emails of the site.',
+            ],
+            'ar' => [
+                'الحساب: رسالة نسيان كلمة المرور تُرسل من نفس عنوان رسائل الموقع الأخرى.',
+            ],
+        ],
+        '1.7.5' => [
+            'date' => '2026-12-16',
+            'fr' => [
+                "Documentation : l'introduction ne répète plus la liste des services, qui reste dans le menu de gauche.",
+            ],
+            'en' => [
+                'Documentation: the introduction no longer repeats the list of the services, which stays in the menu on the left.',
+            ],
+            'ar' => [
+                'التوثيق: لم تعد المقدمة تكرر قائمة الخدمات، التي تبقى في القائمة الجانبية.',
+            ],
+        ],
     ];
 
     /**

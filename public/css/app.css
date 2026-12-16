@@ -1706,54 +1706,6 @@ pre {
     color: var(--color-text);
 }
 
-.docs-services {
-    display: grid;
-    gap: 12px;
-}
-
-.docs-service {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 18px 20px;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background: var(--color-card);
-    color: var(--color-text);
-    transition: border-color .15s, box-shadow .15s, transform .15s;
-}
-
-a.docs-service:hover {
-    border-color: var(--tint-green-border);
-    box-shadow: var(--shadow);
-    color: var(--color-heading);
-    transform: translateY(-2px);
-}
-
-.docs-service .card-icon {
-    margin: 0;
-    flex-shrink: 0;
-}
-
-.docs-service-body {
-    display: grid;
-    flex: 1;
-    gap: 2px;
-}
-
-.docs-service-body span {
-    font-size: 14px;
-    color: var(--color-muted);
-}
-
-.docs-service .card-tag {
-    position: static;
-}
-
-.docs-service.is-disabled {
-    background: var(--color-surface);
-}
-
 /* Endpoint, tables and code */
 .endpoint {
     display: flex;
@@ -1990,6 +1942,21 @@ a.docs-service:hover {
     font-size: 13px;
     word-break: break-all;
     user-select: all;
+}
+
+.token-value-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.token-value-row .token-value {
+    flex: 1;
+    min-width: 0;
+}
+
+.token-value-row .btn[hidden] {
+    display: none;
 }
 
 .token-example-help {
@@ -2914,6 +2881,18 @@ a.footer-version:hover {
 
 .login-item .token-meta {
     margin: 4px 0 0;
+}
+
+.login-ip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* The flag of EasyAdmin, without its inline style, which the CSP of the site blocks. */
+.login-ip .country-flag {
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / .15);
 }
 
 /* A small button on its own line, under the value. */

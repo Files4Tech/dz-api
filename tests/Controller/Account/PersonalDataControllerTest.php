@@ -10,12 +10,15 @@ use App\Factory\Api\ApiServiceFactory;
 use App\Factory\Api\ApiTokenFactory;
 use App\Repository\Account\UserRepository;
 use App\Repository\Analytics\PageVisitRepository;
+use App\Repository\Analytics\SentEmailRepository;
 use App\Repository\Api\ApiTokenRepository;
 use App\Repository\Newsletter\NewsletterSubscriberRepository;
 use App\Service\Api\ApiServices;
 use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use Symfony\Component\Mailer\MailerInterface;
 use Zenstruck\Foundry\Test\ResetDatabase;
 
 final class PersonalDataControllerTest extends WebTestCase
@@ -37,6 +40,8 @@ final class PersonalDataControllerTest extends WebTestCase
         $user = $this->createMember();
         $this->recordVisit($user, '/fr/contact');
         $this->recordVisit(UserFactory::createOne(), '/fr/docs');
+        $this->sendEmail(self::EMAIL, 'Bienvenue');
+        $this->sendEmail('autre@example.com', 'Autre');
 
         $this->client->request('GET', '/fr/account/data');
 
@@ -47,12 +52,15 @@ final class PersonalDataControllerTest extends WebTestCase
         $this->assertSame(self::EMAIL, $data['newsletter']['email']);
         $this->assertSame(ApiServices::HOLIDAYS, $data['api_tokens'][0]['service']);
         $this->assertSame(['/fr/contact'], array_column($data['page_visits'], 'page'));
+        $this->assertArrayNotHasKey('sent_emails', $data);
         $this->assertArrayNotHasKey('password', $data['account']);
     }
 
     public function testMemberDeletesTheAccountWithThePassword(): void
     {
         $this->recordVisit($this->createMember(), '/fr/contact');
+        $this->sendEmail(self::EMAIL, 'Bienvenue');
+        $this->sendEmail('autre@example.com', 'Autre');
 
         $this->client->request('GET', '/fr/account/delete');
         $this->client->submitForm('account-delete', ['password' => 'wrong password']);
@@ -74,6 +82,8 @@ final class PersonalDataControllerTest extends WebTestCase
         $visit = $container->get(PageVisitRepository::class)->findOneBy(['page' => '/fr/contact']);
         $this->assertNotNull($visit);
         $this->assertNull($visit->getMember());
+        // Only the copy of the email sent to the member is deleted.
+        $this->assertSame(['Autre'], array_map(static fn ($email): string => $email->getSubject(), $container->get(SentEmailRepository::class)->findAll()));
 
         $this->client->request('GET', '/fr/account');
         $this->assertResponseRedirects();
@@ -108,6 +118,11 @@ final class PersonalDataControllerTest extends WebTestCase
         $entityManager = static::getContainer()->get(EntityManagerInterface::class);
         $entityManager->persist((new PageVisit($page, '203.0.113.7', new \DateTimeImmutable('-1 hour')))->setMember($member));
         $entityManager->flush();
+    }
+
+    private function sendEmail(string $to, string $subject): void
+    {
+        static::getContainer()->get(MailerInterface::class)->send((new TemplatedEmail())->from('contact@example.com')->to($to)->subject($subject)->html('<p>Bonjour</p>'));
     }
 
     private function findMember(): ?User

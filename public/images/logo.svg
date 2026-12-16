@@ -1,15 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="DZ API">
-  <defs>
-    <linearGradient id="dz-tile" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#12a05f"/>
-      <stop offset="1" stop-color="#006233"/>
-    </linearGradient>
-    <mask id="dz-crescent">
-      <rect width="48" height="48" fill="#fff"/>
-      <circle cx="26.5" cy="24" r="10.5" fill="#000"/>
-    </mask>
-  </defs>
-  <rect width="48" height="48" rx="12" fill="url(#dz-tile)"/>
-  <circle cx="22" cy="24" r="13" fill="#fff" mask="url(#dz-crescent)"/>
-  <path d="M30 19.5l1.06 3.04 3.22.07-2.57 1.95.94 3.08L30 25.8l-2.65 1.84.94-3.08-2.57-1.95 3.22-.07z" fill="#d21034" stroke="#fff" stroke-width=".6" stroke-linejoin="round"/>
+  <!-- A green crescent and a red star on a very dark green rounded tile. The green border
+       keeps the tile visible on the dark header of the site. -->
+  <defs><mask id="dz-crescent"><rect width="48" height="48" fill="#fff"/><circle cx="25" cy="24" r="10.6" fill="#000"/></mask></defs>
+  <rect width="48" height="48" rx="12" fill="#0d2a1e"/>
+  <rect x=".75" y=".75" width="46.5" height="46.5" rx="11.25" fill="none" stroke="#1fa463" stroke-opacity=".55" stroke-width="1.5"/>
+  <circle cx="20.5" cy="24" r="13.5" fill="#1fa463" mask="url(#dz-crescent)"/>
+  <path fill="#e5304f" d="M31 17.6l1.9 4.6 5 .3-3.8 3.2 1.2 4.8L31 27.9l-4.3 2.6 1.2-4.8-3.8-3.2 5-.3z"/>
 </svg>

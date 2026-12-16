@@ -11,6 +11,8 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 /**
  * Serves the technical documentation of doc/ (static HTML and CSS) to the administrators,
  * as it is: the pages keep their relative links, for example assets/style.css.
+ * In the HTML pages, %DEFAULT_URI% becomes the URL of the site, so the domain is written
+ * only in .env.local.
  */
 #[IsGranted('ROLE_ADMIN')]
 final class DocumentationController extends AbstractController
@@ -25,6 +27,8 @@ final class DocumentationController extends AbstractController
     public function __construct(
         #[Autowire('%kernel.project_dir%/doc')]
         private readonly string $directory,
+        #[Autowire(env: 'DEFAULT_URI')]
+        private readonly string $defaultUri,
     ) {
     }
 
@@ -38,7 +42,12 @@ final class DocumentationController extends AbstractController
             throw $this->createNotFoundException();
         }
 
-        return new Response((string) file_get_contents($file), 200, [
+        $content = (string) file_get_contents($file);
+        if ('html' === strtolower(pathinfo($path, \PATHINFO_EXTENSION))) {
+            $content = str_replace('%DEFAULT_URI%', htmlspecialchars(rtrim($this->defaultUri, '/')), $content);
+        }
+
+        return new Response($content, 200, [
             'Content-Type' => $type,
             'Cache-Control' => 'private, no-store',
             'X-Robots-Tag' => 'noindex',

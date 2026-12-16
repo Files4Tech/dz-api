@@ -63,20 +63,4 @@
         <p>{{ 'docs.intro.versions.text'|trans }}</p>
         <p>{{ 'docs.intro.versions.future'|trans }}</p>
     </section>
-
-    <section id="services" class="docs-section">
-        <h2>{{ 'docs.services.title'|trans }}</h2>
-        <div class="docs-services">
-            {% for item in services %}
-                <a class="docs-service" href="{{ path('app_docs_service', {slug: item.slug}) }}">
-                    <span class="card-icon">{{ include('icons/' ~ item.icon ~ '.svg') }}</span>
-                    <span class="docs-service-body">
-                        <strong>{{ ('docs.services.' ~ item.slug ~ '.title')|trans }}</strong>
-                        <span>{{ ('docs.services.' ~ item.slug ~ '.summary')|trans }}</span>
-                    </span>
-                    {{ include('icons/arrow-right.svg') }}
-                </a>
-            {% endfor %}
-        </div>
-    </section>
 {% endblock %}

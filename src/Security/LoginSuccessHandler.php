@@ -4,17 +4,19 @@ namespace App\Security;
 
 use App\EventListener\AdminLocaleListener;
 use Scheb\TwoFactorBundle\Security\Authentication\Token\TwoFactorTokenInterface;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\AccessDecisionManagerInterface;
+use Symfony\Component\Security\Http\AccessMapInterface;
 use Symfony\Component\Security\Http\Authentication\AuthenticationSuccessHandlerInterface;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
 
 /**
- * Sends the user back to the page that asked for the login. Without such a page, sends
- * administrators to the admin dashboard and the other users to their account page.
+ * Sends the user back to the page that asked for the login, if the user can open it.
+ * Otherwise, sends administrators to the admin dashboard and the other users to their account page.
  * A member who did not confirm the email address sees the banner of the confirmation
  * there, and the token buttons are disabled.
  */
@@ -27,6 +29,8 @@ final class LoginSuccessHandler implements AuthenticationSuccessHandlerInterface
     public function __construct(
         private readonly AccessDecisionManagerInterface $accessDecisionManager,
         private readonly UrlGeneratorInterface $urlGenerator,
+        #[Autowire(service: 'security.access_map')]
+        private readonly AccessMapInterface $accessMap,
     ) {
     }
 
@@ -45,11 +49,24 @@ final class LoginSuccessHandler implements AuthenticationSuccessHandlerInterface
         if (null !== $targetPath) {
             $this->removeTargetPath($request->getSession(), self::FIREWALL);
 
-            return new RedirectResponse($targetPath);
+            // A member who opened /admin before the login would get "Access Denied" there.
+            if ($this->canOpen($token, $targetPath)) {
+                return new RedirectResponse($targetPath);
+            }
         }
 
         $route = $this->accessDecisionManager->decide($token, ['ROLE_ADMIN']) ? 'admin' : 'app_account';
 
         return new RedirectResponse($this->urlGenerator->generate($route));
+    }
+
+    /**
+     * Checks the rules of access_control (config/packages/security.yaml) for this address.
+     */
+    private function canOpen(TokenInterface $token, string $url): bool
+    {
+        [$attributes] = $this->accessMap->getPatterns(Request::create($url));
+
+        return !$attributes || $this->accessDecisionManager->decide($token, $attributes);
     }
 }

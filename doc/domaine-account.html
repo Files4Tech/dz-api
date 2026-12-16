@@ -100,7 +100,9 @@
 
         <h2 id="connexion">Connexion</h2>
         <p>Voir <a href="securite.html#connexion">Sécurité</a>. <code>/{_locale}/login</code>, case « Se souvenir de moi »,
-            limitation à 5 essais en 15 minutes, historique dans <code>UserLogin</code>, redirection par <code>LoginSuccessHandler</code>.</p>
+            limitation à 5 essais en 15 minutes, historique dans <code>UserLogin</code>, redirection par <code>LoginSuccessHandler</code>.
+            Après la connexion, l'utilisateur revient sur la page qui l'a demandée, seulement si <code>access_control</code> la lui permet :
+            un membre qui avait ouvert <code>/admin</code> arrive sur son compte.</p>
 
         <h2 id="2fa">Double authentification</h2>
         <table>
@@ -116,9 +118,9 @@
 
         <h2 id="compte">Page « Mon compte » (<code>AccountController</code>)</h2>
         <ul>
-            <li><strong>Tokens API</strong> : un bloc par service actif ; créer, régénérer, suspendre, réactiver, supprimer (voir <a href="domaine-api.html">Api</a>). Après création, le token et une commande cURL prête à copier sont affichés une fois.</li>
+            <li><strong>Tokens API</strong> : un bloc par service actif ; créer, régénérer, suspendre, réactiver, supprimer (voir <a href="domaine-api.html">Api</a>). Après création, le token (avec un bouton « Copier ») et une commande cURL prête à copier sont affichés une fois.</li>
             <li><strong>Paramètres du compte</strong> : nom, e-mail (lien « Modifier »), adresse en attente (annulable), membre depuis, état de la 2FA (lien « Activer » ou « Gérer »), dernière connexion réussie.</li>
-            <li><strong>Historique des connexions</strong> (repliable) : les 10 dernières tentatives (<code>UserLoginRepository::findRecent()</code>), avec date, « Réussie » ou « Échouée », navigateur et système, ville et pays (nom traduit par <code>symfony/intl</code>), IP. Lien vers le changement de mot de passe.</li>
+            <li><strong>Historique des connexions</strong> (repliable) : les 10 dernières tentatives (<code>UserLoginRepository::findRecent()</code>), avec date, « Réussie » ou « Échouée », navigateur et système, ville, puis le drapeau du pays devant l'IP (composant <code>&lt;twig:ea:Flag&gt;</code> d'EasyAdmin ; le nom du pays, traduit par <code>symfony/intl</code>, est le titre du drapeau). Lien vers le changement de mot de passe.</li>
             <li><strong>Utilisation de l'API</strong> (<code>Service/Api/ApiUsage</code>) : quota consommé par token, appels et erreurs par jour sur 30 jours.</li>
             <li><strong>Mes données</strong> : téléchargement et suppression du compte (voir ci-dessous).</li>
         </ul>
@@ -126,7 +128,7 @@
         <h2 id="donnees">Données personnelles (<code>PersonalDataController</code>, <code>Service/Account/PersonalData</code>)</h2>
         <ul>
             <li><code>/{_locale}/account/data</code> : copie des données en JSON (compte, newsletter, tokens, connexions, visites, appels, messages).</li>
-            <li><code>/{_locale}/account/delete</code> : suppression avec le mot de passe. Les tokens et les connexions sont supprimés en cascade, l'abonnement à la newsletter aussi. Les visites, les appels et les messages perdent leur lien avec le compte.</li>
+            <li><code>/{_locale}/account/delete</code> : suppression avec le mot de passe. Les tokens et les connexions sont supprimés en cascade, l'abonnement à la newsletter et les copies des e-mails envoyés à l'adresse aussi. Les visites, les appels et les messages perdent leur lien avec le compte.</li>
             <li>Le dernier administrateur ne peut pas supprimer son compte.</li>
             <li>Ces deux pages demandent une connexion complète (<code>IS_AUTHENTICATED_FULLY</code>). Une nouvelle donnée liée à un membre doit être ajoutée à <code>PersonalData</code> et à la politique de confidentialité.</li>
         </ul>

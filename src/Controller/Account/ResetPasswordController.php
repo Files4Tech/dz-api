@@ -9,6 +9,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\DependencyInjection\Attribute\Target;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -34,6 +35,10 @@ class ResetPasswordController extends AbstractController
         #[Target('password_reset_form')]
         private RateLimiterFactoryInterface $passwordResetFormLimiter,
         private ClockInterface $clock,
+        #[Autowire(env: 'CONTACT_EMAIL')]
+        private string $senderEmail,
+        #[Autowire(env: 'MARQUE')]
+        private string $brand,
     ) {
     }
 
@@ -172,7 +177,7 @@ class ResetPasswordController extends AbstractController
         }
 
         $email = (new TemplatedEmail())
-            ->from(new Address('contact@dzapi.dz', 'DZ Api'))
+            ->from(new Address($this->senderEmail, $this->brand))
             ->to((string) $user->getEmail())
             ->subject($translator->trans('reset_password.email.subject', locale: $locale))
             ->locale($locale)

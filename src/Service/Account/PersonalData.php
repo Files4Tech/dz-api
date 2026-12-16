@@ -8,6 +8,7 @@ use App\Entity\Analytics\ApiCall;
 use App\Entity\Analytics\PageVisit;
 use App\Entity\Contact\ContactMessage;
 use App\Entity\Newsletter\NewsletterSubscriber;
+use App\Repository\Analytics\SentEmailRepository;
 use App\Repository\Api\ApiTokenRepository;
 use App\Repository\Newsletter\NewsletterSubscriberRepository;
 use Doctrine\ORM\AbstractQuery;
@@ -31,6 +32,7 @@ final readonly class PersonalData
         private EntityManagerInterface $entityManager,
         private ApiTokenRepository $tokens,
         private NewsletterSubscriberRepository $subscribers,
+        private SentEmailRepository $sentEmails,
     ) {
     }
 
@@ -85,9 +87,14 @@ final readonly class PersonalData
      * Deletes the account, its tokens, its logins (ON DELETE CASCADE) and the newsletter
      * subscription of the address. The visits, the API calls and the messages lose their
      * link with the account (ON DELETE SET NULL), until app:analytics:purge-traces deletes them.
+     * The copies of the emails sent to the confirmed address of the account are deleted. The
+     * members are not told about these copies: they are not in the export.
      */
     public function delete(User $user): void
     {
+        if ($user->isVerified()) {
+            $this->sentEmails->deleteForAddress((string) $user->getEmail());
+        }
         $subscriber = $this->findSubscriber($user);
         if (null !== $subscriber) {
             $this->entityManager->remove($subscriber);

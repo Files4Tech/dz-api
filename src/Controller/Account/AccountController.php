@@ -175,13 +175,13 @@ final class AccountController extends AbstractController
     }
 
     /**
-     * @return array{at: \DateTimeImmutable, successful: bool, device: string, place: string, ip: ?string}
+     * @return array{at: \DateTimeImmutable, successful: bool, device: string, city: ?string, country: ?string, countryName: ?string, ip: ?string}
      */
     private function describeLogin(UserLogin $login, string $locale): array
     {
         $country = $login->getCountry();
-        if (null !== $country && Countries::exists($country)) {
-            $country = Countries::getName($country, $locale);
+        if (null !== $country && !Countries::exists($country)) {
+            $country = null;
         }
 
         return [
@@ -191,7 +191,9 @@ final class AccountController extends AbstractController
                 $this->userAgentParser->getBrowser($login->getUserAgent()),
                 $this->userAgentParser->getOperatingSystem($login->getUserAgent()),
             ])),
-            'place' => implode(', ', array_filter([$login->getCity(), $country])),
+            'city' => $login->getCity(),
+            'country' => $country,
+            'countryName' => null !== $country ? Countries::getName($country, $locale) : null,
             'ip' => $login->getIpAddress(),
         ];
     }

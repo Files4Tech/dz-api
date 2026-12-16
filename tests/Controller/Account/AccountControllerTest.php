@@ -45,6 +45,8 @@ final class AccountControllerTest extends WebTestCase
 
         $plainToken = $this->client->getCrawler()->filter('.token-value')->text();
         $this->assertStringStartsWith(ApiToken::PREFIX, $plainToken);
+        $tokenId = $this->client->getCrawler()->filter('.token-value')->attr('id');
+        $this->assertSelectorExists('.token-new button[data-copy-target="'.$tokenId.'"]');
         $token = $this->tokenRepository()->findOneByPlainToken($plainToken);
         $this->assertSame($this->user->getId(), $token?->getUser()->getId());
         $this->assertSame(ApiServices::HOLIDAYS, $token->getService()->getSlug());
@@ -116,7 +118,11 @@ final class AccountControllerTest extends WebTestCase
         $this->assertSelectorTextContains('.details', '01/03/2026 09:15');
         $this->assertSelectorCount(2, '.login-item');
         $this->assertSelectorTextContains('.login-item:first-child', 'Échouée');
-        $this->assertSelectorTextContains('.login-item:last-child', 'Chrome · Windows · Oran, Algérie · 203.0.113.7');
+        $this->assertSelectorTextContains('.login-item:last-child', 'Chrome · Windows · Oran');
+        $this->assertSelectorTextSame('.login-item:last-child .login-ip code', '203.0.113.7');
+        // The flag of the country is before the IP address, and its name is the title of the flag.
+        $this->assertSelectorTextNotContains('.login-item:last-child .token-meta:not(.login-ip)', 'Algérie');
+        $this->assertSelectorTextSame('.login-item:last-child .login-ip svg title', 'Algérie');
         $this->assertAnySelectorTextNotContains('.login-item', '198.51.100.9');
     }
 

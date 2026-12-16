@@ -15,15 +15,15 @@ final class DocsControllerTest extends WebTestCase
 {
     use ResetDatabase;
 
-    public function testDocumentationIndexListsTheServices(): void
+    public function testOnlyTheSidebarListsTheServices(): void
     {
         $client = static::createClient();
         ApiServiceFactory::createDefaults();
         $client->request('GET', '/fr/docs');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('.docs-services', 'Jours fériés');
-        $this->assertSelectorExists('.docs-sidebar');
+        $this->assertSelectorTextContains('.docs-sidebar', 'Jours fériés');
+        $this->assertSelectorNotExists('#services');
     }
 
     public function testHolidaysPageDocumentsTheEndpoint(): void

@@ -604,7 +604,6 @@ docs:
         version: "Version %version%"
         empty: "Aucune version pour le moment."
     services:
-        title: "Services"
         soon: Bientôt
         holidays:
             title: Jours fériés
@@ -987,6 +986,7 @@ admin:
         contact_messages: "Messages"
         api_calls: "Appels API"
         user_logins: "Connexions"
+        sent_emails: "E-mails envoyés"
         newsletter_section: "Newsletter"
         newsletters: "Newsletters"
         newsletter_subscribers: "Abonnés"
@@ -1145,6 +1145,23 @@ admin:
         revoke: "Révoquer"
         restore: "Rétablir"
         suspended_at: "Suspendu par le membre le"
+    sent_email:
+        singular: "E-mail envoyé"
+        plural: "E-mails envoyés"
+        index_help: "Une copie de chaque e-mail du site, telle qu'elle est partie, avec le résultat pour chaque destinataire. Une newsletter est un seul e-mail, avec tous ses abonnés. Les alertes d'erreur ne sont pas copiées."
+        sent_at: "Date"
+        subject: "Objet"
+        recipients: "Destinataires"
+        failed: "Échec"
+        template: "Modèle"
+        from: "Expéditeur"
+        reply_to: "Répondre à"
+        content: "Contenu"
+        html_body: "Aperçu"
+        text_body: "Version texte"
+        statuses:
+            sent: "Envoyé"
+            failed: "Refusé par le serveur"
     download:
         singular: "Téléchargement"
         plural: "Téléchargements"

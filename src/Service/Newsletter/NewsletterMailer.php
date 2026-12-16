@@ -5,6 +5,7 @@ namespace App\Service\Newsletter;
 use App\Entity\Newsletter\Newsletter;
 use App\Entity\Newsletter\NewsletterSubscriber;
 use App\Repository\Newsletter\NewsletterSubscriberRepository;
+use App\Service\Analytics\SentEmailRecorder;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Clock\ClockInterface;
 use Psr\Log\LoggerInterface;
@@ -30,6 +31,7 @@ final readonly class NewsletterMailer
         private EntityManagerInterface $entityManager,
         private ClockInterface $clock,
         private LoggerInterface $logger,
+        private SentEmailRecorder $sentEmailRecorder,
         #[Autowire(env: 'CONTACT_EMAIL')]
         private string $senderEmail,
         #[Autowire(env: 'MARQUE')]
@@ -57,18 +59,23 @@ final readonly class NewsletterMailer
      */
     public function sendNewsletter(Newsletter $newsletter): int
     {
-        $count = 0;
-        foreach ($this->subscriberRepository->findActive($newsletter->getLocale()) as $subscriber) {
-            try {
-                $this->mailer->send($this->createNewsletterEmail($newsletter, $subscriber));
-                ++$count;
-            } catch (\Throwable $exception) {
-                // One wrong address must not stop the newsletter for the others.
-                $this->logger->error('The newsletter could not be sent to a subscriber: {message}', ['message' => $exception->getMessage(), 'subscriber' => $subscriber->getId()]);
+        // The back office shows one sent email, with every subscriber as a recipient.
+        $count = $this->sentEmailRecorder->recordAsOne(function () use ($newsletter): int {
+            $count = 0;
+            foreach ($this->subscriberRepository->findActive($newsletter->getLocale()) as $subscriber) {
+                try {
+                    $this->mailer->send($this->createNewsletterEmail($newsletter, $subscriber));
+                    ++$count;
+                } catch (\Throwable $exception) {
+                    // One wrong address must not stop the newsletter for the others.
+                    $this->logger->error('The newsletter could not be sent to a subscriber: {message}', ['message' => $exception->getMessage(), 'subscriber' => $subscriber->getId()]);
+                }
+                // The subscribers are read one by one: the memory stays low with a long list.
+                $this->entityManager->detach($subscriber);
             }
-            // The subscribers are read one by one: the memory stays low with a long list.
-            $this->entityManager->detach($subscriber);
-        }
+
+            return $count;
+        });
 
         $newsletter->markAsSent($this->clock->now(), $count);
         $this->entityManager->flush();
