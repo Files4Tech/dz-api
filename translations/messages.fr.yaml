@@ -1,0 +1,1477 @@
+meta:
+    description: "Documentation technique et API publiques sur l'Algérie : wilayas, communes, jours fériés et plus encore."
+
+layout:
+    skip_link: Aller au contenu
+
+nav:
+    home_label: "%brand%, accueil"
+    open_menu: Ouvrir le menu
+    main_label: Navigation principale
+    api_reference: Documentation
+    explore_api: "Explorer l'API"
+    language: Langue
+    login: Connexion
+    account: Mon compte
+    admin: Administration
+    logout: Se déconnecter
+    contact: Contact
+    api: "API"
+    tools: "Outils"
+    register: "Créer un compte"
+
+footer:
+    about: "Des services techniques pour les développeurs et les entreprises en Algérie : documentation et API de données publiques."
+    product: Produit
+    data: Données disponibles
+    resources: Ressources
+    project: Projet
+    home: Accueil
+    rights: "© %year% %brand%. Tous droits réservés."
+    made_in: Fait en
+    # Text of the flag after made_in, for screen readers.
+    made_in_country: Algérie
+    newsletter: "Newsletter"
+    legal_label: "Informations légales"
+    counters:
+        label: "Compteur de visites"
+        line_total: "[0,1] %number% visite|]1,Inf[ %number% visites"
+        line_today: "%number% aujourd'hui"
+        line_online: "%number% en ligne"
+
+home:
+    title: "%brand% : documentation et API publiques sur l'Algérie"
+    hero:
+        badge: Nouveau
+        eyebrow: "Des API ouvertes pour l'Algérie"
+        title_before: "Les données de l'"
+        title_highlight: Algérie
+        title_after: ", prêtes pour votre code."
+        lead: "%brand% réunit de la documentation technique et des API REST sur l'Algérie : wilayas, communes, jours fériés et plus encore. Un token et une requête HTTP suffisent."
+        start: Commencer
+        note: Réponses en JSON, avec un guide détaillé pour chaque service.
+        example_label: Exemple de requête et de réponse
+    stats:
+        label: Chiffres clés
+        wilayas: wilayas
+        communes_value: 1 541
+        communes: communes
+        rest: réponses simples à lire
+        languages: "langues : français, anglais, arabe"
+    map:
+        title: "Explorez l'Algérie, commune par commune"
+        text: "Survolez la carte pour reconnaître une wilaya, puis cliquez pour voir ses communes."
+        link: "Explorer les communes"
+    features:
+        kicker: Fonctionnalités
+        title: Tout ce qu'il faut pour intégrer des données algériennes
+        lead: "Des API simples à appeler et une documentation claire, pensées pour les développeurs en Algérie."
+        api:
+            title: API REST standard
+            text: Des points d'accès prévisibles, au format JSON. Ils fonctionnent avec tous les langages et tous les frameworks.
+        docs:
+            title: Documentation technique
+            text: "Un guide pas à pas pour chaque API, avec des exemples prêts à copier."
+        geo:
+            title: Données géographiques
+            text: "Le découpage administratif complet : wilayas et communes, avec les noms en arabe, en français et en anglais."
+        speed:
+            title: Réponses rapides
+            text: "Des réponses JSON légères, pour des applications qui restent fluides."
+        fair:
+            title: Usage équitable
+            text: Chaque token permet 1 000 requêtes par jour, pour que le service reste disponible pour tout le monde.
+        holidays:
+            title: Jours fériés
+            text: "Les jours fériés en Algérie, pour planifier des livraisons, des rendez-vous ou des paies."
+    data:
+        kicker: Données
+        title: Les jeux de données disponibles
+        lead: Le catalogue s'agrandit au fil des versions. Chaque jeu de données a sa page de documentation.
+        soon: Bientôt
+        available: Disponible
+        read_docs: Lire la documentation
+        map:
+            title: "Cartes GeoJSON"
+            text: "Les limites du pays, des wilayas, des daïras et des communes, à télécharger librement."
+        open_tool: "Voir l'outil"
+        locked: "Confirmez votre e-mail"
+        slider:
+            previous: "Jeux de données précédents"
+            next: "Jeux de données suivants"
+            pause: "Arrêter le défilement"
+            play: "Reprendre le défilement"
+    start:
+        kicker: Démarrer
+        title: Votre première requête en trois étapes
+        step1:
+            title: "Créez un compte"
+            text: "<a href=\"%register%\">Créez un compte gratuit</a>, ou connectez-vous à <a href=\"%url%\">votre compte</a>."
+        step2:
+            title: "Créez un token"
+            text: "Dans « Mon compte », créez un token pour l'API que vous voulez utiliser. Copiez-le : il ne s'affiche qu'une fois."
+        step3:
+            title: "Appelez l'API"
+            text: "Envoyez le token dans l'en-tête Authorization. Les détails sont sur la page <a href=\"%url%\">Authentification</a>."
+    cta:
+        title: "Prêt à construire avec %brand% ?"
+        text: "Lisez le guide de chaque API et intégrez les données dans votre application."
+
+auth:
+    aside:
+        title: "Votre espace %brand%"
+        text: "Connectez-vous pour gérer votre accès aux API."
+        tokens: Vos tokens d'accès à l'API
+        docs: La documentation technique
+        secure: Une connexion sécurisée
+
+login:
+    title: Connexion
+    lead: Connectez-vous avec votre adresse e-mail et votre mot de passe.
+    confirm_title: Confirmez votre mot de passe
+    confirm_lead: Cette page est protégée. Saisissez votre mot de passe pour continuer.
+    email: Adresse e-mail
+    password: Mot de passe
+    forgot: Mot de passe oublié ?
+    remember_me: Se souvenir de moi
+    submit: Se connecter
+    no_account: "Pas encore de compte ?"
+
+reset_password:
+    back_to_login: Retour à la connexion
+    success: Votre mot de passe a été modifié. Vous pouvez vous connecter.
+    request:
+        title: Mot de passe oublié
+        lead: Saisissez votre adresse e-mail. Nous vous enverrons un lien pour choisir un nouveau mot de passe.
+        email: Adresse e-mail
+        submit: Envoyer le lien
+    check:
+        title: Vérifiez votre boîte mail
+        text: "Si un compte existe pour cette adresse, un e-mail vient d'être envoyé. Il contient un lien pour choisir un nouveau mot de passe. Ce lien expire dans %expires%."
+        spam: Vous n'avez rien reçu ? Vérifiez vos courriers indésirables, ou
+        retry: faites une nouvelle demande.
+    reset:
+        title: Nouveau mot de passe
+        lead: Choisissez un nouveau mot de passe pour votre compte.
+        first: Nouveau mot de passe
+        help: Au moins 12 caractères. Mélangez lettres, chiffres et symboles.
+        second: Confirmez le mot de passe
+        submit: Enregistrer le mot de passe
+    email:
+        subject: "Réinitialisation de votre mot de passe %brand%"
+        greeting: Bonjour %name%,
+        text: "Vous avez demandé à réinitialiser le mot de passe de votre compte %brand%. Cliquez sur le bouton ci-dessous pour choisir un nouveau mot de passe."
+        button: Choisir un nouveau mot de passe
+        link: "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :"
+        expires: Ce lien expire dans %expires%.
+        ignore: "Si vous n'avez pas fait cette demande, ignorez cet e-mail : votre mot de passe ne change pas."
+        signature: "L'équipe %brand%"
+
+account:
+    title: Mon compte
+    lead: Bonjour %name%, voici vos tokens d'accès à l'API et les paramètres de votre compte.
+    tokens:
+        title: Tokens API
+        intro: "Un token par API. Envoyez-le dans l'en-tête Authorization de vos appels : <a href=\"%url%\">voir la documentation</a>."
+        no_service: "Aucune API n'est disponible pour le moment."
+        none: "Pas encore de token pour cette API."
+        generate: "Créer un token"
+        regenerate: "Régénérer"
+        regenerate_confirm_title: "Régénérer ce token ?"
+        regenerate_confirm: "Le token actuel cessera de fonctionner tout de suite."
+        delete: "Supprimer"
+        delete_confirm_title: "Supprimer ce token ?"
+        delete_confirm: "Les applications qui l'utilisent ne pourront plus appeler l'API."
+        deleted: "Le token a été supprimé."
+        active: "Actif"
+        revoked: "Révoqué"
+        revoked_help: "Ce token a été révoqué par l'équipe %brand%. Contactez-nous pour en savoir plus."
+        generated_at: "généré le %date%"
+        last_used_at: "dernier appel le %date%"
+        never_used: "jamais utilisé"
+        new_title: "Votre nouveau token pour l'API « %service% »"
+        new_help: "Copiez-le maintenant : il ne sera plus affiché. Si vous le perdez, régénérez-le."
+        quota: "Chaque token permet 1 000 appels par jour."
+        not_verified: "Confirmez votre adresse e-mail pour créer des tokens. Le lien est dans l'e-mail que nous vous avons envoyé."
+        example_help: "Pour l'essayer, copiez cette commande : elle appelle l'API avec votre token."
+        suspended: "Suspendu"
+        suspended_help: "Suspendu le %date% : l'API refuse les appels avec ce token. Réactivez-le pour reprendre, avec la même clé. Si la clé a fuité, régénérez-la plutôt."
+        suspend: "Suspendre"
+        suspend_confirm_title: "Suspendre ce token ?"
+        suspend_confirm: "L'API refusera les appels avec ce token jusqu'à ce que vous le réactiviez."
+        cancel: "Annuler"
+        resume: "Réactiver"
+        suspended_message: "Le token est suspendu : l'API refuse les appels avec ce token."
+        resumed_message: "Le token est réactivé : il fonctionne de nouveau."
+    settings:
+        title: Paramètres du compte
+        name: Nom
+        email: Adresse e-mail
+        member_since: Membre depuis
+        last_login: "Dernière connexion"
+        no_login: "Aucune connexion enregistrée"
+    email:
+        title: "Changer d'adresse e-mail"
+        lead: "Adresse actuelle : %email%. Elle reste valable tant que la nouvelle n'est pas confirmée."
+        new: "Nouvelle adresse e-mail"
+        password: "Mot de passe actuel"
+        help: "Nous envoyons un lien de confirmation à la nouvelle adresse. Le changement se fait au clic sur ce lien."
+        submit: "Envoyer le lien de confirmation"
+        back: "Retour à mon compte"
+        change: "Changer"
+        pending: "En attente de confirmation"
+        cancel: "Annuler le changement"
+        sent: "Un lien de confirmation a été envoyé à la nouvelle adresse. Il est valable 24 heures."
+        cancelled: "Le changement d'adresse est annulé."
+        changed: "Votre adresse e-mail a été changée."
+        invalid_link: "Ce lien ne fonctionne plus. Il est valable 24 heures, et seul le dernier lien envoyé compte. Demandez un nouveau changement depuis votre compte."
+        taken_meanwhile: "Un autre compte utilise maintenant cette adresse. Le changement est annulé."
+        confirm_email:
+            subject: "Confirmez votre nouvelle adresse e-mail"
+            text: "Vous avez demandé à utiliser l'adresse %email% pour votre compte %brand%. Cliquez sur le bouton pour confirmer le changement."
+            button: "Confirmer cette adresse"
+            ignore: "Si vous n'avez pas fait cette demande, ignorez cet e-mail : votre compte garde son adresse actuelle."
+        changed_email:
+            subject: "L'adresse de votre compte %brand% a changé"
+            text: "Votre compte %brand% utilise maintenant l'adresse %email%. Cette adresse-ci ne reçoit plus nos e-mails."
+            not_you: "Si vous n'avez pas fait ce changement, écrivez-nous tout de suite."
+            button: "Nous contacter"
+    logins:
+        title: "Historique des connexions"
+        help: "Les 10 dernières tentatives de connexion à votre compte, réussies ou échouées. Le lieu est estimé à partir de l'adresse IP."
+        none: "Aucune connexion enregistrée pour le moment."
+        successful: "Réussie"
+        failed: "Échouée"
+        unknown_device: "Appareil inconnu"
+        warning: "Vous ne reconnaissez pas une connexion ? <a href=\"%url%\">Changez votre mot de passe</a>."
+    two_factor:
+        title: "Double authentification"
+        lead: "Après le mot de passe, la connexion demande un code à 6 chiffres donné par une application sur votre téléphone. Une personne qui connaît votre mot de passe ne peut pas se connecter sans ce téléphone."
+        on: "Activée"
+        off: "Désactivée"
+        enable: "Activer"
+        manage: "Gérer"
+        disable: "Désactiver"
+        step_app: "Installez une application d'authentification sur votre téléphone : Google Authenticator, Microsoft Authenticator, Aegis, 2FAS ou une autre."
+        step_scan: "Dans l'application, ajoutez un compte et scannez ce QR code :"
+        qr_alt: "QR code à scanner avec l'application d'authentification"
+        secret_help: "Vous ne pouvez pas scanner ? Saisissez cette clé dans l'application :"
+        step_code: "Saisissez le code à 6 chiffres que l'application affiche."
+        code: "Code de l'application"
+        invalid_code: "Ce code n'est pas valide. Vérifiez que l'heure de votre téléphone est juste, puis saisissez le nouveau code."
+        too_many: "Trop de codes erronés. Réessayez dans 15 minutes."
+        enabled: "La double authentification est activée. Elle vous sera demandée à la prochaine connexion."
+        disable_help: "Pour désactiver la double authentification, saisissez votre mot de passe. La connexion ne demandera plus que le mot de passe."
+        password: "Mot de passe actuel"
+        wrong_password: "Le mot de passe n'est pas correct."
+        disabled: "La double authentification est désactivée."
+        backup:
+            title: "Codes de secours"
+            help: "Un code de secours remplace le code de l'application si vous perdez votre téléphone. Chaque code fonctionne une seule fois. Codes restants : %count%."
+            new_title: "Vos codes de secours"
+            new_help: "Copiez-les maintenant dans un endroit sûr, hors de votre téléphone : ils ne seront plus affichés."
+            renew: "Créer de nouveaux codes"
+        banner:
+            title: "Protégez votre compte."
+            text: "La double authentification n'est pas activée. Nous vous conseillons de l'activer : un code de votre téléphone sera demandé en plus du mot de passe."
+            action: "Activer la double authentification"
+    usage:
+        title: "Utilisation de l'API (%days% jours)"
+        quota: "%used% appels sur %limit% dans la période de 24 heures"
+        none: "Aucun appel à l'API pendant cette période."
+        calls: "Appels"
+        errors: "Erreurs (4xx et 5xx)"
+        chart: "Nombre d'appels à l'API par jour"
+        day: "%calls% appels, dont %errors% en erreur"
+        table: "Voir les chiffres par jour"
+        date: "Date"
+    data:
+        title: "Mes données"
+        help: "Téléchargez une copie de vos données personnelles (fichier JSON), ou supprimez votre compte."
+        download: "Télécharger mes données"
+    delete:
+        title: "Supprimer mon compte"
+        lead: "Le compte %email% et vos tokens seront supprimés."
+        tokens: "Vos tokens cessent de fonctionner tout de suite. Les applications qui les utilisent ne pourront plus appeler l'API."
+        newsletter: "Votre abonnement à la newsletter est supprimé."
+        traces: "Les visites, les appels à l'API et les messages de contact déjà enregistrés ne sont plus liés à votre compte. Ils sont supprimés à la fin de leur durée de conservation."
+        final: "La suppression est définitive : nous ne pouvons pas rétablir un compte supprimé. Vous pourrez créer un nouveau compte quand vous voulez, avec la même adresse e-mail, mais il sera vide."
+        submit: "Supprimer définitivement mon compte"
+        last_admin: "Ce compte est le seul administrateur du site. Donnez d'abord le rôle d'administrateur à un autre compte."
+    deleted:
+        title: "Votre compte est supprimé"
+        text: "Votre compte et vos tokens n'existent plus. Merci d'avoir utilisé %brand%."
+        home: "Retour à l'accueil"
+
+contact:
+    title: Contactez-nous
+    lead: Une idée de jeu de données, une fonctionnalité qui vous manque, un problème ? Écrivez-nous, membre ou non.
+    sent: Merci, votre message a bien été envoyé. Nous vous répondrons par e-mail.
+    too_many_messages: Vous avez envoyé trop de messages. Réessayez dans une heure.
+    form:
+        name: Nom
+        email: Adresse e-mail
+        subject: Sujet
+        subject_placeholder: Choisissez un sujet
+        message: Message
+        website: Ne remplissez pas ce champ
+        submit: Envoyer le message
+    subjects:
+        new_dataset: Proposer un nouveau jeu de données
+        feature: Demander une fonctionnalité
+        bug: Signaler un problème
+        partnership: Partenariat ou intégration
+        other: Autre demande
+    aside:
+        title: De quoi voulez-vous nous parler ?
+        reply: Nous répondons à l'adresse e-mail que vous indiquez dans le formulaire.
+
+tools:
+    download_count: "[0,1] %number% téléchargement|]1,Inf[ %number% téléchargements"
+    title: "Outils"
+    lead: "En plus des API : des cartes, des fichiers, du code à copier et un calendrier des jours fériés en Algérie, prêts à l'emploi."
+    open: "Ouvrir l'outil"
+    territory_data:
+        title: "Wilayas, daïras et communes"
+        summary: "Les 69 wilayas, 549 daïras et 1541 communes à télécharger en CSV, JSON et SQL, et deux listes déroulantes (wilaya et commune) à copier."
+        lead: "Le découpage de l'Algérie à télécharger pour remplir votre base de données, et deux listes déroulantes wilaya et commune à copier dans vos formulaires. Tout est libre, sans compte ni token."
+        wilayas: "69 wilayas"
+        dairas: "549 daïras"
+        communes: "1541 communes"
+        all: "Tout en un seul fichier"
+        csv:
+            title: "CSV"
+            text: "Un fichier par niveau, avec une ligne de titres. Séparateur : la virgule. Encodage : UTF-8."
+        json:
+            title: "JSON"
+            text: "Un fichier par niveau, ou un seul fichier qui range les communes dans leur daïra et les daïras dans leur wilaya."
+        sql:
+            title: "SQL"
+            text: "Trois tables liées, avec leurs données : wilayas, dairas et communes. Compatible MySQL, MariaDB, PostgreSQL et SQLite."
+        lists:
+            title: "Listes wilaya et commune à copier"
+            text: "Choisissez une wilaya : la liste des communes se remplit. Cet exemple utilise exactement le code ci-dessous, sans bibliothèque ni appel à l'API."
+            step_html: "Copiez le code HTML dans votre formulaire."
+            step_js: "Copiez le code JavaScript de la même langue dans un fichier, et chargez ce fichier avec l'attribut defer."
+            step_values: "Le formulaire envoie le code de la wilaya (champ wilaya) et le nom de la commune (champ commune)."
+        fields:
+            title: "Colonnes des fichiers"
+            code: "Wilayas : code sur 2 chiffres, par exemple \"16\". Gardez-le en texte, sinon \"01\" devient 1."
+            id: "Daïras et communes : numéro de la ligne. Il sert à relier ces fichiers entre eux et n'existe pas dans l'API."
+            wilaya_code: "Daïras et communes : code de la wilaya."
+            daira_id: "Communes : id de la daïra."
+            names: "Nom en français, en anglais et en arabe. Le fichier JSON unique les groupe dans un objet name."
+        notes:
+            title: "Bon à savoir"
+            division: "Les données suivent le découpage de 2026, en 69 wilayas (loi n° 26-06 du 4 avril 2026)."
+            api: "Pour des données toujours à jour, utilisez plutôt <a href=\"%url%\">les API</a>."
+            source: "Les noms viennent de"
+    geojson_maps:
+        title: "Cartes GeoJSON"
+        summary: "Les limites de l'Algérie, de ses wilayas, daïras et communes à télécharger en GeoJSON, pour Leaflet, OpenLayers ou QGIS."
+        lead: "Les limites de l'Algérie à télécharger en GeoJSON, pour vos cartes interactives et vos analyses (Leaflet, OpenLayers, QGIS). Les noms sont en français, en anglais et en arabe. Le téléchargement est libre, sans compte ni token."
+        download: "Télécharger le GeoJSON"
+        credits: "Cartes établies par %brand% à partir des données de"
+        reuse: "Si vous réutilisez un fichier, citez ces sources."
+        country:
+            title: "Contour de l'Algérie"
+            text: "La frontière du pays dans un seul objet, pour un fond de carte ou pour centrer une carte."
+        wilayas:
+            title: "Carte des 69 wilayas"
+            text: "Les limites précises de chaque wilaya (découpage de 2026), pour les analyses et les zooms rapprochés."
+        wilayas_light:
+            title: "Carte des 69 wilayas, version légère"
+            text: "Les mêmes wilayas avec des limites simplifiées : le fichier se charge vite dans une page web ou sur mobile."
+        centers:
+            title: "Centres des 69 wilayas"
+            text: "Un point à l'intérieur de chaque wilaya, pour placer un marqueur, un nom ou un chiffre. Ce point n'est pas la position du chef-lieu."
+        dairas:
+            title: "Carte des 549 daïras"
+            text: "Les limites de chaque daïra, avec son nom et le code de sa wilaya."
+        communes:
+            title: "Carte des 1541 communes"
+            text: "Les limites de chaque commune, avec son nom, sa daïra et le code de sa wilaya."
+        properties:
+            title: "Propriétés"
+            text: "Chaque territoire est un objet Feature. Le code des wilayas est celui de <a href=\"%url%\">l'API des wilayas</a> : vous pouvez relier la carte aux données de l'API."
+            name: "Nom du territoire, avec une clé par langue : fr, en et ar."
+            code: "Pays et wilayas : DZ pour le pays, ou le code de la wilaya sur 2 chiffres, par exemple \"16\". C'est aussi l'id de l'objet Feature."
+            wilaya_code: "Daïras et communes : code de la wilaya sur 2 chiffres."
+            daira: "Communes : nom de la daïra, avec les mêmes clés que name."
+        usage:
+            title: "Utilisation"
+            text: "Téléchargez le fichier, placez-le sur votre site, puis chargez-le dans une bibliothèque de cartes."
+        notes:
+            title: "Bon à savoir"
+            division: "Les cartes suivent le découpage de 2026, en 69 wilayas, comme l'API."
+            accuracy: "Les coordonnées sont en longitude et latitude (WGS 84). Les limites n'ont pas de valeur officielle."
+    svg_maps:
+        title: "Cartes SVG"
+        summary: "La carte des 69 wilayas à télécharger en SVG, sans les noms ou avec les noms en français ou en arabe."
+        lead: "Des cartes vectorielles de l'Algérie, à ouvrir dans un éditeur de code ou un logiciel de dessin (Inkscape, Illustrator, Figma). Le téléchargement est libre, sans compte ni token."
+        download: "Télécharger le SVG"
+        credits: "Cartes établies par %brand% à partir des données de"
+        wilayas:
+            title: "Carte des 69 wilayas"
+            text: "Une forme par wilaya (découpage de 2026). L'id de chaque forme est « DZ » suivi du code de la wilaya, par exemple DZ16 pour Alger."
+        names_fr:
+            title: "Carte des 69 wilayas avec les noms en français"
+            text: "Les noms des wilayas en français, avec un agrandissement du nord pour les lire facilement. Les noms sont du texte : vous pouvez changer leur police, leur taille et leur couleur."
+        names_ar:
+            title: "Carte des 69 wilayas avec les noms en arabe"
+            text: "Les noms des wilayas en arabe, avec un agrandissement du nord pour les lire facilement. Les noms sont du texte : vous pouvez changer leur police, leur taille et leur couleur."
+    holidays_calendar:
+        title: "Calendrier des jours fériés"
+        title_year: "Jours fériés %year% en Algérie"
+        summary: "Les jours fériés en Algérie, année par année, sur un calendrier de 12 mois."
+        lead: "Les 12 mois de l'année avec les jours fériés en Algérie. Le week-end est le vendredi et le samedi."
+        years: "Choisir une année"
+        empty: "Aucun jour férié n'est enregistré pour %year%."
+        day_number: "jour %day%"
+        moon: "La date de certaines fêtes, comme l'Aïd el-Fitr, dépend de l'observation de la lune. Elle est ajoutée quand le gouvernement l'annonce : le calendrier d'une année future peut donc être incomplet."
+        api:
+            title: "Ces dates existent aussi en API."
+            text: "Récupérez les jours fériés de chaque année en JSON dans votre site ou votre application."
+            link: "Voir la documentation de l'API"
+        months:
+            1: "Janvier"
+            2: "Février"
+            3: "Mars"
+            4: "Avril"
+            5: "Mai"
+            6: "Juin"
+            7: "Juillet"
+            8: "Août"
+            9: "Septembre"
+            10: "Octobre"
+            11: "Novembre"
+            12: "Décembre"
+        weekdays:
+            0: "Dimanche"
+            1: "Lundi"
+            2: "Mardi"
+            3: "Mercredi"
+            4: "Jeudi"
+            5: "Vendredi"
+            6: "Samedi"
+        weekdays_short:
+            0: "Dim"
+            1: "Lun"
+            2: "Mar"
+            3: "Mer"
+            4: "Jeu"
+            5: "Ven"
+            6: "Sam"
+    download: "Télécharger"
+    usage: "Utilisation"
+    good_to_know: "Bon à savoir"
+    no_script: "Cet exemple a besoin de JavaScript."
+    communes_map:
+        title: "Carte des communes"
+        summary: "Les 1541 communes sur une carte, avec un zoom par wilaya et une recherche. Survolez une commune pour voir son nom, sa daïra et sa wilaya."
+        lead: "Les 1541 communes d'Algérie sur une carte. Survolez une commune pour voir son nom, sa daïra et sa wilaya. La carte s'intègre aussi à votre site, sans bibliothèque."
+        usage: "Placez les deux fichiers sur votre site, chargez le fichier JavaScript, puis écrivez la balise algeria-communes-map dans votre page."
+        api:
+            title: "Ces données existent aussi en API."
+            text: "Récupérez les communes, avec leur daïra et leur wilaya, en JSON dans votre site ou votre application."
+            link: "Voir la documentation de l'API"
+        demo:
+            title: "Explorez la carte"
+            text: "Cliquez sur une wilaya pour l'agrandir, puis sur une commune pour la choisir. Une fois agrandie, la carte se déplace en la faisant glisser."
+            search: "Rechercher une commune"
+        notes:
+            weight: "Le fichier de données pèse 546 Ko, et environ 175 Ko une fois compressé par le serveur. Pour une carte plus légère, utilisez la carte interactive des wilayas."
+            keyboard: "Les communes se choisissent à la souris ou au doigt. Pour un accès au clavier, ajoutez une recherche comme celle de cette page, avec la méthode showCommune(id)."
+            accuracy: "Les limites sont simplifiées et n'ont pas de valeur officielle."
+    interactive_map:
+        title: "Carte interactive des wilayas"
+        summary: "Une carte cliquable des 69 wilayas à intégrer dans votre site : un seul fichier JavaScript, sans bibliothèque."
+        lead: "Une carte cliquable des 69 wilayas, en un seul fichier JavaScript de 38 Ko, sans bibliothèque ni appel à un serveur. Elle peut aussi montrer vos statistiques : ventes, clients ou population par wilaya."
+        usage: "Placez le fichier sur votre site, chargez-le, puis écrivez la balise algeria-map dans votre page."
+        demo:
+            title: "Essayez la carte"
+            text: "Cliquez sur une wilaya pour obtenir son code et son nom."
+            north: "Agrandir le nord"
+            values: "Exemple : commandes par wilaya"
+            values_note: "Plus une wilaya a de commandes, plus elle est foncée. Survolez-la pour voir le nombre. Ces chiffres sont inventés."
+        options:
+            title: "Options"
+            lang: "Attribut : langue des noms. Par défaut, le français."
+            value: "Attribut : code de la wilaya sélectionnée, par exemple \"16\"."
+            view: "Attribut : avec la valeur north, la carte agrandit le nord du pays."
+            values: "Propriété JavaScript : vos statistiques, un nombre par code de wilaya. La wilaya qui a le plus grand nombre est la plus foncée."
+            event: "Événement envoyé quand le visiteur choisit une wilaya. event.detail contient code et name."
+        notes:
+            keyboard: "La carte s'utilise aussi au clavier : Tab pour entrer dans la carte, les flèches pour changer de wilaya, Entrée pour choisir."
+            frameworks: "C'est un composant web standard : il fonctionne dans une page HTML, et aussi avec React, Vue ou Angular."
+            credits: "Gardez la mention des sources écrite dans le fichier. Limites issues des données de"
+    framework_data:
+        title: "Données pour frameworks"
+        summary: "Les wilayas, daïras et communes pour Laravel, Symfony, Django et Prisma : les modèles, les données et le code qui remplit les tables."
+        lead: "Les 69 wilayas, 549 daïras et 1541 communes dans votre projet en quelques commandes. Chaque archive contient les modèles, le code qui remplit les tables et les données."
+        laravel: "Migration, modèles Eloquent avec leurs relations, et seeder."
+        symfony: "Entités Doctrine et fixtures. La migration se crée avec make:migration."
+        django: "Application avec ses modèles et la commande load_algeria. La migration se crée avec makemigrations."
+        prisma: "Modèles Prisma et fonction de seed en TypeScript."
+        install:
+            title: "Installation"
+            text: "Ce mode d'emploi, en anglais, est aussi dans l'archive (README.md)."
+        notes:
+            code: "Le code d'une wilaya est un texte : \"01\", et non 1."
+            other: "Pour un autre framework, utilisez les <a href=\"%url%\">fichiers CSV, JSON et SQL</a>."
+    form_components:
+        title: "Composants de formulaire"
+        summary: "Trois listes liées (wilaya, daïra et commune) avec une recherche, pour vos formulaires React, Vue, Alpine.js ou sans bibliothèque."
+        lead: "Trois listes liées pour les adresses (wilaya, daïra et commune) et une recherche qui remplit les trois d'un coup. En français, en anglais et en arabe (de droite à gauche)."
+        no_library: "sans bibliothèque"
+        demo:
+            title: "Essayez"
+            text: "Cherchez une commune, par exemple « Bab El Oued », ou choisissez dans les listes. Cet exemple utilise la version sans bibliothèque. Les autres versions font la même chose."
+        steps:
+            data: "Téléchargez les données et placez-les sur votre site :"
+            component: "Téléchargez la version de votre choix, ou copiez son code ci-dessous :"
+            form: "Placez le composant dans votre formulaire. Il envoie les champs wilaya (code), daira (id) et commune (id)."
+        notes:
+            style: "Les composants n'ont pas de style : le CSS de votre site s'applique."
+            ids: "Les id des daïras et des communes sont ceux des fichiers de ce site. Ils sont les mêmes dans les données pour frameworks, mais n'existent pas dans l'API."
+    wilaya_finder:
+        title: "Reconnaître une wilaya"
+        summary: "Une fonction JavaScript, PHP ou Python qui donne le code d'une wilaya à partir de son nom en français, en anglais ou en arabe, même avec une petite faute."
+        lead: "« Algiers », « wilaya d'Alger » ou « الجزائر » donnent le code 16. Utile pour nettoyer un fichier Excel ou importer une liste de clients. En JavaScript, PHP et Python, sans bibliothèque."
+        usage: "Copiez la version de votre langage dans votre projet. La fonction renvoie le code de la wilaya, ou null (None en Python) si elle ne la reconnaît pas."
+        names_only: "les noms seulement"
+        demo:
+            title: "Essayez avec vos données"
+            label: "Une wilaya par ligne"
+            help: "Collez par exemple une colonne d'Excel, 500 lignes au maximum. Le texte reste dans votre navigateur."
+            text: "Texte"
+            code: "Code"
+            wilaya: "Wilaya"
+            unknown: "Non reconnue"
+        notes:
+            matching: "Les majuscules, les accents, les tirets, l'article (El, ال) et les variantes des lettres arabes (أ, إ, ة, ى) ne comptent pas."
+            typing: "Une faute de frappe est acceptée à partir de 5 lettres, et deux à partir de 8. Si deux wilayas sont aussi proches l'une que l'autre, la fonction ne choisit pas."
+            limits: "La fonction reconnaît les 69 wilayas du découpage de 2026, pas les communes. Vérifiez le résultat avant de modifier des données importantes."
+
+docs:
+    title: Documentation
+    lead: "Un guide par service, avec les points d'accès, les paramètres et des exemples prêts à copier."
+    sidebar:
+        label: Menu de la documentation
+        start: "Premiers pas"
+        services: "Services"
+    intro:
+        heading: "Utiliser les API de %brand%"
+        title: Introduction
+        text: "Les API de %brand% s'appellent en HTTP. Elles répondent en JSON. Chaque service a sa page, avec des exemples en cURL, JavaScript, PHP et Python."
+        base_url: URL de base
+        method: Méthode
+        format: Format des réponses
+        authentication: "Authentification"
+        quota: "Quota"
+        quota_value: "1 000 appels par jour et par token"
+        start:
+            title: "Pour commencer"
+            account: "<a href=\"%register%\">Créez un compte gratuit</a>, ou connectez-vous à <a href=\"%url%\">votre compte</a>."
+            token: "Créez un token pour l'API que vous voulez utiliser. Il s'affiche une seule fois : copiez-le."
+            call: "Envoyez le token dans l'en-tête Authorization de chaque appel. Les détails sont sur la page <a href=\"%url%\">Authentification</a>."
+        openapi:
+            title: "Fichier OpenAPI"
+            text: "Ce fichier décrit tous les points d'accès. Importez-le dans Postman, Insomnia ou Bruno pour appeler l'API, ou générez un client dans votre langage."
+            download: "Télécharger openapi.json"
+        cache:
+            title: "Cache"
+            text: "Chaque réponse a un en-tête ETag. Renvoyez sa valeur dans l'en-tête If-None-Match de l'appel suivant : si les données n'ont pas changé, l'API répond 304, sans corps. Cet appel compte aussi dans le quota."
+        versions:
+            title: "Versions"
+            text: "La version de l'API est dans l'URL : /api/v1/... La version actuelle est la v1. Une version ne change pas de façon incompatible : les champs existants gardent leur nom et leur format."
+            future: "Une v2 arrivera bientôt, à l'adresse /api/v2/... Elle sera annoncée ici et dans la newsletter. La v1 restera disponible un certain temps, pour vous laisser le temps de passer à la v2."
+    try:
+        title: "Essayer"
+        text: "Appelez l'API depuis cette page avec votre token. Chaque appel compte dans votre quota."
+        no_script: "Cet essai a besoin de JavaScript."
+        endpoint: "Point d'accès"
+        token: "Votre token"
+        token_help: "Le token sert seulement à cet appel. Il n'est pas enregistré dans la page."
+        submit: "Envoyer la requête"
+        loading: "Appel en cours…"
+        remaining: "appels restants :"
+        error: "L'appel n'a pas abouti. Vérifiez votre connexion, puis réessayez."
+        truncated: "La réponse est longue : seul le début est affiché."
+    changelog:
+        title: "Nouveautés"
+        lead: "Les changements des API et du site, du plus récent au plus ancien."
+        version: "Version %version%"
+        empty: "Aucune version pour le moment."
+    services:
+        soon: Bientôt
+        holidays:
+            title: Jours fériés
+            summary: "Les jours fériés en Algérie, année par année."
+        wilayas:
+            title: "Wilayas"
+            summary: "Les 69 wilayas d'Algérie, avec leurs noms, leur chef-lieu, leur superficie, leur population et leur nombre de daïras et de communes."
+        dairas:
+            title: "Daïras"
+            summary: "Les daïras d'Algérie, avec leurs noms, leur wilaya et la liste de leurs communes."
+        communes:
+            title: "Communes"
+            summary: "Les 1 541 communes d'Algérie, avec leurs noms, leur daïra et leur wilaya."
+        locate:
+            title: "Position GPS"
+            summary: "La commune, la daïra et la wilaya d'une position GPS en Algérie."
+        postal-codes:
+            title: "Codes postaux"
+            summary: "Les codes postaux d'Algérie, avec leurs bureaux de poste, leurs quartiers, leurs villages et leur commune."
+        exchange-rates:
+            title: "Taux de change"
+            summary: "Les taux de change officiels du dinar algérien, publiés par la Banque d'Algérie."
+        school-holidays:
+            title: "Vacances scolaires"
+            summary: "Les vacances scolaires en Algérie, par année scolaire, en français, en anglais et en arabe."
+    authentication:
+        title: "Authentification"
+        lead: "Chaque appel à l'API doit envoyer un token. Un token donne accès à une seule API et permet 1 000 appels par jour."
+        example_note: "Les exemples lisent votre token dans la variable d'environnement DZAPI_TOKEN. Voir <a href=\"%url%\">Authentification</a>."
+        errors_note: "Toutes les erreurs ont le même format JSON, avec un message en anglais. Les erreurs liées au token (401, 403, 429) sont décrites sur la page <a href=\"%url%\">Authentification</a>."
+        get:
+            title: "Obtenir un token"
+            account: "Les tokens se créent dans <a href=\"%url%\">votre compte</a>, avec le bouton « Créer un token » de l'API voulue."
+            one_per_api: "Vous avez un token par API. Un token de l'API des jours fériés ne donne pas accès à l'API des wilayas."
+            once: "Le token s'affiche une seule fois, à sa création. Si vous le perdez, régénérez-le : l'ancien token cesse aussitôt de fonctionner."
+        send:
+            title: "Envoyer le token"
+            text: "Envoyez le token dans l'en-tête HTTP Authorization de chaque appel, après le mot Bearer :"
+            example: "Ces exemples lisent le token dans la variable d'environnement DZAPI_TOKEN, pour ne pas l'écrire dans le code."
+        quota:
+            title: "Quota"
+            text: "Chaque token permet 1 000 appels par jour. La période de 24 heures commence au premier appel. Un token régénéré garde le compteur de l'ancien."
+            headers: "Chaque réponse indique l'état du quota dans ces en-têtes :"
+            limit: "Nombre d'appels permis par période : 1000."
+            remaining: "Nombre d'appels qui restent dans la période en cours."
+            retry_after: "Seulement avec le code 429 : nombre de secondes avant la prochaine période."
+        errors:
+            title: "Erreurs"
+            text: "Toutes les erreurs de l'API ont le même format : un objet JSON avec les champs title, status et detail, et l'en-tête Content-Type: application/problem+json. Le message du champ detail est en anglais."
+            status: "Code HTTP"
+            status_401: "Le token manque, est inconnu, a été suspendu par son propriétaire ou a été révoqué."
+            status_403: "Le token est valide, mais pour une autre API, ou l'API est désactivée."
+            status_404: "L'URL ne correspond à aucun point d'accès, ou la ressource demandée n'existe pas, par exemple une wilaya inconnue."
+            status_405: "La méthode HTTP n'est pas permise. L'API accepte seulement les requêtes GET."
+            status_429: "Le quota de 1 000 appels du jour est atteint. L'en-tête Retry-After indique quand réessayer."
+            status_500: "Une erreur interne s'est produite. Réessayez plus tard. Si l'erreur continue, contactez-nous."
+            example: "Exemple de réponse 404 :"
+        security:
+            title: "Bonnes pratiques"
+            secret: "Gardez le token secret, comme un mot de passe. Ne l'enregistrez pas dans un dépôt Git."
+            server: "Appelez l'API depuis votre serveur, pas depuis un navigateur ou une application mobile : tout le monde pourrait y lire le token."
+            leak: "Si le token a fuité, régénérez-le depuis votre compte : l'ancien token cesse aussitôt de fonctionner."
+    component:
+        parameter: Paramètre
+        field: Champ
+        type: Type
+        required: Obligatoire
+        description: Description
+        "yes": Oui
+        "no": Non
+        copy: Copier
+        copied: Copié
+    on_this_page: Sur cette page
+    holidays:
+        kicker: Calendrier
+        lead: La liste des jours fériés en Algérie pour une année, avec le nom de chaque fête en français, en anglais et en arabe.
+        endpoint:
+            title: Point d'accès
+            text: "Ce point d'accès renvoie les jours fériés de l'année indiquée dans l'URL, triés par date. Sans année, /api/v1/algerian-holidays renvoie ceux de l'année en cours."
+        parameters:
+            title: Paramètres
+            year: "Dans l'URL. Année sur 4 chiffres, par exemple 2027. Sans année, l'API renvoie l'année en cours."
+        example:
+            title: Exemple de requête
+            text: Cette requête demande les jours fériés de 2027.
+        response:
+            title: Réponse
+            text: La réponse est une liste JSON. Chaque élément est un jour férié.
+        fields:
+            title: Champs
+            date: Date du jour férié, au format AAAA-MM-JJ.
+            code: Identifiant stable de la fête, par exemple independence_day. Il ne change pas d'une année à l'autre.
+            name: "Nom de la fête, avec une clé par langue : fr, en et ar."
+            day: Numéro du jour dans une fête de plusieurs jours, par exemple 1, 2 ou 3 pour l'Aïd el-Adha. Vaut 1 pour une fête d'un jour.
+        errors:
+            title: Erreurs
+            text: "L'API répond avec le code HTTP 404 quand l'année de l'URL n'a pas 4 chiffres."
+        notes:
+            title: Bon à savoir
+            moon: "La date de certaines fêtes, comme l'Aïd el-Fitr, dépend de l'observation de la lune. Elle est ajoutée quand le gouvernement l'annonce : la liste d'une année future peut donc être incomplète."
+            several_days: Une fête de plusieurs jours apparaît une fois par jour, avec le champ day.
+            codes: Utilisez le champ code pour reconnaître une fête dans votre code, plutôt que son nom.
+    wilayas:
+        kicker: "Territoire"
+        lead: "Les informations d'une wilaya à partir de son code : noms en français, en anglais et en arabe, chef-lieu, superficie, population, nombre de daïras et de communes."
+        endpoints:
+            title: "Points d'accès"
+            item: "Une wilaya, à partir de son code :"
+            list: "Les 69 wilayas, triées par code :"
+        parameters:
+            title: "Paramètres"
+            code: "Dans l'URL. Code de la wilaya. Les zéros à gauche sont ignorés : 5, 05 et 005 donnent Batna, 16 et 016 donnent Alger."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande la wilaya 16 (Alger)."
+        response:
+            title: "Réponse"
+            text: "La réponse est un objet JSON. La liste des wilayas renvoie un tableau d'objets avec les mêmes champs."
+        fields:
+            title: "Champs"
+            code: "Code de la wilaya, toujours sur 2 chiffres, par exemple \"05\", même si l'URL contient 5 ou 005."
+            name: "Nom de la wilaya, avec une clé par langue : fr, en et ar."
+            chef_lieu: "Nom de la commune chef-lieu, avec une clé par langue. Vaut null si le chef-lieu n'est pas encore renseigné."
+            area: "Superficie en km². Vaut null tant que la donnée n'est pas renseignée."
+            population: "Nombre d'habitants. Vaut null tant que la donnée n'est pas renseignée."
+            population_year: "Année du recensement ou de l'estimation de la population."
+            commune_count: "Nombre de communes de la wilaya."
+            daira_count: "Nombre de daïras de la wilaya."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 404 quand le code n'est pas un nombre, ou ne correspond à aucune wilaya, par exemple /api/v1/wilayas/99 ou /api/v1/wilayas/116."
+        notes:
+            title: "Bon à savoir"
+            division: "L'API suit le découpage de 2026, en 69 wilayas. La loi n° 26-06 du 4 avril 2026 a créé 11 wilayas, de 59 à 69."
+            statistics: "La superficie et la population viennent de sources officielles. Elles sont ajoutées progressivement : un champ vaut null tant que la donnée manque."
+            list: "Les listes des daïras et des communes ne sont pas dans cette API : elles auront leurs propres API."
+    token:
+        active: "Vous avez un token pour cette API."
+        variable: "Les exemples le lisent dans la variable DZAPI_TOKEN : export DZAPI_TOKEN=\"votre token\". Le token complet n'est affiché qu'à sa création."
+        manage: "Gérer mes tokens"
+        none: "Vous n'avez pas encore de token pour cette API."
+    dairas:
+        kicker: "Territoire"
+        lead: "Les daïras d'Algérie : noms en français, en anglais et en arabe, wilaya, nombre de communes et liste des communes. Chaque wilaya a une ou plusieurs daïras, et chaque daïra a une ou plusieurs communes."
+        endpoints:
+            title: "Points d'accès"
+            list: "Toutes les daïras, triées par code :"
+            wilaya: "Les daïras d'une wilaya, à partir du code de la wilaya :"
+            item: "Une daïra, à partir de son code :"
+            slug: "Une daïra, à partir de son slug :"
+            communes: "Les communes d'une daïra, triées par nom français :"
+        parameters:
+            title: "Paramètres"
+            wilaya: "Paramètre de requête, par exemple ?wilaya=25. Code de la wilaya. Les zéros à gauche sont ignorés : 5, 05 et 005 donnent Batna."
+            code: "Dans l'URL. Code de la daïra sur 4 chiffres : le code de la wilaya, puis le numéro de la daïra dans la wilaya, par exemple 2502."
+            slug: "Dans l'URL. Nom de la daïra en minuscules, sans accents, avec des tirets, par exemple constantine."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande les daïras de la wilaya 25 (Constantine)."
+        response:
+            title: "Réponse"
+            text: "La liste des daïras est un tableau JSON. Une daïra seule, par son code ou par son slug, est un objet avec les mêmes champs."
+        fields:
+            title: "Champs"
+            code: "Code de la daïra sur 4 chiffres, par exemple \"2502\". Les 2 premiers chiffres sont le code de la wilaya."
+            slug: "Identifiant lisible de la daïra, par exemple \"constantine\". Quand deux daïras ont le même nom, le slug se termine par le code de la wilaya."
+            name: "Nom de la daïra, avec une clé par langue : fr, en et ar."
+            wilaya: "La wilaya de la daïra : son code et son nom, avec une clé par langue."
+            commune_count: "Nombre de communes de la daïra."
+        communes:
+            title: "Communes d'une daïra"
+            text: "/api/v1/dairas/{code}/communes renvoie un tableau JSON, trié par nom français. Chaque commune a les mêmes champs que dans l'API des communes."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 400 quand le paramètre wilaya n'est pas un nombre, et avec le code 404 quand aucune daïra n'a le code ou le slug de l'URL. Une wilaya inconnue, par exemple ?wilaya=99, donne une liste vide."
+        notes:
+            title: "Bon à savoir"
+            codes: "Il n'existe pas de code officiel pour les daïras : %brand% donne les codes et les slugs. Ils ne changent pas une fois donnés : vous pouvez les enregistrer dans vos données."
+            division: "L'API suit le découpage de 2026, en 69 wilayas (loi n° 26-06 du 4 avril 2026)."
+    locate:
+        lead: "Envoyez une latitude et une longitude : l'API répond avec la commune où se trouve cette position, sa daïra et sa wilaya."
+        endpoints:
+            title: "Point d'accès"
+            item: "La commune d'une position GPS :"
+        parameters:
+            title: "Paramètres"
+            lat: "Paramètre de requête obligatoire. Latitude en degrés décimaux (WGS 84), avec un point, par exemple 35.6971."
+            lon: "Paramètre de requête obligatoire. Longitude en degrés décimaux (WGS 84), avec un point, par exemple -0.6337. Elle est négative à l'ouest du méridien de Greenwich, par exemple à Oran et à Tlemcen."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande la commune d'une position dans la ville d'Oran."
+        response:
+            title: "Réponse"
+            text: "La réponse est un objet JSON : la commune, avec les mêmes champs que dans l'API des communes."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 400 quand lat ou lon manque ou n'est pas un nombre valide, et avec le code 404 quand la position n'est dans aucune commune d'Algérie : en mer ou dans un autre pays, par exemple."
+        notes:
+            title: "Bon à savoir"
+            accuracy: "Les limites des communes viennent d'OpenStreetMap et n'ont pas de valeur officielle. Près d'une limite, l'API peut donner la commune voisine."
+            order: "Vérifiez l'ordre des valeurs : la latitude (lat) est entre 18 et 38 en Algérie, la longitude (lon) entre -9 et 12."
+            privacy: "%brand% n'enregistre pas la position dans l'historique des appels de l'API. Si la position est celle d'une personne, demandez son accord avant de l'envoyer."
+            source: "Source des limites :"
+    postal_codes:
+        lead: "Les codes postaux d'Algérie : les bureaux de poste, les quartiers et les villages de chaque code, avec sa commune et sa wilaya d'aujourd'hui."
+        endpoints:
+            title: "Points d'accès"
+            item: "Un code postal :"
+            commune: "Les codes postaux d'une commune, à partir du code de la commune :"
+            wilaya: "Les codes postaux des communes d'une wilaya :"
+            list: "Tous les codes postaux, triés par code :"
+        parameters:
+            title: "Paramètres"
+            code: "Dans l'URL. Code postal sur 5 chiffres, par exemple 03001."
+            commune: "Paramètre de requête, par exemple ?commune=5901. Code de la commune sur 4 chiffres (voir l'API des communes)."
+            wilaya: "Paramètre de requête, par exemple ?wilaya=59. Code de la wilaya. Les zéros à gauche sont ignorés."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande le code postal 03001, celui d'Aflou."
+        response:
+            title: "Réponse"
+            text: "Un code postal seul est un objet JSON. Les listes sont des tableaux d'objets avec les mêmes champs."
+        fields:
+            title: "Champs"
+            code: "Code postal sur 5 chiffres. C'est un texte : gardez le zéro à gauche."
+            communes: "Les communes du code postal : leur code, leur nom et leur wilaya. La liste est vide quand la commune n'est pas connue."
+            places: "Les lieux qui utilisent ce code : bureaux de poste, quartiers et villages. Leurs noms sont en français, sans accents."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 400 quand le paramètre wilaya n'est pas un nombre ou quand le paramètre commune n'a pas 4 chiffres, et avec le code 404 quand le code postal n'existe pas. Une commune ou une wilaya inconnue donne une liste vide."
+        notes:
+            title: "Bon à savoir"
+            wilaya: "Les 2 premiers chiffres d'un code postal ne donnent pas toujours la wilaya : le code d'Aflou commence par 03, mais Aflou est dans la wilaya 59. Utilisez la wilaya de la commune."
+            several: "Une commune peut avoir plusieurs codes postaux, et un code postal peut servir à plusieurs communes."
+            known: "La commune est connue pour environ 6 codes sur 10. Les filtres wilaya et commune ne renvoient que ces codes."
+            official: "Cette liste n'est pas la liste officielle d'Algérie Poste. Vérifiez le code avant un envoi important."
+            source: "Source :"
+    school_holidays:
+        kicker: "Calendrier"
+        lead: "Les vacances d'automne, d'hiver et de printemps annoncées par le ministère de l'Éducation nationale. Les dates sont les mêmes dans toutes les wilayas."
+        endpoints:
+            title: "Points d'accès"
+            current: "Les vacances de l'année scolaire en cours :"
+            year: "Les vacances d'une année scolaire :"
+        parameters:
+            title: "Paramètres"
+            school_year: "Dans l'URL. Année scolaire, par exemple 2026-2027. Sans année, l'API donne l'année scolaire en cours, qui change le 1er septembre."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande les vacances de l'année scolaire 2026-2027."
+        response:
+            title: "Réponse"
+            text: "La réponse est un tableau JSON, avec un objet par période de vacances, dans l'ordre des dates. L'exemple montre une période."
+        fields:
+            title: "Champs"
+            school_year: "Année scolaire."
+            code: "Identifiant des vacances, le même chaque année : autumn, winter, spring ou summer."
+            name: "Nom en français (fr), en anglais (en) et en arabe (ar)."
+            last_school_day: "Dernier jour de classe. Les vacances commencent le soir."
+            start_date: "Premier jour sans classe, au format AAAA-MM-JJ."
+            end_date: "Dernier jour sans classe."
+            back_to_school_day: "Jour de la reprise, le matin."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 404 quand l'année de l'URL n'a pas la forme 2026-2027. Une année scolaire sans données donne une liste vide."
+        notes:
+            title: "Bon à savoir"
+            years: "Les données commencent à l'année scolaire 2025-2026. Une nouvelle année est ajoutée quand le ministère annonce ses dates."
+            summer: "Le ministère ne fixe pas de date pour les vacances d'été des élèves : elles commencent après les examens du troisième trimestre. Elles ne sont donc pas dans la réponse."
+            changes: "Le ministère peut modifier une date en cours d'année. Appelez l'API régulièrement au lieu de copier les dates."
+            holidays: "Les jours fériés qui tombent pendant l'année scolaire sont dans l'API des jours fériés."
+            source: "Source :"
+            source_name: "ministère de l'Éducation nationale"
+    exchange_rates:
+        kicker: "Finance"
+        lead: "Le prix des principales monnaies étrangères en dinars, chaque jour de cotation. Ce sont les taux officiels de la Banque d'Algérie, pas ceux du marché parallèle."
+        endpoints:
+            title: "Points d'accès"
+            latest: "Les derniers taux, pour toutes les devises :"
+            day: "Les taux d'un jour :"
+            currency: "Tous les taux d'une devise, du plus récent au plus ancien :"
+        parameters:
+            title: "Paramètres"
+            date: "Dans l'URL. Jour des taux, au format AAAA-MM-JJ, par exemple 2026-12-10."
+            currency: "Paramètre de requête, par exemple ?currency=EUR. Code de la devise sur 3 lettres (ISO 4217)."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande les derniers taux."
+        response:
+            title: "Réponse"
+            text: "La réponse est un tableau JSON, avec un objet par devise et par jour. L'exemple montre trois devises."
+        fields:
+            title: "Champs"
+            date: "Jour de la cotation, au format AAAA-MM-JJ."
+            currency: "Code de la devise sur 3 lettres (ISO 4217). XDR désigne les droits de tirage spéciaux (DTS) du FMI."
+            unit: "Nombre d'unités de la devise : 1, ou 100 pour le yen (JPY)."
+            rate: "Prix en dinars, pour le nombre d'unités du champ unit."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 400 quand le paramètre currency n'a pas 3 lettres, et avec le code 404 quand il n'y a pas de taux pour le jour demandé. Une devise inconnue donne une liste vide."
+        notes:
+            title: "Bon à savoir"
+            days: "La Banque d'Algérie ne publie pas de taux tous les jours, par exemple pendant les week-ends et les jours fériés. Vérifiez le champ date : les derniers taux peuvent avoir plusieurs jours."
+            convert: "Pour convertir un montant en dinars, divisez-le par unit, puis multipliez-le par rate."
+            history: "L'historique commence en décembre 2026."
+            information: "Ces taux sont donnés à titre d'information. Votre banque peut appliquer un autre taux."
+            source: "Source :"
+            source_name: "Banque d'Algérie"
+    communes:
+        kicker: "Territoire"
+        lead: "Les communes d'Algérie : noms en français, en anglais et en arabe, daïra et wilaya. Vous pouvez demander toutes les communes, celles d'une wilaya ou celles d'une daïra."
+        endpoints:
+            title: "Points d'accès"
+            list: "Toutes les communes, triées par code :"
+            wilaya: "Les communes d'une wilaya, à partir du code de la wilaya :"
+            daira: "Les communes d'une daïra, à partir du code de la daïra :"
+            item: "Une commune, à partir de son code :"
+            slug: "Une commune, à partir de son slug :"
+        parameters:
+            title: "Paramètres"
+            wilaya: "Paramètre de requête, par exemple ?wilaya=16. Code de la wilaya. Les zéros à gauche sont ignorés : 5, 05 et 005 donnent Batna."
+            daira: "Paramètre de requête, par exemple ?daira=1601. Code de la daïra sur 4 chiffres (voir l'API des daïras). Il peut être combiné avec wilaya."
+            code: "Dans l'URL. Code de la commune sur 4 chiffres : le code de la wilaya, puis le numéro de la commune dans la wilaya, par exemple 1602."
+            slug: "Dans l'URL. Nom de la commune en minuscules, sans accents, avec des tirets, par exemple bab-el-oued."
+        example:
+            title: "Exemple de requête"
+            text: "Cette requête demande les communes de la daïra 1601."
+        response:
+            title: "Réponse"
+            text: "La liste des communes est un tableau JSON. Une commune seule, par son code ou par son slug, est un objet avec les mêmes champs."
+        fields:
+            title: "Champs"
+            code: "Code de la commune sur 4 chiffres, par exemple \"1602\". Les 2 premiers chiffres sont le code de la wilaya."
+            slug: "Identifiant lisible de la commune, par exemple \"bab-el-oued\". Quand deux communes ont le même nom, le slug se termine par le code de la wilaya."
+            name: "Nom de la commune, avec une clé par langue : fr, en et ar."
+            wilaya: "La wilaya de la commune : son code et son nom, avec une clé par langue."
+            daira: "La daïra de la commune : son code et son nom, avec une clé par langue. Vaut null si la daïra n'est pas encore renseignée."
+        errors:
+            title: "Erreurs"
+            text: "L'API répond avec le code HTTP 400 quand le paramètre wilaya n'est pas un nombre ou quand le paramètre daira n'a pas 4 chiffres, et avec le code 404 quand aucune commune n'a le code ou le slug de l'URL. Une wilaya ou une daïra inconnue donne une liste vide."
+        notes:
+            title: "Bon à savoir"
+            codes: "Ces codes ne sont pas les codes officiels de l'ONS : %brand% donne les codes et les slugs. Ils ne changent pas une fois donnés : vous pouvez les enregistrer dans vos données."
+            size: "La liste complète contient plus de 1 500 communes. Filtrez par wilaya ou par daïra pour recevoir une réponse plus légère."
+            division: "L'API suit le découpage de 2026, en 69 wilayas (loi n° 26-06 du 4 avril 2026)."
+admin:
+    common:
+        created_at: Créé le
+        updated_at: Modifié le
+    menu:
+        dashboard: Tableau de bord
+        users_section: Utilisateurs
+        users: Utilisateurs
+        calendar_section: Calendrier
+        holidays: Jours fériés
+        school_holidays: "Vacances scolaires"
+        site_section: Site public
+        view_site: Voir le site
+        contact_form: Formulaire de contact
+        docs: Documentation
+        changelog: "Nouveautés"
+        api_section: API
+        openapi: Spécification OpenAPI
+        api_services: "Services API"
+        api_tokens: "Tokens API"
+        my_tokens: "Mes tokens"
+        my_account: Mon compte
+        language: Langue
+        finance_section: "Finance"
+        exchange_rates: "Taux de change"
+        territory_section: "Territoire"
+        wilayas: "Wilayas"
+        communes: "Communes"
+        postal_codes: "Codes postaux"
+        analytics_section: "Statistiques"
+        statistics: "Statistiques des visites"
+        page_visits: "Visites"
+        downloads: "Téléchargements"
+        contact_section: "Contact"
+        contact_messages: "Messages"
+        api_calls: "Appels API"
+        user_logins: "Connexions"
+        sent_emails: "E-mails envoyés"
+        newsletter_section: "Newsletter"
+        newsletters: "Newsletters"
+        newsletter_subscribers: "Abonnés"
+        dairas: "Daïras"
+        system_section: "Système"
+        backups: "Sauvegardes"
+        documentation: "Documentation technique"
+    dashboard:
+        kicker: Administration
+        hello: Bonjour %name%
+        today: "Voici l'état de %brand% aujourd'hui, le %date%."
+        manage_users: Gérer les utilisateurs
+        stats_label: Chiffres clés
+        users: Utilisateurs
+        new_users: Inscrits ces 30 derniers jours
+        admins: Administrateurs
+        latest_users: Derniers inscrits
+        see_all: Tout voir
+        no_users: Aucun utilisateur pour le moment.
+        admin_badge: Admin
+        shortcuts: Accès rapides
+        contact_page: Page de contact
+        public_site: Site public
+        traffic: "Fréquentation du site"
+        visits_today: "Visites aujourd'hui"
+        visits_30_days: "Visites sur 30 jours"
+        visitors_30_days: "Visiteurs uniques sur 30 jours"
+        most_visited_pages: "Pages les plus vues (30 jours)"
+        no_visits: "Aucune visite enregistrée pour le moment."
+        unread_messages: "Messages non lus"
+        api_calls_today: "Appels API aujourd'hui"
+    statistics:
+        title: "Statistiques des visites"
+        period: "Période"
+        change: "par rapport à la période précédente"
+        page_views: "Pages vues"
+        visits: "visites"
+        visitors: "Visiteurs uniques"
+        visits_per_visitor: "Pages vues par visiteur"
+        downloads: "Téléchargements"
+        by_day: "Visites par jour"
+        by_month: "Visites par mois"
+        history: "Historique des visites"
+        tip: "%label% : %visits% visites, %visitors% visiteurs"
+        tip_hour: "De %from% h à %to% h : %visits% visites"
+        show_table: "Voir les chiffres dans un tableau"
+        date: "Date"
+        browsers: "Navigateurs"
+        operating_systems: "Systèmes"
+        languages: "Langues du site"
+        global_pages: "Pages globales les plus vues (toutes les langues)"
+        exact_pages: "Pages exactes les plus vues"
+        countries: "Pays"
+        referrers: "Provenance"
+        files: "Fichiers téléchargés"
+        hours: "Visites par heure de la journée"
+        others: "Autres ou inconnus"
+        unknown: "Inconnu"
+        direct: "Accès direct"
+        empty: "Aucune donnée pour cette période."
+        periods:
+            7: "7 jours"
+            30: "30 jours"
+            90: "90 jours"
+            365: "12 mois"
+    user:
+        singular: Utilisateur
+        plural: Utilisateurs
+        first_name: Prénom
+        last_name: Nom
+        email: E-mail
+        roles: Rôles
+        role_user: Utilisateur
+        role_admin: Administrateur
+        gender: Genre
+        male: Homme
+        female: Femme
+        created_at: Inscrit le
+        verified_at: "E-mail confirmé le"
+        pending_email: "Nouvelle adresse en attente"
+        two_factor: "Double authentification"
+    changelog:
+        singular: "Version"
+        plural: "Nouveautés"
+        index_help: "Les versions de la page Nouveautés de la documentation, visible seulement par les administrateurs. La commande app:docs:sync-changelog crée les versions passées qui manquent."
+        new_help: "Numérotez les versions selon https://semver.org : le premier nombre change quand une API casse la compatibilité, le deuxième pour un ajout, le troisième pour une correction."
+        version: "Version"
+        version_help: "Trois nombres séparés par des points, par exemple 1.4.0."
+        released_at: "Date de sortie"
+        changes_fr: "Changements (français)"
+        changes_en: "Changements (anglais)"
+        changes_ar: "Changements (arabe)"
+        changes_help: "Un changement par ligne. Un texte anglais ou arabe vide affiche le texte français."
+        view_page: "Voir la page"
+    notification:
+        name: "Nom"
+        email: "E-mail"
+        date: "Date"
+        subject: "Sujet"
+        why: "Vous recevez cet e-mail parce que vous êtes administrateur de %brand%."
+        new_user:
+            subject: "Nouvel inscrit : %email%"
+            text: "Un nouveau compte vient d'être créé sur %brand%."
+            button: "Voir le compte"
+        new_contact:
+            subject: "Nouveau message de contact : %name%"
+            text: "Un visiteur a envoyé un message avec le formulaire de contact."
+            button: "Lire le message dans l'administration"
+            reply: "Répondez à cet e-mail pour écrire directement à %name%."
+    holiday:
+        singular: Jour férié
+        plural: Jours fériés
+        index_help: "La commande app:calendar:sync-holidays crée les jours fériés à date fixe. Ajoutez ici les autres quand le gouvernement annonce leur date."
+        new_help: "Une fête de plusieurs jours, comme l'Aïd el-Adha, a une ligne par jour, avec le même code : jour 1, jour 2, jour 3."
+        date: Date
+        name_fr: Nom (français)
+        name_en: Nom (anglais)
+        name_ar: Nom (arabe)
+        day_number: Jour n°
+        day_number_help: "1 pour une fête d'un jour. 1, 2 puis 3 pour les trois jours d'un Aïd."
+        api_fieldset: API
+        code: Code API
+        code_help: "Identifiant stable de la fête, le même chaque année, en minuscules. Codes existants : new_year, yennayer, labour_day, independence_day, revolution_day, islamic_new_year, ashura, mawlid, eid_al_fitr, eid_al_adha."
+        year: Année
+    contact:
+        singular: "Message"
+        plural: "Messages de contact"
+        is_read: "Lu"
+        created_at: "Reçu le"
+        name: "Nom"
+        email: "E-mail"
+        subject: "Sujet"
+        message: "Message"
+        locale: "Langue du site"
+        member: "Compte du membre"
+        read_at: "Lu le"
+        mark_as_read: "Marquer comme lu"
+        mark_as_unread: "Marquer comme non lu"
+        reply: "Répondre par e-mail"
+    api_service:
+        singular: "Service API"
+        plural: "Services API"
+        edit_help: "Un service désactivé refuse tous les tokens, et sa documentation est masquée. L'icône est le nom d'un fichier de templates/icons/, sans .svg."
+        slug: "Identifiant"
+        icon: "Icône"
+        active: "Actif"
+        position: "Position"
+    api_token:
+        singular: "Token API"
+        plural: "Tokens API"
+        user: "Membre"
+        service: "Service"
+        hint: "Début du token"
+        last_used_at: "Dernier appel"
+        revoked_at: "Révoqué le"
+        revoke: "Révoquer"
+        restore: "Rétablir"
+        suspended_at: "Suspendu par le membre le"
+    sent_email:
+        singular: "E-mail envoyé"
+        plural: "E-mails envoyés"
+        index_help: "Une copie de chaque e-mail du site, telle qu'elle est partie, avec le résultat pour chaque destinataire. Une newsletter est un seul e-mail, avec tous ses abonnés. Les alertes d'erreur ne sont pas copiées."
+        sent_at: "Date"
+        subject: "Objet"
+        recipients: "Destinataires"
+        failed: "Échec"
+        template: "Modèle"
+        from: "Expéditeur"
+        reply_to: "Répondre à"
+        content: "Contenu"
+        html_body: "Aperçu"
+        text_body: "Version texte"
+        statuses:
+            sent: "Envoyé"
+            failed: "Refusé par le serveur"
+    download:
+        singular: "Téléchargement"
+        plural: "Téléchargements"
+        index_help: "Chaque téléchargement d'un fichier des pages Outils. Le total par fichier est dans Statistiques des visites."
+        file: "Fichier"
+    page_visit:
+        singular: "Visite"
+        plural: "Visites"
+        visited_at: "Date"
+        global_page: "Page globale"
+        page: "Page exacte"
+        locale: "Langue"
+        visitor_type: "Type de visiteur"
+        visitor_type_help: "Déduit du User-Agent. Les robots ne comptent ni dans les statistiques, ni dans les compteurs du site."
+        bot_name: "Nom du robot"
+        device: "Appareil"
+        visitor_types:
+            human: "Humain"
+            search_engine: "Moteur de recherche"
+            ai_bot: "Robot d'IA"
+            bot: "Autre robot"
+        devices:
+            desktop: "Ordinateur"
+            mobile: "Téléphone"
+            tablet: "Tablette"
+        browser: "Navigateur"
+        operating_system: "Système d'exploitation"
+        referrer: "Provenance"
+        ip_address: "Adresse IP"
+        route: "Route"
+        country: "Pays"
+        city: "Ville"
+        fai: "Fournisseur d'accès"
+        user_agent: "User-Agent"
+        admin: "Visite d'un administrateur"
+        admin_help: "Comptée seulement dans les visiteurs en ligne du pied de page, pas dans les statistiques."
+        member: "Membre"
+    wilaya:
+        singular: "Wilaya"
+        plural: "Wilayas"
+        edit_help: "Saisissez la superficie et la population à partir d'une source officielle (ONS, Journal officiel), avec l'année de la donnée."
+        code: "Code"
+        name_fr: "Nom (français)"
+        name_en: "Nom (anglais)"
+        name_ar: "Nom (arabe)"
+        chef_lieu: "Chef-lieu"
+        commune_count: "Communes"
+        statistics: "Statistiques"
+        area: "Superficie (km²)"
+        area_help: "Par exemple 1190 pour Alger."
+        population: "Population"
+        population_year: "Année de la population"
+        population_year_help: "Année du recensement ou de l'estimation, par exemple 2008."
+        daira_count: "Daïras"
+    postal_code:
+        singular: "Code postal"
+        plural: "Codes postaux"
+        code: "Code"
+        communes: "Communes"
+        communes_help: "Laissez vide si la commune n'est pas sûre."
+        places: "Lieux"
+    school_holiday:
+        singular: "Vacances scolaires"
+        plural: "Vacances scolaires"
+        index_help: "La commande app:calendar:sync-school-holidays crée les vacances connues. Corrigez ici une date quand le ministère la modifie."
+        school_year: "Année scolaire"
+        school_year_help: "Par exemple 2026-2027."
+        type: "Vacances"
+        last_school_day: "Dernier jour de classe"
+        last_school_day_help: "Les vacances commencent le soir de ce jour."
+        back_to_school_day: "Reprise"
+        back_to_school_day_help: "Les élèves reprennent le matin de ce jour."
+    exchange_rate:
+        singular: "Taux de change"
+        plural: "Taux de change"
+        date: "Date"
+        currency: "Devise"
+        unit: "Unité"
+        rate: "Taux en dinars"
+        index_help: "La commande app:finance:fetch-exchange-rates enregistre les taux de la Banque d'Algérie chaque jour."
+    commune:
+        singular: "Commune"
+        plural: "Communes"
+        wilaya: "Wilaya"
+        name_fr: "Nom (français)"
+        name_en: "Nom (anglais)"
+        name_ar: "Nom (arabe)"
+        daira: "Daïra"
+        code: "Code"
+        slug: "Slug"
+        slug_help: "Utilisé dans l'URL /api/v1/communes/slug/{slug}. Ne le changez qu'en cas d'erreur : les utilisateurs de l'API l'enregistrent."
+    api_call:
+        singular: "Appel API"
+        plural: "Appels API"
+        called_at: "Date"
+        method: "Méthode"
+        path: "URL"
+        status_code: "Code HTTP"
+        service: "Service"
+        member: "Membre"
+        token: "Token"
+        duration: "Durée (ms)"
+        country: "Pays"
+        city: "Ville"
+        fai: "Fournisseur d'accès"
+        ip_address: "Adresse IP"
+        user_agent: "User-Agent"
+    user_login:
+        singular: "Connexion"
+        plural: "Connexions"
+        logged_in_at: "Date"
+        successful: "Réussie"
+        identifier: "E-mail saisi"
+        user: "Membre"
+        country: "Pays"
+        city: "Ville"
+        fai: "Fournisseur d'accès"
+        ip_address: "Adresse IP"
+        user_agent: "User-Agent"
+    newsletter:
+        singular: "Newsletter"
+        plural: "Newsletters"
+        subject: "Objet"
+        content: "Contenu"
+        content_help: "Texte simple : une ligne vide commence un paragraphe, les adresses https:// deviennent des liens. Le lien de désabonnement est ajouté automatiquement."
+        locale: "Langue des destinataires"
+        all_locales: "Toutes les langues"
+        locale_help: "Seuls les abonnés de cette langue reçoivent la newsletter. Vide : tous les abonnés."
+        sent_at: "Envoyée le"
+        recipient_count: "Destinataires"
+        send_test: "M'envoyer un test"
+        test_sent: "Un e-mail de test a été envoyé à %email%."
+        send: "Envoyer aux abonnés"
+        send_confirmation: "Envoyer cette newsletter à tous les abonnés concernés ? Une newsletter envoyée ne peut plus être modifiée."
+        sent: "La newsletter a été envoyée à %count% abonné(s)."
+    newsletter_subscriber:
+        singular: "Abonné"
+        plural: "Abonnés"
+        email: "E-mail"
+        locale: "Langue"
+        subscribed_at: "Inscrit le"
+        confirmed_at: "Confirmé le"
+        unsubscribed_at: "Désabonné le"
+        ip_address: "Adresse IP"
+    daira:
+        singular: "Daïra"
+        plural: "Daïras"
+        wilaya: "Wilaya"
+        name_fr: "Nom (français)"
+        name_en: "Nom (anglais)"
+        name_ar: "Nom (arabe)"
+        commune_count: "Communes"
+        code: "Code"
+        slug: "Slug"
+        slug_help: "Utilisé dans l'URL /api/v1/dairas/slug/{slug}. Ne le changez qu'en cas d'erreur : les utilisateurs de l'API l'enregistrent."
+    backup:
+        title: "Sauvegardes de la base de données"
+        count: "Sauvegardes"
+        total_size: "Taille totale"
+        retention: "Jours de conservation"
+        list: "Sauvegardes disponibles"
+        none: "Aucune sauvegarde. Lancez bin/console app:backup-database sur le serveur, ou attendez la tâche cron."
+        date: "Date"
+        file: "Fichier"
+        size: "Taille"
+        encryption: "Chiffrement"
+        encrypted: "Chiffrée"
+        clear: "En clair"
+        download: "Télécharger"
+        no_key: "APP_STORAGE_KEY n'est pas définie sur le serveur : les nouvelles sauvegardes ne sont pas chiffrées."
+        help: "Le fichier téléchargé est déchiffré : c'est un dump SQL compressé (.sql.gz). Gardez-le en lieu sûr, il contient toutes les données du site."
+newsletter:
+    title: "Restez informé des nouveautés"
+    text: "Nouvelles API, nouveaux jeux de données et nouveaux outils : recevez un court e-mail à chaque nouveauté."
+    note: "Un e-mail de confirmation vous sera envoyé."
+    form:
+        email: "Adresse e-mail"
+        placeholder: "vous@exemple.com"
+        submit: "S'abonner"
+    subscribed: "Merci ! Si cette adresse n'est pas encore abonnée, vous allez recevoir un e-mail : cliquez sur le lien pour confirmer."
+    invalid: "Saisissez une adresse e-mail valide."
+    too_many_requests: "Trop de demandes depuis votre connexion. Réessayez dans une heure."
+    back_home: "Retour à l'accueil"
+    confirm:
+        title: "Confirmez votre abonnement"
+        text: "Cliquez sur le bouton pour recevoir les nouveautés de %brand% à l'adresse %email%."
+        submit: "Confirmer mon abonnement"
+    confirmed:
+        title: "Abonnement confirmé"
+        text: "L'adresse %email% recevra désormais les nouveautés de %brand%."
+    invalid_link:
+        title: "Lien invalide"
+        text: "Ce lien n'est pas ou plus valide. Vérifiez qu'il est complet, ou demandez un nouveau lien."
+    unsubscribe:
+        title: "Se désabonner de la newsletter"
+        text: "L'adresse %email% ne recevra plus les e-mails de %brand% sur les nouveautés."
+        submit: "Me désabonner"
+        done_title: "Vous êtes désabonné"
+        done_text: "L'adresse %email% ne recevra plus la newsletter."
+        subscribe_again: "Se réabonner"
+    unsubscribe_request:
+        title: "Se désabonner"
+        text: "Saisissez votre adresse e-mail : si elle est abonnée, vous recevrez un lien pour vous désabonner."
+        submit: "Recevoir le lien"
+        sent: "Si cette adresse est abonnée, un e-mail avec le lien de désabonnement vient de lui être envoyé."
+    email:
+        confirm:
+            subject: "Confirmez votre abonnement à %brand%"
+            title: "Confirmez votre abonnement"
+            text: "Vous avez demandé à recevoir les nouveautés de %brand%. Cliquez sur le bouton pour confirmer votre adresse."
+            button: "Confirmer mon abonnement"
+            ignore: "Vous n'êtes pas à l'origine de cette demande ? Ignorez cet e-mail."
+            not_you: "Vous n'êtes pas à l'origine de cette demande ?"
+            not_you_text: "Ne cliquez pas sur le bouton ci-dessus : sans confirmation, vous ne recevrez pas la newsletter. Vous pouvez aussi refuser l'abonnement tout de suite :"
+        unsubscribe_link:
+            subject: "Votre lien de désabonnement %brand%"
+            title: "Se désabonner"
+            text: "Cliquez sur le bouton pour ne plus recevoir la newsletter de %brand%."
+        footer: "Vous recevez cet e-mail car vous êtes abonné aux nouveautés de %brand%."
+        unsubscribe: "Se désabonner"
+legal:
+    todo: "[à compléter]"
+    updated_at: "Dernière mise à jour : %date%"
+    notice:
+        title: "Mentions légales"
+        lead: "L'éditeur, l'hébergeur et les conditions d'utilisation du site %brand%."
+    privacy:
+        title: "Politique de confidentialité"
+        lead: "Les données personnelles collectées par %brand%, leur durée de conservation et vos droits."
+error:
+    home: "Retour à l'accueil"
+    bad_request:
+        title: "Demande incorrecte"
+        text: "Le site n'a pas compris cette demande. Vérifiez l'adresse ou le formulaire, puis réessayez."
+    unauthorized:
+        title: "Connexion nécessaire"
+        text: "Connectez-vous pour ouvrir cette page."
+    forbidden:
+        title: "Accès refusé"
+        text: "Vous n'avez pas le droit d'ouvrir cette page. Si vous veniez d'envoyer un formulaire, la page a peut-être expiré : revenez en arrière, rechargez-la, puis réessayez."
+    not_found:
+        title: "Page introuvable"
+        text: "Cette page n'existe pas ou a été déplacée. Vérifiez l'adresse, ou repartez de l'accueil."
+    method_not_allowed:
+        title: "Action impossible"
+        text: "Cette adresse ne s'ouvre pas de cette façon. Repartez de la page précédente ou de l'accueil."
+    too_many_requests:
+        title: "Trop de demandes"
+        text: "Vous avez envoyé trop de demandes en peu de temps. Attendez quelques minutes, puis réessayez."
+    server:
+        title: "Une erreur est survenue"
+        text: "Le site a rencontré un problème. L'équipe est prévenue. Réessayez dans quelques minutes."
+    unavailable:
+        title: "Site indisponible"
+        text: "Le site est indisponible pour le moment. Revenez dans quelques minutes."
+
+registration:
+    title: "Créer un compte"
+    lead: "Un compte gratuit vous donne un token pour chaque API, avec 1 000 appels par jour."
+    submit: "Créer mon compte"
+    have_account: "Déjà un compte ?"
+    too_many_requests: "Trop de demandes depuis votre connexion. Réessayez dans une heure."
+    verified: "Votre adresse est confirmée. Vous pouvez utiliser les API."
+    form:
+        first_name: "Prénom"
+        last_name: "Nom"
+        email: "Adresse e-mail"
+        password: "Mot de passe"
+        password_repeat: "Confirmez le mot de passe"
+        agree_privacy: "J'ai lu la <a href=\"%url%\" target=\"_blank\">politique de confidentialité</a>."
+    invalid_link:
+        title: "Lien invalide ou expiré"
+        text: "Ce lien de confirmation ne fonctionne plus. Il est valable 24 heures. Connectez-vous, puis cliquez sur « Renvoyer le lien » dans le bandeau en haut de la page."
+    email:
+        subject: "Confirmez votre adresse e-mail"
+        text: "Merci pour votre inscription sur %brand%. Cliquez sur le bouton pour confirmer votre adresse e-mail et activer votre compte."
+        button: "Confirmer mon adresse"
+        expires: "Le lien est valable 24 heures."
+        ignore: "Si vous n'avez pas créé de compte, ignorez cet e-mail : le compte sera supprimé."
+    banner:
+        title: "Confirmez votre adresse e-mail."
+        text: "Nous avons envoyé un lien à %email%. Les API restent indisponibles tant que l'adresse n'est pas confirmée. Sans confirmation sous 7 jours, le compte est supprimé."
+        resend: "Renvoyer le lien"
+        sent: "Un nouveau lien vient d'être envoyé."
+    deleted_email:
+        subject: "Votre compte %brand% a été supprimé"
+        text: "Le compte créé avec l'adresse %email% a été supprimé, car l'adresse n'a pas été confirmée dans les 7 jours."
+        again: "Vous pouvez créer un nouveau compte à tout moment."
+        button: "Créer un compte"
+        ignore: "Si vous n'avez pas créé ce compte, vous n'avez rien à faire."
+status:
+    title: "État des services"
+    lead: "L'état des API de %brand%, vérifié à l'ouverture de cette page."
+    all_working: "Toutes les API fonctionnent."
+    problem: "Au moins une API a un problème."
+    service: "Service"
+    state: "État"
+    working: "Fonctionne"
+    down: "En panne"
+    success_rate: "Appels sans erreur du serveur (%days% jours)"
+    duration: "Durée moyenne (%days% jours)"
+    help: "Vérifié le %date%. Cette page est sur le même serveur que les API : si tout le serveur est en panne, la page ne s'ouvre pas non plus."
+    contact: "Vous voyez un problème qui n'est pas indiqué ici ? <a href=\"%url%\">Contactez-nous</a>."
+
+two_factor:
+    title: "Code de vérification"
+    lead: "Ouvrez votre application d'authentification et saisissez le code à 6 chiffres de %brand%."
+    code: "Code à 6 chiffres"
+    submit: "Valider"
+    invalid_code: "Ce code n'est pas valide. Saisissez le code affiché maintenant par l'application."
+    backup: "Vous n'avez plus votre téléphone ? Saisissez un de vos codes de secours à 12 chiffres."
+    lost: "Vous n'avez plus accès à l'application ? Contactez-nous."
+    cancel: "Annuler et se déconnecter"

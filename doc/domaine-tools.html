@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Domaine Tools (outils) : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="mise-en-production.html">Mise en production</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a href="domaine-finance.html">Finance (taux de change)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a class="active" href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Domaine Tools (outils)</h1>
+            <p class="subtitle">Ce que le site offre en dehors des API : le calendrier des jours fériés, les données du territoire, les cartes GeoJSON et SVG, et du code pour les développeurs.</p>
+        </div>
+
+        <ul>
+            <li><code>/{_locale}/tools</code> : liste des outils.</li>
+            <li><code>/{_locale}/tools/holidays-calendar/{year}</code> : calendrier des jours fériés, année en cours par défaut. Il lit la table <code>algerian_holiday</code>, comme l'API : une date saisie dans l'administration y apparaît aussitôt. Seules l'année en cours et les années qui ont au moins un jour férié existent, les autres répondent 404. Template : <code>templates/tools/holidays_calendar.html.twig</code>.</li>
+            <li><code>/{_locale}/tools/territory-data</code> : wilayas, daïras et communes en CSV, JSON et SQL, et listes déroulantes à copier ; <code>/{_locale}/tools/territory-data/{file}</code> : téléchargement. Page écrite en dur dans <code>templates/tools/territory_data.html.twig</code>, fichiers dans <code>public/territory/</code>, liste dans <code>ToolsController::TERRITORY_FILES</code>.</li>
+            <li>Ces fichiers viennent du CSV <a href="https://github.com/othmanus/algeria-cities">algeria-cities</a>, pas de la base : une correction faite dans l'administration n'y apparaît pas. Les <code>id</code> sont propres à ces fichiers.</li>
+            <li>L'exemple de la page exécute les mêmes fichiers que le code à copier (<code>wilayas-select-*.html</code> et <code>communes-select-*.js</code>).</li>
+            <li><code>/{_locale}/tools/geojson-maps</code> : cartes GeoJSON ; <code>/{_locale}/tools/geojson-maps/{name}.geojson</code> : téléchargement.</li>
+            <li>Les cartes GeoJSON sont écrites en dur dans <code>templates/tools/geojson_maps.html.twig</code>. Pour en ajouter une : déposer le fichier dans <code>public/geojson/</code> et son aperçu SVG dans <code>public/images/cards/</code>, l'ajouter à <code>ToolsController::GEOJSON_MAPS</code>, copier un bloc <code>&lt;article&gt;</code> du template et ajouter ses textes dans les trois traductions.</li>
+            <li>Source des limites : jeu de données <a href="https://data.humdata.org/dataset/cod-ab-dza">cod-ab-dza</a> (UNHCR, HDX), issu d'OpenStreetMap, sous licence ODbL 1.0. Les noms et le rattachement des communes viennent du même fichier CSV que l'API (<a href="https://github.com/othmanus/algeria-cities">algeria-cities</a>). Les limites des daïras et des wilayas sont la réunion de leurs communes.</li>
+            <li>Les fichiers du territoire et les cartes suivent le découpage de 2026 (69 wilayas, voir <a href="domaine-territory.html#import">Territory</a>). Les <code>id</code> des communes et des daïras n'ont pas changé ; la nouvelle daïra El Aricha a l'<code>id</code> 549.</li>
+            <li>Quatre communes n'ont pas la même wilaya dans les deux sources. Les cartes suivent l'API : Tabelbala (08), El Alia et El Hadjira (55), Mansoura (47). HDX les place en 52, 30 et 58.</li>
+            <li><code>/{_locale}/tools/svg-maps</code> : cartes SVG ; <code>/{_locale}/tools/svg-maps/{name}.svg</code> : téléchargement.</li>
+            <li>Les cartes SVG sont dessinées à partir de <code>algeria-communes.geojson</code> (licence ODbL 1.0). Elles sont écrites en dur dans <code>templates/tools/svg_maps.html.twig</code>. Pour en ajouter une : déposer le fichier dans <code>public/images/cards/</code>, l'ajouter à <code>ToolsController::SVG_MAPS</code>, copier un bloc <code>&lt;article&gt;</code> du template et ajouter ses textes dans les trois traductions.</li>
+            <li><code>/{_locale}/tools/communes-map</code> : carte des 1541 communes, avec zoom par wilaya, déplacement de la carte agrandie (glisser) et recherche. <code>?wilaya=16</code> ouvre la page sur une wilaya. Composant : <code>public/js/tools/algeria-communes-map.js</code>. Données : <code>public/territory/algeria-communes-map.json</code>, une version simplifiée de <code>public/geojson/algeria-communes.geojson</code> où chaque limite commune à deux territoires est écrite une seule fois (<code>arcs</code>). Les <code>id</code> sont ceux de <code>algeria-communes.json</code>. Ces données ne viennent pas de la base.</li>
+            <li>Page d'accueil : la petite carte (section <code>#carte</code>) est la carte des wilayas, plus légère. Un clic ouvre la carte des communes sur la wilaya choisie.</li>
+            <li><code>/{_locale}/tools/interactive-map</code> : carte cliquable des wilayas. Le fichier proposé, <code>public/js/tools/algeria-map.js</code>, est aussi celui de l'exemple. Ses tracés viennent de <code>public/geojson/algeria-wilayas-light.geojson</code> (licence ODbL 1.0).</li>
+            <li><code>/{_locale}/tools/framework-data</code> : archives pour Laravel, Symfony, Django et Prisma. Le code est dans <code>resources/tools/framework-data/</code>. <code>ToolsController</code> crée l'archive à chaque téléchargement (extension PHP <code>zip</code>) et y ajoute les fichiers JSON de <code>public/territory/</code>. La page affiche les <code>README.md</code> des archives.</li>
+            <li><code>/{_locale}/tools/form-components</code> : choix de la wilaya, de la daïra et de la commune pour React, Vue, Alpine.js et sans bibliothèque. La version sans bibliothèque (<code>public/js/tools/territory-select.js</code>) sert d'exemple, les autres sont dans <code>resources/tools/form-components/</code>. Une correction est à reporter dans les quatre versions.</li>
+            <li><code>/{_locale}/tools/wilaya-finder</code> : fonction qui retrouve le code d'une wilaya à partir de son nom. Version JavaScript dans <code>public/js/tools/find-wilaya.js</code>, versions PHP et Python et liste des noms dans <code>resources/tools/wilaya-finder/</code>. Un nom ajouté est à reporter dans les quatre fichiers.</li>
+            <li>Les fichiers PHP à télécharger ne doivent jamais aller dans <code>public/</code> : le serveur les exécuterait. Les exemples des pages sont pilotés par <code>public/js/tools-demo.js</code>.</li>
+            <li>Chaque téléchargement est compté comme une visite (<code>PageVisit.download</code>).</li>
+            <li>Règle du site : ce qui n'est pas une API (fichiers, cartes) va dans Outils.</li>
+        </ul>
+    </main>
+</div>
+</body>
+</html>

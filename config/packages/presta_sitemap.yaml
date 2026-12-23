@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../schema.json
+presta_sitemap:
+    defaults:
+        # The real date of the last change of a page is not known: no date is better than a wrong one.
+        lastmod: null

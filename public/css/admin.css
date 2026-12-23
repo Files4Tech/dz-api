@@ -1,0 +1,1091 @@
+/*
+ * Styles of the EasyAdmin back office.
+ * The dz- classes belong to templates/admin/dashboard.html.twig. The other rules
+ * change the EasyAdmin layout: check them after each EasyAdmin upgrade.
+ */
+:root {
+    --dz-green: #0b8a50;
+    --dz-green-dark: #006233;
+    --dz-green-soft: #ecfdf4;
+    --dz-red: #d21034;
+    --dz-ink: #070d18;
+    --dz-ink-2: #131c2e;
+    --dz-muted: #64748b;
+    --dz-border: #e2e8f0;
+}
+
+/* Theme --------------------------------------------------------------------
+ * The variables of EasyAdmin: assets/css/easyadmin-theme/variables-theme.css in the
+ * bundle. :root has the values of the light mode. EasyAdmin puts .ea-dark-scheme on
+ * <body> in dark mode.
+ */
+:root {
+    --ea-radius: .3rem;
+    --ea-primary: #087a47;
+    --ea-primary-foreground: #fff;
+    --dz-surface: #fff;
+
+    --body-bg: #f5f7fa;
+    --text-color: #0f172a;
+    --text-muted: var(--dz-muted);
+    --main-content-border-color: transparent;
+
+    --table-thead-color: #64748b;
+    --table-cell-border-color: #edf1f5;
+    --table-hover-cell-bg: #f5fbf8;
+    --table-selected-cell-bg: #e7f7ef;
+
+    --form-input-border-color: #d3dbe5;
+    --form-input-focus-border-color: #12a05f;
+    --form-focus-ring-color: rgb(18 160 95 / .2);
+    --button-default-outline-bg: #fff;
+    --content-search-bg: #fff;
+    --user-avatar-icon-bg: #d1fae4;
+    --user-avatar-icon-color: var(--dz-green-dark);
+}
+
+.ea-dark-scheme {
+    --ea-primary: #34d399;
+    --ea-primary-foreground: #05281a;
+    --dz-surface: #172033;
+    --dz-border: #2a364b;
+    --dz-muted: #9aa8bc;
+    --dz-green-soft: rgb(52 211 153 / .12);
+
+    --body-bg: #0f1726;
+    --content-bg: var(--dz-surface);
+    --text-color: #e2e8f0;
+    --text-muted: var(--dz-muted);
+    --main-content-border-color: transparent;
+
+    --table-thead-color: #9aa8bc;
+    --table-cell-border-color: #243045;
+    --table-hover-cell-bg: #1c273c;
+    --table-selected-cell-bg: rgb(52 211 153 / .12);
+
+    --form-input-focus-border-color: #34d399;
+    --form-focus-ring-color: rgb(52 211 153 / .25);
+    --button-default-outline-bg: var(--dz-surface);
+    --content-search-bg: var(--dz-surface);
+    --user-avatar-icon-bg: rgb(52 211 153 / .18);
+    --user-avatar-icon-color: #34d399;
+}
+
+/* The sidebar is dark in both modes, as the header of the site. */
+:root,
+.ea-dark-scheme {
+    --sidebar-max-width: 244px;
+    --sidebar-bg: var(--dz-ink);
+    --sidebar-border-color: rgb(255 255 255 / .08);
+    --sidebar-logo-color: #fff;
+    --sidebar-menu-color: #cbd5e1;
+    --sidebar-menu-icon-color: #7c8ca3;
+    --sidebar-menu-header-color: #7c8ca3;
+    --sidebar-menu-hover-color: #fff;
+    --sidebar-item-hover-bg: rgb(255 255 255 / .06);
+    --sidebar-item-icon-tile-hover-bg: rgb(255 255 255 / .1);
+    --sidebar-menu-active-item-bg: linear-gradient(90deg, rgb(18 160 95 / .42), rgb(18 160 95 / .16));
+    --sidebar-menu-active-item-color: #fff;
+    --responsive-header-bg: var(--dz-ink);
+    --responsive-header-border-color: transparent;
+    --responsive-header-logo-color: #fff;
+}
+
+/* Sidebar ------------------------------------------------------------------ */
+@media (min-width: 992px) {
+    .wrapper {
+        background:
+            radial-gradient(420px 300px at 0 0, rgb(18 160 95 / .24), transparent),
+            var(--dz-ink);
+    }
+
+    [dir="rtl"] .wrapper {
+        background:
+            radial-gradient(420px 300px at 100% 0, rgb(18 160 95 / .24), transparent),
+            var(--dz-ink);
+    }
+
+    .ea-sidebar {
+        background: none;
+    }
+}
+
+.admin-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: #fff;
+}
+
+.admin-brand img {
+    margin-inline-end: 4px;
+}
+
+.admin-brand span {
+    color: #34d399;
+}
+
+.ea-sidebar-group-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .07em;
+}
+
+.ea-sidebar-item.is-active > .ea-sidebar-item-link .ea-sidebar-item-label {
+    font-weight: 600;
+}
+
+.ea-sidebar-item.is-active:not(.is-expanded) > .ea-sidebar-item-link .ea-sidebar-item-icon {
+    color: #34d399;
+}
+
+.ea-sidebar-badge.badge-danger {
+    background: var(--dz-red);
+    color: #fff;
+}
+
+.ea-sidebar-item-link:focus-visible {
+    border-radius: 8px;
+    outline: 2px solid #34d399;
+}
+
+#navigation-toggler,
+#navigation-toggler:hover {
+    background: rgb(255 255 255 / .08);
+    color: #fff;
+}
+
+/* Top bar and page title --------------------------------------------------- */
+.content-top .content-search .form-widget {
+    border: 1px solid var(--dz-border);
+}
+
+.content-header-title .title {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+@media (min-width: 992px) {
+    .content-header {
+        padding-block-start: 20px;
+    }
+}
+
+/* Lists, detail pages and forms -------------------------------------------- */
+.datagrid {
+    --bs-table-bg: transparent;
+}
+
+.datagrid thead a,
+.datagrid thead span:not(.icon) {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (min-width: 768px) {
+    .datagrid-scroll {
+        border: 1px solid var(--dz-border);
+        border-radius: 14px;
+        background: var(--dz-surface);
+        box-shadow: 0 1px 2px rgb(15 23 42 / .05);
+    }
+
+    .datagrid thead th {
+        background: rgb(100 116 139 / .07);
+        box-shadow: inset 0 -1px 0 var(--dz-border);
+    }
+
+    .datagrid thead a,
+    .datagrid thead span:not(.icon) {
+        padding: 12px 10px;
+    }
+
+    .datagrid td {
+        padding: 12px 10px;
+    }
+
+    .datagrid th:first-child {
+        padding-inline-start: 6px;
+    }
+
+    .datagrid td:first-child {
+        padding-inline-start: 16px;
+    }
+
+    /* The table of the backups: its headers are plain text, without a link or a span. */
+    .dz-card .datagrid th {
+        padding: 12px 10px;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--dz-muted);
+    }
+
+    .dz-card .datagrid th:first-child {
+        padding-inline-start: 16px;
+    }
+
+    .datagrid td:last-child {
+        padding-inline-end: 16px;
+    }
+}
+
+@media (max-width: 767px) {
+    table.datagrid:not(.datagrid-empty) tr {
+        overflow: hidden;
+        border-color: var(--dz-border);
+        border-radius: 14px;
+        background: var(--dz-surface);
+    }
+}
+
+/* One white card per fieldset. EasyAdmin also puts the fields of a page without
+   fieldsets in a fieldset without a header, which has no frame by default. */
+.form-fieldset,
+.form-fieldset.form-fieldset-no-header:not(.form-column > *),
+.form-column > .form-fieldset.form-fieldset-no-header {
+    padding: 0;
+    border: 1px solid var(--dz-border);
+    border-radius: 14px;
+    background: var(--dz-surface);
+    box-shadow: 0 1px 2px rgb(15 23 42 / .05);
+}
+
+.form-fieldset-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--dz-border);
+}
+
+.form-fieldset .form-fieldset-body.form-fieldset-body {
+    margin-inline: 0;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    box-shadow: none;
+}
+
+.form-fieldset .form-fieldset-body:not(.collapse) {
+    padding: 20px 20px 4px;
+}
+
+.ea-detail .field-group .field-label {
+    font-weight: 500;
+    color: var(--dz-muted);
+}
+
+/* Dashboard ---------------------------------------------------------------- */
+.dz-dashboard {
+    display: grid;
+    gap: 24px;
+    padding-block: 8px 32px;
+}
+
+.dz-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 36px 40px;
+    border-radius: 22px;
+    background:
+        radial-gradient(520px 300px at 100% 0%, rgb(18 160 95 / .5), transparent),
+        radial-gradient(380px 240px at 0% 100%, rgb(210 16 52 / .2), transparent),
+        var(--dz-ink);
+    color: #cbd5e1;
+}
+
+.dz-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgb(255 255 255 / .04) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / .04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+.dz-hero > * {
+    position: relative;
+}
+
+.dz-hero h1 {
+    margin: 0 0 6px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: #fff;
+}
+
+.dz-hero p {
+    margin: 0;
+}
+
+.dz-hero-kicker {
+    margin-bottom: 8px !important;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #34d399;
+}
+
+/* The visit counters of the footer of the site, in a pill under the greeting. */
+.dz-hero .dz-live-counters {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 6px 14px;
+    border: 1px solid rgb(255 255 255 / .14);
+    border-radius: 999px;
+    background: rgb(255 255 255 / .08);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: #e2e8f0;
+}
+
+.dz-online-dot {
+    position: relative;
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+}
+
+.dz-online-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: #34d399;
+    animation: dz-online-pulse 2s ease-out infinite;
+}
+
+@keyframes dz-online-pulse {
+    from {
+        opacity: .6;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(2.6);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dz-online-dot::after {
+        animation: none;
+    }
+}
+
+.dz-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dz-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .15s, background-color .15s;
+}
+
+.dz-btn:hover {
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
+.dz-btn-primary {
+    background: var(--dz-green);
+    color: #fff;
+}
+
+.dz-btn-primary:hover {
+    background: var(--dz-green-dark);
+    color: #fff;
+}
+
+.dz-btn-light {
+    border: 1px solid rgb(255 255 255 / .18);
+    background: rgb(255 255 255 / .06);
+    color: #fff;
+}
+
+.dz-btn-light:hover {
+    background: rgb(255 255 255 / .12);
+    color: #fff;
+}
+
+.dz-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.dz-stat,
+.dz-card {
+    border: 1px solid var(--dz-border);
+    border-radius: 18px;
+    background: var(--dz-surface);
+    box-shadow: 0 1px 2px rgb(15 23 42 / .05);
+}
+
+.dz-stat {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.dz-stat:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -14px rgb(15 23 42 / .25);
+}
+
+.dz-stat strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+}
+
+.dz-stat div > span {
+    font-size: 14px;
+    color: var(--dz-muted);
+}
+
+.dz-stat-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    font-size: 20px;
+}
+
+.dz-green { background: var(--dz-green-soft); color: var(--dz-green); }
+.dz-blue { background: #eff6ff; color: #2563eb; }
+.dz-red { background: #fff1f2; color: var(--dz-red); }
+.dz-amber { background: #fffbeb; color: #d97706; }
+.ea-dark-scheme :is(.dz-green, .dz-badge-green, .dz-shortcuts i, .dz-card-head h2 i, .dz-card-head a, .dz-chart-data summary) { color: #34d399; }
+.ea-dark-scheme .dz-blue { background: rgb(96 165 250 / .15); color: #60a5fa; }
+.ea-dark-scheme .dz-red { background: rgb(251 113 133 / .15); color: #fb7185; }
+.ea-dark-scheme .dz-amber { background: rgb(251 191 36 / .15); color: #fbbf24; }
+
+a.dz-stat {
+    color: inherit;
+    text-decoration: none;
+}
+
+.dz-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+}
+
+@media (max-width: 1100px) {
+    .dz-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dz-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--dz-border);
+}
+
+.dz-card-head h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.dz-card-head h2 i {
+    color: var(--dz-green);
+}
+
+.dz-card-head a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dz-green);
+}
+
+.dz-empty {
+    margin: 0;
+    padding: 32px 22px;
+    text-align: center;
+    color: var(--dz-muted);
+}
+
+.dz-users {
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+}
+
+.dz-users a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+    transition: background-color .15s;
+}
+
+.dz-users a:hover {
+    background: rgb(100 116 139 / .08);
+}
+
+.dz-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #12a05f, var(--dz-green-dark));
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.dz-user-main {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+}
+
+.dz-user-main small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--dz-muted);
+}
+
+.dz-users time {
+    font-size: 13px;
+    color: var(--dz-muted);
+}
+
+.dz-badge {
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dz-badge-green {
+    background: var(--dz-green-soft);
+    color: var(--dz-green);
+}
+
+.dz-shortcuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 18px 22px 22px;
+}
+
+.dz-shortcuts a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--dz-border);
+    border-radius: 14px;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+
+.dz-shortcuts a:hover {
+    border-color: #a7f3d0;
+    box-shadow: 0 10px 24px -14px rgb(11 138 80 / .45);
+    transform: translateY(-2px);
+}
+
+.dz-shortcuts i {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--dz-green-soft);
+    color: var(--dz-green);
+}
+
+/* EasyAdmin sets dir="rtl" on <html> when the back office is in Arabic. */
+[dir="rtl"] .dz-arrow {
+    transform: scaleX(-1);
+}
+
+.dz-traffic {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 22px;
+}
+
+.dz-traffic div {
+    padding: 16px;
+    border-radius: 14px;
+    background: var(--dz-green-soft);
+}
+
+.dz-traffic strong {
+    display: block;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.dz-traffic span {
+    font-size: 13px;
+    color: var(--dz-muted);
+}
+
+@media (max-width: 640px) {
+    .dz-traffic {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Warning of the users who did not turn on the two-factor authentication (bundles/EasyAdminBundle/layout.html.twig). */
+.dz-two-factor-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-bottom: 16px;
+}
+
+.dz-two-factor-banner > span {
+    flex: 1 1 320px;
+}
+
+/* Statistics page (templates/admin/analytics/) ------------------------------ */
+.dz-statistics,
+.dz-top-pages {
+    --dz-track: #eef2f6;
+    --dz-series-0: #a3adba;
+    --dz-series-1: #257de0;
+    --dz-series-2: #f47230;
+    --dz-series-3: #00b894;
+    --dz-series-4: #f2a600;
+    --dz-series-5: #ee7fac;
+    --dz-series-6: #008a17;
+    --dz-series-7: #6a4ce2;
+}
+
+.ea-dark-scheme .dz-statistics,
+.ea-dark-scheme .dz-top-pages {
+    --dz-track: #2b323d;
+    --dz-series-0: #6b7685;
+    --dz-series-1: #338ced;
+    --dz-series-2: #e76624;
+    --dz-series-3: #00a888;
+    --dz-series-4: #d28e05;
+    --dz-series-5: #e24d8b;
+    --dz-series-6: #0aac23;
+    --dz-series-7: #9887ef;
+}
+
+.dz-series-0 { --dz-color: var(--dz-series-0); }
+.dz-series-1 { --dz-color: var(--dz-series-1); }
+.dz-series-2 { --dz-color: var(--dz-series-2); }
+.dz-series-3 { --dz-color: var(--dz-series-3); }
+.dz-series-4 { --dz-color: var(--dz-series-4); }
+.dz-series-5 { --dz-color: var(--dz-series-5); }
+.dz-series-6 { --dz-color: var(--dz-series-6); }
+.dz-series-7 { --dz-color: var(--dz-series-7); }
+
+.dz-periods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dz-periods a {
+    padding: 8px 16px;
+    border: 1px solid var(--dz-border);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+}
+
+.dz-periods a:hover {
+    border-color: var(--dz-green);
+}
+
+.dz-periods a[aria-current] {
+    border-color: var(--dz-green);
+    background: var(--dz-green);
+    color: #fff;
+}
+
+.dz-change {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--dz-muted);
+}
+
+.dz-change.is-up i { color: var(--dz-green); }
+.dz-change.is-down i { color: var(--dz-red); }
+
+.dz-donuts,
+.dz-halves {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+}
+
+.dz-halves {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+}
+
+.dz-columns {
+    padding: 28px 22px 40px 62px;
+}
+
+.dz-columns-plot {
+    position: relative;
+    display: flex;
+    height: 220px;
+}
+
+.dz-tick {
+    position: absolute;
+    inset-inline: 0;
+    border-top: 1px solid var(--dz-border);
+}
+
+.dz-tick em {
+    position: absolute;
+    right: 100%;
+    margin-right: 10px;
+    font-size: 12px;
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--dz-muted);
+    transform: translateY(-50%);
+}
+
+/* The whole height of the plot reacts to the pointer, not only the bar. */
+.dz-column {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+}
+
+.dz-column:hover {
+    background: rgb(100 116 139 / .1);
+}
+
+.dz-column-bar {
+    width: calc(100% - 2px);
+    max-width: 24px;
+    border-radius: 4px 4px 0 0;
+    background: var(--dz-green);
+}
+
+.dz-column-label {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    font-size: 12px;
+    white-space: nowrap;
+    color: var(--dz-muted);
+    transform: translateX(-50%);
+}
+
+.dz-tip {
+    position: absolute;
+    bottom: calc(100% - 20px);
+    left: 0;
+    z-index: 2;
+    display: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: var(--dz-ink);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: #fff;
+    pointer-events: none;
+}
+
+.dz-column.is-end .dz-tip {
+    right: 0;
+    left: auto;
+}
+
+.dz-column:hover .dz-tip {
+    display: block;
+}
+
+.dz-chart-data {
+    padding: 0 22px 18px;
+}
+
+.dz-chart-data summary {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dz-green);
+    cursor: pointer;
+}
+
+.dz-donut {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding: 22px;
+}
+
+.dz-donut svg {
+    width: 190px;
+    height: 190px;
+}
+
+.dz-slice {
+    fill: none;
+    stroke: var(--dz-color);
+    stroke-width: 18;
+    transition: stroke-width .15s;
+}
+
+.dz-slice:hover {
+    stroke-width: 22;
+}
+
+.dz-donut-total,
+.dz-donut-unit {
+    fill: currentcolor;
+    font-size: 18px;
+    font-weight: 800;
+    text-anchor: middle;
+}
+
+.dz-donut-unit {
+    fill: var(--dz-muted);
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.dz-legend,
+.dz-bars {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.dz-legend li {
+    display: grid;
+    grid-template-columns: 12px 1fr auto 56px;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: 14px;
+}
+
+.dz-legend small,
+.dz-bars small {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    color: var(--dz-muted);
+}
+
+.dz-swatch {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: var(--dz-color);
+}
+
+.dz-bars {
+    padding: 14px 22px 20px;
+}
+
+.dz-bars li {
+    padding: 8px 0;
+}
+
+.dz-bars li > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 58px;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 14px;
+}
+
+.dz-bars code,
+.dz-bars li > div > span {
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dz-bars a {
+    overflow: hidden;
+    color: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* An odd number of cards: the last one takes the whole row. */
+.dz-halves > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+/* The paths are left to right, but they start on the right in Arabic. */
+[dir="rtl"] .dz-bars code {
+    text-align: right;
+}
+
+.dz-bar {
+    display: block;
+    height: 6px;
+    margin-top: 6px;
+    border-radius: 4px;
+    background: var(--dz-track);
+}
+
+.dz-bar span {
+    display: block;
+    height: 100%;
+    min-width: 3px;
+    border-radius: 4px;
+    background: var(--dz-green);
+}
+
+@media (max-width: 640px) {
+    .dz-columns {
+        padding: 24px 12px 40px 44px;
+    }
+
+    /* Small screens: one label out of two. */
+    .dz-column:nth-child(even) .dz-column-label {
+        display: none;
+    }
+}
+
+/* Dashboard: the donut of the most visited pages, beside its legend. */
+.dz-top-pages .dz-donut {
+    grid-template-columns: 140px minmax(0, 1fr);
+    align-items: center;
+}
+
+.dz-top-pages .dz-donut svg {
+    width: 140px;
+    height: 140px;
+}
+
+.dz-legend li > a {
+    overflow: hidden;
+    color: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .dz-top-pages .dz-donut {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* The avatar with its menu, then the email address with the link to the account page. */
+.dz-user-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dz-user-account {
+    color: inherit;
+}
+
+.dz-user-account:hover,
+.dz-user-account:focus-visible {
+    text-decoration: underline;
+}
+
+.dz-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    margin-inline-start: 8px;
+    padding: 0 10px;
+    border: 1px solid rgb(210 16 52 / .3);
+    border-radius: 8px;
+    background: rgb(210 16 52 / .07);
+    color: #b00d2b;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ea-dark-scheme .dz-logout {
+    border-color: rgb(251 113 133 / .35);
+    background: rgb(251 113 133 / .12);
+    color: #fda4af;
+}
+
+.dz-logout:hover,
+.dz-logout:focus-visible,
+.ea-dark-scheme .dz-logout:hover,
+.ea-dark-scheme .dz-logout:focus-visible {
+    border-color: var(--dz-red);
+    background: var(--dz-red);
+    color: #fff;
+}
+
+[dir="rtl"] .dz-logout i {
+    transform: scaleX(-1);
+}
+
+/* Sent emails: the HTML of an email, in a sandboxed frame (SentEmailCrudController). */
+.dz-email-preview {
+    width: 100%;
+    height: 640px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: #fff;
+}

@@ -1,0 +1,8 @@
+{# The downloads of the files of one tool since the start. "prefix" is the start of their path, for example "/tools/svg-maps/". #}
+{% set downloads = tool_downloads(prefix) %}
+{% if downloads %}
+    <p class="tool-download-count">
+        {{ include('icons/download.svg') }}
+        {{ 'tools.download_count'|trans({'%count%': downloads, '%number%': downloads|count_format(app.request.locale)}) }}
+    </p>
+{% endif %}

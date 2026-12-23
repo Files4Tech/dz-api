@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block title %}{{ 'tools.form_components.title'|trans }} | {{ 'tools.title'|trans }} | {{ brand }}{% endblock %}
+
+{% block meta_description %}{{ 'tools.form_components.summary'|trans }}{% endblock %}
+
+{% block body_class %}page-tools{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {# The example runs the same file as the one to download. #}
+    <script src="{{ asset('js/tools/territory-select.js') }}" defer></script>
+    <script src="{{ asset('js/tools-demo.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
+            <h1>{{ 'tools.form_components.title'|trans }}</h1>
+            <p>{{ 'tools.form_components.lead'|trans }}</p>
+            {{ include('tools/_download_count.html.twig', {prefix: '/tools/form-components/'}) }}
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container tool-docs">
+            <h2>{{ 'tools.form_components.demo.title'|trans }}</h2>
+            <p>{{ 'tools.form_components.demo.text'|trans }}</p>
+            <div class="panel tool-form" data-form-demo>
+                <territory-select lang="{{ app.request.locale }}" src="{{ asset('territory/algeria-territory.json') }}"></territory-select>
+                <noscript><p>{{ 'tools.no_script'|trans }}</p></noscript>
+                <pre dir="ltr" hidden><code></code></pre>
+            </div>
+
+            <h2>{{ 'tools.usage'|trans }}</h2>
+            <ol>
+                <li>
+                    {{ 'tools.form_components.steps.data'|trans }}
+                    <a href="{{ path('app_tools_territory_data_download', {file: 'algeria-territory.json'}) }}" download dir="ltr">algeria-territory.json (299 KB)</a>
+                </li>
+                <li>
+                    {{ 'tools.form_components.steps.component'|trans }}
+                    <ul class="tool-files">
+                        <li><a href="{{ path('app_tools_form_component_download', {file: 'TerritorySelect.jsx'}) }}" download dir="ltr">TerritorySelect.jsx</a> (React)</li>
+                        <li><a href="{{ path('app_tools_form_component_download', {file: 'TerritorySelect.vue'}) }}" download dir="ltr">TerritorySelect.vue</a> (Vue 3)</li>
+                        <li><a href="{{ path('app_tools_form_component_download', {file: 'territory-select.alpine.html'}) }}" download dir="ltr">territory-select.alpine.html</a> (Alpine.js)</li>
+                        <li><a href="{{ path('app_tools_form_component_download', {file: 'territory-select.js'}) }}" download dir="ltr">territory-select.js</a> ({{ 'tools.form_components.no_library'|trans }})</li>
+                    </ul>
+                </li>
+                <li>{{ 'tools.form_components.steps.form'|trans }}</li>
+            </ol>
+            <div class="tool-snippets">
+                {{ docs.code_tabs('component', {
+                    React: files['TerritorySelect.jsx'],
+                    Vue: files['TerritorySelect.vue'],
+                    Alpine: files['territory-select.alpine.html'],
+                    JavaScript: files['territory-select.js'],
+                }) }}
+            </div>
+
+            <h2>{{ 'tools.good_to_know'|trans }}</h2>
+            <ul>
+                <li>{{ 'tools.form_components.notes.style'|trans }}</li>
+                <li>{{ 'tools.form_components.notes.ids'|trans }}</li>
+                <li>{{ 'tools.territory_data.notes.division'|trans }}</li>
+            </ul>
+        </div>
+    </section>
+{% endblock %}

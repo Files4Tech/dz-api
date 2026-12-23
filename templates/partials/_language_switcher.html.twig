@@ -1,0 +1,19 @@
+{% set current = locales[app.request.locale] %}
+<details class="lang-switcher">
+    <summary aria-label="{{ 'nav.language'|trans }} : {{ current.label }}">
+        <img class="flag" src="{{ asset('images/flags/' ~ current.flag ~ '.svg') }}" alt="" width="20" height="14">
+        <span>{{ app.request.locale|upper }}</span>
+    </summary>
+    <ul>
+        {% for code, locale in locales %}
+            <li>
+                <a href="{{ current_route ? path(current_route, current_route_params|merge({_locale: code})) : path('app_home', {_locale: code}) }}"
+                   hreflang="{{ code }}" lang="{{ code }}"
+                   {% if code == app.request.locale %}aria-current="true"{% endif %}>
+                    <img class="flag" src="{{ asset('images/flags/' ~ locale.flag ~ '.svg') }}" alt="" width="20" height="14">
+                    {{ locale.label }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+</details>

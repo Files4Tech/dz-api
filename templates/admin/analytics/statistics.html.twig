@@ -1,0 +1,146 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_title %}{{ 'admin.statistics.title'|trans }}{% endblock %}
+{% block content_title %}{{ 'admin.statistics.title'|trans }}{% endblock %}
+
+{% block main %}
+    {% import 'admin/analytics/_macros.html.twig' as charts %}
+
+    <div class="dz-dashboard dz-statistics">
+        <nav class="dz-periods" aria-label="{{ 'admin.statistics.period'|trans }}">
+            {% for days in periods %}
+                <a href="{{ path('admin_statistics_index', {period: days}) }}"{% if days == period %} aria-current="page"{% endif %}>{{ ('admin.statistics.periods.' ~ days)|trans }}</a>
+            {% endfor %}
+        </nav>
+
+        <section class="dz-stats">
+            <article class="dz-stat">
+                <span class="dz-stat-icon dz-green"><i class="fa fa-eye"></i></span>
+                <div>
+                    <strong>{{ stats.visits|number_format(0, ',', ' ') }}</strong>
+                    <span>{{ 'admin.statistics.page_views'|trans }}</span>
+                    {{ charts.change(stats.visits_change) }}
+                </div>
+            </article>
+            <article class="dz-stat">
+                <span class="dz-stat-icon dz-blue"><i class="fa fa-users"></i></span>
+                <div>
+                    <strong>{{ stats.visitors|number_format(0, ',', ' ') }}</strong>
+                    <span>{{ 'admin.statistics.visitors'|trans }}</span>
+                    {{ charts.change(stats.visitors_change) }}
+                </div>
+            </article>
+            <article class="dz-stat">
+                <span class="dz-stat-icon dz-amber"><i class="fa fa-layer-group"></i></span>
+                <div>
+                    <strong>{{ stats.visits_per_visitor|number_format(1, ',', ' ') }}</strong>
+                    <span>{{ 'admin.statistics.visits_per_visitor'|trans }}</span>
+                </div>
+            </article>
+            <article class="dz-stat">
+                <span class="dz-stat-icon dz-red"><i class="fa fa-download"></i></span>
+                <div>
+                    <strong>{{ stats.downloads|number_format(0, ',', ' ') }}</strong>
+                    <span>{{ 'admin.statistics.downloads'|trans }}</span>
+                    {{ charts.change(stats.downloads_change) }}
+                </div>
+            </article>
+        </section>
+
+        {% if stats.visits == 0 and stats.downloads == 0 %}
+            <section class="dz-card"><p class="dz-empty">{{ 'admin.statistics.empty'|trans }}</p></section>
+        {% else %}
+            {% set long_date = stats.by_month ? 'm/Y' : 'd/m/Y' %}
+            {% set short_date = stats.by_month ? 'm/Y' : 'd/m' %}
+            {% set timeline_title = (stats.by_month ? 'admin.statistics.by_month' : 'admin.statistics.by_day')|trans %}
+            <section class="dz-card">
+                <header class="dz-card-head">
+                    <h2><i class="fa fa-chart-column"></i> {{ timeline_title }}</h2>
+                    <a href="{{ path('admin_page_visit_index') }}">{{ 'admin.statistics.history'|trans }} <i class="fa fa-arrow-right dz-arrow"></i></a>
+                </header>
+                {% set columns = [] %}
+                {% for point in stats.timeline.points %}
+                    {% set columns = columns|merge([{
+                        label: point.date|date(short_date),
+                        visits: point.visits,
+                        tip: 'admin.statistics.tip'|trans({'%label%': point.date|date(long_date), '%visits%': point.visits, '%visitors%': point.visitors}),
+                    }]) %}
+                {% endfor %}
+                {{ charts.columns(columns, stats.timeline.scale, period == 90 ? 10 : (period == 30 ? 3 : 1), timeline_title) }}
+                <details class="dz-chart-data">
+                    <summary>{{ 'admin.statistics.show_table'|trans }}</summary>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>{{ 'admin.statistics.date'|trans }}</th>
+                                <th>{{ 'admin.statistics.page_views'|trans }}</th>
+                                <th>{{ 'admin.statistics.visitors'|trans }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for point in stats.timeline.points|reverse %}
+                                <tr>
+                                    <td>{{ point.date|date(long_date) }}</td>
+                                    <td>{{ point.visits }}</td>
+                                    <td>{{ point.visitors }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </details>
+            </section>
+
+            {% if stats.visits > 0 %}
+                <div class="dz-donuts">
+                    {% for chart in [
+                        {title: 'browsers', icon: 'fa-window-maximize', slices: stats.browsers},
+                        {title: 'operating_systems', icon: 'fa-desktop', slices: stats.operating_systems},
+                        {title: 'languages', icon: 'fa-language', slices: stats.languages},
+                    ] %}
+                        {% set title = ('admin.statistics.' ~ chart.title)|trans %}
+                        <section class="dz-card">
+                            <header class="dz-card-head"><h2><i class="fa {{ chart.icon }}"></i> {{ title }}</h2></header>
+                            {{ charts.donut(chart.slices, stats.visits, title) }}
+                        </section>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <div class="dz-halves">
+                <section class="dz-card">
+                    <header class="dz-card-head"><h2><i class="fa fa-ranking-star"></i> {{ 'admin.statistics.global_pages'|trans }}</h2></header>
+                    {{ charts.bars(stats.global_pages, '', true, 'globalPage') }}
+                </section>
+                <section class="dz-card">
+                    <header class="dz-card-head"><h2><i class="fa fa-file-lines"></i> {{ 'admin.statistics.exact_pages'|trans }}</h2></header>
+                    {{ charts.bars(stats.exact_pages, '', true, 'page') }}
+                </section>
+                <section class="dz-card">
+                    <header class="dz-card-head"><h2><i class="fa fa-earth-africa"></i> {{ 'admin.statistics.countries'|trans }}</h2></header>
+                    {{ charts.bars(stats.countries, 'admin.statistics.unknown'|trans, false) }}
+                </section>
+                <section class="dz-card">
+                    <header class="dz-card-head"><h2><i class="fa fa-link"></i> {{ 'admin.statistics.referrers'|trans }}</h2></header>
+                    {{ charts.bars(stats.referrers, 'admin.statistics.direct'|trans, true) }}
+                </section>
+                <section class="dz-card">
+                    <header class="dz-card-head"><h2><i class="fa fa-download"></i> {{ 'admin.statistics.files'|trans }}</h2></header>
+                    {{ charts.bars(stats.files, '', true, 'globalPage') }}
+                </section>
+            </div>
+
+            <section class="dz-card">
+                <header class="dz-card-head"><h2><i class="fa fa-clock"></i> {{ 'admin.statistics.hours'|trans }}</h2></header>
+                {% set columns = [] %}
+                {% for point in stats.hours.points %}
+                    {% set columns = columns|merge([{
+                        label: point.hour ~ ' h',
+                        visits: point.visits,
+                        tip: 'admin.statistics.tip_hour'|trans({'%from%': point.hour, '%to%': point.hour + 1, '%visits%': point.visits}),
+                    }]) %}
+                {% endfor %}
+                {{ charts.columns(columns, stats.hours.scale, 3, 'admin.statistics.hours'|trans) }}
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

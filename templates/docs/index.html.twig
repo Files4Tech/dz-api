@@ -1,0 +1,66 @@
+{% extends 'docs/layout.html.twig' %}
+
+{% block title %}{{ 'docs.title'|trans }} | {{ brand }}{% endblock %}
+
+{% block meta_description %}{{ 'docs.lead'|trans }}{% endblock %}
+
+{% block docs_content %}
+    <header class="docs-head">
+        <p class="section-kicker">{{ 'docs.title'|trans }}</p>
+        <h1>{{ 'docs.intro.heading'|trans }}</h1>
+        <p class="docs-lead">{{ 'docs.lead'|trans }}</p>
+    </header>
+
+    <section id="introduction" class="docs-section">
+        <h2>{{ 'docs.intro.title'|trans }}</h2>
+        <p>{{ 'docs.intro.text'|trans }}</p>
+        <dl class="docs-facts">
+            <div>
+                <dt>{{ 'docs.intro.base_url'|trans }}</dt>
+                <dd><code dir="ltr">{{ app.request.schemeAndHttpHost }}/api/v1</code></dd>
+            </div>
+            <div>
+                <dt>{{ 'docs.intro.method'|trans }}</dt>
+                <dd><code dir="ltr">GET</code></dd>
+            </div>
+            <div>
+                <dt>{{ 'docs.intro.format'|trans }}</dt>
+                <dd><code dir="ltr">JSON</code></dd>
+            </div>
+            <div>
+                <dt>{{ 'docs.intro.authentication'|trans }}</dt>
+                <dd><code dir="ltr">Authorization: Bearer &lt;token&gt;</code></dd>
+            </div>
+            <div>
+                <dt>{{ 'docs.intro.quota'|trans }}</dt>
+                <dd>{{ 'docs.intro.quota_value'|trans }}</dd>
+            </div>
+        </dl>
+    </section>
+
+    <section id="getting-started" class="docs-section">
+        <h2>{{ 'docs.intro.start.title'|trans }}</h2>
+        <ol>
+            <li>{{ 'docs.intro.start.account'|trans({'%url%': path('app_account'), '%register%': path('app_register')})|raw }}</li>
+            <li>{{ 'docs.intro.start.token'|trans }}</li>
+            <li>{{ 'docs.intro.start.call'|trans({'%url%': path('app_docs_authentication')})|raw }}</li>
+        </ol>
+    </section>
+
+    <section id="openapi" class="docs-section">
+        <h2>{{ 'docs.intro.openapi.title'|trans }}</h2>
+        <p>{{ 'docs.intro.openapi.text'|trans }}</p>
+        <p><a class="btn btn-outline" href="{{ path('app_docs_openapi') }}">{{ 'docs.intro.openapi.download'|trans }}</a></p>
+    </section>
+
+    <section id="cache" class="docs-section">
+        <h2>{{ 'docs.intro.cache.title'|trans }}</h2>
+        <p>{{ 'docs.intro.cache.text'|trans }}</p>
+    </section>
+
+    <section id="versions" class="docs-section">
+        <h2>{{ 'docs.intro.versions.title'|trans }}</h2>
+        <p>{{ 'docs.intro.versions.text'|trans }}</p>
+        <p>{{ 'docs.intro.versions.future'|trans }}</p>
+    </section>
+{% endblock %}

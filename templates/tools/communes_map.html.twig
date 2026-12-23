@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block title %}{{ 'tools.communes_map.title'|trans }} | {{ 'tools.title'|trans }} | {{ brand }}{% endblock %}
+
+{% block meta_description %}{{ 'tools.communes_map.summary'|trans }}{% endblock %}
+
+{% block body_class %}page-tools{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {# The example runs the same file as the one to download. #}
+    <script src="{{ asset('js/tools/algeria-communes-map.js') }}" defer></script>
+    <script src="{{ asset('js/tools-demo.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
+            <h1>{{ 'tools.communes_map.title'|trans }}</h1>
+            <p>{{ 'tools.communes_map.lead'|trans }}</p>
+            {{ include('tools/_download_count.html.twig', {prefix: '/tools/communes-map/'}) }}
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container">
+            <div class="tool-api">
+                <p><strong>{{ 'tools.communes_map.api.title'|trans }}</strong> {{ 'tools.communes_map.api.text'|trans }}</p>
+                <a class="btn btn-sm btn-primary" href="{{ path('app_docs_service', {slug: 'communes'}) }}">{{ 'tools.communes_map.api.link'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+            </div>
+
+            {# The address can name a wilaya to enlarge: ?wilaya=16 (see public/js/tools-demo.js). #}
+            <div class="tool-map" data-communes-demo>
+                <div class="tool-map-view">
+                    <algeria-communes-map lang="{{ app.request.locale }}" src="{{ asset('territory/algeria-communes-map.json') }}"></algeria-communes-map>
+                    <noscript><p>{{ 'tools.no_script'|trans }}</p></noscript>
+                </div>
+                <aside>
+                    <h2>{{ 'tools.communes_map.demo.title'|trans }}</h2>
+                    <p>{{ 'tools.communes_map.demo.text'|trans }}</p>
+                    <div class="tool-search">
+                        <label for="commune-search">{{ 'tools.communes_map.demo.search'|trans }}</label>
+                        <input type="search" id="commune-search" autocomplete="off" disabled>
+                        <ul hidden></ul>
+                    </div>
+                    <p class="tool-map-selected" role="status" data-map-selected></p>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container tool-docs">
+            <h2>{{ 'tools.usage'|trans }}</h2>
+            <p>{{ 'tools.communes_map.usage'|trans }}</p>
+            <ul class="tool-files">
+                <li><a href="{{ path('app_tools_communes_map_download', {file: 'algeria-communes-map.js'}) }}" download dir="ltr">algeria-communes-map.js</a> <span dir="ltr">(14 KB)</span></li>
+                <li><a href="{{ path('app_tools_communes_map_download', {file: 'algeria-communes-map.json'}) }}" download dir="ltr">algeria-communes-map.json</a> <span dir="ltr">(546 KB)</span></li>
+            </ul>
+            {{ docs.code_tabs('usage', {
+                HTML: '<script src="/js/algeria-communes-map.js" defer></script>' ~ "\n\n" ~ '<algeria-communes-map id="map" lang="' ~ app.request.locale ~ '" src="/algeria-communes-map.json"></algeria-communes-map>',
+                JavaScript: "const map = document.getElementById('map');\n\n// The commune that the visitor chooses. The names are in fr, en and ar.\nmap.addEventListener('commune-select', (event) => {\n    const { name, daira, wilaya } = event.detail;\n    console.log(name.fr, daira.name.fr, wilaya.code);\n});\n\n// Enlarges a wilaya. An empty code shows all of Algeria.\nmap.wilaya = '16';",
+                CSS: "algeria-communes-map {\n    max-width: 700px;\n    --map-color: #dbeafe;\n    --map-hover: #3b82f6;\n    --map-selected: #1e3a8a;\n    --map-border: #1d4ed8;\n    --map-stroke: #ffffff;\n}",
+            }) }}
+
+            <h2>{{ 'tools.good_to_know'|trans }}</h2>
+            <ul>
+                <li>{{ 'tools.communes_map.notes.weight'|trans }}</li>
+                <li>{{ 'tools.communes_map.notes.keyboard'|trans }}</li>
+                <li>{{ 'tools.communes_map.notes.accuracy'|trans }}</li>
+                <li>{{ 'tools.geojson_maps.notes.division'|trans }}</li>
+                <li>
+                    {{ 'tools.interactive_map.notes.credits'|trans }}
+                    <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a>,
+                    <a href="https://data.humdata.org/dataset/cod-ab-dza" rel="noopener">UNHCR / HDX</a>
+                    (<a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">ODbL 1.0</a>).
+                </li>
+            </ul>
+        </div>
+    </section>
+{% endblock %}

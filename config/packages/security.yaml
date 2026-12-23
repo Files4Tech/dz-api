@@ -8,7 +8,7 @@ security:
     providers:
         app_user_provider:
             entity:
-                class: App\Entity\User
+                class: App\Entity\Account\User
                 property: email
 
     firewalls:
@@ -16,10 +16,47 @@ security:
             # Ensure dev tools and static assets are always allowed
             pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
+        # The API calls. /api/docs stays in the main firewall, for the administrators.
+        api:
+            pattern: ^/api/(?!docs)
+            stateless: true
+            provider: app_user_provider
+            access_token:
+                token_handler: App\Security\ApiTokenHandler
+                failure_handler: App\Security\ApiAuthenticationErrorResponder
+            entry_point: App\Security\ApiAuthenticationErrorResponder
         main:
             lazy: true
             provider: app_user_provider
             user_checker_on_refresh: true
+            form_login:
+                login_path: app_login
+                # Not a localized route: HttpUtils compares the exact route name,
+                # and a localized #[Route] is named app_login.fr, app_login.en...
+                check_path: app_login_check
+                enable_csrf: true
+                success_handler: App\Security\LoginSuccessHandler
+            # Against password guessing: after 5 failed logins for the same address from
+            # the same IP address, the next logins are refused for 15 minutes.
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+                cache_pool: cache.login_throttling
+            remember_me:
+                secret: '%kernel.secret%'
+            # After the password, a member who turned the two-factor authentication on
+            # types the code of the authenticator app (config/packages/scheb_2fa.yaml).
+            two_factor:
+                auth_form_path: 2fa_login
+                check_path: 2fa_login_check
+                enable_csrf: true
+                success_handler: App\Security\LoginSuccessHandler
+            logout:
+                path: /logout
+                target: app_root
+                # Another site cannot log the member out with a link or an image.
+                enable_csrf: true
+                clear_site_data: ['cookies', 'storage']
 
             # Activate different ways to authenticate:
             # https://symfony.com/doc/current/security.html#the-firewall
@@ -29,5 +66,8 @@ security:
 
     # Note: Only the *first* matching rule is applied
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/(fr|en|ar)/2fa, roles: IS_AUTHENTICATED_2FA_IN_PROGRESS }
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/api/docs, roles: ROLE_ADMIN }
+        - { path: ^/api/, roles: IS_AUTHENTICATED }
         # - { path: ^/profile, roles: ROLE_USER }

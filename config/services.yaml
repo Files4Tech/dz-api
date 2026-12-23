@@ -7,6 +7,38 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # The flag of the maintenance mode. public/index.php reads the same path.
+    app.maintenance_flag: '%kernel.project_dir%/var/maintenance.flag'
+
+    # The backups of the database (app:backup-database). The folder is outside public/
+    # and ignored by git.
+    app.backup_dir: '%kernel.project_dir%/files/dump'
+
+    # The facts shown on the legal pages (/legal-notice and /privacy). The pages show
+    # an empty value as "[to complete]". These facts are public: no secret here.
+    app.legal:
+        # The person or the company that publishes the site.
+        publisher_name: ''
+        # For a company: legal form, share capital, trade register number (RC), NIF.
+        publisher_status: ''
+        publisher_address: ''
+        publisher_phone: ''
+        # The person in charge of the content, often the manager of the company.
+        publication_director: ''
+        contact_email: '%env(CONTACT_EMAIL)%'
+        # The company that hosts the server.
+        host_name: 'o2switch'
+        host_address: ''
+        host_phone: '+33 4 44 44 60 40'
+        # The number of the declaration of the processing of personal data to the
+        # ANPDP (Algerian law 18-07).
+        anpdp_number: ''
+        # The service of API_IP_URL, with its country, for example "IPinfo (United States)".
+        ip_location_provider: ''
+        # The company that sends the emails (SMTP of MAILER_DSN), with its country.
+        email_provider: ''
+        # The date of the last change of the legal pages, as YYYY-MM-DD.
+        updated_at: '2026-12-11'
 
 services:
     # default configuration for services in *this* file
@@ -21,3 +53,12 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+when@test:
+    parameters:
+        # The tests must not put the real site in maintenance or touch the real backups.
+        app.maintenance_flag: '%kernel.cache_dir%/maintenance.flag'
+        app.backup_dir: '%kernel.cache_dir%/dump'
+    services:
+        App\Tests\EventListener\FailingRequestListener:
+            autoconfigure: true

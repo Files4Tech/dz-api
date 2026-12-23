@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block title %}{{ 'tools.framework_data.title'|trans }} | {{ 'tools.title'|trans }} | {{ brand }}{% endblock %}
+
+{% block meta_description %}{{ 'tools.framework_data.summary'|trans }}{% endblock %}
+
+{% block body_class %}page-tools{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
+            <h1>{{ 'tools.framework_data.title'|trans }}</h1>
+            <p>{{ 'tools.framework_data.lead'|trans }}</p>
+            {{ include('tools/_download_count.html.twig', {prefix: '/tools/framework-data/'}) }}
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container">
+            {# The files are in resources/tools/framework-data/. ToolsController adds the data of public/territory/ to the archives. #}
+            <div class="cards tool-cards">
+                <article class="card svg-map">
+                    <h2 class="card-title">Laravel</h2>
+                    <p>{{ 'tools.framework_data.laravel'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_framework_data_download', {framework: 'laravel'}) }}" download>
+                        {{ 'tools.download'|trans }} <span dir="ltr">(ZIP)</span>
+                    </a>
+                </article>
+                <article class="card svg-map">
+                    <h2 class="card-title">Symfony</h2>
+                    <p>{{ 'tools.framework_data.symfony'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_framework_data_download', {framework: 'symfony'}) }}" download>
+                        {{ 'tools.download'|trans }} <span dir="ltr">(ZIP)</span>
+                    </a>
+                </article>
+                <article class="card svg-map">
+                    <h2 class="card-title">Django</h2>
+                    <p>{{ 'tools.framework_data.django'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_framework_data_download', {framework: 'django'}) }}" download>
+                        {{ 'tools.download'|trans }} <span dir="ltr">(ZIP)</span>
+                    </a>
+                </article>
+                <article class="card svg-map">
+                    <h2 class="card-title">Prisma</h2>
+                    <p>{{ 'tools.framework_data.prisma'|trans }}</p>
+                    <a class="btn btn-primary btn-block" href="{{ path('app_tools_framework_data_download', {framework: 'prisma'}) }}" download>
+                        {{ 'tools.download'|trans }} <span dir="ltr">(ZIP)</span>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container tool-docs">
+            <h2>{{ 'tools.framework_data.install.title'|trans }}</h2>
+            <p>{{ 'tools.framework_data.install.text'|trans }}</p>
+            <div class="tool-snippets">
+                {{ docs.code_tabs('install', readmes) }}
+            </div>
+
+            <h2>{{ 'tools.good_to_know'|trans }}</h2>
+            <ul>
+                <li>{{ 'tools.framework_data.notes.code'|trans }}</li>
+                <li>{{ 'tools.territory_data.notes.division'|trans }}</li>
+                <li>{{ 'tools.framework_data.notes.other'|trans({'%url%': path('app_tools_territory_data')})|raw }}</li>
+                <li>
+                    {{ 'tools.territory_data.notes.source'|trans }}
+                    <a href="https://github.com/othmanus/algeria-cities" rel="noopener">algeria-cities</a>.
+                </li>
+            </ul>
+        </div>
+    </section>
+{% endblock %}

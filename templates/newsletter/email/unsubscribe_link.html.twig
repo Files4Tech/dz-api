@@ -1,0 +1,10 @@
+{% extends 'newsletter/email/_layout.html.twig' %}
+
+{% block content %}
+    <h1 style="margin:0 0 16px;font-size:22px;">{{ 'newsletter.email.unsubscribe_link.title'|trans }}</h1>
+    <p style="margin:0 0 24px;">{{ 'newsletter.email.unsubscribe_link.text'|trans }}</p>
+    <p style="margin:0 0 24px;">
+        <a href="{{ unsubscribe_url }}" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#070d18;color:#ffffff;font-weight:700;text-decoration:none;">{{ 'newsletter.unsubscribe.submit'|trans }}</a>
+    </p>
+    <p style="margin:0;color:#64748b;font-size:13px;">{{ 'newsletter.email.confirm.ignore'|trans }}</p>
+{% endblock %}

@@ -1,0 +1,313 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'account.title'|trans }} | {{ brand }}{% endblock %}
+
+{% block body_class %}page-account{% endblock %}
+
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('lib/sweetalert2/sweetalert2.min.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('lib/sweetalert2/sweetalert2.min.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+    {% set user = app.user %}
+    <section class="page-head">
+        <div class="container">
+            <h1>{{ 'account.title'|trans }}</h1>
+            <p>{{ 'account.lead'|trans({'%name%': user.firstName}) }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container account-grid">
+            <div class="account-column">
+            <article class="panel" id="tokens">
+                <header class="panel-head">
+                    <h2>{{ include('icons/code.svg') }} {{ 'account.tokens.title'|trans }}</h2>
+                </header>
+
+                <div class="token-messages">
+                    {% for flash in app.flashes('api_token') %}
+                        <div class="token-new" role="status">
+                            <p><strong>{{ 'account.tokens.new_title'|trans({'%service%': ('docs.services.' ~ flash.service ~ '.title')|trans}) }}</strong></p>
+                            <p>{{ 'account.tokens.new_help'|trans }}</p>
+                            <div class="token-value-row">
+                                <code class="token-value" id="new-token-value-{{ flash.service }}" dir="ltr">{{ flash.token }}</code>
+                                <button type="button" class="btn btn-outline btn-sm" data-copy-target="new-token-value-{{ flash.service }}" data-copied-label="{{ 'docs.component.copied'|trans }}" hidden>{{ 'docs.component.copy'|trans }}</button>
+                            </div>
+                            {% if flash.example ?? null %}
+                                <p class="token-example-help">{{ 'account.tokens.example_help'|trans }}</p>
+                                {{ docs.code_tabs('new-token-' ~ flash.service, {
+                                    curl: 'curl -H "Authorization: Bearer ' ~ flash.token ~ '" "' ~ flash.example ~ '"',
+                                }) }}
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    {% for message in app.flashes('success') %}
+                        <div class="alert alert-success" role="status">{{ message|trans }}</div>
+                    {% endfor %}
+                    {% for message in app.flashes('error') %}
+                        <div class="alert alert-error" role="alert">{{ message|trans }}</div>
+                    {% endfor %}
+                </div>
+
+                <p class="token-intro">{{ 'account.tokens.intro'|trans({'%url%': path('app_docs_authentication')})|raw }}</p>
+                {% if not user.verified %}
+                    <p class="alert alert-warning" role="note">{{ 'account.tokens.not_verified'|trans }}</p>
+                {% endif %}
+
+                {% if services is empty %}
+                    <div class="empty-state">
+                        <p>{{ 'account.tokens.no_service'|trans }}</p>
+                    </div>
+                {% else %}
+                    <ul class="token-list">
+                        {% for service in services %}
+                            {% set token = tokens[service.slug] ?? null %}
+                            <li class="token-item{{ user.verified ? '' : ' is-locked' }}">
+                                <div class="token-info">
+                                    <p class="token-service">
+                                        {{ include('icons/' ~ service.icon ~ '.svg') }}
+                                        <strong>{{ ('docs.services.' ~ service.slug ~ '.title')|trans }}</strong>
+                                        {% if token and token.revoked %}
+                                            <span class="token-status is-revoked">{{ 'account.tokens.revoked'|trans }}</span>
+                                        {% elseif token and token.suspended %}
+                                            <span class="token-status is-suspended">{{ 'account.tokens.suspended'|trans }}</span>
+                                        {% elseif token %}
+                                            <span class="token-status is-active">{{ 'account.tokens.active'|trans }}</span>
+                                        {% endif %}
+                                    </p>
+                                    {% if token %}
+                                        <p class="token-meta">
+                                            <code dir="ltr">{{ token.hint }}…</code>
+                                            · {{ 'account.tokens.generated_at'|trans({'%date%': token.updatedAt|default(token.createdAt)|date('d/m/Y')}) }}
+                                            · {% if token.lastUsedAt %}{{ 'account.tokens.last_used_at'|trans({'%date%': token.lastUsedAt|date('d/m/Y H:i')}) }}{% else %}{{ 'account.tokens.never_used'|trans }}{% endif %}
+                                        </p>
+                                        {% if token.revoked %}
+                                            <p class="token-meta">{{ 'account.tokens.revoked_help'|trans }}</p>
+                                        {% elseif token.suspended %}
+                                            <p class="token-meta">{{ 'account.tokens.suspended_help'|trans({'%date%': token.suspendedAt|date('d/m/Y H:i')}) }}</p>
+                                        {% endif %}
+                                        {% set quota = quotas[service.slug] %}
+                                        <label class="token-quota-bar">
+                                            {{ 'account.usage.quota'|trans({'%used%': quota.used, '%limit%': quota.limit}) }}
+                                            <progress value="{{ quota.used }}" max="{{ quota.limit }}"></progress>
+                                        </label>
+                                    {% else %}
+                                        <p class="token-meta">{{ 'account.tokens.none'|trans }}</p>
+                                    {% endif %}
+                                </div>
+
+                                {% if not (token and token.revoked) %}
+                                    <div class="token-actions">
+                                        {# The main button comes last: it is at the same place on every row. #}
+                                        {% if token %}
+                                            <form method="post" action="{{ path('app_account_token_delete', {slug: service.slug}) }}"
+                                                  data-confirm="{{ 'account.tokens.delete_confirm'|trans }}"
+                                                  data-confirm-title="{{ 'account.tokens.delete_confirm_title'|trans }}"
+                                                  data-confirm-button="{{ 'account.tokens.delete'|trans }}"
+                                                  data-confirm-cancel="{{ 'account.tokens.cancel'|trans }}" data-confirm-style="danger">
+                                                <input type="hidden" name="_token" value="{{ csrf_token('api_token') }}">
+                                                <button type="submit" class="btn btn-sm btn-ghost">{{ 'account.tokens.delete'|trans }}</button>
+                                            </form>
+                                            {% if token.suspended %}
+                                                <form method="post" action="{{ path('app_account_token_resume', {slug: service.slug}) }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('api_token') }}">
+                                                    <button type="submit" class="btn btn-sm btn-outline">{{ 'account.tokens.resume'|trans }}</button>
+                                                </form>
+                                            {% else %}
+                                                <form method="post" action="{{ path('app_account_token_suspend', {slug: service.slug}) }}"
+                                                      data-confirm="{{ 'account.tokens.suspend_confirm'|trans }}"
+                                                      data-confirm-title="{{ 'account.tokens.suspend_confirm_title'|trans }}"
+                                                      data-confirm-button="{{ 'account.tokens.suspend'|trans }}"
+                                                      data-confirm-cancel="{{ 'account.tokens.cancel'|trans }}">
+                                                    <input type="hidden" name="_token" value="{{ csrf_token('api_token') }}">
+                                                    <button type="submit" class="btn btn-sm btn-ghost">{{ 'account.tokens.suspend'|trans }}</button>
+                                                </form>
+                                            {% endif %}
+                                        {% endif %}
+                                        <form method="post" action="{{ path('app_account_token_generate', {slug: service.slug}) }}"
+                                              {% if token %}data-confirm="{{ 'account.tokens.regenerate_confirm'|trans }}"
+                                              data-confirm-title="{{ 'account.tokens.regenerate_confirm_title'|trans }}"
+                                              data-confirm-button="{{ 'account.tokens.regenerate'|trans }}"
+                                              data-confirm-cancel="{{ 'account.tokens.cancel'|trans }}"{% endif %}>
+                                            <input type="hidden" name="_token" value="{{ csrf_token('api_token') }}">
+                                            <button type="submit" class="btn btn-sm {{ token ? 'btn-outline' : 'btn-primary' }}"{{ user.verified ? '' : ' disabled' }}>
+                                                {{ (token ? 'account.tokens.regenerate' : 'account.tokens.generate')|trans }}
+                                            </button>
+                                        </form>
+                                    </div>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <footer class="panel-foot token-quota">
+                    {{ 'account.tokens.quota'|trans }}
+                </footer>
+            </article>
+
+            <article class="panel" id="usage">
+                <header class="panel-head">
+                    <h2>{{ include('icons/zap.svg') }} {{ 'account.usage.title'|trans({'%days%': usage.days|length}) }}</h2>
+                </header>
+                <div class="panel-text">
+                    {% if usage.calls == 0 %}
+                        <p class="field-help">{{ 'account.usage.none'|trans }}</p>
+                    {% else %}
+                        <dl class="usage-totals">
+                            <div>
+                                <dt>{{ 'account.usage.calls'|trans }}</dt>
+                                <dd>{{ usage.calls|number_format(0, ',', ' ') }}</dd>
+                            </div>
+                            <div>
+                                <dt>{{ 'account.usage.errors'|trans }}</dt>
+                                <dd>{{ usage.errors|number_format(0, ',', ' ') }}</dd>
+                            </div>
+                        </dl>
+                        {# One bar per day. The transparent bar behind it gives its text on hover. #}
+                        <div dir="ltr">
+                            <svg class="usage-chart" viewBox="0 0 {{ usage.days|length * 10 }} 100" preserveAspectRatio="none" role="img" aria-label="{{ 'account.usage.chart'|trans }}">
+                                {% for day in usage.days %}
+                                    {% set height = (day.calls / usage.max * 96)|round(2) %}
+                                    <g>
+                                        <title>{{ day.date|date('d/m/Y') }} : {{ 'account.usage.day'|trans({'%calls%': day.calls, '%errors%': day.errors}) }}</title>
+                                        <rect class="usage-hit" x="{{ loop.index0 * 10 }}" y="0" width="10" height="100"/>
+                                        <rect x="{{ loop.index0 * 10 + 1 }}" y="{{ 100 - height }}" width="8" height="{{ height }}"/>
+                                    </g>
+                                {% endfor %}
+                            </svg>
+                            <p class="usage-axis"><span>{{ (usage.days|first).date|date('d/m') }}</span><span>{{ (usage.days|last).date|date('d/m') }}</span></p>
+                        </div>
+                        <details>
+                            <summary>{{ 'account.usage.table'|trans }}</summary>
+                            <div class="docs-table-wrap">
+                                <table class="docs-table">
+                                    <thead><tr><th>{{ 'account.usage.date'|trans }}</th><th>{{ 'account.usage.calls'|trans }}</th><th>{{ 'account.usage.errors'|trans }}</th></tr></thead>
+                                    <tbody>
+                                        {% for day in usage.days|reverse|filter(day => day.calls > 0) %}
+                                            <tr><td>{{ day.date|date('d/m/Y') }}</td><td>{{ day.calls }}</td><td>{{ day.errors }}</td></tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </details>
+                    {% endif %}
+                </div>
+            </article>
+            </div>
+
+            <div class="account-column">
+            <article class="panel panel-settings">
+                <header class="panel-head">
+                    <h2>{{ include('icons/shield.svg') }} {{ 'account.settings.title'|trans }}</h2>
+                </header>
+                {% for message in app.flashes('settings') %}
+                    <div class="alert alert-success settings-message" role="status">{{ message|trans }}</div>
+                {% endfor %}
+                <dl class="details">
+                    <div>
+                        <dt>{{ 'account.settings.name'|trans }}</dt>
+                        <dd>{{ user.firstName }} {{ user.lastName }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ 'account.settings.email'|trans }}</dt>
+                        <dd>
+                            <span dir="ltr">{{ user.email }}</span>
+                            <a class="btn btn-outline btn-xs details-action" href="{{ path('app_account_email') }}">{{ 'account.email.change'|trans }}</a>
+                        </dd>
+                    </div>
+                    {% if user.pendingEmail %}
+                        <div class="details-pending">
+                            <dt>{{ 'account.email.pending'|trans }}</dt>
+                            <dd>
+                                <span dir="ltr">{{ user.pendingEmail }}</span>
+                                <form method="post" action="{{ path('app_account_email_cancel') }}">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('cancel_email_change') }}">
+                                    <button type="submit" class="btn btn-outline btn-xs details-action">{{ 'account.email.cancel'|trans }}</button>
+                                </form>
+                            </dd>
+                        </div>
+                    {% endif %}
+                    <div>
+                        <dt>{{ 'account.settings.member_since'|trans }}</dt>
+                        <dd>{{ user.createdAt|date('d/m/Y') }}</dd>
+                    </div>
+                    <div>
+                        <dt>{{ 'account.two_factor.title'|trans }}</dt>
+                        <dd>
+                            {% if user.totpAuthenticationEnabled %}
+                                <span class="token-status is-active">{{ 'account.two_factor.on'|trans }}</span>
+                            {% else %}
+                                <span class="token-status is-suspended">{{ 'account.two_factor.off'|trans }}</span>
+                            {% endif %}
+                            <a class="btn {{ user.totpAuthenticationEnabled ? 'btn-outline' : 'btn-primary' }} btn-xs details-action" href="{{ path('app_account_two_factor') }}">{{ (user.totpAuthenticationEnabled ? 'account.two_factor.manage' : 'account.two_factor.enable')|trans }}</a>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>{{ 'account.settings.last_login'|trans }}</dt>
+                        <dd>{{ last_login ? last_login.loggedInAt|date('d/m/Y H:i') : 'account.settings.no_login'|trans }}</dd>
+                    </div>
+                </dl>
+                <details class="login-history">
+                    <summary>{{ 'account.logins.title'|trans }}</summary>
+                    <p class="login-history-help">{{ 'account.logins.help'|trans }}</p>
+                    {% if logins is empty %}
+                        <p class="login-history-help">{{ 'account.logins.none'|trans }}</p>
+                    {% else %}
+                        <ul class="login-list">
+                            {% for login in logins %}
+                                <li class="login-item">
+                                    <div>
+                                        <strong>{{ login.at|date('d/m/Y H:i') }}</strong>
+                                        {% if login.successful %}
+                                            <span class="token-status is-active">{{ 'account.logins.successful'|trans }}</span>
+                                        {% else %}
+                                            <span class="token-status is-revoked">{{ 'account.logins.failed'|trans }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <p class="token-meta">
+                                        {{ login.device ?: 'account.logins.unknown_device'|trans }}
+                                        {% if login.city %} · {{ login.city }}{% endif %}
+                                    </p>
+                                    {% if login.country or login.ip %}
+                                        <p class="token-meta login-ip">
+                                            {%- if login.country %}<twig:ea:Flag countryCode="{{ login.country }}" countryName="{{ login.countryName }}" :height="12" :bordered="false" radius="none" />{% endif -%}
+                                            {%- if login.ip %}<code dir="ltr">{{ login.ip }}</code>{% endif -%}
+                                        </p>
+                                    {% endif %}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                        <p class="login-history-help">{{ 'account.logins.warning'|trans({'%url%': path('app_forgot_password_request')})|raw }}</p>
+                    {% endif %}
+                </details>
+                <footer class="panel-foot">
+                    <a class="btn btn-logout btn-block" href="{{ logout_path() }}">{{ include('icons/logout.svg') }} {{ 'nav.logout'|trans }}</a>
+                </footer>
+            </article>
+
+            <article class="panel" id="data">
+                <header class="panel-head">
+                    <h2>{{ include('icons/user.svg') }} {{ 'account.data.title'|trans }}</h2>
+                </header>
+                <div class="panel-text">
+                    <p class="field-help">{{ 'account.data.help'|trans }}</p>
+                    <div class="form-actions">
+                        <a class="btn btn-outline btn-xs" href="{{ path('app_account_data') }}">{{ 'account.data.download'|trans }}</a>
+                        <a class="btn btn-danger btn-xs" href="{{ path('app_account_delete') }}">{{ 'account.delete.title'|trans }}</a>
+                    </div>
+                </div>
+            </article>
+            </div>
+        </div>
+    </section>
+{% endblock %}

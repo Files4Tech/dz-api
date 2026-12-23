@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% import 'docs/_macros.html.twig' as docs %}
+
+{% block title %}{{ 'tools.wilaya_finder.title'|trans }} | {{ 'tools.title'|trans }} | {{ brand }}{% endblock %}
+
+{% block meta_description %}{{ 'tools.wilaya_finder.summary'|trans }}{% endblock %}
+
+{% block body_class %}page-tools{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {# The example runs the same file as the one to download. #}
+    <script src="{{ asset('js/tools/find-wilaya.js') }}" defer></script>
+    <script src="{{ asset('js/tools-demo.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
+            <h1>{{ 'tools.wilaya_finder.title'|trans }}</h1>
+            <p>{{ 'tools.wilaya_finder.lead'|trans }}</p>
+            {{ include('tools/_download_count.html.twig', {prefix: '/tools/wilaya-finder/'}) }}
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container tool-docs">
+            <h2>{{ 'tools.wilaya_finder.demo.title'|trans }}</h2>
+            <div class="panel tool-finder" data-finder-demo data-unknown="{{ 'tools.wilaya_finder.demo.unknown'|trans }}">
+                <div class="field">
+                    <label for="finder-names">{{ 'tools.wilaya_finder.demo.label'|trans }}</label>
+                    <textarea id="finder-names" rows="8" dir="auto" spellcheck="false">Algiers
+wilaya de bejaia
+Constantin
+16 - Alger
+الاغواط
+M’sila
+Paris</textarea>
+                    <p class="field-help">{{ 'tools.wilaya_finder.demo.help'|trans }}</p>
+                </div>
+                <noscript><p>{{ 'tools.no_script'|trans }}</p></noscript>
+                <div class="docs-table-wrap" tabindex="0">
+                    <table class="docs-table">
+                        <thead>
+                            <tr>
+                                <th>{{ 'tools.wilaya_finder.demo.text'|trans }}</th>
+                                <th>{{ 'tools.wilaya_finder.demo.code'|trans }}</th>
+                                <th>{{ 'tools.wilaya_finder.demo.wilaya'|trans }}</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <h2>{{ 'tools.usage'|trans }}</h2>
+            <p>{{ 'tools.wilaya_finder.usage'|trans }}</p>
+            <ul class="tool-files">
+                <li><a href="{{ path('app_tools_wilaya_finder_download', {file: 'find-wilaya.js'}) }}" download dir="ltr">find-wilaya.js</a> (JavaScript)</li>
+                <li><a href="{{ path('app_tools_wilaya_finder_download', {file: 'WilayaFinder.php'}) }}" download dir="ltr">WilayaFinder.php</a> (PHP)</li>
+                <li><a href="{{ path('app_tools_wilaya_finder_download', {file: 'find_wilaya.py'}) }}" download dir="ltr">find_wilaya.py</a> (Python)</li>
+                <li><a href="{{ path('app_tools_wilaya_finder_download', {file: 'algeria-wilaya-names.json'}) }}" download dir="ltr">algeria-wilaya-names.json</a> ({{ 'tools.wilaya_finder.names_only'|trans }})</li>
+            </ul>
+            <div class="tool-snippets">
+                {{ docs.code_tabs('finder', {
+                    JavaScript: files['find-wilaya.js'],
+                    PHP: files['WilayaFinder.php'],
+                    Python: files['find_wilaya.py'],
+                    JSON: files['algeria-wilaya-names.json'],
+                }) }}
+            </div>
+
+            <h2>{{ 'tools.good_to_know'|trans }}</h2>
+            <ul>
+                <li>{{ 'tools.wilaya_finder.notes.matching'|trans }}</li>
+                <li>{{ 'tools.wilaya_finder.notes.typing'|trans }}</li>
+                <li>{{ 'tools.wilaya_finder.notes.limits'|trans }}</li>
+            </ul>
+        </div>
+    </section>
+{% endblock %}

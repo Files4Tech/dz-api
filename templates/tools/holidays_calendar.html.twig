@@ -1,0 +1,93 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'tools.holidays_calendar.title_year'|trans({'%year%': year}) }} | {{ 'tools.title'|trans }} | {{ brand }}{% endblock %}
+
+{% block meta_description %}{{ 'tools.holidays_calendar.summary'|trans }}{% endblock %}
+
+{% block body_class %}page-tools{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <p class="section-kicker"><a href="{{ path('app_tools') }}">{{ 'tools.title'|trans }}</a></p>
+            <h1>{{ 'tools.holidays_calendar.title_year'|trans({'%year%': year}) }}</h1>
+            <p>{{ 'tools.holidays_calendar.lead'|trans }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container">
+            <div class="tool-api">
+                <p><strong>{{ 'tools.holidays_calendar.api.title'|trans }}</strong> {{ 'tools.holidays_calendar.api.text'|trans }}</p>
+                <a class="btn btn-sm btn-primary" href="{{ path('app_docs_service', {slug: 'holidays'}) }}">{{ 'tools.holidays_calendar.api.link'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+            </div>
+
+            <nav class="calendar-years" aria-label="{{ 'tools.holidays_calendar.years'|trans }}">
+                {% for other_year in years %}
+                    <a class="btn btn-sm {{ other_year == year ? 'btn-primary' : 'btn-outline' }}" href="{{ path('app_tools_holidays_calendar', {year: other_year}) }}"{% if other_year == year %} aria-current="page"{% endif %}>{{ other_year }}</a>
+                {% endfor %}
+            </nav>
+
+            {% if holidays is empty %}
+                <p class="calendar-empty">{{ 'tools.holidays_calendar.empty'|trans({'%year%': year}) }}</p>
+            {% endif %}
+
+            <div class="calendar">
+                {% for month in 1..12 %}
+                    {% set first_day = date('%d-%02d-01'|format(year, month)) %}
+                    {# The weeks start on Sunday (0): the weekend in Algeria is Friday and Saturday. #}
+                    {% set offset = first_day|date('w') %}
+                    {% set day_count = first_day|date('t') %}
+                    {% set week_count = ((offset + day_count) / 7)|round(0, 'ceil') %}
+                    <article class="calendar-month">
+                        <h2 id="month-{{ month }}">{{ ('tools.holidays_calendar.months.' ~ month)|trans }}</h2>
+                        <table aria-labelledby="month-{{ month }}">
+                            <thead>
+                                <tr>
+                                    {% for weekday in 0..6 %}
+                                        <th scope="col"><abbr title="{{ ('tools.holidays_calendar.weekdays.' ~ weekday)|trans }}">{{ ('tools.holidays_calendar.weekdays_short.' ~ weekday)|trans }}</abbr></th>
+                                    {% endfor %}
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for week in 1..week_count %}
+                                    <tr>
+                                        {% for weekday in 0..6 %}
+                                            {% set day = (week - 1) * 7 + weekday - offset + 1 %}
+                                            {% if day < 1 or day > day_count %}
+                                                <td></td>
+                                            {% else %}
+                                                {% set day_date = '%d-%02d-%02d'|format(year, month, day) %}
+                                                {% set day_holidays = holidays[day_date] ?? [] %}
+                                                <td class="{{ weekday >= 5 ? 'is-weekend' }}{{ day_holidays ? ' is-holiday' }}{{ day_date == today ? ' is-today' }}"
+                                                    {%- if day_holidays %} title="{{ day_holidays|map(holiday => holiday.localizedName(app.request.locale))|join(', ') }}"{% endif %}
+                                                    {%- if day_date == today %} aria-current="date"{% endif %}><span>{{ day }}</span></td>
+                                            {% endif %}
+                                        {% endfor %}
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        {% set month_holidays = holidays|filter((list, date) => date starts with '%d-%02d-'|format(year, month)) %}
+                        {% if month_holidays %}
+                            <ul class="calendar-holidays">
+                                {% for date, day_holidays in month_holidays %}
+                                    {% for holiday in day_holidays %}
+                                        <li>
+                                            <time datetime="{{ date }}">{{ holiday.date|date('j') }}</time>
+                                            <span>{{ holiday.localizedName(app.request.locale) }}{% if holiday.dayNumber > 1 %} <small>({{ 'tools.holidays_calendar.day_number'|trans({'%day%': holiday.dayNumber}) }})</small>{% endif %}</span>
+                                        </li>
+                                    {% endfor %}
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                    </article>
+                {% endfor %}
+            </div>
+
+            <div class="calendar-notes">
+                <p>{{ 'tools.holidays_calendar.moon'|trans }}</p>
+            </div>
+        </div>
+    </section>
+{% endblock %}

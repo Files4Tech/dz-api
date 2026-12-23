@@ -1,0 +1,1477 @@
+meta:
+    description: "Technical documentation and public APIs about Algeria: wilayas, communes, public holidays and more."
+
+layout:
+    skip_link: Skip to content
+
+nav:
+    home_label: "%brand%, home"
+    open_menu: Open the menu
+    main_label: Main navigation
+    api_reference: Documentation
+    explore_api: "Explore the API"
+    language: Language
+    login: Log in
+    account: My account
+    admin: Admin
+    logout: Log out
+    contact: Contact
+    api: "API"
+    tools: "Tools"
+    register: "Create an account"
+
+footer:
+    about: "Technical services for developers and companies in Algeria: documentation and public data APIs."
+    product: Product
+    data: Available data
+    resources: Resources
+    project: Project
+    home: Home
+    rights: "© %year% %brand%. All rights reserved."
+    made_in: Made in
+    # Text of the flag after made_in, for screen readers.
+    made_in_country: Algeria
+    newsletter: "Newsletter"
+    legal_label: "Legal information"
+    counters:
+        label: "Visit counter"
+        line_total: "{1} %number% visit|[0,Inf[ %number% visits"
+        line_today: "%number% today"
+        line_online: "%number% online"
+
+home:
+    title: "%brand%: documentation and public APIs about Algeria"
+    hero:
+        badge: New
+        eyebrow: "Open APIs for Algeria"
+        title_before: ""
+        title_highlight: Algeria
+        title_after: "'s data, ready for your code."
+        lead: "%brand% brings together technical documentation and REST APIs about Algeria: wilayas, communes, public holidays and more. One token and one HTTP request are all it takes."
+        start: Get started
+        note: JSON responses, with a detailed guide for each service.
+        example_label: Example request and response
+    stats:
+        label: Key figures
+        wilayas: wilayas
+        communes_value: 1,541
+        communes: communes
+        rest: responses that are easy to read
+        languages: "languages: French, English, Arabic"
+    map:
+        title: "Explore Algeria, commune by commune"
+        text: "Move over the map to recognize a wilaya, then click to see its communes."
+        link: "Explore the communes"
+    features:
+        kicker: Features
+        title: Everything you need to integrate Algerian data
+        lead: "APIs that are easy to call and clear documentation, designed for developers in Algeria."
+        api:
+            title: Standard REST API
+            text: Predictable endpoints in JSON format. They work with every language and every framework.
+        docs:
+            title: Technical documentation
+            text: "A step-by-step guide for each API, with examples ready to copy."
+        geo:
+            title: Geographic data
+            text: "The full administrative division: wilayas and communes, with names in Arabic, French and English."
+        speed:
+            title: Fast responses
+            text: "Light JSON responses, so that your applications stay fast."
+        fair:
+            title: Fair use
+            text: Each token allows 1,000 requests per day, so that the service stays available for everyone.
+        holidays:
+            title: Public holidays
+            text: "The public holidays in Algeria, to plan deliveries, appointments or payrolls."
+    data:
+        kicker: Data
+        title: Available datasets
+        lead: The catalogue grows with each release. Each dataset has its own documentation page.
+        soon: Coming soon
+        available: Available
+        read_docs: Read the documentation
+        map:
+            title: "GeoJSON maps"
+            text: "The boundaries of the country, the wilayas, the dairas and the communes, free to download."
+        open_tool: "See the tool"
+        locked: "Confirm your email"
+        slider:
+            previous: "Previous datasets"
+            next: "Next datasets"
+            pause: "Stop the automatic scrolling"
+            play: "Start the automatic scrolling"
+    start:
+        kicker: Get started
+        title: Your first request in three steps
+        step1:
+            title: "Create an account"
+            text: "<a href=\"%register%\">Create a free account</a>, or log in to <a href=\"%url%\">your account</a>."
+        step2:
+            title: "Create a token"
+            text: "In \"My account\", create a token for the API that you want to use. Copy it: it is shown once."
+        step3:
+            title: "Call the API"
+            text: "Send the token in the Authorization header. The details are on the <a href=\"%url%\">Authentication</a> page."
+    cta:
+        title: "Ready to build with %brand%?"
+        text: "Read the guide of each API and integrate the data in your application."
+
+auth:
+    aside:
+        title: "Your %brand% space"
+        text: "Log in to manage your access to the APIs."
+        tokens: Your API access tokens
+        docs: The technical documentation
+        secure: A secure login
+
+login:
+    title: Log in
+    lead: Log in with your email address and your password.
+    confirm_title: Confirm your password
+    confirm_lead: This page is protected. Type your password to continue.
+    email: Email address
+    password: Password
+    forgot: Forgot your password?
+    remember_me: Remember me
+    submit: Log in
+    no_account: "No account yet?"
+
+reset_password:
+    back_to_login: Back to login
+    success: Your password has been changed. You can now log in.
+    request:
+        title: Forgot your password
+        lead: Enter your email address. We will send you a link to choose a new password.
+        email: Email address
+        submit: Send the link
+    check:
+        title: Check your inbox
+        text: "If an account exists for this address, we have just sent an email. It contains a link to choose a new password. The link expires in %expires%."
+        spam: Didn't get anything? Check your spam folder, or
+        retry: make a new request.
+    reset:
+        title: New password
+        lead: Choose a new password for your account.
+        first: New password
+        help: At least 12 characters. Mix letters, numbers and symbols.
+        second: Confirm the password
+        submit: Save the password
+    email:
+        subject: "Reset your %brand% password"
+        greeting: Hello %name%,
+        text: "You asked to reset the password of your %brand% account. Click the button below to choose a new password."
+        button: Choose a new password
+        link: "If the button does not work, copy this link into your browser:"
+        expires: The link expires in %expires%.
+        ignore: "If you did not make this request, ignore this email: your password does not change."
+        signature: "The %brand% team"
+
+account:
+    title: My account
+    lead: Hello %name%, here are your API access tokens and your account settings.
+    tokens:
+        title: API tokens
+        intro: "One token per API. Send it in the Authorization header of your calls: <a href=\"%url%\">read the documentation</a>."
+        no_service: "No API is available yet."
+        none: "No token for this API yet."
+        generate: "Create a token"
+        regenerate: "Regenerate"
+        regenerate_confirm_title: "Regenerate this token?"
+        regenerate_confirm: "The current token will stop working at once."
+        delete: "Delete"
+        delete_confirm_title: "Delete this token?"
+        delete_confirm: "The applications that use it will no longer be able to call the API."
+        deleted: "The token was deleted."
+        active: "Active"
+        revoked: "Revoked"
+        revoked_help: "The %brand% team revoked this token. Contact us to know more."
+        generated_at: "generated on %date%"
+        last_used_at: "last call on %date%"
+        never_used: "never used"
+        new_title: "Your new token for the \"%service%\" API"
+        new_help: "Copy it now: it will not be shown again. If you lose it, regenerate it."
+        quota: "Each token allows 1,000 calls per day."
+        not_verified: "Confirm your email address to create tokens. The link is in the email we sent you."
+        example_help: "To try it, copy this command: it calls the API with your token."
+        suspended: "Suspended"
+        suspended_help: "Suspended on %date%: the API refuses the calls with this token. Reactivate it to start again, with the same key. If the key leaked, regenerate it instead."
+        suspend: "Suspend"
+        suspend_confirm_title: "Suspend this token?"
+        suspend_confirm: "The API will refuse the calls with this token until you resume it."
+        cancel: "Cancel"
+        resume: "Reactivate"
+        suspended_message: "The token is suspended: the API refuses the calls with this token."
+        resumed_message: "The token is reactivated: it works again."
+    settings:
+        title: Account settings
+        name: Name
+        email: Email address
+        member_since: Member since
+        last_login: "Last login"
+        no_login: "No login recorded"
+    email:
+        title: "Change the email address"
+        lead: "Current address: %email%. It stays valid until the new one is confirmed."
+        new: "New email address"
+        password: "Current password"
+        help: "We send a confirmation link to the new address. The change happens when you click this link."
+        submit: "Send the confirmation link"
+        back: "Back to my account"
+        change: "Change"
+        pending: "Waiting for confirmation"
+        cancel: "Cancel the change"
+        sent: "A confirmation link was sent to the new address. It is valid for 24 hours."
+        cancelled: "The change of address is cancelled."
+        changed: "Your email address was changed."
+        invalid_link: "This link does not work anymore. It is valid for 24 hours, and only the last link sent counts. Ask for a new change from your account."
+        taken_meanwhile: "Another account now uses this address. The change is cancelled."
+        confirm_email:
+            subject: "Confirm your new email address"
+            text: "You asked to use the address %email% for your %brand% account. Click the button to confirm the change."
+            button: "Confirm this address"
+            ignore: "If you did not ask for this, ignore this email: your account keeps its current address."
+        changed_email:
+            subject: "The address of your %brand% account changed"
+            text: "Your %brand% account now uses the address %email%. This address does not receive our emails anymore."
+            not_you: "If you did not make this change, write to us at once."
+            button: "Contact us"
+    logins:
+        title: "Login history"
+        help: "The last 10 attempts to log in to your account, successful or failed. The place is estimated from the IP address."
+        none: "No login recorded yet."
+        successful: "Successful"
+        failed: "Failed"
+        unknown_device: "Unknown device"
+        warning: "You do not recognize a login? <a href=\"%url%\">Change your password</a>."
+    two_factor:
+        title: "Two-factor authentication"
+        lead: "After the password, the login asks for a 6-digit code given by an app on your phone. A person who knows your password cannot log in without this phone."
+        on: "On"
+        off: "Off"
+        enable: "Turn on"
+        manage: "Manage"
+        disable: "Turn off"
+        step_app: "Install an authenticator app on your phone: Google Authenticator, Microsoft Authenticator, Aegis, 2FAS or another one."
+        step_scan: "In the app, add an account and scan this QR code:"
+        qr_alt: "QR code to scan with the authenticator app"
+        secret_help: "You cannot scan? Type this key in the app:"
+        step_code: "Type the 6-digit code that the app shows."
+        code: "Code of the app"
+        invalid_code: "This code is not valid. Check that the time of your phone is right, then type the new code."
+        too_many: "Too many wrong codes. Try again in 15 minutes."
+        enabled: "The two-factor authentication is on. It will be asked at the next login."
+        disable_help: "To turn off the two-factor authentication, type your password. The login will ask for the password only."
+        password: "Current password"
+        wrong_password: "The password is not correct."
+        disabled: "The two-factor authentication is off."
+        backup:
+            title: "Backup codes"
+            help: "A backup code replaces the code of the app if you lose your phone. Each code works once. Codes left: %count%."
+            new_title: "Your backup codes"
+            new_help: "Copy them now to a safe place, not on your phone: they will not be shown again."
+            renew: "Create new codes"
+        banner:
+            title: "Protect your account."
+            text: "Two-factor authentication is off. We recommend that you turn it on: a code from your phone is then asked for in addition to the password."
+            action: "Turn on two-factor authentication"
+    usage:
+        title: "API usage (%days% days)"
+        quota: "%used% calls out of %limit% in the 24-hour period"
+        none: "No API call during this period."
+        calls: "Calls"
+        errors: "Errors (4xx and 5xx)"
+        chart: "Number of API calls per day"
+        day: "%calls% calls, %errors% with an error"
+        table: "See the figures per day"
+        date: "Date"
+    data:
+        title: "My data"
+        help: "Download a copy of your personal data (JSON file), or delete your account."
+        download: "Download my data"
+    delete:
+        title: "Delete my account"
+        lead: "The account %email% and your tokens will be deleted."
+        tokens: "Your tokens stop working at once. The applications that use them will no longer be able to call the API."
+        newsletter: "Your newsletter subscription is deleted."
+        traces: "The visits, the API calls and the contact messages already recorded are no longer linked to your account. They are deleted at the end of their retention period."
+        final: "The deletion is final: we cannot restore a deleted account. You can create a new account at any time, with the same email address, but it will be empty."
+        submit: "Delete my account permanently"
+        last_admin: "This account is the only administrator of the site. First give the administrator role to another account."
+    deleted:
+        title: "Your account is deleted"
+        text: "Your account and your tokens no longer exist. Thank you for using %brand%."
+        home: "Back to the home page"
+
+contact:
+    title: Contact us
+    lead: An idea for a dataset, a missing feature, a problem? Write to us, whether you have an account or not.
+    sent: Thank you, your message has been sent. We will reply by email.
+    too_many_messages: You have sent too many messages. Try again in one hour.
+    form:
+        name: Name
+        email: Email address
+        subject: Subject
+        subject_placeholder: Choose a subject
+        message: Message
+        website: Do not fill in this field
+        submit: Send the message
+    subjects:
+        new_dataset: Suggest a new dataset
+        feature: Request a feature
+        bug: Report a problem
+        partnership: Partnership or integration
+        other: Other request
+    aside:
+        title: What do you want to talk about?
+        reply: We reply to the email address that you enter in the form.
+
+tools:
+    download_count: "{1} %number% download|[0,Inf[ %number% downloads"
+    title: "Tools"
+    lead: "Besides the APIs: maps, files, code to copy and a calendar of the public holidays in Algeria, ready to use."
+    open: "Open the tool"
+    territory_data:
+        title: "Wilayas, dairas and communes"
+        summary: "The 69 wilayas, 549 dairas and 1541 communes to download in CSV, JSON and SQL, and two dropdown lists (wilaya and commune) to copy."
+        lead: "The administrative division of Algeria to download for your database, and two dropdown lists, wilaya and commune, to copy into your forms. Everything is free, without an account or a token."
+        wilayas: "69 wilayas"
+        dairas: "549 dairas"
+        communes: "1541 communes"
+        all: "Everything in one file"
+        csv:
+            title: "CSV"
+            text: "One file per level, with a header line. Separator: comma. Encoding: UTF-8."
+        json:
+            title: "JSON"
+            text: "One file per level, or a single file with the communes inside their daira and the dairas inside their wilaya."
+        sql:
+            title: "SQL"
+            text: "Three linked tables with their data: wilayas, dairas and communes. Works with MySQL, MariaDB, PostgreSQL and SQLite."
+        lists:
+            title: "Wilaya and commune lists to copy"
+            text: "Choose a wilaya: the list of the communes is filled. This example runs exactly the code below, without a library or a call to the API. The lists are in French or in Arabic."
+            step_html: "Copy the HTML code into your form."
+            step_js: "Copy the JavaScript code of the same language into a file, and load this file with the defer attribute."
+            step_values: "The form sends the code of the wilaya (field wilaya) and the name of the commune (field commune)."
+        fields:
+            title: "Columns of the files"
+            code: "Wilayas: code with 2 digits, for example \"16\". Keep it as text, or \"01\" becomes 1."
+            id: "Dairas and communes: number of the row. It links these files together and does not exist in the API."
+            wilaya_code: "Dairas and communes: code of the wilaya."
+            daira_id: "Communes: id of the daira."
+            names: "Name in French, English and Arabic. The single JSON file groups them in a name object."
+        notes:
+            title: "Good to know"
+            division: "The data follows the division of 2026, in 69 wilayas (law no. 26-06 of 4 April 2026)."
+            api: "For data that is always up to date, use <a href=\"%url%\">the APIs</a> instead."
+            source: "The names come from"
+    geojson_maps:
+        title: "GeoJSON maps"
+        summary: "The boundaries of Algeria, its wilayas, dairas and communes to download in GeoJSON, for Leaflet, OpenLayers or QGIS."
+        lead: "The boundaries of Algeria to download in GeoJSON, for your interactive maps and your analyses (Leaflet, OpenLayers, QGIS). The names are in French, English and Arabic. The download is free, without an account or a token."
+        download: "Download the GeoJSON"
+        credits: "Maps made by %brand% from the data of"
+        reuse: "Credit these sources if you reuse a file."
+        country:
+            title: "Outline of Algeria"
+            text: "The border of the country in one object, for a base map or to center a map."
+        wilayas:
+            title: "Map of the 69 wilayas"
+            text: "The detailed boundaries of each wilaya (division of 2026), for analyses and close zooms."
+        wilayas_light:
+            title: "Map of the 69 wilayas, light version"
+            text: "The same wilayas with simplified boundaries: the file loads fast in a web page or on a phone."
+        centers:
+            title: "Centers of the 69 wilayas"
+            text: "One point inside each wilaya, to place a marker, a name or a number. This point is not the position of the chef-lieu."
+        dairas:
+            title: "Map of the 549 dairas"
+            text: "The boundaries of each daira, with its name and the code of its wilaya."
+        communes:
+            title: "Map of the 1541 communes"
+            text: "The boundaries of each commune, with its name, its daira and the code of its wilaya."
+        properties:
+            title: "Properties"
+            text: "Each territory is a Feature object. The code of the wilayas is the code of the <a href=\"%url%\">wilayas API</a>: you can link the map to the data of the API."
+            name: "Name of the territory, with one key per language: fr, en and ar."
+            code: "Country and wilayas: DZ for the country, or the code of the wilaya with 2 digits, for example \"16\". It is also the id of the Feature object."
+            wilaya_code: "Dairas and communes: code of the wilaya with 2 digits."
+            daira: "Communes: name of the daira, with the same keys as name."
+        usage:
+            title: "Usage"
+            text: "Download the file, put it on your website, then load it in a map library."
+        notes:
+            title: "Good to know"
+            division: "The maps follow the division of 2026, in 69 wilayas, like the API."
+            accuracy: "The coordinates are in longitude and latitude (WGS 84). The boundaries have no official value."
+    svg_maps:
+        title: "SVG maps"
+        summary: "The map of the 69 wilayas to download in SVG, without the names or with the names in French or Arabic."
+        lead: "Vector maps of Algeria, to open in a code editor or a drawing program (Inkscape, Illustrator, Figma). The download is free, without an account or a token."
+        download: "Download the SVG"
+        credits: "Maps made by %brand% from the data of"
+        wilayas:
+            title: "Map of the 69 wilayas"
+            text: "One shape per wilaya (division of 2026). The id of each shape is \"DZ\" followed by the code of the wilaya, for example DZ16 for Algiers."
+        names_fr:
+            title: "Map of the 69 wilayas with the names in French"
+            text: "The names of the wilayas in French, with an enlargement of the north to read them easily. The names are text: you can change their font, size and color."
+        names_ar:
+            title: "Map of the 69 wilayas with the names in Arabic"
+            text: "The names of the wilayas in Arabic, with an enlargement of the north to read them easily. The names are text: you can change their font, size and color."
+    holidays_calendar:
+        title: "Public holidays calendar"
+        title_year: "Public holidays %year% in Algeria"
+        summary: "The public holidays in Algeria, year by year, on a calendar of 12 months."
+        lead: "The 12 months of the year with the public holidays in Algeria. The weekend is Friday and Saturday."
+        years: "Choose a year"
+        empty: "No public holiday is recorded for %year%."
+        day_number: "day %day%"
+        moon: "The date of some holidays, such as Eid al-Fitr, depends on the observation of the moon. It is added when the government announces it, so the calendar of a future year can be incomplete."
+        api:
+            title: "These dates are also available as an API."
+            text: "Get the public holidays of each year in JSON in your website or application."
+            link: "Read the API documentation"
+        months:
+            1: "January"
+            2: "February"
+            3: "March"
+            4: "April"
+            5: "May"
+            6: "June"
+            7: "July"
+            8: "August"
+            9: "September"
+            10: "October"
+            11: "November"
+            12: "December"
+        weekdays:
+            0: "Sunday"
+            1: "Monday"
+            2: "Tuesday"
+            3: "Wednesday"
+            4: "Thursday"
+            5: "Friday"
+            6: "Saturday"
+        weekdays_short:
+            0: "Sun"
+            1: "Mon"
+            2: "Tue"
+            3: "Wed"
+            4: "Thu"
+            5: "Fri"
+            6: "Sat"
+    download: "Download"
+    usage: "Usage"
+    good_to_know: "Good to know"
+    no_script: "This example needs JavaScript."
+    communes_map:
+        title: "Map of the communes"
+        summary: "The 1541 communes on a map, with a zoom on each wilaya and a search. Move over a commune to see its name, its daira and its wilaya."
+        lead: "The 1541 communes of Algeria on a map. Move over a commune to see its name, its daira and its wilaya. The map also works on your website, without a library."
+        usage: "Put the two files on your website, load the JavaScript file, then write the algeria-communes-map tag in your page."
+        api:
+            title: "These data are also available as an API."
+            text: "Get the communes, with their daira and their wilaya, in JSON in your website or application."
+            link: "Read the API documentation"
+        demo:
+            title: "Explore the map"
+            text: "Click a wilaya to enlarge it, then a commune to choose it. Drag the enlarged map to move it."
+            search: "Search for a commune"
+        notes:
+            weight: "The data file is 546 KB, and about 175 KB when the server compresses it. For a lighter map, use the interactive map of the wilayas."
+            keyboard: "The communes are chosen with the mouse or a finger. For an access with the keyboard, add a search like the one of this page, with the method showCommune(id)."
+            accuracy: "The boundaries are simplified and have no official value."
+    interactive_map:
+        title: "Interactive map of the wilayas"
+        summary: "A clickable map of the 69 wilayas for your website: one JavaScript file, without a library."
+        lead: "A clickable map of the 69 wilayas, in one JavaScript file of 38 KB, without a library or a call to a server. It can also show your statistics: sales, customers or population by wilaya."
+        usage: "Put the file on your website, load it, then write the algeria-map tag in your page."
+        demo:
+            title: "Try the map"
+            text: "Click a wilaya to get its code and its name."
+            north: "Enlarge the north"
+            values: "Example: orders by wilaya"
+            values_note: "The more orders a wilaya has, the darker it is. Move over it to see the number. These numbers are invented."
+        options:
+            title: "Options"
+            lang: "Attribute: language of the names. French by default."
+            value: "Attribute: code of the selected wilaya, for example \"16\"."
+            view: "Attribute: with the value north, the map enlarges the north of the country."
+            values: "JavaScript property: your statistics, one number per wilaya code. The wilaya with the largest number is the darkest."
+            event: "Event sent when the visitor chooses a wilaya. event.detail contains code and name."
+        notes:
+            keyboard: "The map also works with the keyboard: Tab to enter the map, the arrows to change the wilaya, Enter to choose."
+            frameworks: "It is a standard web component: it works in an HTML page, and also with React, Vue or Angular."
+            credits: "Keep the mention of the sources written in the file. Boundaries from the data of"
+    framework_data:
+        title: "Data for frameworks"
+        summary: "The wilayas, dairas and communes for Laravel, Symfony, Django and Prisma: the models, the data and the code that fills the tables."
+        lead: "The 69 wilayas, 549 dairas and 1541 communes in your project with a few commands. Each archive contains the models, the code that fills the tables and the data."
+        laravel: "Migration, Eloquent models with their relations, and seeder."
+        symfony: "Doctrine entities and fixtures. make:migration creates the migration."
+        django: "Application with its models and the load_algeria command. makemigrations creates the migration."
+        prisma: "Prisma models and seed function in TypeScript."
+        install:
+            title: "Installation"
+            text: "These instructions are also in the archive (README.md)."
+        notes:
+            code: "The code of a wilaya is a text: \"01\", not 1."
+            other: "For another framework, use the <a href=\"%url%\">CSV, JSON and SQL files</a>."
+    form_components:
+        title: "Form components"
+        summary: "Three linked lists (wilaya, daira and commune) with a search, for your forms in React, Vue, Alpine.js or without a library."
+        lead: "Three linked lists for the addresses (wilaya, daira and commune) and a search that fills the three at once. In French, English and Arabic (from right to left)."
+        no_library: "without a library"
+        demo:
+            title: "Try it"
+            text: "Search for a commune, for example \"Bab El Oued\", or choose in the lists. This example uses the version without a library. The other versions do the same thing."
+        steps:
+            data: "Download the data and put it on your website:"
+            component: "Download the version of your choice, or copy its code below:"
+            form: "Put the component in your form. It sends the fields wilaya (code), daira (id) and commune (id)."
+        notes:
+            style: "The components have no style: the CSS of your website applies."
+            ids: "The ids of the dairas and the communes are the ones of the files of this site. They are the same in the data for frameworks, but do not exist in the API."
+    wilaya_finder:
+        title: "Recognize a wilaya"
+        summary: "A JavaScript, PHP or Python function that gives the code of a wilaya from its name in French, English or Arabic, even with a small typing error."
+        lead: "\"Algiers\", \"wilaya d'Alger\" or \"الجزائر\" give the code 16. Useful to clean an Excel file or import a list of customers. In JavaScript, PHP and Python, without a library."
+        usage: "Copy the version of your language into your project. The function returns the code of the wilaya, or null (None in Python) when it does not recognize it."
+        names_only: "the names only"
+        demo:
+            title: "Try it with your data"
+            label: "One wilaya per line"
+            help: "For example, paste a column of Excel, 500 lines at most. The text stays in your browser."
+            text: "Text"
+            code: "Code"
+            wilaya: "Wilaya"
+            unknown: "Not recognized"
+        notes:
+            matching: "The capital letters, the accents, the hyphens, the article (El, ال) and the variants of the Arabic letters (أ, إ, ة, ى) do not matter."
+            typing: "One typing error is accepted from 5 letters, and two from 8 letters. When two wilayas are as close as each other, the function does not choose."
+            limits: "The function recognizes the 69 wilayas of the division of 2026, not the communes. Check the result before you change important data."
+
+docs:
+    title: Documentation
+    lead: "One guide per service, with the endpoints, the parameters and examples ready to copy."
+    sidebar:
+        label: Documentation menu
+        start: "First steps"
+        services: "Services"
+    intro:
+        heading: "Using the %brand% APIs"
+        title: Introduction
+        text: "The %brand% APIs are called over HTTP. They answer in JSON. Each service has its page, with examples in cURL, JavaScript, PHP and Python."
+        base_url: Base URL
+        method: Method
+        format: Response format
+        authentication: "Authentication"
+        quota: "Quota"
+        quota_value: "1,000 calls per day per token"
+        start:
+            title: "Getting started"
+            account: "<a href=\"%register%\">Create a free account</a>, or log in to <a href=\"%url%\">your account</a>."
+            token: "Create a token for the API that you want to use. It is shown once: copy it."
+            call: "Send the token in the Authorization header of every call. The details are on the <a href=\"%url%\">Authentication</a> page."
+        openapi:
+            title: "OpenAPI file"
+            text: "This file describes all the endpoints. Import it into Postman, Insomnia or Bruno to call the API, or generate a client in your language."
+            download: "Download openapi.json"
+        cache:
+            title: "Cache"
+            text: "Every response has an ETag header. Send its value back in the If-None-Match header of the next call: if the data did not change, the API answers 304, without a body. This call also counts in the quota."
+        versions:
+            title: "Versions"
+            text: "The version of the API is in the URL: /api/v1/... The current version is v1. A version does not change in an incompatible way: the existing fields keep their name and their format."
+            future: "A v2 will come soon, at /api/v2/... It will be announced here and in the newsletter. The v1 will stay available for some time, so that you can move to the v2."
+    try:
+        title: "Try it"
+        text: "Call the API from this page with your token. Each call counts in your quota."
+        no_script: "This form needs JavaScript."
+        endpoint: "Endpoint"
+        token: "Your token"
+        token_help: "The token is used for this call only. The page does not store it."
+        submit: "Send the request"
+        loading: "Calling…"
+        remaining: "calls left:"
+        error: "The call did not complete. Check your connection, then try again."
+        truncated: "The response is long: only the beginning is shown."
+    changelog:
+        title: "Changelog"
+        lead: "The changes of the APIs and of the site, the newest first."
+        version: "Version %version%"
+        empty: "No version yet."
+    services:
+        soon: Coming soon
+        holidays:
+            title: Public holidays
+            summary: "The public holidays in Algeria, year by year."
+        wilayas:
+            title: "Wilayas"
+            summary: "The 69 wilayas of Algeria, with their names, their capital, their area, their population and their number of dairas and communes."
+        dairas:
+            title: "Dairas"
+            summary: "The dairas of Algeria, with their names, their wilaya and the list of their communes."
+        communes:
+            title: "Communes"
+            summary: "The 1,541 communes of Algeria, with their names, their daira and their wilaya."
+        locate:
+            title: "GPS position"
+            summary: "The commune, the daira and the wilaya of a GPS position in Algeria."
+        postal-codes:
+            title: "Postal codes"
+            summary: "The postal codes of Algeria, with their post offices, districts, villages and commune."
+        exchange-rates:
+            title: "Exchange rates"
+            summary: "The official exchange rates of the Algerian dinar, published by the Bank of Algeria."
+        school-holidays:
+            title: "School holidays"
+            summary: "The school holidays in Algeria, by school year, in French, English and Arabic."
+    authentication:
+        title: "Authentication"
+        lead: "Every API call must send a token. A token gives access to one API only and allows 1,000 calls per day."
+        example_note: "The examples read your token from the DZAPI_TOKEN environment variable. See <a href=\"%url%\">Authentication</a>."
+        errors_note: "Every error has the same JSON format, with a message in English. The errors about the token (401, 403, 429) are described on the <a href=\"%url%\">Authentication</a> page."
+        get:
+            title: "Get a token"
+            account: "You create tokens in <a href=\"%url%\">your account</a>, with the \"Create a token\" button of the API."
+            one_per_api: "You have one token per API. A token of the public holidays API does not give access to the wilayas API."
+            once: "The token is shown once, when it is created. If you lose it, regenerate it: the old token stops working at once."
+        send:
+            title: "Send the token"
+            text: "Send the token in the Authorization HTTP header of every call, after the word Bearer:"
+            example: "These examples read the token from the DZAPI_TOKEN environment variable, so that the token is not written in the code."
+        quota:
+            title: "Quota"
+            text: "Each token allows 1,000 calls per day. The period of 24 hours starts with the first call. A regenerated token keeps the counter of the old one."
+            headers: "Every response gives the state of the quota in these headers:"
+            limit: "Number of calls allowed per period: 1000."
+            remaining: "Number of calls left in the current period."
+            retry_after: "Only with the status 429: number of seconds before the next period."
+        errors:
+            title: "Errors"
+            text: "Every error of the API has the same format: a JSON object with the fields title, status and detail, and the header Content-Type: application/problem+json. The message of the detail field is in English."
+            status: "HTTP status"
+            status_401: "The token is missing, unknown, suspended by its owner or revoked."
+            status_403: "The token is valid, but for another API, or the API is disabled."
+            status_404: "The URL matches no endpoint, or the requested resource does not exist, for example an unknown wilaya."
+            status_405: "The HTTP method is not allowed. The API accepts GET requests only."
+            status_429: "The quota of 1,000 calls of the day is used up. The Retry-After header tells when to try again."
+            status_500: "An internal error occurred. Try again later. If the error persists, contact us."
+            example: "Example of a 404 response:"
+        security:
+            title: "Good practices"
+            secret: "Keep the token secret, like a password. Do not save it in a Git repository."
+            server: "Call the API from your server, not from a browser or a mobile app: everybody could read the token there."
+            leak: "If the token leaked, regenerate it in your account: the old token stops working at once."
+    component:
+        parameter: Parameter
+        field: Field
+        type: Type
+        required: Required
+        description: Description
+        "yes": "Yes"
+        "no": "No"
+        copy: Copy
+        copied: Copied
+    on_this_page: On this page
+    holidays:
+        kicker: Calendar
+        lead: The list of public holidays in Algeria for one year, with the name of each holiday in French, English and Arabic.
+        endpoint:
+            title: Endpoint
+            text: "This endpoint returns the public holidays of the year in the URL, sorted by date. Without a year, /api/v1/algerian-holidays returns the holidays of the current year."
+        parameters:
+            title: Parameters
+            year: "In the URL. Year with 4 digits, for example 2027. Without a year, the API returns the current year."
+        example:
+            title: Example request
+            text: This request asks for the public holidays of 2027.
+        response:
+            title: Response
+            text: The response is a JSON list. Each item is a public holiday.
+        fields:
+            title: Fields
+            date: Date of the public holiday, in the YYYY-MM-DD format.
+            code: Stable identifier of the holiday, for example independence_day. It does not change from one year to the next.
+            name: "Name of the holiday, with one key per language: fr, en and ar."
+            day: Number of the day in a holiday of several days, for example 1, 2 or 3 for Eid al-Adha. It is 1 for a holiday of one day.
+        errors:
+            title: Errors
+            text: "The API responds with the HTTP code 404 when the year of the URL does not have 4 digits."
+        notes:
+            title: Good to know
+            moon: "The date of some holidays, such as Eid al-Fitr, depends on the sighting of the moon. It is added when the government announces it: the list of a future year can be incomplete."
+            several_days: A holiday of several days appears once per day, with the day field.
+            codes: Use the code field to recognise a holiday in your code, rather than its name.
+    wilayas:
+        kicker: "Territory"
+        lead: "The information of a wilaya from its code: names in French, English and Arabic, capital, area, population, number of dairas and communes."
+        endpoints:
+            title: "Endpoints"
+            item: "One wilaya, from its code:"
+            list: "The 69 wilayas, sorted by code:"
+        parameters:
+            title: "Parameters"
+            code: "In the URL. Code of the wilaya. The zeros on the left are ignored: 5, 05 and 005 give Batna, 16 and 016 give Algiers."
+        example:
+            title: "Example request"
+            text: "This request asks for the wilaya 16 (Algiers)."
+        response:
+            title: "Response"
+            text: "The response is a JSON object. The list of wilayas returns an array of objects with the same fields."
+        fields:
+            title: "Fields"
+            code: "Code of the wilaya, always with 2 digits, for example \"05\", even if the URL contains 5 or 005."
+            name: "Name of the wilaya, with one key per language: fr, en and ar."
+            chef_lieu: "Name of the capital commune, with one key per language. It is null when the capital is not entered yet."
+            area: "Area in km². It is null while the data is missing."
+            population: "Number of inhabitants. It is null while the data is missing."
+            population_year: "Year of the census or of the estimate of the population."
+            commune_count: "Number of communes of the wilaya."
+            daira_count: "Number of dairas of the wilaya."
+        errors:
+            title: "Errors"
+            text: "The API responds with the HTTP code 404 when the code is not a number, or matches no wilaya, for example /api/v1/wilayas/99 or /api/v1/wilayas/116."
+        notes:
+            title: "Good to know"
+            division: "The API follows the division of 2026, in 69 wilayas. Law no. 26-06 of 4 April 2026 created 11 wilayas, from 59 to 69."
+            statistics: "The area and the population come from official sources. They are added step by step: a field is null while the data is missing."
+            list: "The lists of the dairas and of the communes are not in this API: they will have their own APIs."
+    token:
+        active: "You have a token for this API."
+        variable: "The examples read it from the DZAPI_TOKEN variable: export DZAPI_TOKEN=\"your token\". The full token is shown only when it is created."
+        manage: "Manage my tokens"
+        none: "You do not have a token for this API yet."
+    dairas:
+        kicker: "Territory"
+        lead: "The dairas of Algeria: names in French, English and Arabic, wilaya, number of communes and list of communes. Each wilaya has one or more dairas, and each daira has one or more communes."
+        endpoints:
+            title: "Endpoints"
+            list: "All the dairas, sorted by code:"
+            wilaya: "The dairas of one wilaya, from the code of the wilaya:"
+            item: "One daira, from its code:"
+            slug: "One daira, from its slug:"
+            communes: "The communes of one daira, sorted by French name:"
+        parameters:
+            title: "Parameters"
+            wilaya: "Query parameter, for example ?wilaya=25. Code of the wilaya. The zeros on the left are ignored: 5, 05 and 005 give Batna."
+            code: "In the URL. Code of the daira with 4 digits: the code of the wilaya, then the number of the daira in the wilaya, for example 2502."
+            slug: "In the URL. Name of the daira in lowercase, without accents, with hyphens, for example constantine."
+        example:
+            title: "Example request"
+            text: "This request asks for the dairas of the wilaya 25 (Constantine)."
+        response:
+            title: "Response"
+            text: "The list of dairas is a JSON array. One daira, from its code or its slug, is an object with the same fields."
+        fields:
+            title: "Fields"
+            code: "Code of the daira with 4 digits, for example \"2502\". The first 2 digits are the code of the wilaya."
+            slug: "Readable identifier of the daira, for example \"constantine\". When two dairas have the same name, the slug ends with the code of the wilaya."
+            name: "Name of the daira, with one key per language: fr, en and ar."
+            wilaya: "The wilaya of the daira: its code and its name, with one key per language."
+            commune_count: "Number of communes of the daira."
+        communes:
+            title: "Communes of a daira"
+            text: "/api/v1/dairas/{code}/communes returns a JSON array, sorted by French name. Each commune has the same fields as in the communes API."
+        errors:
+            title: "Errors"
+            text: "The API responds with the HTTP code 400 when the wilaya parameter is not a number, and with the code 404 when no daira has the code or the slug of the URL. An unknown wilaya, for example ?wilaya=99, gives an empty list."
+        notes:
+            title: "Good to know"
+            codes: "There is no official code for the dairas: %brand% gives the codes and the slugs. They do not change once given: you can save them in your data."
+            division: "The API follows the division of 2026, in 69 wilayas (law no. 26-06 of 4 April 2026)."
+    locate:
+        lead: "Send a latitude and a longitude: the API responds with the commune that contains this position, its daira and its wilaya."
+        endpoints:
+            title: "Endpoint"
+            item: "The commune of a GPS position:"
+        parameters:
+            title: "Parameters"
+            lat: "Required query parameter. Latitude in decimal degrees (WGS 84), with a dot, for example 35.6971."
+            lon: "Required query parameter. Longitude in decimal degrees (WGS 84), with a dot, for example -0.6337. It is negative on the west of the Greenwich meridian, for example in Oran and in Tlemcen."
+        example:
+            title: "Example request"
+            text: "This request asks for the commune of a position in the city of Oran."
+        response:
+            title: "Response"
+            text: "The response is a JSON object: the commune, with the same fields as in the communes API."
+        errors:
+            title: "Errors"
+            text: "The API responds with the HTTP code 400 when lat or lon is missing or is not a valid number, and with the code 404 when no commune of Algeria contains the position: at sea or in another country, for example."
+        notes:
+            title: "Good to know"
+            accuracy: "The limits of the communes come from OpenStreetMap and have no official value. Near a limit, the API can give the neighbouring commune."
+            order: "Check the order of the values: in Algeria, the latitude (lat) is between 18 and 38, and the longitude (lon) between -9 and 12."
+            privacy: "%brand% does not save the position in the history of the API calls. If the position is that of a person, ask for their consent before you send it."
+            source: "Source of the limits:"
+    postal_codes:
+        lead: "The postal codes of Algeria: the post offices, the districts and the villages of each code, with its commune and its wilaya of today."
+        endpoints:
+            title: "Endpoints"
+            item: "One postal code:"
+            commune: "The postal codes of one commune, from the code of the commune:"
+            wilaya: "The postal codes of the communes of one wilaya:"
+            list: "All the postal codes, sorted by code:"
+        parameters:
+            title: "Parameters"
+            code: "In the URL. Postal code with 5 digits, for example 03001."
+            commune: "Query parameter, for example ?commune=5901. Code of the commune with 4 digits (see the communes API)."
+            wilaya: "Query parameter, for example ?wilaya=59. Code of the wilaya. The zeros on the left are ignored."
+        example:
+            title: "Example request"
+            text: "This request asks for the postal code 03001, the code of Aflou."
+        response:
+            title: "Response"
+            text: "One postal code is a JSON object. The lists are arrays of objects with the same fields."
+        fields:
+            title: "Fields"
+            code: "Postal code with 5 digits. It is a text: keep the zero on the left."
+            communes: "The communes of the postal code: their code, their name and their wilaya. The list is empty when the commune is not known."
+            places: "The places that use this code: post offices, districts and villages. Their names are in French, without accents."
+        errors:
+            title: "Errors"
+            text: "The API responds with the HTTP code 400 when the wilaya parameter is not a number or when the commune parameter does not have 4 digits, and with the code 404 when the postal code does not exist. An unknown commune or wilaya gives an empty list."
+        notes:
+            title: "Good to know"
+            wilaya: "The first 2 digits of a postal code do not always give the wilaya: the code of Aflou starts with 03, but Aflou is in the wilaya 59. Use the wilaya of the commune."
+            several: "A commune can have several postal codes, and a postal code can be used by several communes."
+            known: "The commune is known for about 6 codes out of 10. The wilaya and commune filters return these codes only."
+            official: "This list is not the official list of Algérie Poste. Check the code before an important shipment."
+            source: "Source:"
+    school_holidays:
+        kicker: "Calendar"
+        lead: "The autumn, winter and spring holidays that the Ministry of National Education announces. The dates are the same in all the wilayas."
+        endpoints:
+            title: "Endpoints"
+            current: "The holidays of the current school year:"
+            year: "The holidays of one school year:"
+        parameters:
+            title: "Parameters"
+            school_year: "In the URL. School year, for example 2026-2027. Without a year, the API gives the current school year, which changes on 1 September."
+        example:
+            title: "Example request"
+            text: "This request asks for the holidays of the 2026-2027 school year."
+        response:
+            title: "Response"
+            text: "The response is a JSON array, with one object per holiday period, in the order of the dates. The example shows one period."
+        fields:
+            title: "Fields"
+            school_year: "School year."
+            code: "Identifier of the holidays, the same every year: autumn, winter, spring or summer."
+            name: "Name in French (fr), English (en) and Arabic (ar)."
+            last_school_day: "Last school day. The holidays start in the evening."
+            start_date: "First day off, in the YYYY-MM-DD format."
+            end_date: "Last day off."
+            back_to_school_day: "Day of the return to school, in the morning."
+        errors:
+            title: "Errors"
+            text: "The API responds with the HTTP code 404 when the year in the URL is not in the 2026-2027 format. A school year without data gives an empty list."
+        notes:
+            title: "Good to know"
+            years: "The data start with the 2025-2026 school year. A new year is added when the ministry announces its dates."
+            summer: "The ministry sets no date for the summer holidays of the pupils: they start after the exams of the third term. So they are not in the response."
+            changes: "The ministry can change a date during the year. Call the API regularly instead of copying the dates."
+            holidays: "The public holidays during the school year are in the public holidays API."
+            source: "Source:"
+            source_name: "Ministry of National Education"
+    exchange_rates:
+        kicker: "Finance"
+        lead: "The price of the main foreign currencies in dinars, for each quotation day. These are the official rates of the Bank of Algeria, not those of the parallel market."
+        endpoints:
+            title: "Endpoints"
+            latest: "The latest rates, for all the currencies:"
+            day: "The rates of one day:"
+            currency: "All the rates of one currency, the latest first:"
+        parameters:
+            title: "Parameters"
+            date: "In the URL. Day of the rates, in the YYYY-MM-DD format, for example 2026-12-10."
+            currency: "Query parameter, for example ?currency=EUR. Code of the currency with 3 letters (ISO 4217)."
+        example:
+            title: "Example request"
+            text: "This request asks for the latest rates."
+        response:
+            title: "Response"
+            text: "The response is a JSON array, with one object per currency and per day. The example shows three currencies."
+        fields:
+            title: "Fields"
+            date: "Day of the quotation, in the YYYY-MM-DD format."
+            currency: "Code of the currency with 3 letters (ISO 4217). XDR means the special drawing rights (SDR) of the IMF."
+            unit: "Number of units of the currency: 1, or 100 for the yen (JPY)."
+            rate: "Price in dinars, for the number of units of the unit field."
+        errors:
+            title: "Errors"
+            text: "The API responds with the HTTP code 400 when the currency parameter does not have 3 letters, and with the code 404 when there is no rate for the requested day. An unknown currency gives an empty list."
+        notes:
+            title: "Good to know"
+            days: "The Bank of Algeria does not publish a rate every day, for example during weekends and public holidays. Check the date field: the latest rates can be several days old."
+            convert: "To convert an amount into dinars, divide it by unit, then multiply it by rate."
+            history: "The history starts in December 2026."
+            information: "These rates are for information only. Your bank can apply another rate."
+            source: "Source:"
+            source_name: "Bank of Algeria"
+    communes:
+        kicker: "Territory"
+        lead: "The communes of Algeria: names in French, English and Arabic, daira and wilaya. You can ask for all the communes, the communes of a wilaya or the communes of a daira."
+        endpoints:
+            title: "Endpoints"
+            list: "All the communes, sorted by code:"
+            wilaya: "The communes of one wilaya, from the code of the wilaya:"
+            daira: "The communes of one daira, from the code of the daira:"
+            item: "One commune, from its code:"
+            slug: "One commune, from its slug:"
+        parameters:
+            title: "Parameters"
+            wilaya: "Query parameter, for example ?wilaya=16. Code of the wilaya. The zeros on the left are ignored: 5, 05 and 005 give Batna."
+            daira: "Query parameter, for example ?daira=1601. Code of the daira with 4 digits (see the dairas API). It can be combined with wilaya."
+            code: "In the URL. Code of the commune with 4 digits: the code of the wilaya, then the number of the commune in the wilaya, for example 1602."
+            slug: "In the URL. Name of the commune in lowercase, without accents, with hyphens, for example bab-el-oued."
+        example:
+            title: "Example request"
+            text: "This request asks for the communes of the daira 1601."
+        response:
+            title: "Response"
+            text: "The list of communes is a JSON array. One commune, from its code or its slug, is an object with the same fields."
+        fields:
+            title: "Fields"
+            code: "Code of the commune with 4 digits, for example \"1602\". The first 2 digits are the code of the wilaya."
+            slug: "Readable identifier of the commune, for example \"bab-el-oued\". When two communes have the same name, the slug ends with the code of the wilaya."
+            name: "Name of the commune, with one key per language: fr, en and ar."
+            wilaya: "The wilaya of the commune: its code and its name, with one key per language."
+            daira: "The daira of the commune: its code and its name, with one key per language. It is null while the daira is not known."
+        errors:
+            title: "Errors"
+            text: "The API responds with the HTTP code 400 when the wilaya parameter is not a number or when the daira parameter does not have 4 digits, and with the code 404 when no commune has the code or the slug of the URL. An unknown wilaya or daira gives an empty list."
+        notes:
+            title: "Good to know"
+            codes: "These codes are not the official codes of the ONS: %brand% gives the codes and the slugs. They do not change once given: you can save them in your data."
+            size: "The full list contains more than 1,500 communes. Filter by wilaya or by daira to receive a lighter response."
+            division: "The API follows the division of 2026, in 69 wilayas (law no. 26-06 of 4 April 2026)."
+admin:
+    common:
+        created_at: Created on
+        updated_at: Updated on
+    menu:
+        dashboard: Dashboard
+        users_section: Users
+        users: Users
+        calendar_section: Calendar
+        holidays: Public holidays
+        school_holidays: "School holidays"
+        site_section: Public site
+        view_site: View the site
+        contact_form: Contact form
+        docs: Documentation
+        changelog: "Changelog"
+        api_section: API
+        openapi: OpenAPI specification
+        api_services: "API services"
+        api_tokens: "API tokens"
+        my_tokens: "My tokens"
+        my_account: My account
+        language: Language
+        finance_section: "Finance"
+        exchange_rates: "Exchange rates"
+        territory_section: "Territory"
+        wilayas: "Wilayas"
+        communes: "Communes"
+        postal_codes: "Postal codes"
+        analytics_section: "Statistics"
+        statistics: "Visit statistics"
+        page_visits: "Visits"
+        downloads: "Downloads"
+        contact_section: "Contact"
+        contact_messages: "Messages"
+        api_calls: "API calls"
+        user_logins: "Logins"
+        sent_emails: "Sent emails"
+        newsletter_section: "Newsletter"
+        newsletters: "Newsletters"
+        newsletter_subscribers: "Subscribers"
+        dairas: "Dairas"
+        system_section: "System"
+        backups: "Backups"
+        documentation: "Technical documentation"
+    dashboard:
+        kicker: Administration
+        hello: Hello %name%
+        today: "This is the state of %brand% today, %date%."
+        manage_users: Manage users
+        stats_label: Key figures
+        users: Users
+        new_users: Registered in the last 30 days
+        admins: Administrators
+        latest_users: Latest registrations
+        see_all: See all
+        no_users: No users yet.
+        admin_badge: Admin
+        shortcuts: Shortcuts
+        contact_page: Contact page
+        public_site: Public site
+        traffic: "Site traffic"
+        visits_today: "Visits today"
+        visits_30_days: "Visits in 30 days"
+        visitors_30_days: "Unique visitors in 30 days"
+        most_visited_pages: "Most viewed pages (30 days)"
+        no_visits: "No visits recorded yet."
+        unread_messages: "Unread messages"
+        api_calls_today: "API calls today"
+    statistics:
+        title: "Visit statistics"
+        period: "Period"
+        change: "compared with the previous period"
+        page_views: "Page views"
+        visits: "visits"
+        visitors: "Unique visitors"
+        visits_per_visitor: "Page views per visitor"
+        downloads: "Downloads"
+        by_day: "Visits per day"
+        by_month: "Visits per month"
+        history: "Visit history"
+        tip: "%label%: %visits% visits, %visitors% visitors"
+        tip_hour: "From %from%:00 to %to%:00: %visits% visits"
+        show_table: "Show the figures in a table"
+        date: "Date"
+        browsers: "Browsers"
+        operating_systems: "Operating systems"
+        languages: "Languages of the site"
+        global_pages: "Most viewed global pages (all languages)"
+        exact_pages: "Most viewed exact pages"
+        countries: "Countries"
+        referrers: "Traffic sources"
+        files: "Downloaded files"
+        hours: "Visits per hour of the day"
+        others: "Others or unknown"
+        unknown: "Unknown"
+        direct: "Direct access"
+        empty: "No data for this period."
+        periods:
+            7: "7 days"
+            30: "30 days"
+            90: "90 days"
+            365: "12 months"
+    user:
+        singular: User
+        plural: Users
+        first_name: First name
+        last_name: Last name
+        email: Email
+        roles: Roles
+        role_user: User
+        role_admin: Administrator
+        gender: Gender
+        male: Male
+        female: Female
+        created_at: Registered on
+        verified_at: "Email confirmed on"
+        pending_email: "New address waiting"
+        two_factor: "Two-factor authentication"
+    changelog:
+        singular: "Version"
+        plural: "Changelog"
+        index_help: "The versions of the Changelog page of the documentation, which only the administrators see. The command app:docs:sync-changelog creates the past versions that are missing."
+        new_help: "Number the versions as https://semver.org says: the first number changes when an API breaks compatibility, the second for an addition, the third for a fix."
+        version: "Version"
+        version_help: "Three numbers separated by dots, for example 1.4.0."
+        released_at: "Release date"
+        changes_fr: "Changes (French)"
+        changes_en: "Changes (English)"
+        changes_ar: "Changes (Arabic)"
+        changes_help: "One change per line. An empty English or Arabic text shows the French text."
+        view_page: "View the page"
+    notification:
+        name: "Name"
+        email: "Email"
+        date: "Date"
+        subject: "Subject"
+        why: "You receive this email because you are an administrator of %brand%."
+        new_user:
+            subject: "New member: %email%"
+            text: "A new account was created on %brand%."
+            button: "View the account"
+        new_contact:
+            subject: "New contact message: %name%"
+            text: "A visitor sent a message with the contact form."
+            button: "Read the message in the back office"
+            reply: "Reply to this email to write to %name% directly."
+    holiday:
+        singular: Public holiday
+        plural: Public holidays
+        index_help: "The app:calendar:sync-holidays command creates the public holidays with a fixed date. Add the others here when the government announces their date."
+        new_help: "A holiday of several days, such as Eid al-Adha, has one row per day, with the same code: day 1, day 2, day 3."
+        date: Date
+        name_fr: Name (French)
+        name_en: Name (English)
+        name_ar: Name (Arabic)
+        day_number: Day no.
+        day_number_help: "1 for a holiday of one day. 1, 2 then 3 for the three days of an Eid."
+        api_fieldset: API
+        code: API code
+        code_help: "Stable identifier of the holiday, the same every year, in lowercase. Existing codes: new_year, yennayer, labour_day, independence_day, revolution_day, islamic_new_year, ashura, mawlid, eid_al_fitr, eid_al_adha."
+        year: Year
+    contact:
+        singular: "Message"
+        plural: "Contact messages"
+        is_read: "Read"
+        created_at: "Received on"
+        name: "Name"
+        email: "Email"
+        subject: "Subject"
+        message: "Message"
+        locale: "Site language"
+        member: "Member account"
+        read_at: "Read on"
+        mark_as_read: "Mark as read"
+        mark_as_unread: "Mark as unread"
+        reply: "Reply by email"
+    api_service:
+        singular: "API service"
+        plural: "API services"
+        edit_help: "An inactive service refuses every token, and its documentation is hidden. The icon is the name of a file of templates/icons/, without .svg."
+        slug: "Identifier"
+        icon: "Icon"
+        active: "Active"
+        position: "Position"
+    api_token:
+        singular: "API token"
+        plural: "API tokens"
+        user: "Member"
+        service: "Service"
+        hint: "Start of the token"
+        last_used_at: "Last call"
+        revoked_at: "Revoked on"
+        revoke: "Revoke"
+        restore: "Restore"
+        suspended_at: "Suspended by the member on"
+    sent_email:
+        singular: "Sent email"
+        plural: "Sent emails"
+        index_help: "A copy of each email of the site, as it was sent, with the result for each recipient. A newsletter is one email, with all its subscribers. The error alerts are not copied."
+        sent_at: "Date"
+        subject: "Subject"
+        recipients: "Recipients"
+        failed: "Failed"
+        template: "Template"
+        from: "Sender"
+        reply_to: "Reply to"
+        content: "Content"
+        html_body: "Preview"
+        text_body: "Text version"
+        statuses:
+            sent: "Sent"
+            failed: "Refused by the server"
+    download:
+        singular: "Download"
+        plural: "Downloads"
+        index_help: "Each download of a file of the Tools pages. The total of each file is in Visit statistics."
+        file: "File"
+    page_visit:
+        singular: "Visit"
+        plural: "Visits"
+        visited_at: "Date"
+        global_page: "Global page"
+        page: "Exact page"
+        locale: "Language"
+        visitor_type: "Type of visitor"
+        visitor_type_help: "Found from the User-Agent. The bots count neither in the statistics nor in the counters of the site."
+        bot_name: "Name of the bot"
+        device: "Device"
+        visitor_types:
+            human: "Human"
+            search_engine: "Search engine"
+            ai_bot: "AI bot"
+            bot: "Other bot"
+        devices:
+            desktop: "Computer"
+            mobile: "Phone"
+            tablet: "Tablet"
+        browser: "Browser"
+        operating_system: "Operating system"
+        referrer: "Referrer"
+        ip_address: "IP address"
+        route: "Route"
+        country: "Country"
+        city: "City"
+        fai: "Internet provider"
+        user_agent: "User-Agent"
+        admin: "Visit of an administrator"
+        admin_help: "Counted only in the visitors online of the footer, not in the statistics."
+        member: "Member"
+    wilaya:
+        singular: "Wilaya"
+        plural: "Wilayas"
+        edit_help: "Enter the area and the population from an official source (ONS, Official Journal), with the year of the data."
+        code: "Code"
+        name_fr: "Name (French)"
+        name_en: "Name (English)"
+        name_ar: "Name (Arabic)"
+        chef_lieu: "Capital"
+        commune_count: "Communes"
+        statistics: "Statistics"
+        area: "Area (km²)"
+        area_help: "For example 1190 for Algiers."
+        population: "Population"
+        population_year: "Year of the population"
+        population_year_help: "Year of the census or of the estimate, for example 2008."
+        daira_count: "Dairas"
+    postal_code:
+        singular: "Postal code"
+        plural: "Postal codes"
+        code: "Code"
+        communes: "Communes"
+        communes_help: "Leave empty if the commune is not certain."
+        places: "Places"
+    school_holiday:
+        singular: "School holidays"
+        plural: "School holidays"
+        index_help: "The command app:calendar:sync-school-holidays creates the known holidays. Correct a date here when the ministry changes it."
+        school_year: "School year"
+        school_year_help: "For example 2026-2027."
+        type: "Holidays"
+        last_school_day: "Last school day"
+        last_school_day_help: "The holidays start in the evening of this day."
+        back_to_school_day: "Back to school"
+        back_to_school_day_help: "The pupils go back to school in the morning of this day."
+    exchange_rate:
+        singular: "Exchange rate"
+        plural: "Exchange rates"
+        date: "Date"
+        currency: "Currency"
+        unit: "Unit"
+        rate: "Rate in dinars"
+        index_help: "The command app:finance:fetch-exchange-rates saves the rates of the Bank of Algeria every day."
+    commune:
+        singular: "Commune"
+        plural: "Communes"
+        wilaya: "Wilaya"
+        name_fr: "Name (French)"
+        name_en: "Name (English)"
+        name_ar: "Name (Arabic)"
+        daira: "Daira"
+        code: "Code"
+        slug: "Slug"
+        slug_help: "Used in the URL /api/v1/communes/slug/{slug}. Change it only to fix a mistake: the API users save it."
+    api_call:
+        singular: "API call"
+        plural: "API calls"
+        called_at: "Date"
+        method: "Method"
+        path: "URL"
+        status_code: "HTTP status"
+        service: "Service"
+        member: "Member"
+        token: "Token"
+        duration: "Duration (ms)"
+        country: "Country"
+        city: "City"
+        fai: "Internet provider"
+        ip_address: "IP address"
+        user_agent: "User agent"
+    user_login:
+        singular: "Login"
+        plural: "Logins"
+        logged_in_at: "Date"
+        successful: "Successful"
+        identifier: "Email typed"
+        user: "Member"
+        country: "Country"
+        city: "City"
+        fai: "Internet provider"
+        ip_address: "IP address"
+        user_agent: "User agent"
+    newsletter:
+        singular: "Newsletter"
+        plural: "Newsletters"
+        subject: "Subject"
+        content: "Content"
+        content_help: "Plain text: an empty line starts a paragraph, and the https:// addresses become links. The unsubscribe link is added automatically."
+        locale: "Language of the recipients"
+        all_locales: "All the languages"
+        locale_help: "Only the subscribers of this language receive the newsletter. Empty: all the subscribers."
+        sent_at: "Sent on"
+        recipient_count: "Recipients"
+        send_test: "Send me a test"
+        test_sent: "A test email was sent to %email%."
+        send: "Send to the subscribers"
+        send_confirmation: "Send this newsletter to all its subscribers? A sent newsletter cannot be changed."
+        sent: "The newsletter was sent to %count% subscriber(s)."
+    newsletter_subscriber:
+        singular: "Subscriber"
+        plural: "Subscribers"
+        email: "Email"
+        locale: "Language"
+        subscribed_at: "Subscribed on"
+        confirmed_at: "Confirmed on"
+        unsubscribed_at: "Unsubscribed on"
+        ip_address: "IP address"
+    daira:
+        singular: "Daira"
+        plural: "Dairas"
+        wilaya: "Wilaya"
+        name_fr: "Name (French)"
+        name_en: "Name (English)"
+        name_ar: "Name (Arabic)"
+        commune_count: "Communes"
+        code: "Code"
+        slug: "Slug"
+        slug_help: "Used in the URL /api/v1/dairas/slug/{slug}. Change it only to fix a mistake: the API users save it."
+    backup:
+        title: "Backups of the database"
+        count: "Backups"
+        total_size: "Total size"
+        retention: "Days kept"
+        list: "Available backups"
+        none: "No backup. Run bin/console app:backup-database on the server, or wait for the cron job."
+        date: "Date"
+        file: "File"
+        size: "Size"
+        encryption: "Encryption"
+        encrypted: "Encrypted"
+        clear: "Clear text"
+        download: "Download"
+        no_key: "APP_STORAGE_KEY is not set on the server: the new backups are not encrypted."
+        help: "The downloaded file is decrypted: it is a compressed SQL dump (.sql.gz). Keep it in a safe place, it contains all the data of the site."
+newsletter:
+    title: "Stay informed"
+    text: "New APIs, new datasets and new tools: get a short email for each new feature."
+    note: "You will receive a confirmation email."
+    form:
+        email: "Email address"
+        placeholder: "you@example.com"
+        submit: "Subscribe"
+    subscribed: "Thank you! If this address is not subscribed yet, you will receive an email: click the link to confirm."
+    invalid: "Type a valid email address."
+    too_many_requests: "Too many requests from your connection. Try again in one hour."
+    back_home: "Back to the home page"
+    confirm:
+        title: "Confirm your subscription"
+        text: "Click the button to receive the news of %brand% at %email%."
+        submit: "Confirm my subscription"
+    confirmed:
+        title: "Subscription confirmed"
+        text: "The address %email% will now receive the news of %brand%."
+    invalid_link:
+        title: "Invalid link"
+        text: "This link is not valid, or no longer valid. Check that it is complete, or ask for a new link."
+    unsubscribe:
+        title: "Unsubscribe from the newsletter"
+        text: "The address %email% will no longer receive the emails of %brand% about new features."
+        submit: "Unsubscribe"
+        done_title: "You are unsubscribed"
+        done_text: "The address %email% will no longer receive the newsletter."
+        subscribe_again: "Subscribe again"
+    unsubscribe_request:
+        title: "Unsubscribe"
+        text: "Type your email address: if it is subscribed, you will receive a link to unsubscribe."
+        submit: "Get the link"
+        sent: "If this address is subscribed, an email with the link to unsubscribe was just sent to it."
+    email:
+        confirm:
+            subject: "Confirm your subscription to %brand%"
+            title: "Confirm your subscription"
+            text: "You asked to receive the news of %brand%. Click the button to confirm your address."
+            button: "Confirm my subscription"
+            ignore: "You did not ask for this? Ignore this email."
+            not_you: "You did not ask for this?"
+            not_you_text: "Do not click the button above: without a confirmation, you will not receive the newsletter. You can also refuse the subscription now:"
+        unsubscribe_link:
+            subject: "Your %brand% unsubscribe link"
+            title: "Unsubscribe"
+            text: "Click the button to stop receiving the newsletter of %brand%."
+        footer: "You receive this email because you subscribed to the news of %brand%."
+        unsubscribe: "Unsubscribe"
+legal:
+    todo: "[to complete]"
+    updated_at: "Last update: %date%"
+    notice:
+        title: "Legal notice"
+        lead: "The publisher, the host and the terms of use of the %brand% site."
+    privacy:
+        title: "Privacy policy"
+        lead: "The personal data that %brand% collects, how long it is kept and your rights."
+error:
+    home: "Back to the home page"
+    bad_request:
+        title: "Bad request"
+        text: "The site did not understand this request. Check the address or the form, then try again."
+    unauthorized:
+        title: "Login required"
+        text: "Log in to open this page."
+    forbidden:
+        title: "Access denied"
+        text: "You are not allowed to open this page. If you were sending a form, the page may have expired: go back, reload it, then try again."
+    not_found:
+        title: "Page not found"
+        text: "This page does not exist or was moved. Check the address, or start again from the home page."
+    method_not_allowed:
+        title: "Action not possible"
+        text: "This address cannot be opened this way. Start again from the previous page or from the home page."
+    too_many_requests:
+        title: "Too many requests"
+        text: "You sent too many requests in a short time. Wait a few minutes, then try again."
+    server:
+        title: "An error occurred"
+        text: "The site had a problem. The team is informed. Try again in a few minutes."
+    unavailable:
+        title: "Site unavailable"
+        text: "The site is unavailable for the moment. Come back in a few minutes."
+
+registration:
+    title: "Create an account"
+    lead: "A free account gives you a token for each API, with 1,000 calls per day."
+    submit: "Create my account"
+    have_account: "Already have an account?"
+    too_many_requests: "Too many requests from your connection. Try again in one hour."
+    verified: "Your address is confirmed. You can use the APIs."
+    form:
+        first_name: "First name"
+        last_name: "Last name"
+        email: "Email address"
+        password: "Password"
+        password_repeat: "Confirm the password"
+        agree_privacy: "I have read the <a href=\"%url%\" target=\"_blank\">privacy policy</a>."
+    invalid_link:
+        title: "Invalid or expired link"
+        text: "This confirmation link does not work anymore. It is valid for 24 hours. Log in, then click \"Send the link again\" in the banner at the top of the page."
+    email:
+        subject: "Confirm your email address"
+        text: "Thank you for registering on %brand%. Click the button to confirm your email address and activate your account."
+        button: "Confirm my address"
+        expires: "The link is valid for 24 hours."
+        ignore: "If you did not create an account, ignore this email: the account will be deleted."
+    banner:
+        title: "Confirm your email address."
+        text: "We sent a link to %email%. The APIs stay unavailable until the address is confirmed. Without a confirmation within 7 days, the account is deleted."
+        resend: "Send the link again"
+        sent: "A new link was just sent."
+    deleted_email:
+        subject: "Your %brand% account was deleted"
+        text: "The account created with the address %email% was deleted, because the address was not confirmed within 7 days."
+        again: "You can create a new account at any time."
+        button: "Create an account"
+        ignore: "If you did not create this account, you have nothing to do."
+status:
+    title: "Service status"
+    lead: "The status of the %brand% APIs, checked when this page opens."
+    all_working: "All the APIs are working."
+    problem: "At least one API has a problem."
+    service: "Service"
+    state: "Status"
+    working: "Working"
+    down: "Down"
+    success_rate: "Calls without a server error (%days% days)"
+    duration: "Average duration (%days% days)"
+    help: "Checked on %date%. This page is on the same server as the APIs: if the whole server is down, the page does not open either."
+    contact: "Do you see a problem that is not shown here? <a href=\"%url%\">Contact us</a>."
+
+two_factor:
+    title: "Verification code"
+    lead: "Open your authenticator app and type the 6-digit code of %brand%."
+    code: "6-digit code"
+    submit: "Confirm"
+    invalid_code: "This code is not valid. Type the code that the app shows now."
+    backup: "You do not have your phone? Type one of your 12-digit backup codes."
+    lost: "You lost access to the app? Contact us."
+    cancel: "Cancel and log out"

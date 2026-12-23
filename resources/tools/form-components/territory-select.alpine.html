@@ -1,0 +1,116 @@
+<!--
+    The wilaya, the daira and the commune of an address, with a search. Alpine.js 3.
+
+    Copy this code into your page, inside your form. Load Alpine.js after it, with the defer attribute.
+    The form sends the fields wilaya (code), daira (id) and commune (id).
+-->
+<div class="territory-select" x-data="territorySelect({ lang: 'fr', src: '/algeria-territory.json' })" :dir="lang === 'ar' ? 'rtl' : 'ltr'">
+    <label>
+        <span x-text="labels.search"></span>
+        <input type="search" autocomplete="off" x-model="search">
+    </label>
+    <ul x-show="results.length > 0">
+        <template x-for="result in results" :key="result.commune.id">
+            <li><button type="button" @click="choose(result)" x-text="`${result.commune.name[lang]} (${result.wilaya.code} - ${result.wilaya.name[lang]})`"></button></li>
+        </template>
+    </ul>
+    <label>
+        <span x-text="labels.wilaya"></span>
+        <select name="wilaya" :disabled="wilayas.length === 0" @change="select($event.target.value)">
+            <option value="" x-text="labels.choose" :selected="!wilaya"></option>
+            <template x-for="item in wilayas" :key="item.code">
+                <option :value="item.code" :selected="item.code === wilaya" x-text="`${item.code} - ${item.name[lang]}`"></option>
+            </template>
+        </select>
+    </label>
+    <label>
+        <span x-text="labels.daira"></span>
+        <select name="daira" :disabled="dairas.length === 0" @change="select(wilaya, $event.target.value)">
+            <option value="" x-text="labels.choose" :selected="!daira"></option>
+            <template x-for="item in dairas" :key="item.id">
+                <option :value="item.id" :selected="String(item.id) === daira" x-text="item.name[lang]"></option>
+            </template>
+        </select>
+    </label>
+    <label>
+        <span x-text="labels.commune"></span>
+        <select name="commune" :disabled="communes.length === 0" @change="select(wilaya, daira, $event.target.value)">
+            <option value="" x-text="labels.choose" :selected="!commune"></option>
+            <template x-for="item in communes" :key="item.id">
+                <option :value="item.id" :selected="String(item.id) === commune" x-text="item.name[lang]"></option>
+            </template>
+        </select>
+    </label>
+</div>
+
+<script>
+document.addEventListener('alpine:init', () => {
+const LABELS = {
+    fr: { search: 'Rechercher une commune', wilaya: 'Wilaya', daira: 'Daïra', commune: 'Commune', choose: 'Choisir' },
+    en: { search: 'Search for a commune', wilaya: 'Wilaya', daira: 'Daira', commune: 'Commune', choose: 'Choose' },
+    ar: { search: 'ابحث عن بلدية', wilaya: 'الولاية', daira: 'الدائرة', commune: 'البلدية', choose: 'اختر' },
+};
+
+// "béjaïa" finds "Béjaïa", and "الاغواط" finds "الأغواط".
+const normalize = (text) => text.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase()
+    .replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+
+// The communes whose name contains the text, the names that start with the text first.
+const searchCommunes = (wilayas, text, limit = 8) => {
+    const query = normalize(text);
+    if (query.length < 2) {
+        return [];
+    }
+    const found = [];
+    wilayas.forEach((wilaya) => wilaya.dairas.forEach((daira) => daira.communes.forEach((commune) => {
+        const positions = Object.values(commune.name).map((name) => normalize(name).indexOf(query)).filter((position) => position >= 0);
+        if (positions.length > 0) {
+            found.push({ wilaya, daira, commune, position: Math.min(...positions) });
+        }
+    })));
+
+    return found.sort((a, b) => a.position - b.position).slice(0, limit);
+};
+
+Alpine.data('territorySelect', ({ lang = 'fr', src = '/algeria-territory.json' } = {}) => ({
+    lang,
+    labels: LABELS[lang] ?? LABELS.fr,
+    wilayas: [],
+    search: '',
+    wilaya: '',
+    daira: '',
+    commune: '',
+
+    async init() {
+        const response = await fetch(src);
+        if (!response.ok) {
+            throw new Error(`territorySelect: the server answered ${response.status}.`);
+        }
+        this.wilayas = await response.json();
+    },
+
+    get results() {
+        return searchCommunes(this.wilayas, this.search);
+    },
+
+    get dairas() {
+        return this.wilayas.find(({ code }) => code === this.wilaya)?.dairas ?? [];
+    },
+
+    get communes() {
+        return this.dairas.find(({ id }) => String(id) === this.daira)?.communes ?? [];
+    },
+
+    select(wilaya, daira = '', commune = '') {
+        this.wilaya = wilaya;
+        this.daira = String(daira);
+        this.commune = String(commune);
+    },
+
+    choose({ wilaya, daira, commune }) {
+        this.select(wilaya.code, daira.id, commune.id);
+        this.search = '';
+    },
+}));
+});
+</script>

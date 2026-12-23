@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Domaine Finance (taux de change) : DZ API, documentation technique</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <meta name="robots" content="noindex">
+    <link href="assets/style.css" rel="stylesheet">
+    <link href="/images/logo.svg" rel="icon">
+</head>
+<body>
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">DZ API<small>Documentation technique</small></div>
+        <div class="group-title">Vue d'ensemble</div>
+        <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="architecture.html">Architecture</a></li>
+            <li><a href="securite.html">Sécurité</a></li>
+            <li><a href="api.html">API publique</a></li>
+            <li><a href="infrastructure.html">Infrastructure transverse</a></li>
+            <li><a href="exploitation.html">Exploitation et commandes</a></li>
+            <li><a href="mise-en-production.html">Mise en production</a></li>
+            <li><a href="ecarts.html">Écarts constatés</a></li>
+        </ul>
+        <div class="group-title">Domaines</div>
+        <ul>
+            <li><a href="domaine-account.html">Account (comptes)</a></li>
+            <li><a href="domaine-api.html">Api (services et tokens)</a></li>
+            <li><a href="domaine-analytics.html">Analytics (traces)</a></li>
+            <li><a href="domaine-calendar.html">Calendar (jours fériés)</a></li>
+            <li><a class="active" href="domaine-finance.html">Finance (taux de change)</a></li>
+            <li><a href="domaine-territory.html">Territory (wilayas, daïras, communes)</a></li>
+            <li><a href="domaine-newsletter.html">Newsletter</a></li>
+            <li><a href="domaine-contact.html">Contact</a></li>
+            <li><a href="domaine-tools.html">Tools (outils)</a></li>
+        </ul>
+        <div class="group-title">Liens</div>
+        <ul>
+            <li><a href="/admin">Retour à l'administration</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="page-header">
+            <h1>Domaine Finance (taux de change)</h1>
+            <p class="subtitle">Taux de change officiels du dinar : lecture quotidienne du site de la Banque d'Algérie, API exchange-rates.</p>
+        </div>
+
+        <div class="toc">
+            <div class="group-title">Sur cette page</div>
+            <ul>
+                <li><a href="#entite">Entité</a></li>
+                <li><a href="#lecture">Lecture des taux</a></li>
+                <li><a href="#controles">Contrôles et alertes</a></li>
+                <li><a href="#api">API</a></li>
+                <li><a href="#admin">Back-office</a></li>
+            </ul>
+        </div>
+
+        <h2 id="entite">Entité</h2>
+        <p><code>App\Entity\Finance\AlgerianExchangeRate</code> : <code>date</code>, <code>currency</code> (ISO 4217), <code>unit</code> (1, ou 100 pour le yen), <code>rate</code> (décimal, 4 chiffres après la virgule). Une seule ligne par jour et par devise.</p>
+
+        <h2 id="lecture">Lecture des taux</h2>
+        <ul>
+            <li><code>app:finance:fetch-exchange-rates</code>, lancée deux fois par jour par cron (voir <a href="exploitation.html#cron">Tâches cron</a>).</li>
+            <li><code>App\Service\Finance\BankOfAlgeriaRates</code> lit la page <a href="https://www.bank-of-algeria.dz/taux-de-change-journalier/">Taux de change journalier</a>. Elle contient un tableau par jour, pour les 5 derniers jours de cotation : une panne de quelques jours ne fait perdre aucun taux.</li>
+            <li>Le site de la banque n'envoie pas le certificat intermédiaire de DigiCert. Si le système ne peut pas vérifier le certificat, la commande réessaie avec <code>resources/finance/bank-of-algeria-ca.pem</code>. Si la banque change d'autorité de certification et que l'erreur « unable to get local issuer certificate » revient, mettre ce fichier à jour. Ne pas désactiver la vérification.</li>
+            <li>Seul le premier tableau nomme les devises. Les autres ont le même ordre.</li>
+            <li>La banque écrit <code>SDR</code> pour les droits de tirage spéciaux ; l'API donne le code ISO <code>XDR</code>.</li>
+            <li>Si la banque corrige un taux, la ligne existante est mise à jour.</li>
+            <li>L'historique commence à la première exécution. Il ne peut pas être reconstruit avec cette commande : voir <a href="mise-en-production.html#donnees">la reprise des données</a>.</li>
+        </ul>
+
+        <h2 id="controles">Contrôles et alertes</h2>
+        <ul>
+            <li>Rien n'est enregistré si la page a une forme inattendue, une date à plus de 7 jours dans le futur, une valeur qui n'est pas un nombre, ou un taux qui change de plus de 20 % d'une cotation à la suivante.</li>
+            <li>L'API garde alors les derniers taux connus, avec leur date.</li>
+            <li>Un échec est une erreur dans les logs. Il devient critique, donc envoyé à <code>ALERT_EMAIL</code>, quand le dernier taux a plus de 8 jours.</li>
+            <li>Si la banque change sa page, adapter <code>BankOfAlgeriaRates</code> et son test.</li>
+        </ul>
+
+        <h2 id="api">API</h2>
+        <p>Service <code>exchange-rates</code>, provider <code>App\State\Finance\AlgerianExchangeRateProvider</code>. Voir <a href="api.html#endpoints">API publique</a>. Un jour sans cotation donne une erreur 404, pas une liste vide.</p>
+
+        <h2 id="admin">Back-office</h2>
+        <p>Finance → Taux de change : consultation seulement.</p>
+    </main>
+</div>
+</body>
+</html>

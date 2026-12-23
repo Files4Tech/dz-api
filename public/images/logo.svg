@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="DZ API">
+  <!-- A green crescent and a red star on a very dark green rounded tile. The green border
+       keeps the tile visible on the dark header of the site. -->
+  <defs><mask id="dz-crescent"><rect width="48" height="48" fill="#fff"/><circle cx="25" cy="24" r="10.6" fill="#000"/></mask></defs>
+  <rect width="48" height="48" rx="12" fill="#0d2a1e"/>
+  <rect x=".75" y=".75" width="46.5" height="46.5" rx="11.25" fill="none" stroke="#1fa463" stroke-opacity=".55" stroke-width="1.5"/>
+  <circle cx="20.5" cy="24" r="13.5" fill="#1fa463" mask="url(#dz-crescent)"/>
+  <path fill="#e5304f" d="M31 17.6l1.9 4.6 5 .3-3.8 3.2 1.2 4.8L31 27.9l-4.3 2.6 1.2-4.8-3.8-3.2 5-.3z"/>
+</svg>

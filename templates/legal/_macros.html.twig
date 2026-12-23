@@ -1,0 +1,8 @@
+{# Shows a fact of the app.legal parameter, or a visible mark when it is still empty. #}
+{% macro field(value) %}
+    {%- if value is not empty -%}
+        {{ value }}
+    {%- else -%}
+        <mark class="legal-todo">{{ 'legal.todo'|trans }}</mark>
+    {%- endif -%}
+{% endmacro %}

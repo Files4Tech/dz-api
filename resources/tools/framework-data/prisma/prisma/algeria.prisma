@@ -1,0 +1,38 @@
+model Wilaya {
+  code     String    @id
+  nameFr   String    @map("name_fr")
+  nameEn   String    @map("name_en")
+  nameAr   String    @map("name_ar")
+  dairas   Daira[]
+  communes Commune[]
+
+  @@map("wilayas")
+}
+
+model Daira {
+  id         Int       @id
+  wilayaCode String    @map("wilaya_code")
+  nameFr     String    @map("name_fr")
+  nameEn     String    @map("name_en")
+  nameAr     String    @map("name_ar")
+  wilaya     Wilaya    @relation(fields: [wilayaCode], references: [code])
+  communes   Commune[]
+
+  @@index([wilayaCode])
+  @@map("dairas")
+}
+
+model Commune {
+  id         Int    @id
+  wilayaCode String @map("wilaya_code")
+  dairaId    Int    @map("daira_id")
+  nameFr     String @map("name_fr")
+  nameEn     String @map("name_en")
+  nameAr     String @map("name_ar")
+  wilaya     Wilaya @relation(fields: [wilayaCode], references: [code])
+  daira      Daira  @relation(fields: [dairaId], references: [id])
+
+  @@index([wilayaCode])
+  @@index([dairaId])
+  @@map("communes")
+}

@@ -62,6 +62,8 @@ EXCLUDES=(
     # the local ones.
     --exclude=/.env*
     --exclude=/var/
+    # The backups of the database stay on the server (app:backup-database).
+    --exclude=/files/
     # The sync scripts and their settings exist only on the local computer.
     --exclude=/script/sync-*.sh
     --exclude=/script/sync.local.conf*

@@ -39,17 +39,42 @@ when@prod:
                 excluded_http_codes: [404, 405]
                 channels: ["!deprecation"]
                 buffer_size: 50 # How many messages should be saved? Prevent memory leaks
+            # A file per day, kept 14 days. On a shared host, php://stderr is often lost.
             nested:
-                type: stream
-                path: php://stderr
+                type: rotating_file
+                path: "%kernel.logs_dir%/%kernel.environment%.log"
+                max_files: 14
                 level: debug
                 formatter: monolog.formatter.json
             console:
                 type: console
                 process_psr_3_messages: false
                 channels: ["!event", "!doctrine"]
+            # Emails the errors 500 to ALERT_EMAIL, with the log lines of the request.
+            # The same error is sent once per hour at most, so a crash loop does not
+            # fill the mailbox.
+            alert:
+                type: fingers_crossed
+                action_level: critical
+                handler: alert_deduplicated
+                excluded_http_codes: [404, 405]
+                channels: ["!deprecation"]
+                buffer_size: 50
+            alert_deduplicated:
+                type: deduplicated
+                handler: alert_mailer
+                time: 3600
+            alert_mailer:
+                type: symfony_mailer
+                from_email: '%env(CONTACT_EMAIL)%'
+                to_email: '%env(ALERT_EMAIL)%'
+                subject: '[%env(MARQUE)%] Erreur : %%message%%'
+                level: debug
+                formatter: monolog.formatter.html
+                content_type: text/html
             deprecation:
-                type: stream
+                type: rotating_file
                 channels: [deprecation]
-                path: php://stderr
+                path: "%kernel.logs_dir%/deprecation.log"
+                max_files: 7
                 formatter: monolog.formatter.json

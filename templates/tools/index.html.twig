@@ -1,0 +1,86 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'tools.title'|trans }} | {{ brand }}{% endblock %}
+
+{% block meta_description %}{{ 'tools.lead'|trans }}{% endblock %}
+
+{% block body_class %}page-tools{% endblock %}
+
+{% block body %}
+    <section class="page-head">
+        <div class="container">
+            <h1>{{ 'tools.title'|trans }}</h1>
+            <p>{{ 'tools.lead'|trans }}</p>
+        </div>
+    </section>
+
+    <section class="section section-tight">
+        <div class="container">
+            <div class="cards">
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/pin.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.communes_map.title'|trans }}</h2>
+                    <p>{{ 'tools.communes_map.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_communes_map') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/pin.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.territory_data.title'|trans }}</h2>
+                    <p>{{ 'tools.territory_data.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_territory_data') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/map.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.geojson_maps.title'|trans }}</h2>
+                    <p>{{ 'tools.geojson_maps.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_geojson_maps') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/layers.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.svg_maps.title'|trans }}</h2>
+                    <p>{{ 'tools.svg_maps.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_svg_maps') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/calendar.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.holidays_calendar.title'|trans }}</h2>
+                    <p>{{ 'tools.holidays_calendar.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_holidays_calendar') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/map.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.interactive_map.title'|trans }}</h2>
+                    <p>{{ 'tools.interactive_map.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_interactive_map') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/layers.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.framework_data.title'|trans }}</h2>
+                    <p>{{ 'tools.framework_data.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_framework_data') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/code.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.form_components.title'|trans }}</h2>
+                    <p>{{ 'tools.form_components.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_form_components') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+                <article class="card">
+                    <span class="card-tag card-tag-available">{{ 'home.data.available'|trans }}</span>
+                    <div class="card-icon">{{ include('icons/zap.svg') }}</div>
+                    <h2 class="card-title">{{ 'tools.wilaya_finder.title'|trans }}</h2>
+                    <p>{{ 'tools.wilaya_finder.summary'|trans }}</p>
+                    <a class="card-link" href="{{ path('app_tools_wilaya_finder') }}">{{ 'tools.open'|trans }} {{ include('icons/arrow-right.svg') }}</a>
+                </article>
+            </div>
+        </div>
+    </section>
+{% endblock %}
